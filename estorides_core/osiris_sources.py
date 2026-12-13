@@ -6,7 +6,7 @@ Extra OSINT endpoints borrowed from the Osiris project
 dict; the Blueprint in `estorides_web` wires them up to public routes.
 
 Why a separate module:
-  The main 99 sources are YAML-defined and go through the orchestrator
+  The main sources are YAML-defined and go through the orchestrator
   pipeline (parser → entity extraction → KG). The Osiris-style
   endpoints are narrower: they hit a single free API and return a
   flat JSON response without going through the orchestrator. Mixing

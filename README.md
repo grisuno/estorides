@@ -21,14 +21,14 @@ A pure open-source re-imagining of the original `fucklantir` /
 proper knowledge graph, structured parsers, and a multi-backend LLM
 analyst.
 
-No payloads. No active scanning. Just 99+ free public OSINT sources,
+No payloads. No active scanning unless you allow it. Just 170+ free public OSINT sources,
 fanned out in parallel, fused into a single intelligence picture.
 
 ```
                        +--------------------------+
    query "example.com" |  Estorides Orchestrator  |   -> STIX 2.1 bundle
 ---------------------> |  - async fanout          |   -> MISP event JSON
-                       |  - 99+ free sources      |   -> GraphML for Gephi
+                       |  - 170+ sources          |   -> GraphML for Gephi
                        |  - structured parsers    |   -> JSONL for training
                        |  - entity resolution     |
                        |  - knowledge graph       |
@@ -76,7 +76,7 @@ touching the central orchestrator. The five plug-in surfaces are:
 
 | Capability                              | Original    | Estorides |
 | --------------------------------------- | ----------- | --------- |
-| Number of free OSINT sources            | ~20         | **99**    |
+| Number of free OSINT sources            | ~20         | **176**   |
 | Intelligence categories                 | 6           | **12**    |
 | HTTP fanout model                       | sequential  | **async** |
 | Retries + backoff + circuit breaker     | basic       | **yes**   |
@@ -107,7 +107,7 @@ touching the central orchestrator. The five plug-in surfaces are:
 | Run persistence                         | JSONL append | **SQLite cases** with FK observations/entities |
 | Cross-feed entity resolver              | none       | **Wikidata + OFAC + IP-API + NVD** via `intel_resolver` |
 | Fuzzy entity clustering                 | exact dedup | **`difflib` SequenceMatcher**, 0.85 threshold, aliases surfaced |
-| Extra OSINT endpoints (keyless)         | 99 YAML sources | **+7** (BGP, MAC, phone, GitHub, leaks, CISA KEV, malware C2) |
+| Extra OSINT endpoints (keyless)         | 176 YAML sources | **+7** (BGP, MAC, phone, GitHub, leaks, CISA KEV, malware C2) |
 | Read-only Cypher endpoint               | none       | **`/api/intel/graph?q=...`** with write-keyword guard |
 | Case history UI                         | none       | **Cases tab** + full-entity inspector |
 
@@ -142,7 +142,7 @@ document.
                        +--------------------------+
    query "example.com" |  Estorides Orchestrator  |   -> STIX 2.1 / MISP / GraphML / JSON
 ---------------------> |  + async fanout          |
-                       |  + 99 free sources       |
+                       |  + 170+ sources          |
                        |  + 7 Osiris-style probes |
                        |  + SSRF guard + audit     |
                        |  + ontology engine       |
@@ -273,7 +273,7 @@ specific model with `ESTORIDES_OLLAMA_MODEL` (e.g. `qwen3.8:27b`).
 ### 2. CLI
 
 ```bash
-# 99 sources, 12 categories
+# 176 sources, 21 categories
 python3 estorides_cli.py status
 
 # run a query (free sources only)
@@ -285,6 +285,17 @@ python3 estorides_cli.py run user@example.com --include-paid
 # only a subset of sources
 python3 estorides_cli.py run example.com \
     --only-sources crt_sh_certificates,shodan_internetdb,ipapi_free
+
+# a ready-made investigation
+python3 estorides_cli.py profile list
+python3 estorides_cli.py run example.com --profile dominio_pasivo
+
+# your own sources, without programming
+python3 estorides_cli.py source new my_ports --tool nmap
+python3 estorides_cli.py source test my_ports 127.0.0.1
+
+# programs: what is installed, what is missing
+python3 estorides_cli.py tool doctor --check
 
 # export the latest run as STIX 2.1 or MISP
 python3 estorides_cli.py stix --out my_bundle.json
@@ -350,27 +361,27 @@ rest of the platform is unaffected:
 export VT_API_KEY=...   # https://www.virustotal.com/gui/my-apikey
 ```
 
-## 99 sources, 12 categories
+## 176 sources, 21 categories
 
-01. DNS Intelligence       (9)  - Google DoH, Cloudflare DoH, HackerTarget,
+01. DNS Intelligence       (11) - Google DoH, Cloudflare DoH, HackerTarget,
                                  crt.sh, Cert Spotter, RDAP, DNS Dumpster, host search
-02. IP & Infrastructure    (13) - ip-api, ipinfo, ipapi.co, ipwho.is, Shodan InternetDB,
+02. IP & Infrastructure    (18) - ip-api, ipinfo, ipapi.co, ipwho.is, Shodan InternetDB,
                                  GreyNoise, ipwhois, Robtex, RDAP, AS lookup,
                                  AbuseIPDB, MAC OUI, RIPE Stat, BGPView IP/ASN
 03. Web Intelligence       (10) - urlscan, Wayback CDX, Wayback availability,
                                  HTTP headers, whois, geoip, traceroute, nping,
                                  Microlink, Google cache
-04. Social Media           (13) - GitHub, Reddit, Mastodon, Keybase,
+04. Social Media           (18) - GitHub, Reddit, Mastodon, Keybase,
                                  HackerNews, Telegram, Pinterest, WordPress,
                                  Medium, DEV.to
-05. Threat Intelligence    (13) - ThreatFox, URLhaus, payloads, PhishTank,
+05. Threat Intelligence    (14) - ThreatFox, URLhaus, payloads, PhishTank,
                                  OpenPhish, OTX (+passive domain/IP, no key),
                                  MalwareBazaar, Feodo, SSLBL,
                                  Emerging Threats, blocklist.de, CISA KEV
-06. Breach Intelligence    (6)  - HIBP breaches, HIBP pastes, Phonebook email,
+06. Breach Intelligence    (9)  - HIBP breaches, HIBP pastes, Phonebook email,
                                  Phonebook domain, DeHashed, IntelligenceX
-07. Geolocation            (5)  - Nominatim search + reverse, OpenWeather
-                                 geocoding, TimeZoneDB, Wikidata
+07. Geolocation            (3)  - Nominatim search, OpenWeather
+                                 geocoding, Wikidata
 08. Knowledge              (12) - Wikipedia, summary, DuckDuckGo IA, OpenAlex,
                                  Crossref, arXiv, GitHub advisories, NVD CVE,
                                  cve.circl, ExploitDB, Reddit subreddit search
@@ -379,19 +390,25 @@ export VT_API_KEY=...   # https://www.virustotal.com/gui/my-apikey
                                  Ethplorer, mempool.space
 11. Paste & Leaks          (4)  - psbdmp, GitHub gist search, TGStat, LeakCheck
 12. Visual                 (4)  - ScreenshotMachine, Microlink, TinEye, EXIF
-20. System Tools (Kali)    (19) - local OSINT CLI tools as first-class sources
-                                 (`kind: system_app`): theHarvester, amass,
-                                 dnsrecon, dnsenum, fierce, sublist3r, dmitry,
-                                 urlcrazy, sherlock, maigret, holehe, usufy,
-                                 mailfy, phonefy, searchfy, metagoofil, whatweb,
-                                 wafw00f, phoneinfoga — executed through the
-                                 tool_runner sandbox and fused into the same
-                                 aggregation pipeline as HTTP sources.
+13. Reputation             (3)  - mail, domain and address reputation
+14. Technology             (1)  - technologies of a website
+15. Cloud                  (1)  - public cloud storage
+16. People                 (2)  - people and their accounts
+17. Code Exposure          (1)  - secrets in public code
+18. Supply Chain           (1)  - mail, DNS and CDN providers
+19. Passive DNS            (2)  - past addresses of a name
+20. System Tools (Kali)    (38) - local programs, run in a sandbox: nmap, httpx,
+                                 nuclei, whatweb, wafw00f, sslscan, whois,
+                                 subfinder, dnstwist, theHarvester, sherlock,
+                                 searchsploit and more. `estorides tool list`.
+21. Aerospace              (14) - aircraft, satellites and launches
 
 Sources are addons: one YAML file per source, organised into category
 subdirectories under `sources/` (lazyaddons-style). The loader recurses, so
 add a new source by dropping `sources/<NN_category>/<name>.yaml` — no central
-registry to edit. Grouped multi-document files still load if present. Point
+registry to edit. Your own go in `~/.config/estorides/sources/`, from the
+`/admin/sources` page or with `estorides source new`; the guide, in Spanish, is
+[`docs/crear_tu_fuente.md`](docs/crear_tu_fuente.md). Grouped multi-document files still load if present. Point
 `ESTORIDES_SOURCES_DIR` at another tree to use your own addon set. The schema
 is in `spec/source_schema.md`:
 

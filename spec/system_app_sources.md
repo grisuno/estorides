@@ -36,7 +36,7 @@ parser: sherlock_text
 entity_hints: [username, url]
 applies_to: [username]
 tool:
-  binary: sherlock          # resolved via shutil.which, must be in TOOL_ALLOWLIST
+  binary: sherlock          # resolved via shutil.which, must be in the tool catalog
   args: ["{query}", "--print-found", "--no-color", "--timeout", "30"]
   output_file: "{outdir}/result.json"   # optional; for tools that only write files
   timeout: 300
@@ -46,7 +46,7 @@ Field rules (validated at load, fail-loud on programmer input):
 
 - `kind: system_app` required for binary sources; derived from the tool
   block if omitted (binary present → `system_app`, else `http_api`).
-- `tool.binary`: non-empty string, present in `config.TOOL_ALLOWLIST`,
+- `tool.binary`: non-empty string, present in the tool catalog,
   resolved on the filesystem with `shutil.which`.
 - `tool.args`: list of strings. `{query}` and `{outdir}` placeholders are
   substituted per invocation. Unknown `{tokens}` are left verbatim
@@ -96,7 +96,7 @@ exactly like "hunter_email".
 | Condition | Code | Behaviour |
 |-----------|------|-----------|
 | `tool.binary` missing from YAML | `NO_BINARY` | `SystemAppResult` with `success=False`, log warning, no subprocess |
-| Binary not in `TOOL_ALLOWLIST` | `TOOL_NOT_ALLOWED` | Failure result, log security event, no subprocess |
+| Binary not in the tool catalog | `TOOL_NOT_ALLOWED` | Failure result, log security event, no subprocess |
 | Binary not on filesystem (`shutil.which`) | `TOOL_NOT_FOUND` | Failure result; orchestrator records an error observation; run continues |
 | `source.os` not `any` and not the running platform | `UNSUPPORTED_PLATFORM` | Failure result, no subprocess |
 | Rendered arg contains shell metacharacters | `TOOL_INJECTION` | `tool_runner` rejects; failure result; security log |
@@ -148,7 +148,7 @@ exactly like "hunter_email".
 
 Given a `kali_sherlock` YAML with `tool.binary: sherlock`, args
 `["{query}", "--print-found"]`, parser `sherlock_text`
-And `sherlock` exists in `TOOL_ALLOWLIST` and on the filesystem
+And `sherlock` exists in the tool catalog and on the filesystem
 When `execute(source, "testuser")` runs with a stub runner returning
 stdout `"[+] testuser: https://github.com/testuser\n[-] notfound: x"`
 Then the result has `success=True`, `exit_code=0`

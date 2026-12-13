@@ -32,7 +32,7 @@ from .source_schema import (
     compact_source,
     repair_source,
 )
-from .tool_catalog import below_floor, find_tool
+from .tool_catalog import below_floor, find_tool, is_general_purpose
 from .user_catalog import YamlFolder, read_yaml_documents, yaml_paths
 
 log = logging.getLogger("estorides.sources")
@@ -104,7 +104,8 @@ def _tool_issues(source: dict[str, Any], *, web: bool = False) -> tuple[SourceIs
     spec = find_tool(binary)
     if spec is None:
         return (SourceIssue("tool.binary", f"{binary!r} is not a tool of the catalog",
-                            f"Run in a terminal: estorides tool trust {binary}"),)
+                            "Shells and languages can run anything, so they are never a tool. Choose another program."
+                            if is_general_purpose(binary) else f"Run in a terminal: estorides tool trust {binary}"),)
     if web and not spec.web_authorable:
         return (SourceIssue("tool.binary", f"{binary!r} cannot be used in sources made from the web",
                             "Write the YAML by hand in the user folder."),)

@@ -1,23 +1,21 @@
 name: kali_lan_example
-enabled: true
+description: Devices that answer in a network range. Asks for the LAN permission.
 category: 20. System Tools (Kali)
-description: LAN discovery tool. Passive readers stay contact none, anything touching the wire is active.
 os: linux
-kind: system_app
-requires_key: false
 contact: active
 logs_queries: true
-parser: raw_text
-entity_hints:
-  - ipv4
-  - mac
-applies_to:
-  - ipv4
-  - cidr
-  - mac
+applies_to: [ipv4, cidr]
 tool:
   binary: nmap
-  args:
-    - '-sn'
-    - '{query}'
+  args: ["-sn", "-oX", "{outdir}/r.xml", "{query}"]
+  output_file: "{outdir}/r.xml"
   timeout: 300
+parse:
+  format: xml
+  each: ".//host"
+  fields:
+    ipv4: "address[@addrtype='ipv4']/@addr"
+    mac: "address[@addrtype='mac']/@addr"
+  require: [ipv4]
+reliability: A
+source_type: primary

@@ -762,7 +762,7 @@
                 <div class="card-body">
                     <p class="card-text">
                         Maltego-style pivoting: right-clicking a graph node runs
-                        one exact source instead of re-scanning 99.
+                        one exact source instead of re-scanning all of them.
                         Rich metadata (<code>input_types/output_types/cost</code>),
                         14 YAML-defined pivots in <code>transforms/*.yaml</code>
                         (same ease as <code>sources/</code> — no Python needed:
@@ -956,6 +956,13 @@ ruff check estorides_core/ tests/
 mypy --strict estorides_core/
 bandit -r estorides_core/
 estorides run example.com</code></pre>
+            <h3 class="h5 mt-4">Your own sources, without programming</h3>
+            <p>Open <code>/admin/sources</code>, or use the terminal. Guide in Spanish:
+                <a href="crear_tu_fuente.md">crear_tu_fuente.md</a>.</p>
+            <pre><code>estorides source new my_ports --tool nmap
+estorides source test my_ports 127.0.0.1
+estorides run example.com --profile dominio_pasivo
+estorides tool doctor --check</code></pre>
         </section>
     </main>
 
