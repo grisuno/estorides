@@ -269,7 +269,10 @@ def execute(
         if outfile is not None:
             data = _read_capped(outfile, max_output_bytes)
         parsed = parse_tool_output(
-            name, parser_for(source), data, fallback_text=stdout,
+            name, parser_for(source), data,
+            # A declared reader that finds nothing means nothing was found;
+            # scanning the text would report the tool's own banner.
+            fallback_text="" if source.get("parse") else stdout,
         )
         return SystemAppResult(
             source_name=name,

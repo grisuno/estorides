@@ -61,7 +61,7 @@ _MAX_ITEMS = 64
 # What a source may declare in `applies_to`: every type the engine detects,
 # the aliases that expand to them, and `any`.
 SELECTOR_TYPES: frozenset[str] = frozenset({
-    "any", "asn", "btc", "btc_address", "cve", "domain", "email", "eth", "eth_address",
+    "any", "asn", "btc", "btc_address", "cidr", "cve", "domain", "email", "eth", "eth_address",
     "ghsa", "handle", "hash", "ip", "ipv4", "ipv6", "keyword", "mac", "md5", "phone",
     "phone_e164", "sha1", "sha256", "url", "user_agent", "username",
 })

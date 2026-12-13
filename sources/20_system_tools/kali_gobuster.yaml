@@ -1,0 +1,32 @@
+name: kali_gobuster
+enabled: true
+category: 20. System Tools (Kali)
+description: Hidden folders and files of a website, from a list of common names (needs the dirb package)
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: B
+source_type: primary
+entity_hints:
+  - url
+applies_to:
+  - domain
+  - ipv4
+tool:
+  binary: gobuster
+  args:
+    - dir
+    - -q
+    - -e
+    - --no-color
+    - --no-progress
+    - -u
+    - http://{query}
+    - -w
+    - /usr/share/dirb/wordlists/common.txt
+  timeout: 300
+parse:
+  format: regex
+  match: '^(?P<url>https?://\S+)\s+\(Status: (?P<status>\d+)\) \[Size: (?P<size>\d+)\]'

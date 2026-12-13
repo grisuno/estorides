@@ -1,0 +1,1 @@
+{name: onesixtyone, description: Finds devices that answer SNMP., min_contact: active, web_authorable: true, os: any, apt: onesixtyone}

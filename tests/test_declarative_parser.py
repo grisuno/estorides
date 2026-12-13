@@ -206,13 +206,10 @@ class TestShippedTools:
         "kali_sherlock": ("[*] Checking\n[+] GitHub: https://github.com/x\n[-] no", ["GitHub: https://github.com/x"]),
         "kali_holehe": ("[+] github.com\n[-] x.com", ["github.com"]),
         "kali_sublist3r": ("banner text\na.example.com\n-bad.com", ["a.example.com"]),
-        "kali_dnsrecon": ("[*] std\n  A example.com 192.0.2.1\n\tMX mail.example.com", [
-            "A example.com 192.0.2.1", "MX mail.example.com"]),
         "kali_dnsenum": ("www.example.com. 192.0.2.1\nexample.com. 60 IN NS ns1.example.com.\nnoise", [
             "www.example.com. 192.0.2.1", "example.com. 60 IN NS ns1.example.com."]),
         "kali_fierce": ("NS: x\nFound: a.example.com. (192.0.2.1)", ["Found: a.example.com. (192.0.2.1)"]),
         "kali_theharvester": ("*** \na@example.com\nwww.example.com\nnot this", ["a@example.com", "www.example.com"]),
-        "kali_whatweb": ("ERROR x\nhttp://example.com [200 OK]", ["http://example.com [200 OK]"]),
         "kali_phoneinfoga": ("Results for local\nCountry: US\nURL: https://google.com", ["Country: US"]),
         "kali_maigret": ('{"GitHub": {"url_user": "https://github.com/x"}, "B": {}}', [
             {"site": "GitHub", "url": "https://github.com/x"}]),

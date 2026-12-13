@@ -232,7 +232,8 @@ def _read_jsonl(spec: ParseSpec, payload: Any) -> Iterator[Any]:
 
 
 def _read_csv(spec: ParseSpec, payload: Any) -> Iterator[dict[str, Any]]:
-    rows = csv.reader(_text(payload).splitlines(), delimiter=spec.delimiter)
+    rows = ([cell.strip() for cell in row]
+            for row in csv.reader(_text(payload).splitlines(), delimiter=spec.delimiter))
     names = next(rows, []) if spec.header else None
     for row in rows:
         labels = names if names is not None else [str(i) for i in range(len(row))]

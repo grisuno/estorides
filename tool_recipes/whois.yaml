@@ -1,0 +1,7 @@
+name: whois
+description: Registration data of domains, addresses and AS numbers.
+min_contact: none
+forbidden_args: [-h, --host, -p, --port]
+web_authorable: true
+os: any
+apt: whois

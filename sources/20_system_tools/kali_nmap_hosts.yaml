@@ -1,0 +1,35 @@
+name: kali_nmap_hosts
+enabled: true
+category: 20. System Tools (Kali)
+description: Hosts that answer in a network range, with their MAC address and vendor when they are on your LAN
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: B
+source_type: primary
+entity_hints:
+  - ipv4
+  - domain
+  - mac
+applies_to:
+  - cidr
+tool:
+  binary: nmap
+  args:
+    - -sn
+    - -oX
+    - '{outdir}/out.xml'
+    - '{query}'
+  output_file: '{outdir}/out.xml'
+  timeout: 600
+parse:
+  format: xml
+  each: .//host
+  fields:
+    ipv4: address[@addrtype='ipv4']/@addr
+    ipv6: address[@addrtype='ipv6']/@addr
+    mac: address[@addrtype='mac']/@addr
+    vendor: address[@addrtype='mac']/@vendor
+    domain: hostnames/hostname/@name

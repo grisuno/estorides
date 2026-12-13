@@ -1,0 +1,39 @@
+name: kali_sslscan
+enabled: true
+category: 20. System Tools (Kali)
+description: TLS versions a server accepts and the names in its certificate
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: B
+source_type: primary
+entity_hints:
+  - domain
+applies_to:
+  - domain
+  - ipv4
+tool:
+  binary: sslscan
+  args:
+    - --no-colour
+    - --xml={outdir}/out.xml
+    - '{query}'
+  output_file: '{outdir}/out.xml'
+  timeout: 120
+parse:
+  format: xml
+  each: .//ssltest
+  fields:
+    host: '@host'
+    accepted_tls: protocol[@type='tls'][@enabled='1']/@version
+    accepted_ssl: protocol[@type='ssl'][@enabled='1']/@version
+    heartbleed: heartbleed[@vulnerable='1']/@sslversion
+    certificate_name: .//certificate/subject
+    certificate_domains: .//certificate/altnames
+    issuer: .//certificate/issuer
+    expires: .//certificate/not-valid-after
+    expired: .//certificate/expired
+  require:
+    - host

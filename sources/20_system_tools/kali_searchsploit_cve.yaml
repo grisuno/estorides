@@ -1,0 +1,35 @@
+name: kali_searchsploit_cve
+enabled: true
+category: 20. System Tools (Kali)
+description: Public exploits for a CVE, from the copy of Exploit-DB on this machine
+os: linux
+kind: system_app
+requires_key: false
+contact: none
+logs_queries: false
+reliability: B
+source_type: secondary
+entity_hints:
+  - cve
+applies_to:
+  - cve
+tool:
+  binary: searchsploit
+  args:
+    - -j
+    - --disable-colour
+    - --cve
+    - '{query}'
+  timeout: 60
+parse:
+  format: json
+  each: RESULTS_EXPLOIT.*
+  fields:
+    title: Title
+    exploit_id: EDB-ID
+    cve: Codes
+    published: Date_Published
+    platform: Platform
+    path: Path
+  require:
+    - title

@@ -1,0 +1,27 @@
+name: kali_enum4linux
+enabled: true
+category: 20. System Tools (Kali)
+description: Users, groups, shares and domain of a Windows or Samba host
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: B
+source_type: primary
+entity_hints:
+  - username
+applies_to:
+  - ipv4
+tool:
+  binary: enum4linux
+  args:
+    - -U
+    - -S
+    - -G
+    - -o
+    - '{query}'
+  timeout: 300
+parse:
+  format: regex
+  match: 'user:\[(?P<username>[^\]]+)\]|group:\[(?P<group>[^\]]+)\]|^\s*(?P<share>\S+)\s+(?:Disk|IPC|Printer)\b|Domain Name: (?P<workgroup>[^\s\x1b]+)'

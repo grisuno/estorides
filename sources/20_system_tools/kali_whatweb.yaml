@@ -1,7 +1,7 @@
 name: kali_whatweb
 enabled: true
 category: 20. System Tools (Kali)
-description: "whatweb — passive web technology fingerprinting (direct HTTP to target)"
+description: Technologies, server and contact addresses of a website
 os: linux
 kind: system_app
 requires_key: false
@@ -17,8 +17,23 @@ applies_to:
 tool:
   binary: whatweb
   args:
+    - --quiet
+    - --color=never
+    - --log-json={outdir}/out.json
     - '{query}'
+  output_file: '{outdir}/out.json'
   timeout: 300
 parse:
-  format: lines
-  match: ^http
+  format: json
+  each: '*'
+  fields:
+    url: target
+    status: http_status
+    title: plugins.Title.string.*
+    server: plugins.HTTPServer.string.*
+    generator: plugins.MetaGenerator.string.*
+    ipv4: plugins.IP.string.*
+    email: plugins.Email.string.*
+    technologies: plugins.*.$key
+  require:
+    - url

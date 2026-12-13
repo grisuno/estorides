@@ -1,0 +1,7 @@
+name: searchsploit
+description: Searches the local copy of Exploit-DB.
+min_contact: none
+forbidden_args: [-u, --update, -m, --mirror, -x, --examine, -p, --path, --nmap]
+web_authorable: true
+os: any
+apt: exploitdb

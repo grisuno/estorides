@@ -1,0 +1,42 @@
+name: kali_nikto
+enabled: true
+category: 20. System Tools (Kali)
+description: Missing headers, old versions and exposed files of a web server
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: C
+source_type: secondary
+entity_hints:
+  - url
+applies_to:
+  - domain
+  - ipv4
+tool:
+  binary: nikto
+  args:
+    - -host
+    - '{query}'
+    - -nointeractive
+    - -ask
+    - 'no'
+    - -maxtime
+    - 240s
+    - -Format
+    - json
+    - -o
+    - '{outdir}/out.json'
+  output_file: '{outdir}/out.json'
+  timeout: 300
+parse:
+  format: json
+  each: '*.vulnerabilities.*'
+  fields:
+    finding: msg
+    path: url
+    method: method
+    reference: references
+  require:
+    - finding

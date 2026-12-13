@@ -1,0 +1,43 @@
+name: kali_nmap_services
+enabled: true
+category: 20. System Tools (Kali)
+description: Programs and versions behind the 1000 most common open ports of a host
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: B
+source_type: primary
+entity_hints:
+  - ipv4
+  - domain
+  - mac
+applies_to:
+  - ipv4
+  - domain
+tool:
+  binary: nmap
+  args:
+    - -sV
+    - --open
+    - -oX
+    - '{outdir}/out.xml'
+    - '{query}'
+  output_file: '{outdir}/out.xml'
+  timeout: 900
+parse:
+  format: xml
+  each: .//host
+  fields:
+    ipv4: address[@addrtype='ipv4']/@addr
+    ipv6: address[@addrtype='ipv6']/@addr
+    mac: address[@addrtype='mac']/@addr
+    vendor: address[@addrtype='mac']/@vendor
+    domain: hostnames/hostname/@name
+    ports: ports/port/@portid
+    services: ports/port/service/@name
+    products: ports/port/service/@product
+    versions: ports/port/service/@version
+  require:
+    - ports

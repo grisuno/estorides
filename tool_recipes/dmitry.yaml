@@ -5,3 +5,4 @@ active_args: [-p, -f, -b]
 web_authorable: true
 os: any
 apt: dmitry
+version_args: [-version]

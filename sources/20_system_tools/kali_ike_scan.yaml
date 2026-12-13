@@ -1,0 +1,24 @@
+name: kali_ike_scan
+enabled: true
+category: 20. System Tools (Kali)
+description: Detects an IPsec VPN gateway
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: B
+source_type: primary
+entity_hints:
+  - ipv4
+applies_to:
+  - ipv4
+tool:
+  binary: ike-scan
+  args:
+    - --sport=0
+    - '{query}'
+  timeout: 60
+parse:
+  format: regex
+  match: ^(?P<ipv4>\d+(?:\.\d+){3})\s+(?P<answer>.*(?:returned|Notify).*)

@@ -1,0 +1,28 @@
+name: kali_whois
+enabled: true
+category: 20. System Tools (Kali)
+description: Owner, registrar, dates and name servers of a domain, address or AS
+os: linux
+kind: system_app
+requires_key: false
+contact: none
+logs_queries: true
+reliability: A
+source_type: primary
+entity_hints:
+  - domain
+  - email
+applies_to:
+  - domain
+  - ipv4
+  - ipv6
+  - asn
+tool:
+  binary: whois
+  args:
+    - -H
+    - '{query}'
+  timeout: 60
+parse:
+  format: regex
+  match: ^(?P<field>[A-Za-z][\w /().-]{1,50}):\s+(?P<value>\S.*)

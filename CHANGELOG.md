@@ -33,6 +33,13 @@
 - New dependency: `regex`.
 - `kali_amass` ships disabled: amass 5 prints no results and leaves an engine
   running in the background.
+- Kali sources: nmap, nbtscan, snmpwalk, onesixtyone, enum4linux, ike-scan,
+  httpx, sslscan, sslyze, nuclei, nikto, gobuster, whois, searchsploit,
+  subfinder and dnstwist. Network ranges and MAC addresses are valid queries.
+- `estorides tool doctor [--check]` and `estorides tool install`.
+- A run through a proxy or Tor leaves local tools out and lists them in
+  `skipped_tools`: they ignore the proxy and would reveal the real address.
+- Removed `estorides_core/active_recon.py`, which nothing used.
 
 ### Fixed
 - Queries such as `--script=evil.example.com` reached the tool as options.
@@ -50,3 +57,4 @@
   deleting could remove a whole multi-source file, and reloading left the
   catalog empty for an instant.
 - The maigret and phoneinfoga sources could not read the output of their tool.
+- A tool that found nothing no longer reports the addresses in its own banner.

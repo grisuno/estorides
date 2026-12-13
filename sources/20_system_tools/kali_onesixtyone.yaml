@@ -1,0 +1,29 @@
+name: kali_onesixtyone
+enabled: true
+category: 20. System Tools (Kali)
+description: Devices that answer SNMP with the community public
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: B
+source_type: primary
+entity_hints:
+  - ipv4
+  - domain
+  - mac
+applies_to:
+  - ipv4
+  - cidr
+tool:
+  binary: onesixtyone
+  args:
+    - -w
+    - '20'
+    - '{query}'
+    - public
+  timeout: 300
+parse:
+  format: regex
+  match: ^(?P<ipv4>\d+(?:\.\d+){3}) \[(?P<community>[^\]]+)\] (?P<system>.*\S)

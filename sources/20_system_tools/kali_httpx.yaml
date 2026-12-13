@@ -1,0 +1,41 @@
+name: kali_httpx
+enabled: true
+category: 20. System Tools (Kali)
+description: Title, server, technologies and addresses of a website
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: B
+source_type: primary
+entity_hints:
+  - url
+  - ipv4
+applies_to:
+  - domain
+  - ipv4
+tool:
+  binary: httpx-toolkit
+  args:
+    - -silent
+    - -json
+    - -no-color
+    - -duc
+    - -title
+    - -td
+    - -u
+    - '{query}'
+  timeout: 60
+parse:
+  format: jsonl
+  fields:
+    url: url
+    title: title
+    server: webserver
+    status: status_code
+    technologies: tech.*
+    ipv4: a.*
+    cname: cname.*
+  require:
+    - url

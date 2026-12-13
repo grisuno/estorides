@@ -9,6 +9,7 @@ the knowledge graph can wire up.
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import re
 from dataclasses import asdict, dataclass, field
@@ -97,6 +98,17 @@ _QUERY_TYPE_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
 ]
 
 
+def _is_network(text: str) -> bool:
+    """True for an address with a prefix length, such as 192.168.1.0/24."""
+    if "/" not in text:
+        return False
+    try:
+        ipaddress.ip_network(text, strict=False)
+    except ValueError:
+        return False
+    return text.rpartition("/")[2].isdecimal()
+
+
 def detect_query_type(query: str) -> str:
     """Return the detected type of a free-form query.
 
@@ -116,6 +128,8 @@ def detect_query_type(query: str) -> str:
             return type_name
     if " " in q:
         return "keyword"
+    if _is_network(q):
+        return "cidr"
     if "." in q:
         return "domain"
     return "username"

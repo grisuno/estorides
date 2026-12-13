@@ -1,7 +1,7 @@
 name: kali_urlcrazy
 enabled: true
 category: 20. System Tools (Kali)
-description: "urlcrazy -p — typo-domain generation and DNS existence probing via resolvers"
+description: Registered domains written almost like yours
 os: linux
 kind: system_app
 requires_key: false
@@ -16,9 +16,20 @@ applies_to:
 tool:
   binary: urlcrazy
   args:
-    - '-p'
+    - -n
+    - -f
+    - JSON
     - '{query}'
   timeout: 300
 parse:
-  format: lines
-  match: ^[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[a-z]{2,}$
+  format: json
+  each: typos.*
+  fields:
+    domain: name
+    trick: type
+    ipv4: resolved_a
+    nameserver: resolved_ns
+    mailserver: resolved_mx
+    country: country
+  require:
+    - ipv4

@@ -1,7 +1,7 @@
 name: kali_dnsrecon
 enabled: true
 category: 20. System Tools (Kali)
-description: "dnsrecon -t std — DNS records incl. zone-transfer attempt (touches target nameservers)"
+description: DNS records of a domain, asked to its own name servers
 os: linux
 kind: system_app
 requires_key: false
@@ -17,11 +17,25 @@ applies_to:
 tool:
   binary: dnsrecon
   args:
-    - '-d'
+    - -d
     - '{query}'
-    - '-t'
-    - 'std'
+    - -t
+    - std
+    - -j
+    - '{outdir}/out.json'
+  output_file: '{outdir}/out.json'
   timeout: 300
 parse:
-  format: lines
-  match: ^(?:A|AAAA|CNAME|NS|MX|TXT|PTR|SOA|SRV)\s+\S
+  format: json
+  each: '*'
+  fields:
+    record: type
+    domain: domain
+    host: name
+    points_to: target
+    mailserver: exchange
+    nameserver: mname
+    address: address
+    text: strings
+  require:
+    - domain

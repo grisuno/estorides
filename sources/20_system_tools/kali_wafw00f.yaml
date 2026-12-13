@@ -1,7 +1,7 @@
 name: kali_wafw00f
 enabled: true
 category: 20. System Tools (Kali)
-description: "wafw00f — WAF detection (direct HTTP to target)"
+description: Says whether a web application firewall protects a site, and which one
 os: linux
 kind: system_app
 requires_key: false
@@ -17,9 +17,20 @@ applies_to:
 tool:
   binary: wafw00f
   args:
+    - -f
+    - json
+    - -o
+    - '{outdir}/out.json'
     - '{query}'
+  output_file: '{outdir}/out.json'
   timeout: 300
 parse:
-  format: lines
-  match: ^\[\+\]
-  strip: ['[+]']
+  format: json
+  each: '*'
+  fields:
+    url: url
+    firewall: firewall
+    manufacturer: manufacturer
+    detected: detected
+  require:
+    - url

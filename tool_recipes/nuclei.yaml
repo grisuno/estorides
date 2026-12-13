@@ -5,3 +5,4 @@ forbidden_args: [-code, -enable-self-contained, -esc, -template-url, -turl, -wor
 web_authorable: true
 os: any
 apt: nuclei
+version_args: [-version]

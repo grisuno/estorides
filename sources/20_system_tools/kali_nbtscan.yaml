@@ -1,0 +1,37 @@
+name: kali_nbtscan
+enabled: true
+category: 20. System Tools (Kali)
+description: NetBIOS names, users and MAC addresses of Windows and Samba hosts
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: B
+source_type: primary
+entity_hints:
+  - ipv4
+  - domain
+  - mac
+applies_to:
+  - ipv4
+  - cidr
+tool:
+  binary: nbtscan
+  args:
+    - -q
+    - -s
+    - ','
+    - '{query}'
+  timeout: 300
+parse:
+  format: csv
+  header: false
+  fields:
+    ipv4: '0'
+    host: '1'
+    service: '2'
+    account: '3'
+    mac: '4'
+  require:
+    - host
