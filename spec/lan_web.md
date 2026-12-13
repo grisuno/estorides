@@ -105,3 +105,12 @@ returns 403 or 400 on denial.
 - S11 active intent: Given consent True, checkbox True, env ceiling
   True, and requested_contact active, When guarded, Then permitted
   with `max_contact` active so active tools actually engage.
+
+## Fix 2026-12-12 (public IPs are not LAN)
+
+`net.prefixlen <= 32` was true for every IPv4, so `8.8.8.8` demanded LAN
+consent and the UI, which does not treat it as LAN, got a 403.
+
+- S12 public host: Given query `8.8.8.8` or `2001:4860:4860::8888` and no LAN
+  fields, When `is_lan_request` is evaluated, Then False.
+- S13 public range: Given `8.8.8.0/24`, Then True: ranges stay gated.

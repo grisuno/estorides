@@ -72,7 +72,8 @@ def is_lan_request(body: Any, query: str = "") -> bool:
             return addr.is_private and not addr.is_loopback
         if net.is_loopback or net.is_multicast or net.is_reserved:
             return True
-        return net.is_private or net.prefixlen <= 32
+        # A single public host is ordinary OSINT; a public range is not.
+        return net.is_private or net.num_addresses > 1
     except Exception:
         return False
 

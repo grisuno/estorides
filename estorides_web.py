@@ -40,6 +40,7 @@ from estorides_core.config import (
     TEMPLATES_DIR,
     WEB,
 )
+from estorides_core.contact_gate import grant_from_request
 from estorides_core.discoverer import DISCOVER_JOBS, start_discover_threadsafe
 from estorides_core.discoverer import list_jobs as list_discover_jobs
 from estorides_core.entity_extraction import detect_query_type
@@ -366,11 +367,13 @@ def create_app() -> Flask:
         # LAN consent gate: local network runs require explicit
         # ownership or written permission plus the active-scan triple
         # gate. Denials return before any orchestrator work.
+        lan_ceiling: str | None = None
         if is_lan_run(body, str(body.get("query") or "")):
             verdict = lan_guard(body)
             if not verdict.permitted:
                 resp_body, status = verdict.to_response()
                 return jsonify(resp_body), status
+            lan_ceiling = verdict.max_contact
         # Validate query through the central guard. A failure here
         # surfaces a 400 with the rejection reason — no orchestrator work.
         q = validate_query(str(body.get("query") or ""))
@@ -394,6 +397,8 @@ def create_app() -> Flask:
                 parallel=parallel,
                 timeout=timeout,
                 deadline=deadline,
+                max_contact=grant_from_request(
+                    body, q.normalised, lan_ceiling).ceiling_for(q.normalised),
             ))
         except Exception:
             # Issue #44: log the full exception server-side, return a
@@ -1491,11 +1496,13 @@ def create_app() -> Flask:
         seed_value = (body.get("value") or request.args.get("value") or "").strip()
         # Same LAN consent gate as /api/run: a LAN seed without
         # permission is refused before any job exists.
+        lan_ceiling: str | None = None
         if is_lan_run(body, seed_value):
             verdict = lan_guard(body)
             if not verdict.permitted:
                 resp_body, status = verdict.to_response()
                 return jsonify(resp_body), status
+            lan_ceiling = verdict.max_contact
         seed_type = (body.get("type") or request.args.get("type") or "domain").strip()
         if not seed_value:
             return jsonify({"error": "value is required"}), 400
@@ -1526,6 +1533,7 @@ def create_app() -> Flask:
             max_entities=max_entities,
             deadline_s=deadline_s,
             parallel=parallel,
+            grant=grant_from_request(body, seed_value, lan_ceiling),
         )
         return jsonify({
             "job_id": job.job_id,
@@ -1609,11 +1617,13 @@ def create_app() -> Flask:
     @require_auth
     def api_run_stream_start() -> Any:
         body = request.get_json(silent=True) or {}
+        lan_ceiling: str | None = None
         if is_lan_run(body, str(body.get("query") or "")):
             verdict = lan_guard(body)
             if not verdict.permitted:
                 resp_body, status = verdict.to_response()
                 return jsonify(resp_body), status
+            lan_ceiling = verdict.max_contact
         q = validate_query(str(body.get("query") or ""))
         try:
             max_depth = PIVOT.clamp_depth(body.get("max_depth", PIVOT.max_depth))
@@ -1639,6 +1649,7 @@ def create_app() -> Flask:
             except Exception as e:
                 log.warning("deep-run case create failed, running ephemeral: %s", e)
 
+        grant = grant_from_request(body, q.normalised, lan_ceiling)
         job = _RunStreamJob(_new_stream_job_id(), q.normalised, q.type or "any", case_id)
         RUN_STREAM_JOBS.register(job.job_id, job)
 
@@ -1661,6 +1672,7 @@ def create_app() -> Flask:
                 case_id=job.case_id,
                 should_stop=job.should_stop,
                 persist=case_store is not None,
+                grant=grant,
             )
             await engine.run(job.query_type, job.query)
 

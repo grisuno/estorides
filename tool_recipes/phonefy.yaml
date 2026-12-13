@@ -1,8 +1,4 @@
 name: phonefy
-description: Kali/OSINT CLI tool installed via the 'phonefy' apt package.
+description: Kali/OSINT CLI tool installed via the apt package 'osrframework'.
 os: any
-apt: phonefy
-git:
-  repo_url: https://github.com/sherlock-project/sherlock.git
-  install_path: sherlock
-  install_command: pip install -r requirements.txt
+apt: osrframework

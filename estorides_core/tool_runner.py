@@ -1,17 +1,39 @@
+"""
+estorides_core.tool_runner
+==========================
+Sandboxed execution of local CLI tools (``spec/tool_runner.md``).
+
+Argument lists only, allowlisted binaries, minimal environment, no stdin,
+output capped while reading, and the whole process group is killed when the
+tool ends, times out or reaches the cap. POSIX only.
+"""
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import logging
+import os
+import re
+import selectors
 import shutil
-import subprocess
+import signal
+import subprocess  # nosec B404 - argument lists only, see module docstring
+import time
 from dataclasses import asdict, dataclass
-from typing import Any
+from typing import IO, Any, cast
 
-from .config import TOOL_ALLOWLIST, TOOL_MAX_OUTPUT_BYTES, TOOL_TIMEOUT
+from .config import TOOL_ALLOWLIST, TOOL_ENV_ALLOWLIST, TOOL_MAX_OUTPUT_BYTES, TOOL_TIMEOUT
 
 log = logging.getLogger("estorides.tool_runner")
 
-SHELL_METACHAR_RE = __import__("re").compile(r"[;|`$()\n\r]")
+SHELL_METACHAR_RE = re.compile(r"[;|`$()\n\r]")
+
+_MAX_TIMEOUT_S = 3600
+_READ_CHUNK = 65_536
+_POLL_S = 0.1
+# How long to keep reading after the tool exits: enough to collect buffered
+# output, short enough that a background child cannot hold the run.
+_EXIT_GRACE_S = 0.3
 
 
 class ToolError(Exception):
@@ -49,37 +71,7 @@ class ToolResult:
     error_message: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        d = asdict(self)
-        d["truncated"] = self.truncated
-        d["error_code"] = self.error_code
-        d["error_message"] = self.error_message
-        return d
-
-    @classmethod
-    def from_failure(
-        cls,
-        tool_name: str,
-        error_code: str,
-        error_message: str,
-        duration_s: float,
-        exit_code: int | None = None,
-        stdout: str = "",
-        stderr: str = "",
-        parsed_entities: list[dict[str, Any]] | None = None,
-    ) -> ToolResult:
-        return cls(
-            tool_name=tool_name,
-            exit_code=exit_code if exit_code is not None else -1,
-            stdout=stdout,
-            stderr=stderr,
-            duration_s=duration_s,
-            parsed_entities=parsed_entities or [],
-            confidence=0.0,
-            raw_output_sha1="",
-            truncated=False,
-            error_code=error_code,
-            error_message=error_message,
-        )
+        return asdict(self)
 
 
 @dataclass(frozen=True)
@@ -132,7 +124,7 @@ def _parse_entities_generic(stdout: str, tool_name: str) -> list[dict[str, Any]]
             r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,24}\b",
             r"\b(?:AKIA|ghp|ghs|gho)_[A-Za-z0-9]{20,}\b",
         ):
-            for m in __import__("re", fromlist=["compile"]).finditer(pattern, line):
+            for m in re.finditer(pattern, line):
                 val = m.group(0)
                 qtype = detect_query_type(val)
                 if qtype:
@@ -153,6 +145,88 @@ def _parse_entities_generic(stdout: str, tool_name: str) -> list[dict[str, Any]]
 parse_entities_generic = _parse_entities_generic
 
 
+def _tool_env() -> dict[str, str]:
+    """Environment for a tool: the allowlisted variables and nothing else."""
+    return {k: v for k, v in os.environ.items() if k in TOOL_ENV_ALLOWLIST}
+
+
+@dataclass(frozen=True)
+class _Captured:
+    """Raw outcome of one process."""
+
+    exit_code: int
+    stdout: bytes
+    stderr: bytes
+    truncated: bool
+    cut_at_cap: bool
+
+
+def _kill_group(proc: subprocess.Popen[bytes]) -> None:
+    """Kill the tool and every child still in its process group."""
+    with contextlib.suppress(ProcessLookupError, PermissionError):
+        os.killpg(proc.pid, signal.SIGKILL)
+
+
+def _read_streams(
+    proc: subprocess.Popen[bytes], cap: int, deadline: float,
+) -> tuple[bytes, bytes, bool, bool]:
+    """Read both pipes up to `cap` bytes each.
+
+    Returns ``(stdout, stderr, truncated, cut_at_cap)``. Reaching the cap on
+    stdout stops the read; stderr is drained so a noisy tool can finish.
+    Raises ``subprocess.TimeoutExpired`` at `deadline`."""
+    out, err = bytearray(), bytearray()
+    truncated = False
+    exit_seen: float | None = None
+    with selectors.DefaultSelector() as sel:
+        sel.register(cast("IO[bytes]", proc.stdout), selectors.EVENT_READ, out)
+        sel.register(cast("IO[bytes]", proc.stderr), selectors.EVENT_READ, err)
+        while sel.get_map():
+            now = time.monotonic()
+            if now >= deadline:
+                raise subprocess.TimeoutExpired(proc.args, 0)
+            if proc.poll() is not None:
+                exit_seen = exit_seen if exit_seen is not None else now
+                if now - exit_seen >= _EXIT_GRACE_S:
+                    break
+            for key, _events in sel.select(min(_POLL_S, deadline - now)):
+                chunk = os.read(key.fd, _READ_CHUNK)
+                if not chunk:
+                    sel.unregister(key.fileobj)
+                    continue
+                buffer: bytearray = key.data
+                room = cap - len(buffer)
+                buffer += chunk[:room]
+                if len(chunk) > room:
+                    truncated = True
+                    if buffer is out:
+                        return bytes(out), bytes(err), True, True
+    return bytes(out), bytes(err), truncated, False
+
+
+def _capture(cmd: list[str], *, timeout: float, cap: int, cwd: str | None) -> _Captured:
+    """Run `cmd` in its own session. Raises OSError or TimeoutExpired."""
+    deadline = time.monotonic() + timeout
+    with subprocess.Popen(  # noqa: S603  # nosec B603 - allowlisted argument list
+        cmd,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        bufsize=0,
+        cwd=cwd,
+        env=_tool_env(),
+        start_new_session=True,
+    ) as proc:
+        try:
+            out, err, truncated, cut = _read_streams(proc, cap, deadline)
+            if not cut:
+                # Pipes closed but the process may still be running.
+                proc.wait(timeout=deadline - time.monotonic())
+        finally:
+            _kill_group(proc)
+        return _Captured(proc.wait(), out, err, truncated, cut)
+
+
 def run_tool(
     tool_name: str,
     args: list[str],
@@ -161,161 +235,95 @@ def run_tool(
     max_output_bytes: int = TOOL_MAX_OUTPUT_BYTES,
     cwd: str | None = None,
 ) -> ToolResult | ToolErrorResult:
-    start = __import__("time").monotonic()
+    """Run an allowlisted tool. Failures are values, never exceptions."""
+    start = time.monotonic()
+
+    def fail(code: str, message: str) -> ToolErrorResult:
+        return ToolErrorResult(
+            tool_name=tool_name, error_code=code, message=message,
+            exit_code=None, duration_s=time.monotonic() - start,
+        )
 
     try:
         _check_allowlist(tool_name)
     except ToolNotAllowedError as exc:
         log.warning("tool not allowed: %s", exc)
-        return ToolErrorResult(
-            tool_name=tool_name,
-            error_code="TOOL_NOT_ALLOWED",
-            message=str(exc),
-            exit_code=None,
-            duration_s=__import__("time").monotonic() - start,
-        )
+        return fail("TOOL_NOT_ALLOWED", str(exc))
 
     if not args:
         log.warning("tool %s called with empty args", tool_name)
-        return ToolErrorResult(
-            tool_name=tool_name,
-            error_code="NO_ARGS",
-            message="no arguments provided for tool",
-            exit_code=None,
-            duration_s=__import__("time").monotonic() - start,
-        )
+        return fail("NO_ARGS", "no arguments provided for tool")
 
     try:
         _check_injection(args)
     except ToolInjectionError as exc:
         log.warning("injection detected in args for %s: %s", tool_name, exc)
-        return ToolErrorResult(
-            tool_name=tool_name,
-            error_code="TOOL_INJECTION",
-            message=str(exc),
-            exit_code=None,
-            duration_s=__import__("time").monotonic() - start,
-        )
+        return fail("TOOL_INJECTION", str(exc))
 
     try:
         binary_path = _resolve_binary(tool_name)
     except ToolNotFoundError as exc:
         log.warning("tool binary not found: %s", exc)
-        return ToolErrorResult(
-            tool_name=tool_name,
-            error_code="TOOL_NOT_FOUND",
-            message=str(exc),
-            exit_code=None,
-            duration_s=__import__("time").monotonic() - start,
-        )
+        return fail("TOOL_NOT_FOUND", str(exc))
 
-    cmd = [binary_path, *list(args)]
-    effective_timeout = timeout if timeout is not None else TOOL_TIMEOUT
-    effective_timeout = min(effective_timeout, 3600)
-
+    effective_timeout = min(timeout if timeout is not None else TOOL_TIMEOUT, _MAX_TIMEOUT_S)
     log.info(
         "tool_runner: executing %s (target=%s, timeout=%ds)",
-        tool_name,
-        target,
-        effective_timeout,
+        tool_name, target, effective_timeout,
     )
-
     try:
-        proc = subprocess.run(  # noqa: S603
-            cmd,
-            shell=False,
-            capture_output=True,
-            timeout=effective_timeout,
-            text=False,
-            cwd=cwd or None,
+        captured = _capture(
+            [binary_path, *args], timeout=effective_timeout, cap=max_output_bytes, cwd=cwd or None,
         )
-        duration = __import__("time").monotonic() - start
     except subprocess.TimeoutExpired:
-        duration = __import__("time").monotonic() - start
         log.warning(
             "tool_runner: %s timed out after %ds for target=%s",
-            tool_name,
-            effective_timeout,
-            target,
+            tool_name, effective_timeout, target,
         )
-        return ToolErrorResult(
-            tool_name=tool_name,
-            error_code="TOOL_TIMEOUT",
-            message=f"tool exceeded {effective_timeout}s timeout",
-            exit_code=None,
-            duration_s=duration,
-        )
+        return fail("TOOL_TIMEOUT", f"tool exceeded {effective_timeout}s timeout")
     except OSError as exc:
-        duration = __import__("time").monotonic() - start
         log.warning("tool_runner: OSError for %s: %s", tool_name, exc)
-        return ToolErrorResult(
-            tool_name=tool_name,
-            error_code="TOOL_NOT_FOUND",
-            message=str(exc),
-            exit_code=None,
-            duration_s=duration,
-        )
+        return fail("TOOL_NOT_FOUND", str(exc))
+    duration = time.monotonic() - start
 
-    stdout_raw = proc.stdout or b""
-    stderr_raw = proc.stderr or b""
-
-    truncated = False
-    if len(stdout_raw) > max_output_bytes:
-        stdout_raw = stdout_raw[:max_output_bytes]
-        truncated = True
+    stdout_str = captured.stdout.decode(errors="replace")
+    stderr_str = captured.stderr.decode(errors="replace")
+    sha1 = hashlib.sha1(captured.stdout, usedforsecurity=False).hexdigest()  # nosec B324
+    if captured.truncated:
         log.warning(
-            "tool_runner: %s stdout truncated to %d bytes for target=%s",
-            tool_name,
-            max_output_bytes,
-            target,
+            "tool_runner: %s output truncated to %d bytes for target=%s",
+            tool_name, max_output_bytes, target,
         )
-    if len(stderr_raw) > max_output_bytes:
-        stderr_raw = stderr_raw[:max_output_bytes]
-        truncated = True
-
-    try:
-        stdout_str = stdout_raw.decode("utf-8", errors="replace")
-        stderr_str = stderr_raw.decode("utf-8", errors="replace")
-    except Exception:
-        stdout_str = ""
-        stderr_str = ""
-
-    try:
-        sha1 = hashlib.sha1(stdout_raw, usedforsecurity=False).hexdigest()  # nosec B324
-    except Exception:
-        sha1 = ""
-
-    if proc.returncode != 0:
+    # Stopped by us at the cap: the output read so far is valid data.
+    crashed = captured.exit_code != 0 and not captured.cut_at_cap
+    if crashed:
         log.warning(
             "tool_runner: %s exited with code %d for target=%s (duration=%.2fs)",
-            tool_name,
-            proc.returncode,
-            target,
-            duration,
+            tool_name, captured.exit_code, target, duration,
         )
 
     entities = _parse_entities_generic(stdout_str, tool_name)
-    confidence = min(1.0, len(entities) * 0.3) if entities else 0.0
+    confidence = min(1.0, len(entities) * 0.3)
 
     log.info(
         "tool_runner: %s finished for target=%s (exit=%d, entities=%d, sha1=%s)",
         tool_name,
         target,
-        proc.returncode,
+        captured.exit_code,
         len(entities),
         sha1,
     )
 
     return ToolResult(
         tool_name=tool_name,
-        exit_code=proc.returncode,
+        exit_code=captured.exit_code,
         stdout=stdout_str,
         stderr=stderr_str,
         duration_s=duration,
         parsed_entities=entities,
         confidence=confidence,
         raw_output_sha1=sha1,
-        truncated=truncated,
-        error_code=None if proc.returncode == 0 else "TOOL_CRASH",
-        error_message=stderr_str.strip() or None if proc.returncode != 0 else None,
+        truncated=captured.truncated,
+        error_code="TOOL_CRASH" if crashed else None,
+        error_message=(stderr_str.strip() or None) if crashed else None,
     )

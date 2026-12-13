@@ -7,11 +7,15 @@ Run from the project root::
 """
 from __future__ import annotations
 
+from pathlib import Path
+
+import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from estorides_core.system_app_sources import (
     TOOL_PARSER_NAMES,
+    OptionInjectionError,
     _read_capped,
     parse_tool_output,
     render_args,
@@ -21,6 +25,12 @@ safe_alpha_st = st.characters(
     whitelist_categories=("Lu", "Ll", "Nd"),
     whitelist_characters="-._/@+",
 )
+
+
+def _not_flag(query: str) -> bool:
+    """Flag-like queries are refused by contract (S10), see P6."""
+    return not query.lstrip().startswith("-")
+
 
 inject_char_st = st.sampled_from([";", "|", "`", "$", "(", ")", "\n", "\r"])
 
@@ -48,7 +58,7 @@ def test_tool_parsers_never_raise(parser_name: str, blob: str) -> None:
     args=st.lists(
         st.text(alphabet=safe_alpha_st, min_size=1, max_size=24), min_size=0, max_size=8
     ),
-    query=st.text(alphabet=safe_alpha_st, min_size=1, max_size=64),
+    query=st.text(alphabet=safe_alpha_st, min_size=1, max_size=64).filter(_not_flag),
     outdir=st.text(alphabet=safe_alpha_st, min_size=1, max_size=64),
 )
 @settings(max_examples=1000, deadline=None)
@@ -63,7 +73,7 @@ def test_render_args_safe_inputs_no_metachars(
 
 
 @given(
-    query=st.text(max_size=64),
+    query=st.text(max_size=64).filter(_not_flag),
     outdir=st.text(max_size=64),
 )
 @settings(max_examples=1000, deadline=None)
@@ -87,7 +97,7 @@ def test_read_capped_respects_limit(blob: bytes, cap: int) -> None:
         fh.write(blob)
         path = fh.name
     try:
-        text = _read_capped(path, cap)
+        text = _read_capped(Path(path), cap)
         assert len(text) <= cap + 4, f"{len(text)} > {cap + 4}"
     finally:
         import os
@@ -116,7 +126,7 @@ def test_parse_tool_output_never_raises(parser_name: str, data: str) -> None:
 #      render_args is verbatim (P2), so a metachar-bearing query must
 #      produce an arg that _check_injection rejects.
 @given(
-    prefix=st.text(alphabet=safe_alpha_st, min_size=0, max_size=8),
+    prefix=st.text(alphabet=safe_alpha_st, min_size=0, max_size=8).filter(_not_flag),
     bad=inject_char_st,
     suffix=st.text(alphabet=safe_alpha_st, min_size=0, max_size=8),
 )
@@ -124,11 +134,21 @@ def test_parse_tool_output_never_raises(parser_name: str, data: str) -> None:
 def test_adversarial_query_rejected_at_runner_boundary(
     prefix: str, bad: str, suffix: str
 ) -> None:
-    import pytest
-
     from estorides_core.tool_runner import ToolInjectionError, _check_injection
 
     query = f"{prefix}{bad}{suffix}"
-    rendered = render_args(["{query}", "--x"], query, "/out")
-    with pytest.raises(ToolInjectionError):
-        _check_injection(rendered)
+    # A metachar that is also blank ("\\n-x") is refused earlier, as a flag.
+    with pytest.raises((ToolInjectionError, OptionInjectionError)):
+        _check_injection(render_args(["{query}", "--x"], query, "/out"))
+
+
+# P6 · a flag-like query never renders, whatever the template (S10).
+@given(
+    blank=st.text(alphabet=" \t", max_size=3),
+    rest=st.text(max_size=64),
+    args=st.lists(st.sampled_from(["{query}", "-d", "--x={query}", "{outdir}"]), max_size=4),
+)
+@settings(max_examples=1000, deadline=None)
+def test_flag_like_query_is_always_refused(blank: str, rest: str, args: list[str]) -> None:
+    with pytest.raises(OptionInjectionError):
+        render_args(args, f"{blank}-{rest}", "/out")

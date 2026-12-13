@@ -87,3 +87,21 @@ terminal).
 - **G4 security**: binario fuera de allowlist → rechazado.
 - **G5 security**: `install_command` con token hostil → rechazado sin ejecutar.
 - **G6 security**: elevación prefiere `run0` sobre `sudo`; nada si root.
+
+## Hardening 2026-12-12 (sin código de terceros como root)
+
+- Método nuevo `pipx` (orden: `apt`, `pipx`, `git`): `pipx install <paquete>`
+  como operador, nunca elevado. Sustituye a los `pip install -r` sobre repos
+  clonados, que se ejecutaban como root y que Kali además rechaza (PEP 668).
+- `install_command` con `pip` se rechaza. `git` queda para builds reales.
+- Nombres `apt` y `pipx` validados por regex: no pueden empezar con `-` ni
+  llevar `/`, `=` o espacios. `repo_url` solo `https://` y va tras `--`.
+- Recetas corregidas: usufy, mailfy, phonefy y searchfy vienen en el paquete
+  `osrframework`; antes clonaban sherlock, que no las contiene.
+
+### Escenarios BDD
+- **G7 happy**: receta con `pipx` → `pipx install <paquete>` sin elevar.
+- **G8 security**: `apt: "-oAPT::x=y"` → receta rechazada, sin subprocess.
+- **G9 security**: `install_command: pip install .` → rechazado.
+- **G10 security**: `repo_url: "ext::sh -c id"` → receta rechazada.
+- **G11 contrato**: ninguna receta de fábrica usa `pip`.

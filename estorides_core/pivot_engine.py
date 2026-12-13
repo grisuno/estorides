@@ -38,6 +38,7 @@ from typing import (Any, Callable, Dict, List, Optional, Protocol, Set, Tuple,
                     runtime_checkable)
 
 from .config import PIVOT, PivotConfig, PivotPolicyConfig
+from .contact_gate import ContactGrant
 
 log = logging.getLogger("estorides.pivot")
 
@@ -130,6 +131,7 @@ class EntityRunner(Protocol):
         case_id: Optional[str],
         passive_only: bool = False,
         proxy: Optional[str] = None,
+        max_contact: Optional[str] = None,
     ) -> Dict[str, Any]:
         ...
 
@@ -214,8 +216,10 @@ class PivotEngine:
         persist: bool = True,
         passive_only: bool = False,
         proxy: Optional[str] = None,
+        grant: Optional[ContactGrant] = None,
     ) -> None:
         self._runner = runner
+        self._grant = grant if grant is not None else ContactGrant()
         self._sink = sink
         self._config = config
         self._policy = policy if policy is not None else config.policy
@@ -384,6 +388,7 @@ class PivotEngine:
                 case_id=self._case_id,
                 passive_only=self._passive_only,
                 proxy=self._proxy,
+                max_contact=self._grant.ceiling_for(lead.value),
             )
         except Exception as e:  # noqa: BLE001
             budget.steps_done += 1

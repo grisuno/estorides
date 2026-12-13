@@ -14,12 +14,19 @@ from typing import Any
 
 import yaml
 
-from .config import CONTACT_ACTIVE, CONTACT_LEVELS, DEFAULT_CONTACT, contact_level
+from .config import (
+    CONTACT_ACTIVE,
+    CONTACT_LEVELS,
+    DEFAULT_CONTACT,
+    SOURCE_KEY_ENV_PREFIX,
+    contact_level,
+    is_allowed_key_env,
+)
 
 log = logging.getLogger("estorides.sources")
 
 
-class Source(dict):
+class Source(dict[str, Any]):
     """A source is a YAML-defined OSINT data provider.
 
     Stored as a dict for JSON-serialisation convenience, but exposes
@@ -279,6 +286,11 @@ class SourceRegistry:
         name = data.get("name", "").strip()
         if not name:
             raise ValueError("source must have a non-empty 'name'")
+        key_env = str(data.get("key_env") or "").strip()
+        if key_env and not is_allowed_key_env(key_env):
+            raise ValueError(
+                f"key_env {key_env!r} is not allowed; name it {SOURCE_KEY_ENV_PREFIX}<NAME>"
+            )
         category = data.get("category", "00. Misc").strip()
         path = self._source_path(name, category)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -301,10 +313,10 @@ class SourceRegistry:
             else:
                 out[key] = [] if key == "entity_hints" else ["any"]
         # contact
-        contact = data.get("contact", "none")
-        if contact not in ("none", "broker", "active"):
-            contact = "none"
-        if contact != "none":
+        contact = data.get("contact") or DEFAULT_CONTACT
+        if contact not in CONTACT_LEVELS:
+            contact = CONTACT_ACTIVE  # fail closed, same as the loader
+        if contact != DEFAULT_CONTACT:
             out["contact"] = contact
         out["logs_queries"] = bool(data.get("logs_queries", False))
         # tool block

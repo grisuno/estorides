@@ -151,3 +151,40 @@ When `run_tool("some_tool", args, target="example.com")` is called
 Then a `ToolResult` is returned (not an error result)
 And `exit_code == 1`
 And `parsed_entities` contains whatever was extractable from stdout
+
+## Hardening 2026-12-12 (process isolation)
+
+Supersedes guarantees 4, 5 and 8 above. POSIX only (Kali is the target).
+
+- **Output cap while reading.** stdout is read incrementally. On reaching
+  `max_output_bytes` the process group is killed and the result is a
+  `ToolResult` with `truncated=True`, the real (negative) exit code and no
+  error code: what was read is valid data. stderr is capped but drained, so
+  a noisy tool is not killed. Previously the cap applied after loading the
+  whole output into memory.
+- **Process group.** Tools run in their own session; the whole group is
+  killed on timeout, on cap and after a normal exit, so no child survives.
+- **No stdin.** `stdin` is `/dev/null`: an interactive tool gets EOF instead
+  of hanging until the timeout.
+- **Minimal environment.** Tools receive only `config.TOOL_ENV_ALLOWLIST`
+  (PATH, HOME, locale, temp, CA bundle, proxy). API keys and
+  `ESTORIDES_CASE_KEY` are never inherited. Extend it with
+  `ESTORIDES_TOOL_ENV` (comma-separated names).
+
+### Escenarios BDD
+- S7 secret isolation: Given `VT_API_KEY` in the environment, When a tool
+  prints its environment, Then the key is absent and PATH is present.
+- S8 endless writer: Given a tool that never stops writing, When it reaches
+  the cap, Then it is killed, `truncated` is True and stdout is the cap.
+- S9 orphans: Given a tool that starts a background child, When it times out
+  or exits, Then the child is dead.
+- S10 interactive: Given a tool that reads stdin, Then it gets EOF.
+- S11 noisy stderr: Given stderr beyond the cap, Then the exit code is 0 and
+  stdout is complete.
+
+### Mutation (2026-12-12)
+Survivors, all equivalent: `cast()` type strings (no runtime effect),
+`TimeoutExpired` arguments (never read), `>=`/`>` on clock comparisons, the
+0.1 s poll bound, `continue`/`break` in the event loop (level-triggered, the
+rest is read on the next pass), `bufsize` (reads use `os.read`), the default
+of the log-only `target`, and the `usedforsecurity` flag of the audit hash.

@@ -32,7 +32,12 @@
   }
   function lanRunFields(q) {
     const active = !!($('#lan-allow-active') && $('#lan-allow-active').checked);
-    if (!isLanQueryLocal(q)) return {};
+    // Outside the LAN the server only runs sources that connect to the
+    // target (contact_gate) when the operator ticked the authorization box.
+    if (!isLanQueryLocal(q)) {
+      const consent = $('#active-consent');
+      return { active_consent: !!(consent && consent.checked) };
+    }
     // requested_contact carries the checkbox intent: the backend triple
     // gate turns it into active only when consent, checkbox, and server
     // policy all agree. Without it the checkbox would govern nothing.

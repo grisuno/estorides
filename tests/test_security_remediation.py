@@ -650,3 +650,41 @@ class TestTooltipSinkHardening:
         content = self.JS_PATH.read_text(encoding="utf-8")
         assert "window.DOMPurify" in content and "textContent" in content, \
             "missing library must fail closed to plain text"
+
+
+class TestSourceWriteGuards:
+    """S30-S31: user-authored sources fail closed."""
+
+    @staticmethod
+    def _data(**extra: object) -> dict[str, object]:
+        return {"name": "s", "category": "01. DNS",
+                "tool": {"url": "https://example.com/"}, **extra}
+
+    def test_s30_unknown_contact_is_written_as_active(self, tmp_path: Path) -> None:
+        from estorides_core.source_loader import SourceRegistry
+        path = SourceRegistry(tmp_path).write_source_file(self._data(contact="passive"))
+        assert "contact: active" in path.read_text(encoding="utf-8")
+
+    def test_s31_foreign_secret_is_refused_on_save(self, tmp_path: Path) -> None:
+        from estorides_core.source_loader import SourceRegistry
+        reg = SourceRegistry(tmp_path)
+        with pytest.raises(ValueError, match="key_env"):
+            reg.write_source_file(self._data(requires_key=True, key_env="ESTORIDES_CASE_KEY"))
+        reg.write_source_file(self._data(requires_key=True, key_env="ESTORIDES_SRC_MINE"))
+
+    def test_s31_foreign_secret_is_never_resolved(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from estorides_core.orchestrator import _resolve_auth
+        from estorides_core.source_loader import Source
+        for name in ("AWS_SECRET_ACCESS_KEY", "VT_API_KEY"):
+            monkeypatch.setenv(name, "value")
+        assert _resolve_auth(Source({"requires_key": True, "key_env": "AWS_SECRET_ACCESS_KEY"})) is None
+        assert _resolve_auth(Source({"requires_key": True, "key_env": "VT_API_KEY"})) == "value"
+
+    def test_s31_shipped_catalog_is_covered(self) -> None:
+        from estorides_core.config import SOURCES_DIR, is_allowed_key_env
+        from estorides_core.source_loader import SourceRegistry
+        reg = SourceRegistry(SOURCES_DIR)
+        reg.load()
+        assert [s["name"] for s in reg.all()
+                if s["key_env"] and not is_allowed_key_env(s["key_env"])] == []
+

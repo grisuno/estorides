@@ -195,6 +195,34 @@ def _env_tool_allowlist() -> set[str]:
 TOOL_ALLOWLIST: set[str] = _env_tool_allowlist()
 TOOL_TIMEOUT: int = _env_int("ESTORIDES_TOOL_TIMEOUT", 300)
 TOOL_MAX_OUTPUT_BYTES: int = _env_int("ESTORIDES_TOOL_MAX_OUTPUT", 10_485_760)
+# Environment variables a CLI tool may inherit. Everything else (API keys,
+# ESTORIDES_CASE_KEY, cloud credentials) stays in this process.
+TOOL_ENV_ALLOWLIST: frozenset[str] = frozenset({
+    "PATH", "HOME", "USER", "LOGNAME", "LANG", "LC_ALL", "LC_CTYPE", "TZ", "TMPDIR",
+    "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME",
+    "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE",
+    "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+    "http_proxy", "https_proxy", "all_proxy", "no_proxy",
+}) | frozenset(_env_csv("ESTORIDES_TOOL_ENV", ()))
+
+# Environment variables a source YAML may name in `key_env`. Operator-made
+# sources use the ESTORIDES_SRC_ prefix, so a source can never be pointed at
+# an unrelated secret of the host.
+SOURCE_KEY_ENV_PREFIX: str = "ESTORIDES_SRC_"
+SOURCE_KEY_ENVS: frozenset[str] = frozenset({
+    "ABUSEIPDB_API_KEY", "CENSYS_BASIC_AUTH", "CERTSPOTTER_API_KEY", "DEHASHED_API_KEY",
+    "ETHPLORER_API_KEY", "FULLHUNT_API_KEY", "GITHUB_TOKEN", "GOOGLE_API_KEY",
+    "HIBP_API_KEY", "HUNTER_API_KEY", "INTELX_API_KEY", "N2YO_API_KEY",
+    "OPENWEATHER_API_KEY", "OTX_API_KEY", "SCREENSHOTMACHINE_KEY",
+    "SECURITYTRAILS_API_KEY", "TIMEZONEDB_API_KEY", "TWITCH_ACCESS_TOKEN",
+    "TWITTER_BEARER_TOKEN", "VT_API_KEY", "WIGLE_API_TOKEN",
+})
+
+
+def is_allowed_key_env(name: str) -> bool:
+    """True when a source may read its API key from the variable `name`."""
+    return name in SOURCE_KEY_ENVS or name.startswith(SOURCE_KEY_ENV_PREFIX)
+
 
 # One-click tool installation (lazyaddon-style, spec/tool_install.md).
 # `tool_recipes/` holds one YAML recipe per installable Kali/OSINT tool

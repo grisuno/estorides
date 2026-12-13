@@ -157,6 +157,8 @@ also_copy = [
     "sources/",
     "templates/",
     "static/",
+    "tool_recipes/",
+    "transforms/",
     "estorides_llm/",
     "estorides_export/",
     "estorides_web.py",
@@ -167,6 +169,8 @@ only_mutate = [
     "estorides_core/aerospace.py",
     "estorides_core/aviation.py",
     "estorides_core/airports.py",
+    "estorides_core/contact_gate.py",
+    "estorides_core/tool_runner.py",
 ]
 pytest_add_cli_args_test_selection = [
     "tests/test_observation_models.py",
@@ -175,4 +179,6 @@ pytest_add_cli_args_test_selection = [
     "tests/properties/test_aerospace_properties.py",
     "tests/test_aviation.py",
     "tests/test_airports.py",
+    "tests/test_contact_gate.py",
+    "tests/test_tool_runner.py",
 ]

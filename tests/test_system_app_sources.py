@@ -468,7 +468,7 @@ class TestS9LoopResponsiveness:
             await asyncio.sleep(0.2)
             timings.append(_time.monotonic() - started)
             result = await task
-            _s, parsed, raw, meta = result
+            _s, parsed, _raw, meta = result
             assert parsed == []
             assert meta.get("tool_binary") == "sherlock"
 
@@ -478,3 +478,31 @@ class TestS9LoopResponsiveness:
         # event loop stayed responsive. A blocking call would have pushed
         # the probe past the tool's return.
         assert timings[0] < 0.5
+
+
+# ---------------------------------------------------------------------------
+# S10-S11 · query and output_file hardening
+# ---------------------------------------------------------------------------
+
+class TestQueryHardening:
+    @pytest.mark.parametrize("query", [
+        "--script=evil.example.com", "-oN", "-x@example.com", "  --eval=foo",
+    ])
+    def test_s10_flag_like_query_never_runs(self, query: str) -> None:
+        ran: list[Any] = []
+        runner = _stub_runner(on_run=lambda *a, **k: ran.append(a))
+        source = {**SHERLOCK_SOURCE, "tool": {"binary": "strings", "args": ["{query}"]}}
+        result = execute(source, query, _runner=runner)
+        assert result.error_code == "OPTION_INJECTION"
+        assert result.success is False
+        assert ran == []
+
+    def test_s11_output_file_cannot_leave_outdir(self, tmp_path: Path) -> None:
+        secret = tmp_path / "secret.txt"
+        secret.write_text("leaked.example.com", encoding="utf-8")
+        source = {**SHERLOCK_SOURCE, "parser": "raw_text", "tool": {
+            "binary": "strings", "args": ["{query}"], "output_file": "{query}"}}
+        result = execute(source, str(secret), _runner=_stub_runner(stdout="from stdout"))
+        assert "leaked" not in json.dumps(result.to_dict())
+        assert "from stdout" in json.dumps(result.parsed)
+

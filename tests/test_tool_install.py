@@ -33,7 +33,7 @@ class TestRecipes:
         assert r is not None and r.apt == "nmap"
 
     def test_load_git_recipe(self) -> None:
-        r = ti.load_recipe("sherlock")
+        r = ti.load_recipe("phoneinfoga")
         assert r is not None and r.repo_url is not None
 
     def test_list_recipes_is_nonempty(self) -> None:
@@ -97,7 +97,7 @@ class TestInstallFlow:
             with patch.object(ti, "_verify", return_value=(True, "found", None)):
                 with patch.object(ti, "_run", return_value=(0, "", "")) as mock_run:
                     with patch.object(ti, "_elevate", side_effect=lambda cmd: cmd):
-                        res = ti.install_tool("sherlock", binary="sherlock")
+                        res = ti.install_tool("phoneinfoga", binary="phoneinfoga")
         assert res.success is True
         assert any("git" in str(c) and "clone" in str(c) for c in mock_run.call_args_list)
 
@@ -165,3 +165,71 @@ class TestPathTraversal:
     def test_tool_available_rejects_bad_name(self) -> None:
         assert ti.tool_available("/bin/sh") is False
         assert ti.tool_available("../x") is False
+
+
+# ------------------------------------------------- recipe hardening (G7-G11) ----
+@pytest.fixture
+def recipe(tmp_path, monkeypatch):
+    monkeypatch.setattr(ti, "TOOL_RECIPES_DIR", tmp_path)
+
+    def write(body: str):
+        (tmp_path / "x.yaml").write_text("name: x\n" + body, encoding="utf-8")
+        return ti.load_recipe("x")
+
+    return write
+
+
+class TestRecipeHardening:
+    def test_g7_pipx_runs_as_operator(self) -> None:
+        with patch.object(ti, "_run", return_value=(0, "ok", "")) as run:
+            ok, _out, err = ti._install_pipx(ti.InstallRecipe(name="x", pipx="maigret"))
+        assert (ok, err) == (True, None)
+        assert [c.args[0] for c in run.call_args_list] == [["pipx", "install", "maigret"]]
+
+    def test_g7_pipx_failure_is_reported(self) -> None:
+        with patch.object(ti, "_run", return_value=(1, "", "boom\n")):
+            ok, out, err = ti._install_pipx(ti.InstallRecipe(name="x", pipx="maigret"))
+        assert ok is False and err == "boom" and "maigret" in out
+
+    def test_g7_install_tool_uses_pipx(self) -> None:
+        with patch.object(ti, "_resolve_binary", side_effect=ti.ToolNotFoundError("missing")), \
+                patch.object(ti, "_verify", return_value=(True, "found", None)), \
+                patch.object(ti, "_run", return_value=(0, "", "")) as run:
+            res = ti.install_tool("maigret", binary="maigret")
+        assert res.success is True
+        assert ["pipx", "install", "maigret"] in [c.args[0] for c in run.call_args_list]
+
+    @pytest.mark.parametrize("body", [
+        'apt: "-oAPT::Update::Pre-Invoke::=id"',
+        'apt: "nmap evil"',
+        'apt: "./local.deb"',
+        'pipx: "--index-url=http://evil"',
+        'pipx: "git+https://evil/x"',
+        'git: {repo_url: "ext::sh -c id"}',
+        'git: {repo_url: "--upload-pack=id"}',
+        'git: {repo_url: "http://example.com/x.git"}',
+    ])
+    def test_g8_g10_hostile_fields_reject_the_recipe(self, recipe, body: str) -> None:
+        assert recipe(body) is None
+
+    @pytest.mark.parametrize("body", [
+        "apt: libimage-exiftool-perl", "pipx: sherlock-project",
+        'git: {repo_url: "https://github.com/a/b.git"}',
+    ])
+    def test_plain_fields_load(self, recipe, body: str) -> None:
+        assert recipe(body) is not None
+
+    @pytest.mark.parametrize("command", [
+        "pip install .", "pip3 install -r r.txt", "python3 -m pip install x",
+    ])
+    def test_g9_pip_install_command_is_refused(self, command: str) -> None:
+        with pytest.raises(ValueError, match="pip"):
+            ti._check_shell_command(command)
+
+    def test_g11_shipped_recipes_all_load_and_avoid_pip(self) -> None:
+        for name in ti.list_recipes():
+            r = ti.load_recipe(name)
+            assert r is not None, name
+            if r.install_command:
+                ti._check_shell_command(r.install_command)
+

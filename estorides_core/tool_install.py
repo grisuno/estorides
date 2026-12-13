@@ -13,17 +13,20 @@ the same shape as a LazyOwn lazyaddon:
     description: ...
     os: any
     apt: sherlock            # optional: Debian/Kali package name
-    git:                     # optional: git + install_command fallback
-      repo_url: https://github.com/sherlock-project/sherlock.git
-      install_path: sherlock
-      install_command: pip install -r requirements.txt
+    pipx: sherlock-project   # optional: PyPI package, installed per user
+    git:                     # optional: git + install_command, for real builds
+      repo_url: https://github.com/org/tool.git
+      install_path: tool
+      install_command: make build
 
 Install methods (tried in order when the binary is still missing):
 
   * ``apt`` — ``run0 apt-get update`` + ``run0 apt-get install -y <pkg>``.
+  * ``pipx`` — ``pipx install <package>`` as the operator, never elevated.
   * ``git`` — ``git clone <repo_url> <install_path>`` (as the operator, no
     elevation) then ``<install_command>`` inside the clone (elevated only
-    when it performs a system-wide install, e.g. ``pip install``).
+    when it performs a system-wide install, e.g. ``make install``).
+    ``pip`` is refused there: third-party packages never run as root.
 
 Privilege elevation
 -------------------
@@ -52,7 +55,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-import yaml  # type: ignore[import-untyped]
+import yaml
 
 from .config import (
     TOOL_ALLOWLIST,
@@ -73,7 +76,15 @@ _INSTALL_MAX_OUTPUT_BYTES: int = TOOL_INSTALL_MAX_OUTPUT_BYTES
 # obviously hostile tokens so a mangled recipe can never smuggle a subcommand.
 _INSTALL_SHELL_FORBIDDEN = re.compile(r";\s*\||\|\s*;|\brm\s+-rf\s+/|>\s*/dev/\w*|\$\{.*\}")
 
-_INSTALL_VERBS = ("apt-get", "apt install", "dnf", "yum", "pip install", "gem install",
+_PIP_RE = re.compile(r"\bpip[0-9.]*\b")
+
+# Recipe fields end up as package-manager arguments. None may start with
+# `-` (it would be an option) or name a path, URL or version expression.
+_APT_PACKAGE_RE = re.compile(r"[a-z0-9][a-z0-9+.-]{1,127}")
+_PIPX_PACKAGE_RE = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9._-]{0,126}[A-Za-z0-9])?")
+_REPO_URL_RE = re.compile(r"https://[A-Za-z0-9.-]+/[A-Za-z0-9._/-]+")
+
+_INSTALL_VERBS = ("apt-get", "apt install", "dnf", "yum", "gem install",
                   "npm install -g", "make install", "go install")
 
 
@@ -81,12 +92,13 @@ _INSTALL_VERBS = ("apt-get", "apt install", "dnf", "yum", "pip install", "gem in
 class InstallRecipe:
     """One tool's install recipe, loaded from ``tool_recipes/<name>.yaml``.
 
-    Mirrors the LazyOwn lazyaddon ``tool`` block. ``apt`` is tried first;
-    ``git`` is the fallback. At least one of the two must be present.
+    Mirrors the LazyOwn lazyaddon ``tool`` block. Methods are tried in the
+    order ``apt``, ``pipx``, ``git``; at least one must be present.
     """
 
     name: str
     apt: str | None = None
+    pipx: str | None = None
     repo_url: str | None = None
     install_path: str | None = None
     install_command: str | None = None
@@ -94,6 +106,9 @@ class InstallRecipe:
 
     def has_apt(self) -> bool:
         return bool(self.apt)
+
+    def has_pipx(self) -> bool:
+        return bool(self.pipx)
 
     def has_git(self) -> bool:
         return bool(self.repo_url)
@@ -149,6 +164,8 @@ def _check_shell_command(command: str) -> None:
     """Reject hostile tokens in a trusted recipe's install_command."""
     if _INSTALL_SHELL_FORBIDDEN.search(command):
         raise ValueError(f"install_command contains forbidden tokens: {command!r}")
+    if _PIP_RE.search(command):
+        raise ValueError(f"install_command must not use pip, declare `pipx:` instead: {command!r}")
 
 
 def _needs_elevation(command: str) -> bool:
@@ -207,6 +224,18 @@ def _recipe_path(name: str) -> Path:
     return resolved
 
 
+def _first_invalid_field(recipe: InstallRecipe) -> str | None:
+    """Name of the first recipe field that is not a plain package or URL."""
+    checks = (
+        ("apt", recipe.apt, _APT_PACKAGE_RE),
+        ("pipx", recipe.pipx, _PIPX_PACKAGE_RE),
+        ("git.repo_url", recipe.repo_url, _REPO_URL_RE),
+    )
+    return next(
+        (label for label, value, pattern in checks if value and not pattern.fullmatch(value)), None,
+    )
+
+
 def load_recipe(name: str) -> InstallRecipe | None:
     """Load a tool recipe from ``tool_recipes/<name>.yaml`` (or ``None``).
 
@@ -240,13 +269,18 @@ def load_recipe(name: str) -> InstallRecipe | None:
     recipe = InstallRecipe(
         name=str(data.get("name") or name),
         apt=str(data["apt"]) if data.get("apt") else None,
+        pipx=str(data["pipx"]) if data.get("pipx") else None,
         repo_url=str(git["repo_url"]) if git.get("repo_url") else None,
         install_path=str(git["install_path"]) if git.get("install_path") else None,
         install_command=str(git["install_command"]) if git.get("install_command") else None,
         description=str(data.get("description") or ""),
     )
-    if not recipe.has_apt() and not recipe.has_git():
-        log.warning("tool_install: recipe %s has neither apt nor git", name)
+    if not (recipe.has_apt() or recipe.has_pipx() or recipe.has_git()):
+        log.warning("tool_install: recipe %s declares no install method", name)
+        return None
+    invalid = _first_invalid_field(recipe)
+    if invalid is not None:
+        log.warning("tool_install: recipe %s has an invalid %s", name, invalid)
         return None
     return recipe
 
@@ -368,6 +402,15 @@ def _install_apt(recipe: InstallRecipe) -> tuple[bool, str, str | None]:
     return True, out, None
 
 
+def _install_pipx(recipe: InstallRecipe) -> tuple[bool, str, str | None]:
+    """Install a PyPI application in its own venv, as the operator."""
+    code, out, err = _run(["pipx", "install", str(recipe.pipx)])
+    log.info("tool_install: pipx %s -> exit %d", recipe.pipx, code)
+    if code != 0:
+        return False, f"pipx install {recipe.pipx} failed (exit {code})\n{err}", err.strip()
+    return True, out, None
+
+
 def _tools_root() -> Path:
     return TOOLS_DIR.resolve()
 
@@ -389,7 +432,7 @@ def _install_git(recipe: InstallRecipe) -> tuple[bool, str, str | None]:
         log.info("tool_install: clone target already exists: %s (reusing)", dest)
     else:
         dest.parent.mkdir(parents=True, exist_ok=True)
-        code, out, err = _run(["git", "clone", "--depth", "1", str(recipe.repo_url), str(dest)])
+        code, out, err = _run(["git", "clone", "--depth", "1", "--", str(recipe.repo_url), str(dest)])
         if code != 0:
             return False, f"git clone failed (exit {code})\n{err}", err.strip()
 
@@ -470,6 +513,8 @@ def install_tool(
     methods: list[tuple[str, Any]] = []
     if recipe.has_apt():
         methods.append(("apt", _install_apt))
+    if recipe.has_pipx():
+        methods.append(("pipx", _install_pipx))
     if recipe.has_git():
         methods.append(("git", _install_git))
     methods.append(("verify", lambda r: _verify(binary)))

@@ -52,6 +52,11 @@ VALID_OUTPUT_FORMATS: frozenset[str] = frozenset({"json", "text", "lines"})
 _PLACEHOLDER_RE = re.compile(r"\{([^{}]+)\}")
 
 
+
+class OptionInjectionError(ValueError):
+    """The query would be read by the tool as a command-line option."""
+
+
 # ------------------------------------------------------------------ result ----
 @dataclass(frozen=True)
 class SystemAppResult:
@@ -100,7 +105,12 @@ def render_args(args: list[Any], query: str, outdir: str) -> list[str]:
     ``_safe_format``). Non-string template elements are programmer error
     and raise ``ValueError`` — a silently stringified int is a typo that
     must be caught at source-authoring time, not at exec time.
+
+    A query starting with ``-`` raises :class:`OptionInjectionError`: no
+    selector looks like that, and the tool would obey it as a flag.
     """
+    if query.lstrip().startswith("-"):
+        raise OptionInjectionError("query starts with '-' and would be read as a tool option")
     rendered: list[str] = []
     for arg in args:
         if not isinstance(arg, str):
@@ -118,7 +128,15 @@ def render_args(args: list[Any], query: str, outdir: str) -> list[str]:
     return rendered
 
 
-def _read_capped(path: str, cap: int) -> str:
+def _output_path(template: object, query: str, outdir: str) -> Path | None:
+    """Resolve `output_file`, or None unless it is a file inside `outdir`."""
+    if not template:
+        return None
+    path = Path(outdir, render_args([str(template)], query, outdir)[0]).resolve()
+    return path if path.is_relative_to(Path(outdir).resolve()) and path.is_file() else None
+
+
+def _read_capped(path: Path, cap: int) -> str:
     """Read a file, capped at ``cap`` bytes, UTF-8 with replacement."""
     try:
         with open(path, "rb") as fh:
@@ -452,9 +470,12 @@ def execute(
             f"source requires os={declared_os}, host is {host_os}",
         )
 
-    outfile_template = tool.get("output_file")
     with tempfile.TemporaryDirectory(prefix="estorides_tool_") as outdir:
-        args = render_args(list(tool.get("args") or []), query, outdir)
+        try:
+            args = render_args(list(tool.get("args") or []), query, outdir)
+        except OptionInjectionError as exc:
+            log.warning("system_app source %s: rejected flag-like query %r", name, query)
+            return fail("OPTION_INJECTION", str(exc))
         result = _runner(
             binary, args, target=query, timeout=timeout,
             max_output_bytes=max_output_bytes, cwd=outdir,
@@ -476,17 +497,16 @@ def execute(
             )
         stdout = result.stdout
         data: Any = stdout
-        if outfile_template:
-            rendered_out = render_args([str(outfile_template)], query, outdir)[0]
-            if Path(rendered_out).is_file():
-                data = _read_capped(rendered_out, max_output_bytes)
+        outfile = _output_path(tool.get("output_file"), query, outdir)
+        if outfile is not None:
+            data = _read_capped(outfile, max_output_bytes)
         parsed = parse_tool_output(
             name, str(source.get("parser") or ""), data, fallback_text=stdout,
         )
         return SystemAppResult(
             source_name=name,
             tool_name=binary,
-            success=result.exit_code == 0,
+            success=result.error_code is None,
             exit_code=result.exit_code,
             stdout=stdout,
             stderr=result.stderr,
