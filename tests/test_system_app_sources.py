@@ -392,10 +392,10 @@ tool:
             assert src["tool"]["binary"] in TOOL_ALLOWLIST, name
             assert src["contact"] in ("none", "broker", "active"), name
 
-    def test_write_source_file_roundtrip_keeps_system_app_block(self, tmp_path: Path) -> None:
+    def test_save_roundtrip_keeps_system_app_block(self, tmp_path: Path) -> None:
         reg = SourceRegistry(tmp_path)
-        path = reg.write_source_file(SHERLOCK_SOURCE)
-        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        name = reg.save(SHERLOCK_SOURCE)["name"]
+        doc = yaml.safe_load((tmp_path / f"{name}.yaml").read_text(encoding="utf-8"))
         assert doc["kind"] == "system_app"
         assert doc["tool"]["binary"] == "sherlock"
         assert doc["tool"]["args"] == SHERLOCK_SOURCE["tool"]["args"]

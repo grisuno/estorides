@@ -663,15 +663,15 @@ class TestSourceWriteGuards:
     def test_s30_unknown_contact_is_refused_on_save(self, tmp_path: Path) -> None:
         from estorides_core.source_loader import SourceRegistry
         with pytest.raises(ValueError, match="contact"):
-            SourceRegistry(tmp_path).write_source_file(self._data(contact="passive"))
+            SourceRegistry(tmp_path).save(self._data(contact="passive"))
         assert list(tmp_path.iterdir()) == []
 
     def test_s31_foreign_secret_is_refused_on_save(self, tmp_path: Path) -> None:
         from estorides_core.source_loader import SourceRegistry
         reg = SourceRegistry(tmp_path)
         with pytest.raises(ValueError, match="key_env"):
-            reg.write_source_file(self._data(requires_key=True, key_env="ESTORIDES_CASE_KEY"))
-        reg.write_source_file(self._data(requires_key=True, key_env="ESTORIDES_SRC_MINE"))
+            reg.save(self._data(requires_key=True, key_env="ESTORIDES_CASE_KEY"))
+        reg.save(self._data(requires_key=True, key_env="ESTORIDES_SRC_MINE"))
 
     def test_s31_foreign_secret_is_never_resolved(self, monkeypatch: pytest.MonkeyPatch) -> None:
         from estorides_core.orchestrator import _resolve_auth

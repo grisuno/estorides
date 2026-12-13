@@ -85,6 +85,14 @@ STATIC_DIR: Path = _resolve_dir("ESTORIDES_STATIC_DIR", "static")
 DATA_DIR: Path = _resolve_writable_dir("ESTORIDES_DATA_DIR", "data")
 REPORTS_DIR: Path = _resolve_writable_dir("ESTORIDES_REPORTS_DIR", "reports")
 
+# The operator's own YAMLs, layered over the shipped ones (spec/user_catalog.md).
+USER_DIR: Path = Path(
+    os.environ.get("ESTORIDES_USER_DIR")
+    or Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "estorides"
+)
+USER_SOURCES_DIR: Path = USER_DIR / "sources"
+USER_TRANSFORMS_DIR: Path = USER_DIR / "transforms"
+
 # Issue #49: do NOT call .mkdir() at import time. The previous code
 # did, which violated the project's "no side effects at import" rule:
 # running `ruff check`, `mypy`, or any static analysis that imports

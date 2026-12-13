@@ -59,6 +59,7 @@
     "tool_runner",
     "transforms",
     "ui_professional",
+    "user_catalog",
     "vuln_correlation",
     "web_tools_blueprint"
   ],
@@ -136,6 +137,7 @@
     "tool_runner",
     "transforms",
     "transliteration",
+    "user_catalog",
     "validation",
     "vuln_correlation",
     "web_security"
@@ -190,8 +192,12 @@
     "/api/socmint/discover",
     "/api/socmint/platforms",
     "/api/socmint/resolve",
+    "/api/sources/schema",
+    "/api/sources/validate",
     "/api/sources/yaml",
     "/api/sources/yaml/<name>",
+    "/api/sources/yaml/<name>/enabled",
+    "/api/sources/yaml/<name>/export",
     "/api/status",
     "/api/tools",
     "/api/tools/<name>/install",

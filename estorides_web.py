@@ -286,10 +286,13 @@ def create_app() -> Flask:
     orch = Orchestrator()
     telemetry = SearchTelemetry()
 
-    # Tools vertical slice (M5): routes live in estorides_web_tools.
+    # Vertical slices: routes live in their own modules.
+    from estorides_web_sources import sources_bp as _sources_bp
     from estorides_web_tools import tools_bp as _tools_bp
 
+    app.extensions["estorides_orchestrator"] = orch
     app.register_blueprint(_tools_bp)
+    app.register_blueprint(_sources_bp)
 
     @app.route("/healthz")
     def healthz() -> Any:
@@ -983,107 +986,6 @@ def create_app() -> Flask:
         days = max(1, min(365, _arg_int("days", 7)))
         limit = max(1, min(200, _arg_int("limit", 20)))
         return jsonify({"entities": fusion_analytics.top_changed(days=days, limit=limit)})
-
-    # ================================================================ source manager
-    # YAML source CRUD — form-based editor for source configuration.
-
-    @app.route("/admin/sources", methods=["GET"])
-    @require_auth
-    def admin_sources() -> Any:
-        """Render the YAML source manager page."""
-        gate = app.extensions.get("estorides_auth")
-        auth_token = gate.auth_meta_for_index() if gate is not None else None
-        categories = sorted(orch.registry.categories())
-        parsers = sorted({
-            s.get("parser", "raw_text")
-            for s in orch.registry.all()
-        })
-        return render_template("source_manager.html",
-                               categories=categories,
-                               parsers=parsers,
-                               **{AUTH_META.replace("-", "_"): auth_token or ""})
-
-    @app.route("/api/sources/yaml", methods=["GET"])
-    @_rate_limit_decorator(event="api_sources_yaml_list")
-    @require_auth
-    def api_sources_yaml_list() -> Any:
-        """Return every YAML source with full configuration."""
-        srcs = []
-        for s in orch.registry.all():
-            srcs.append({
-                "name": s.get("name"),
-                "description": s.get("description"),
-                "category": s.get("category"),
-                "enabled": s.get("enabled", True),
-                "os": s.get("os", "any"),
-                "kind": s.get("kind", "http_api"),
-                "requires_key": s.get("requires_key", False),
-                "key_env": s.get("key_env"),
-                "parser": s.get("parser", "raw_text"),
-                "entity_hints": s.get("entity_hints", []),
-                "applies_to": s.get("applies_to", ["any"]),
-                "contact": s.get("contact", "none"),
-                "logs_queries": s.get("logs_queries", False),
-                "tool": s.get("tool", {}),
-                "pagination": s.get("pagination"),
-            })
-        return jsonify({"sources": srcs, "total": len(srcs)})
-
-    @app.route("/api/sources/yaml", methods=["POST"])
-    @_rate_limit_decorator(event="api_sources_yaml_create")
-    @require_auth
-    def api_sources_yaml_create() -> Any:
-        """Create a new YAML source."""
-        body = request.get_json(silent=True) or {}
-        name = (body.get("name") or "").strip()
-        if not name:
-            return jsonify({"error": "missing source name"}), 400
-        if orch.registry.get(name):
-            return jsonify({"error": f"source '{name}' already exists"}), 409
-        try:
-            path = orch.registry.write_source_file(body)
-        except ValueError:
-            log.warning("invalid source config on create")
-            return jsonify({"error": "invalid-source-config"}), 400
-        # Reload so it's available for queries
-        orch.registry.load()
-        source = orch.registry.get(name)
-        return jsonify({"created": name, "path": str(path), "source": source}), 201
-
-    @app.route("/api/sources/yaml/<name>", methods=["PUT"])
-    @_rate_limit_decorator(event="api_sources_yaml_update")
-    @require_auth
-    def api_sources_yaml_update(name: str) -> Any:
-        """Update/replace a YAML source."""
-        body = request.get_json(silent=True) or {}
-        body["name"] = name
-        existing = orch.registry.get(name)
-        if not existing:
-            return jsonify({"error": f"unknown source: {name}"}), 404
-        try:
-            path = orch.registry.write_source_file(body)
-        except ValueError:
-            log.warning("invalid source config on update")
-            return jsonify({"error": "invalid-source-config"}), 400
-        orch.registry.load()
-        source = orch.registry.get(name)
-        return jsonify({"updated": name, "path": str(path), "source": source})
-
-    @app.route("/api/sources/yaml/<name>", methods=["DELETE"])
-    @_rate_limit_decorator(event="api_sources_yaml_delete")
-    @require_auth
-    def api_sources_yaml_delete(name: str) -> Any:
-        """Delete a YAML source."""
-        existing = orch.registry.get(name)
-        if not existing:
-            return jsonify({"error": f"unknown source: {name}"}), 404
-        try:
-            orch.registry.delete_source_file(name)
-        except KeyError:
-            log.warning("source not found for deletion: %s", name)
-            return jsonify({"error": "source-not-found"}), 404
-        orch.registry.load()
-        return jsonify({"deleted": name})
 
     @app.route("/api/fusion/analytics/corroboration-matrix", methods=["GET"])
     @_rate_limit_decorator(event="api_fusion_analytics_corroboration_matrix")
