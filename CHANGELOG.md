@@ -23,6 +23,10 @@
   one it answers 400 (disable it instead). `PUT` with another `name` renames.
 - A personal source may use a shipped API key only with the site the shipped
   catalog already sends it to.
+- Allowed tools come from `tool_recipes/*.yaml`. A source cannot claim to be
+  less exposing than its tool, use an option that runs commands, or name
+  files outside its private folder. `estorides tool trust <program>` adds a
+  program; `estorides tool list` shows them. `pyinstaller` was dropped.
 
 ### Fixed
 - Queries such as `--script=evil.example.com` reached the tool as options.

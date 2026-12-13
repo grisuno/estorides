@@ -58,12 +58,13 @@ from typing import Any
 import yaml
 
 from .config import (
-    TOOL_ALLOWLIST,
     TOOL_INSTALL_MAX_OUTPUT_BYTES,
     TOOL_INSTALL_TIMEOUT_S,
     TOOL_RECIPES_DIR,
     TOOLS_DIR,
+    USER_TOOLS_DIR,
 )
+from .tool_catalog import find_tool
 from .tool_runner import ToolNotFoundError, _resolve_binary
 
 log = logging.getLogger("estorides.tool_install")
@@ -198,13 +199,15 @@ def _recipe_table() -> dict[str, Path]:
 
     The returned paths come from filesystem enumeration, never from
     caller input: looking up a hostile name yields ``None`` instead of
-    a path built out of the name itself (CodeQL #48/#49/#52)."""
-    try:
-        if not TOOL_RECIPES_DIR.is_dir():
-            return {}
-        return {p.stem: p for p in sorted(TOOL_RECIPES_DIR.glob("*.yaml"))}
-    except OSError:
-        return {}
+    a path built out of the name itself (CodeQL #48/#49/#52). Shipped
+    recipes win over the operator's."""
+    table: dict[str, Path] = {}
+    for folder in (USER_TOOLS_DIR, TOOL_RECIPES_DIR):
+        try:
+            table.update({p.stem: p for p in sorted(folder.glob("*.yaml"))})
+        except OSError:
+            continue
+    return table
 
 
 def _recipe_path(name: str) -> Path:
@@ -217,9 +220,8 @@ def _recipe_path(name: str) -> Path:
         raise ValueError(f"unknown recipe name: {name!r}")
     # Defence in depth: the looked-up entry must still resolve inside the
     # dir (protects against a symlinked TOOL_RECIPES_DIR component).
-    base = TOOL_RECIPES_DIR.resolve()
     resolved = path.resolve()
-    if resolved.parent != base:
+    if resolved.parent not in (TOOL_RECIPES_DIR.resolve(), USER_TOOLS_DIR.resolve()):
         raise ValueError(f"recipe path escapes recipes dir: {name!r}")
     return resolved
 
@@ -264,7 +266,8 @@ def load_recipe(name: str) -> InstallRecipe | None:
     if not isinstance(data, dict):
         return None
     git = data.get("git") or {}
-    if not isinstance(git, dict):
+    # Building from a repository is for reviewed, shipped recipes only.
+    if not isinstance(git, dict) or path.parent != TOOL_RECIPES_DIR.resolve():
         git = {}
     recipe = InstallRecipe(
         name=str(data.get("name") or name),
@@ -302,10 +305,8 @@ def tool_available(binary: str) -> bool:
 
 
 def list_recipes() -> list[str]:
-    """Names of all tool recipe files in ``tool_recipes/`` (sorted)."""
-    if not TOOL_RECIPES_DIR.is_dir():
-        return []
-    return sorted(p.stem for p in TOOL_RECIPES_DIR.glob("*.yaml"))
+    """Names of all tool recipe files, the operator's included (sorted)."""
+    return sorted(_recipe_table())
 
 
 @dataclass(frozen=True)
@@ -479,7 +480,7 @@ def install_tool(
             output="", error=f"invalid binary name: {binary!r}",
             duration_s=time.monotonic() - t0,
         )
-    if binary not in TOOL_ALLOWLIST:
+    if find_tool(binary) is None:
         return InstallResult(
             tool_name=tool_name, success=False, method=None,
             output="", error=f"tool '{binary}' not in allowlist",

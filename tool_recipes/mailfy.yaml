@@ -1,4 +1,6 @@
 name: mailfy
-description: Kali/OSINT CLI tool installed via the apt package 'osrframework'.
+description: Finds accounts linked to an email.
+min_contact: none
+web_authorable: true
 os: any
 apt: osrframework

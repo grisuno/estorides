@@ -1,4 +1,7 @@
 name: dmitry
-description: "Kali/OSINT CLI tool installed via the 'dmitry' apt package."
+description: Whois, subdomains and emails of a domain.
+min_contact: none
+active_args: [-p, -f, -b]
+web_authorable: true
 os: any
 apt: dmitry

@@ -1,4 +1,6 @@
 name: enum4linux
-description: "Kali/OSINT CLI tool installed via the 'enum4linux' apt package."
+description: Users, shares and policies of a Windows or Samba host.
+min_contact: active
+web_authorable: true
 os: any
 apt: enum4linux

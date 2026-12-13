@@ -1,4 +1,6 @@
 name: fierce
-description: "Kali/OSINT CLI tool installed via the 'fierce' apt package."
+description: Finds hosts of a domain by asking its DNS.
+min_contact: active
+web_authorable: true
 os: any
 apt: fierce

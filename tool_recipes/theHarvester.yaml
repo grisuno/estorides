@@ -1,4 +1,7 @@
 name: theHarvester
-description: Kali/OSINT CLI tool installed via the apt package 'theharvester'.
+description: Emails and subdomains from public search engines.
+min_contact: none
+active_args: [-c, --dns-brute, -t, --take-over, -n, --dns-lookup, -r, --dns-resolve, -a, --api-scan, --screenshot]
+web_authorable: true
 os: any
 apt: theharvester

@@ -1,4 +1,6 @@
 name: metagoofil
-description: "Kali/OSINT CLI tool installed via the 'metagoofil' apt package."
+description: Downloads public documents of a domain to read their metadata.
+min_contact: active
+web_authorable: true
 os: any
 apt: metagoofil

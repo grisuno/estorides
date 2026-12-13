@@ -1,4 +1,7 @@
 name: ncat
-description: "Kali/OSINT CLI tool installed via the 'nmap' apt package."
+description: Raw network connections.
+min_contact: active
+forbidden_args: [-e, --exec, -c, --sh-exec, --lua-exec, -l, --listen]
+web_authorable: false
 os: any
 apt: nmap

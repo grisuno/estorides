@@ -1,4 +1,6 @@
 name: netdiscover
-description: "Kali/OSINT CLI tool installed via the 'netdiscover' apt package."
+description: Devices of the local network by ARP.
+min_contact: active
+web_authorable: true
 os: any
 apt: netdiscover

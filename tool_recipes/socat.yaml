@@ -1,4 +1,6 @@
 name: socat
-description: "Kali/OSINT CLI tool installed via the 'socat' apt package."
+description: Relays data between two endpoints.
+min_contact: active
+web_authorable: false
 os: any
 apt: socat

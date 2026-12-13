@@ -1,4 +1,6 @@
 name: urlcrazy
-description: "Kali/OSINT CLI tool installed via the 'urlcrazy' apt package."
+description: Look-alike domains that could be used for phishing.
+min_contact: none
+web_authorable: true
 os: any
 apt: urlcrazy

@@ -1,4 +1,6 @@
 name: snmpwalk
-description: "Kali/OSINT CLI tool installed via the 'snmp' apt package."
+description: Reads device data over SNMP.
+min_contact: active
+web_authorable: true
 os: any
 apt: snmp

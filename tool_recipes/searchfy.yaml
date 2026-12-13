@@ -1,4 +1,6 @@
 name: searchfy
-description: Kali/OSINT CLI tool installed via the apt package 'osrframework'.
+description: Searches people by name on several platforms.
+min_contact: none
+web_authorable: true
 os: any
 apt: osrframework

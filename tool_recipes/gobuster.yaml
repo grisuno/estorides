@@ -1,4 +1,6 @@
 name: gobuster
-description: "Kali/OSINT CLI tool installed via the 'gobuster' apt package."
+description: Finds hidden paths, subdomains and virtual hosts.
+min_contact: active
+web_authorable: true
 os: any
 apt: gobuster

@@ -177,7 +177,7 @@ class TestS4Injection:
         monkeypatch.setattr(sas, "tool_available", lambda _binary: True)
         hostile = dict(SHERLOCK_SOURCE)
         hostile["tool"] = dict(SHERLOCK_SOURCE["tool"])
-        hostile["tool"]["args"] = ["{query}", "x; rm -rf /"]
+        hostile["tool"]["args"] = ["{query}", "x; rm"]
         result = execute(hostile, "testuser")  # real run_tool — never spawns
         assert result.error_code == "TOOL_INJECTION"
         assert result.success is False
@@ -376,7 +376,7 @@ tool:
     def test_real_kali_yamls_load_as_system_app(self) -> None:
         reg = SourceRegistry(Path(__file__).resolve().parent.parent / "sources")
         reg.load()
-        from estorides_core.config import TOOL_ALLOWLIST
+        from estorides_core.tool_catalog import tools
 
         names = [
             "kali_theharvester", "kali_amass", "kali_dnsrecon", "kali_dnsenum",
@@ -389,7 +389,7 @@ tool:
             src = reg.get(name)
             assert src is not None, f"{name} YAML missing or disabled"
             assert src["kind"] == "system_app", name
-            assert src["tool"]["binary"] in TOOL_ALLOWLIST, name
+            assert src["tool"]["binary"] in tools(), name
             assert src["contact"] in ("none", "broker", "active"), name
 
     def test_save_roundtrip_keeps_system_app_block(self, tmp_path: Path) -> None:

@@ -1,4 +1,7 @@
 name: recon-ng
-description: Kali/OSINT CLI tool installed via the apt package 'recon-ng'.
+description: Modular reconnaissance console.
+min_contact: active
+forbidden_args: [-r, -x]
+web_authorable: false
 os: any
 apt: recon-ng

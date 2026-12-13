@@ -11,19 +11,24 @@ import os
 import re
 import subprocess
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import pytest
 
 from estorides_core import tool_runner
-from estorides_core.config import TOOL_ALLOWLIST
 from estorides_core.tool_runner import (
     ToolErrorResult,
     ToolResult,
     run_tool,
 )
 from estorides_core.validation import QueryValidationError, validate_query
+
+
+def _only(*names: str) -> Callable[[str], object | None]:
+    """A catalog that allows just these programs."""
+    return lambda binary: binary if binary in names else None
 
 
 class TestHappyPathNmap:
@@ -105,10 +110,8 @@ class TestTimeout:
 class TestToolNotFound:
     def test_tool_not_on_filesystem_returns_error(self) -> None:
         import unittest.mock as mock
-        fake_allowlist = TOOL_ALLOWLIST | {"fake_missing_tool"}
         with mock.patch(
-            "estorides_core.tool_runner.TOOL_ALLOWLIST",
-            fake_allowlist,
+            "estorides_core.tool_runner.find_tool",
         ), mock.patch(
             "estorides_core.tool_runner.shutil.which",
             return_value=None,
@@ -193,10 +196,8 @@ class TestOutputTruncation:
 class TestErrorResultFields:
     def test_error_result_has_fields(self) -> None:
         import unittest.mock as mock
-        fake_allowlist = TOOL_ALLOWLIST | {"fake_missing_tool"}
         with mock.patch(
-            "estorides_core.tool_runner.TOOL_ALLOWLIST",
-            fake_allowlist,
+            "estorides_core.tool_runner.find_tool",
         ), mock.patch(
             "estorides_core.tool_runner.shutil.which",
             return_value=None,
@@ -235,7 +236,7 @@ class _Script:
         path = self._dir / "fake_tool"
         path.write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
         path.chmod(0o755)
-        self._mp.setattr(tool_runner, "TOOL_ALLOWLIST", {"fake_tool"})
+        self._mp.setattr(tool_runner, "find_tool", _only("fake_tool"))
         self._mp.setenv("PATH", f"{self._dir}:{os.environ['PATH']}")
         kw.setdefault("timeout", 10)
         return run_tool("fake_tool", ["x"], **kw)
@@ -464,7 +465,7 @@ class TestAuditTrail:
 
         monkeypatch.setattr(tool_runner, "_capture", broken)
         script.run("true")
-        monkeypatch.setattr(tool_runner, "TOOL_ALLOWLIST", {"no_such_binary"})
+        monkeypatch.setattr(tool_runner, "find_tool", _only("no_such_binary"))
         run_tool("no_such_binary", ["x"])
         lines = [r.getMessage() for r in caplog.records]
         assert "tool_runner: OSError for fake_tool: not executable" in lines
@@ -475,7 +476,7 @@ class TestRefusalMessages:
     """The UI shows these texts, so they must name the offending value."""
 
     def test_messages(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setattr(tool_runner, "TOOL_ALLOWLIST", {"no_such_binary"})
+        monkeypatch.setattr(tool_runner, "find_tool", _only("no_such_binary"))
         cases = {
             "TOOL_NOT_ALLOWED": (run_tool("evil", ["x"]), "tool not in allowlist: evil"),
             "NO_ARGS": (run_tool("no_such_binary", []), "no arguments provided for tool"),

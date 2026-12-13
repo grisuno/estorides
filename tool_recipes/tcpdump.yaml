@@ -1,4 +1,7 @@
 name: tcpdump
-description: "Kali/OSINT CLI tool installed via the 'tcpdump' apt package."
+description: Captures network traffic.
+min_contact: none
+forbidden_args: [-z]
+web_authorable: false
 os: any
 apt: tcpdump

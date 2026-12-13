@@ -90,7 +90,7 @@ def api_sources_yaml_list() -> Any:
 @_rate_limit_decorator(event="api_sources_yaml_create")
 @require_auth
 def api_sources_yaml_create() -> Any:
-    source = _registry().save(_body())
+    source = _registry().save(_body(), web=True)
     _audit("api_sources_yaml_create", source["name"])
     return jsonify({"created": source["name"], "source": source}), 201
 
@@ -100,7 +100,7 @@ def api_sources_yaml_create() -> Any:
 @require_auth
 def api_sources_yaml_update(name: str) -> Any:
     """Replace a source; a different `name` in the body renames it."""
-    source = _registry().save(_body(), replaces=name)
+    source = _registry().save(_body(), replaces=name, web=True)
     _audit("api_sources_yaml_update", name)
     return jsonify({"updated": source["name"], "source": source})
 
@@ -142,7 +142,7 @@ def api_sources_yaml_export(name: str) -> Any:
 def api_sources_validate() -> Any:
     """Explain the problems of a source, or show the YAML it would become."""
     try:
-        source, issues = _registry().check(_body())
+        source, issues = _registry().check(_body(), web=True)
     except SourceInvalid as exc:
         source, issues = None, exc.issues
     return jsonify({"ok": source is not None, "issues": [i.to_dict() for i in issues],

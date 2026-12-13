@@ -1,4 +1,6 @@
 name: dnsenum
-description: "Kali/OSINT CLI tool installed via the 'dnsenum' apt package."
+description: DNS records, name servers and subdomains.
+min_contact: active
+web_authorable: true
 os: any
 apt: dnsenum

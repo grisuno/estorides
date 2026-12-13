@@ -1,4 +1,6 @@
 name: hashcat
-description: "Kali/OSINT CLI tool installed via the 'hashcat' apt package."
+description: Password hash cracker.
+min_contact: none
+web_authorable: false
 os: any
 apt: hashcat

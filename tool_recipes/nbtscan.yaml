@@ -1,4 +1,6 @@
 name: nbtscan
-description: "Kali/OSINT CLI tool installed via the 'nbtscan' apt package."
+description: NetBIOS names in a network.
+min_contact: active
+web_authorable: true
 os: any
 apt: nbtscan

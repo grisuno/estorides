@@ -1,5 +1,7 @@
 name: sherlock
-description: Kali/OSINT CLI tool installed via the apt package 'sherlock' or PyPI package 'sherlock-project'.
+description: Finds a username on hundreds of sites.
+min_contact: none
+web_authorable: true
 os: any
 apt: sherlock
 pipx: sherlock-project

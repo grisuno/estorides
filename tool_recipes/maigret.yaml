@@ -1,4 +1,6 @@
 name: maigret
-description: Kali/OSINT CLI tool installed via the PyPI package 'maigret'.
+description: Builds a profile of a username from many sites.
+min_contact: none
+web_authorable: true
 os: any
 pipx: maigret

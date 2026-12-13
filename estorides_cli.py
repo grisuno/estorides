@@ -23,6 +23,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from estorides_cli_catalog import add_parsers as add_catalog_parsers
 from estorides_core.config import DATASET_PATH, FLASK_HOST, FLASK_PORT, GRAPH_PATH, REPORTS_DIR
 from estorides_core.knowledge_graph import KnowledgeGraph
 from estorides_core.orchestrator import Orchestrator
@@ -788,6 +789,8 @@ def build_parser() -> argparse.ArgumentParser:
     d.set_defaults(func=cmd_diff)
 
     sub.add_parser("status", help="list sources and categories").set_defaults(func=cmd_status)
+
+    add_catalog_parsers(sub)
 
     fu = sub.add_parser("fusion", help="query the cross-run fusion datastore")
     fu.add_argument("action", choices=["stats", "sources", "entities", "entity"],

@@ -91,6 +91,7 @@ USER_DIR: Path = Path(
     or Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "estorides"
 )
 USER_SOURCES_DIR: Path = USER_DIR / "sources"
+USER_TOOLS_DIR: Path = USER_DIR / "tools"
 USER_TRANSFORMS_DIR: Path = USER_DIR / "transforms"
 
 # Issue #49: do NOT call .mkdir() at import time. The previous code
@@ -174,33 +175,10 @@ HTTP_MAX_PARALLEL: int = _env_int("ESTORIDES_PARALLEL", 8)
 USER_AGENT: str = os.environ.get("ESTORIDES_UA", "Estorides/1.0 (+open-source OSINT platform)")
 
 
-def _env_tool_allowlist() -> set[str]:
-    raw = os.environ.get("ESTORIDES_TOOL_ALLOWLIST", "")
-    if not raw.strip():
-        return {
-            "nmap", "nikto", "sqlmap", "dnsrecon", "dnsenum",
-            "theHarvester", "whatweb", "wafw00f",
-            "sslscan", "sslyze",
-            "enum4linux", "smbclient", "nbtscan", "snmpwalk",
-            "amass", "bulk_extractor", "binwalk", "strings", "file",
-            "radare2", "r2", "pyinstaller",
-            "john", "hashcat", "hydra", "medusa", "patator", "ncrack",
-            "msfconsole",
-            "tcpdump", "tshark",
-            "wfuzz", "ffuf", "dirb", "gobuster", "feroxbuster", "nuclei",
-            "ncat", "socat", "netcat",
-            "arp-scan", "netdiscover",
-            # Kali OSINT tools as system_app sources (spec/system_app_sources.md)
-            "sherlock", "maigret", "holehe", "phoneinfoga",
-            "sublist3r", "fierce", "dmitry", "urlcrazy",
-            "metagoofil",
-            "usufy", "mailfy", "phonefy", "searchfy",
-            "spiderfoot", "recon-ng", "h8mail", "eyewitness",
-        }
-    return {t.strip() for t in raw.split(",") if t.strip()}
-
-# Tool runner — safe subprocess execution for Kali CLI tools.
-TOOL_ALLOWLIST: set[str] = _env_tool_allowlist()
+# Tool runner — safe subprocess execution for Kali CLI tools. Which programs
+# are allowed is data: `tool_recipes/*.yaml` (spec/tool_catalog.md). When this
+# variable is set, only the programs it names are.
+TOOL_ALLOWLIST_OVERRIDE: frozenset[str] = frozenset(_env_csv("ESTORIDES_TOOL_ALLOWLIST", ()))
 TOOL_TIMEOUT: int = _env_int("ESTORIDES_TOOL_TIMEOUT", 300)
 TOOL_MAX_OUTPUT_BYTES: int = _env_int("ESTORIDES_TOOL_MAX_OUTPUT", 10_485_760)
 # Environment variables a CLI tool may inherit. Everything else (API keys,

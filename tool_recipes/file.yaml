@@ -1,4 +1,6 @@
 name: file
-description: "Kali/OSINT CLI tool installed via the 'file' apt package."
+description: Identifies the type of a file.
+min_contact: none
+web_authorable: false
 os: any
 apt: file
