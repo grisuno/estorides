@@ -171,6 +171,7 @@ only_mutate = [
     "estorides_core/airports.py",
     "estorides_core/contact_gate.py",
     "estorides_core/tool_runner.py",
+    "estorides_core/source_schema.py",
 ]
 pytest_add_cli_args_test_selection = [
     "tests/test_observation_models.py",
@@ -181,4 +182,5 @@ pytest_add_cli_args_test_selection = [
     "tests/test_airports.py",
     "tests/test_contact_gate.py",
     "tests/test_tool_runner.py",
+    "tests/test_source_schema.py",
 ]

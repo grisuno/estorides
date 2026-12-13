@@ -7,7 +7,7 @@ requires_key: true
 key_env: HUNTER_API_KEY
 contact: none
 logs_queries: true
-parser: pass_through
+parser: raw_text
 entity_hints:
   - email
   - person

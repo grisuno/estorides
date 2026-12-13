@@ -21,4 +21,3 @@ tool:
   params:
     GROUP: '{query}'
     FORMAT: tle
-timeout: 20

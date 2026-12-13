@@ -297,8 +297,9 @@ Then: it flows through `purifyHTML` = `window.DOMPurify.sanitize(html,
 ### S30 — unknown contact class fails closed on write (2026-12-12)
 Given: a source saved through the API with `contact: "passive"` (a typo)
 When: `write_source_file` serialises it
-Then: the file says `contact: active`, as the loader already did. It used to
-  be written as `none`, which slipped past passive-only runs.
+Then: the save is refused with an issue on `contact`, and nothing is written.
+  It used to be written as `none`, which slipped past passive-only runs. A
+  file already on disk with that mistake loads as `active`.
 
 ### S31 — `key_env` cannot name an arbitrary secret (2026-12-12)
 Given: a source with `key_env: ESTORIDES_CASE_KEY` or `AWS_SECRET_ACCESS_KEY`

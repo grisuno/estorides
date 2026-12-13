@@ -660,10 +660,11 @@ class TestSourceWriteGuards:
         return {"name": "s", "category": "01. DNS",
                 "tool": {"url": "https://example.com/"}, **extra}
 
-    def test_s30_unknown_contact_is_written_as_active(self, tmp_path: Path) -> None:
+    def test_s30_unknown_contact_is_refused_on_save(self, tmp_path: Path) -> None:
         from estorides_core.source_loader import SourceRegistry
-        path = SourceRegistry(tmp_path).write_source_file(self._data(contact="passive"))
-        assert "contact: active" in path.read_text(encoding="utf-8")
+        with pytest.raises(ValueError, match="contact"):
+            SourceRegistry(tmp_path).write_source_file(self._data(contact="passive"))
+        assert list(tmp_path.iterdir()) == []
 
     def test_s31_foreign_secret_is_refused_on_save(self, tmp_path: Path) -> None:
         from estorides_core.source_loader import SourceRegistry

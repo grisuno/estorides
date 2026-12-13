@@ -23,4 +23,3 @@ tool:
     search: '{query}'
     limit: '10'
     mode: detailed
-timeout: 20

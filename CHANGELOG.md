@@ -14,6 +14,9 @@
 - A source `key_env` must be one the shipped catalog uses or start with
   `ESTORIDES_SRC_`.
 - Install recipes use `pipx` instead of `pip install` on cloned repos.
+- Source YAMLs are validated against one schema. Saving one with a mistake is
+  refused, naming the field and the fix; files on disk are repaired to the
+  safest value and listed in `/api/status` (`problems`).
 
 ### Fixed
 - Queries such as `--script=evil.example.com` reached the tool as options.
@@ -23,3 +26,7 @@
   survived a timeout, and interactive tools hung until the timeout.
 - The usufy, mailfy, phonefy and searchfy recipes installed sherlock; they
   now install `osrframework`.
+- Six sources used a parser that never existed; three sent an unreplaced
+  placeholder such as `{bucket}` to the remote service.
+- Duplicate `hunter_email` and the never-working `nominatim_reverse` and
+  `timezoneapi` sources removed.
