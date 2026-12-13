@@ -124,12 +124,12 @@ Then: the response body is `{"error": "encryption-failed"}` (no detail field).
 
 ### S5 — Source delete KeyError does not leak detail
 Given: a DELETE to `/api/sources/yaml/nonexistent`  
-When: `registry.delete_source_file` raises `KeyError("'nonexistent'")`  
+When: `registry.remove` raises `KeyError("'nonexistent'")`  
 Then: the response is `{"error": "source-not-found"}` with status 404.
 
 ### S6 — Source write ValueError does not leak detail
 Given: a POST to `/api/sources/yaml` with invalid body  
-When: `registry.write_source_file` raises `ValueError("missing required field: url")`  
+When: `registry.save` raises `ValueError("missing required field: url")`  
 Then: the response is `{"error": "invalid-source-config"}` with status 400.
 
 ### S7 — HTTPS redirect is safe from Host header injection
@@ -296,7 +296,7 @@ Then: it flows through `purifyHTML` = `window.DOMPurify.sanitize(html,
 
 ### S30 — unknown contact class fails closed on write (2026-12-12)
 Given: a source saved through the API with `contact: "passive"` (a typo)
-When: `write_source_file` serialises it
+When: `SourceRegistry.save` serialises it
 Then: the save is refused with an issue on `contact`, and nothing is written.
   It used to be written as `none`, which slipped past passive-only runs. A
   file already on disk with that mistake loads as `active`.

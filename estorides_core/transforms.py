@@ -50,7 +50,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .config import TRANSFORMS_DIR
+from .config import TRANSFORMS_DIR, USER_TRANSFORMS_DIR
 
 log = logging.getLogger("estorides.transforms")
 
@@ -538,5 +538,6 @@ _T("crypto_to_sanctions", "Address → Sanctions (OFAC)", "counter_intelligence"
 # Fail-soft — a missing dir or broken YAML never touches the built-ins above.
 try:
     registry.load_yaml_dir(TRANSFORMS_DIR)
+    registry.load_yaml_dir(USER_TRANSFORMS_DIR)
 except Exception:
     log.exception("yaml transform autoload failed")

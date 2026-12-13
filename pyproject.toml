@@ -69,6 +69,7 @@ Issues = "https://github.com/grisuno/estorides/issues"
 py-modules = [
     "estorides_cli",
     "estorides_web",
+    "estorides_web_sources",
     "estorides_web_tools",
     "wsgi",
     "app",
@@ -162,6 +163,7 @@ also_copy = [
     "estorides_llm/",
     "estorides_export/",
     "estorides_web.py",
+    "estorides_web_sources.py",
     "estorides_web_tools.py",
 ]
 only_mutate = [
@@ -171,6 +173,7 @@ only_mutate = [
     "estorides_core/airports.py",
     "estorides_core/contact_gate.py",
     "estorides_core/tool_runner.py",
+    "estorides_core/user_catalog.py",
     "estorides_core/source_schema.py",
 ]
 pytest_add_cli_args_test_selection = [
@@ -182,5 +185,6 @@ pytest_add_cli_args_test_selection = [
     "tests/test_airports.py",
     "tests/test_contact_gate.py",
     "tests/test_tool_runner.py",
+    "tests/test_user_catalog.py",
     "tests/test_source_schema.py",
 ]

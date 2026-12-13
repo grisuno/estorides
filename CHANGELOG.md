@@ -17,6 +17,12 @@
 - Source YAMLs are validated against one schema. Saving one with a mistake is
   refused, naming the field and the fix; files on disk are repaired to the
   safest value and listed in `/api/status` (`problems`).
+- Sources created or edited from the web live in `~/.config/estorides/sources`
+  (`ESTORIDES_USER_DIR`) and override the shipped ones, which are no longer
+  written. `DELETE` on an edited shipped source restores it; on an untouched
+  one it answers 400 (disable it instead). `PUT` with another `name` renames.
+- A personal source may use a shipped API key only with the site the shipped
+  catalog already sends it to.
 
 ### Fixed
 - Queries such as `--script=evil.example.com` reached the tool as options.
@@ -30,3 +36,6 @@
   placeholder such as `{bucket}` to the remote service.
 - Duplicate `hunter_email` and the never-working `nominatim_reverse` and
   `timezoneapi` sources removed.
+- Disabled sources vanished from the manager, renaming kept the old one,
+  deleting could remove a whole multi-source file, and reloading left the
+  catalog empty for an instant.

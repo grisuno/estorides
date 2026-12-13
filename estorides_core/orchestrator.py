@@ -30,7 +30,7 @@ from .async_client import AsyncClient
 from .config import (DATASET_PATH, DEFAULT_CONTACT, ER_ENABLED, ER_PERSIST,
                      FUSION_ENABLED, GRAPH_PATH, HTTP_MAX_PARALLEL,
                      HTTP_TIMEOUT, LLM_BACKSTOP_S, LLM_REQUEST_TIMEOUT,
-                     PASSIVE_ONLY, RECON_FUSION, RUN_DEADLINE, SOURCES_DIR,
+                     PASSIVE_ONLY, RECON_FUSION, RUN_DEADLINE, SOURCES_DIR, USER_SOURCES_DIR,
                      TEMPLATE_ENVS, TOOL_TIMEOUT,
                      contact_level, effective_proxies, is_allowed_key_env)
 from .entity_extraction import (Entity, detect_query_type, extract_from_json,
@@ -175,7 +175,7 @@ class Orchestrator:
         llm: LLMManager | None = None,
         kg: KnowledgeGraph | None = None,
     ) -> None:
-        self.registry = registry or SourceRegistry(SOURCES_DIR)
+        self.registry = registry or SourceRegistry(SOURCES_DIR, USER_SOURCES_DIR)
         if registry is None:
             self.registry.load()
         self.llm = llm or LLMManager()

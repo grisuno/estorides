@@ -7,22 +7,30 @@ the rest of the engine can iterate over.
 from __future__ import annotations
 
 import logging
-import re
+import threading
 from collections import Counter
 from collections.abc import Iterable
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
+from urllib.parse import urlsplit
 
 import yaml
 
-from .config import DEFAULT_CONTACT, contact_level
+from .config import (
+    SOURCE_KEY_ENV_PREFIX,
+    SOURCE_KEY_ENVS,
+    TEMPLATE_ENVS,
+    contact_level,
+)
 from .source_schema import (
+    SourceCheck,
     SourceInvalid,
     SourceIssue,
     check_source,
     compact_source,
     repair_source,
 )
+from .user_catalog import YamlFolder, read_yaml_documents, yaml_paths
 
 log = logging.getLogger("estorides.sources")
 
@@ -43,77 +51,113 @@ class Source(dict[str, Any]):
             raise AttributeError(key) from exc
 
 
-def read_yaml_documents(path: Path) -> list[Any]:
-    """Every document of a file, with lists flattened; SourceInvalid if unreadable."""
-    try:
-        docs = list(yaml.safe_load_all(path.read_text(encoding="utf-8")))
-    except yaml.YAMLError as exc:
-        mark = getattr(exc, "problem_mark", None)
-        where = f" near line {mark.line + 1}" if mark else ""
-        raise SourceInvalid([SourceIssue(
-            "(file)", f"is not valid YAML{where}", "Check indentation, quotes and colons.")]) from exc
-    except (OSError, ValueError, RecursionError) as exc:
-        raise SourceInvalid([SourceIssue(
-            "(file)", "cannot be read", "Save it as UTF-8 text and check its permissions.")]) from exc
-    return [item for doc in docs if doc is not None for item in (doc if isinstance(doc, list) else [doc])]
-
-
 def dump_yaml(source: dict[str, Any]) -> str:
     """Serialise a normalised source the way a person would write it."""
     return yaml.safe_dump(compact_source(source), allow_unicode=True, sort_keys=False)
 
 
-class SourceRegistry:
-    """Loads YAML sources from the sources/ directory and exposes them by name."""
+class _Layer(NamedTuple):
+    sources: dict[str, Source]
+    problems: list[dict[str, Any]]
 
-    def __init__(self, sources_dir: Path) -> None:
+
+def _secrets_used(source: dict[str, Any]) -> set[str]:
+    """Shared environment variables whose value this source would send out."""
+    tool = source["tool"]
+    text = repr([tool.get(k) for k in ("url", "headers", "params", "body")])
+    used = {env for env in TEMPLATE_ENVS if f"{{{env.lower()}}}" in text}
+    if source["key_env"] in SOURCE_KEY_ENVS:
+        used.add(source["key_env"])
+    return used
+
+
+def _endpoint(source: dict[str, Any]) -> str:
+    """Scheme and host a source talks to, exactly as written."""
+    parts = urlsplit(source["tool"].get("url", ""))
+    return f"{parts.scheme}://{parts.netloc}".lower()
+
+
+def _secret_issues(source: dict[str, Any], shipped: dict[str, Source]) -> tuple[SourceIssue, ...]:
+    """A shared key may only travel where the shipped catalog already sends it."""
+    for secret in sorted(_secrets_used(source)):
+        homes = sorted({_endpoint(s) for s in shipped.values() if secret in _secrets_used(s)})
+        if _endpoint(source) not in homes:
+            return (SourceIssue(
+                "tool.url", f"would send {secret} to a site it does not belong to",
+                f"Use your own key in {SOURCE_KEY_ENV_PREFIX}<NAME>"
+                + (f", or keep the site {homes[0]}" if homes else "")),)
+    return ()
+
+
+def _refuse(problem: str, fix: str) -> SourceInvalid:
+    return SourceInvalid([SourceIssue("name", problem, fix)])
+
+
+class SourceRegistry:
+    """The shipped catalog with the operator's own sources on top.
+
+    Without `user_dir` there is a single, writable layer (tests, tools).
+    """
+
+    def __init__(self, sources_dir: Path, user_dir: Path | None = None) -> None:
         self.sources_dir: Path = sources_dir
+        self.folder = YamlFolder(user_dir or sources_dir)
         self.problems: list[dict[str, Any]] = []
+        self._layered = user_dir is not None
+        self._shipped: dict[str, Source] = {}
+        self._user: dict[str, Source] = {}
         self._by_name: dict[str, Source] = {}
-        self._disabled: dict[str, Source] = {}
+        self._write_lock = threading.RLock()
 
     # ---------------------------------------------------------------- load --
     def load(self) -> None:
-        self.problems = []
-        self._by_name.clear()
-        self._disabled.clear()
+        """Read both layers, then swap them in: a run never sees half a catalog."""
         if not self.sources_dir.exists():
             log.error("sources dir missing: %s", self.sources_dir)
-            return
-        for path in sorted(p for ext in ("*.yaml", "*.yml") for p in self.sources_dir.rglob(ext)):
-            self._load_file(path)
+        shipped = self._read_layer(self.sources_dir, "shipped", None)
+        user = _Layer({}, [])
+        if self._layered:
+            user = self._read_layer(self.folder.path, "user", shipped.sources)
+        self._shipped, self._user = shipped.sources, user.sources
+        self.problems = shipped.problems + user.problems
+        self._by_name = {n: s for n, s in {**self._shipped, **self._user}.items() if s["enabled"]}
         log.info("loaded %d sources, %d with problems", len(self._by_name), len(self.problems))
 
-    def _report(self, path: Path, name: str, loaded: bool, issues: Iterable[SourceIssue]) -> None:
-        file = path.relative_to(self.sources_dir).as_posix()
-        found = [i.to_dict() for i in issues]
-        self.problems.append({"file": file, "name": name, "loaded": loaded, "issues": found})
-        log.warning("source file %s: %s", file, "; ".join(f"{i['field']} {i['problem']}" for i in found))
+    def _read_layer(self, base: Path, origin: str, shipped: dict[str, Source] | None) -> _Layer:
+        layer = _Layer({}, [])
 
-    def _load_file(self, path: Path) -> None:
-        try:
-            docs = read_yaml_documents(path)
-        except SourceInvalid as exc:
-            self._report(path, "", False, exc.issues)
-            return
-        for raw in docs:
-            check = repair_source(raw)
-            declared = raw.get("name") if isinstance(raw, dict) else None
-            name = declared[:64] if isinstance(declared, str) else ""
-            if check.issues:
-                self._report(path, name, check.source is not None, check.issues)
-            if check.source is not None:
-                self._register(Source(check.source), path)
+        def report(path: Path, name: str, loaded: bool, issues: Iterable[SourceIssue]) -> None:
+            found = [i.to_dict() for i in issues]
+            file = path.relative_to(base).as_posix()
+            layer.problems.append(
+                {"file": file, "origin": origin, "name": name, "loaded": loaded, "issues": found})
+            log.warning("source file %s: %s", file, "; ".join(f"{i['field']} {i['problem']}" for i in found))
 
-    def _register(self, source: Source, path: Path) -> None:
-        name = source["name"]
-        if not source["enabled"]:
-            self._disabled[name] = source
-            return
-        if name in self._by_name:
-            self._report(path, name, True, [SourceIssue(
-                "name", "is already used by another file, which this one replaces", "Rename one of them.")])
-        self._by_name[name] = source
+        for path in yaml_paths(base):
+            try:
+                docs = read_yaml_documents(path)
+            except SourceInvalid as exc:
+                report(path, "", False, exc.issues)
+                continue
+            for raw in docs:
+                source, issues = repair_source(raw)
+                if source is not None and shipped is not None:
+                    secret = _secret_issues(source, shipped)
+                    source, issues = (None, issues + secret) if secret else (source, issues)
+                declared = raw.get("name") if isinstance(raw, dict) else None
+                if issues:
+                    report(path, str(declared or "")[:64], source is not None, issues)
+                if source is None:
+                    continue
+                old = layer.sources.get(source["name"])
+                if old is not None and old["enabled"]:
+                    if not source["enabled"]:
+                        continue
+                    report(path, source["name"], True, [SourceIssue(
+                        "name", "is already used by another file, which this one replaces",
+                        "Rename one of them.")])
+                layer.sources[source["name"]] = Source(source)
+        return layer
 
     # --------------------------------------------------------------- access --
     def get(self, name: str) -> Source | None:
@@ -124,7 +168,7 @@ class SourceRegistry:
 
     def catalog(self) -> list[Source]:
         """Every usable source, disabled ones included, sorted by name."""
-        merged = {**self._disabled, **self._by_name}
+        merged = {**self._shipped, **self._user}
         return [merged[n] for n in sorted(merged)]
 
     def by_category(self, category: str) -> list[Source]:
@@ -151,70 +195,62 @@ class SourceRegistry:
         ceiling below `active`."""
         items: Iterable[Source] = list(self._by_name.values())
         if requires_key is not None:
-            items = [s for s in items if bool(s["requires_key"]) == requires_key]
+            items = [s for s in items if s["requires_key"] == requires_key]
         if max_contact is not None:
             ceiling = contact_level(max_contact)
-            items = [s for s in items if contact_level(s.get("contact", DEFAULT_CONTACT)) <= ceiling]
+            items = [s for s in items if contact_level(s["contact"]) <= ceiling]
         return list(items)
 
-    # -------------------------------------------------------------- save / del --
-    def _category_dir_name(self, category: str) -> str:
-        """Derive a filesystem-safe directory name from a category label.
+    def origin(self, name: str) -> str:
+        """`shipped`, `user`, or `modified` (a user copy of a shipped one)."""
+        if name in self._user:
+            return "modified" if name in self._shipped else "user"
+        if name in self._shipped:
+            return "shipped"
+        raise KeyError(name)
 
-        E.g. ``"06. Breach Intelligence"`` → ``"06_breach_intelligence"``.
-        """
-        parts = category.split(".", 1)
-        if len(parts) > 1:
-            prefix_parts = parts[0].strip().split()
-            prefix = prefix_parts[0].strip().zfill(2) if prefix_parts else "00"
-            suffix = parts[1].strip().lower()
-        else:
-            prefix = "00"
-            suffix = parts[0].strip().lower()
-        suffix = re.sub(r'[^a-z0-9]+', '_', suffix).strip('_')
-        return f"{prefix}_{suffix}"
-
-    def _source_path(self, name: str, category: str) -> Path:
-        """Derive the filesystem path for a source based on its name and category."""
-        category_dir = self.sources_dir / self._category_dir_name(category)
-        safe_name = re.sub(r'[^a-z0-9_]', '_', name.lower().replace('-', '_'))
-        return category_dir / f"{safe_name}.yaml"
-
-    def _find_source_file(self, name: str) -> Path | None:
-        """Locate a source file on disk by name, scanning all category dirs."""
-        for f in self.sources_dir.rglob("*.y*ml"):
-            try:
-                with f.open("r", encoding="utf-8") as fh:
-                    docs = list(yaml.safe_load_all(fh))
-            except (yaml.YAMLError, OSError, UnicodeDecodeError):
-                continue
-            for doc in docs:
-                if isinstance(doc, dict) and doc.get("name") == name:
-                    return f.resolve()
-        return None
-
-    def write_source_file(self, data: dict[str, Any]) -> Path:
-        """Write a source dict to the correct YAML file, overwriting if exists.
-
-        Raises :class:`SourceInvalid` (a ValueError) with one issue per
-        problem. The caller reloads the registry. Returns the path written.
-        """
+    # --------------------------------------------------------------- write --
+    def check(self, data: object) -> SourceCheck:
+        """Everything a save would refuse about `data` itself."""
         source, issues = check_source(data)
-        if source is None:
-            raise SourceInvalid(issues)
-        path = self._source_path(source["name"], source["category"])
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(dump_yaml(source), encoding="utf-8")
-        log.info("wrote source %s → %s", source["name"], path)
-        return path
+        if source is not None and self._layered:
+            issues = _secret_issues(source, self._shipped)
+        return SourceCheck(None if issues else source, issues)
 
-    def delete_source_file(self, name: str) -> None:
-        """Delete a source file by name. Raises KeyError if not found on disk."""
-        path = self._find_source_file(name)
-        if path is None:
-            raise KeyError(f"no source file found for: {name}")
-        path.unlink()
-        log.info("deleted source file %s", path)
+    def save(self, data: object, *, replaces: str | None = None) -> Source:
+        """Validate and store a source, then reload. SourceInvalid if refused."""
+        with self._write_lock:
+            source, issues = self.check(data)
+            if source is None:
+                raise SourceInvalid(issues)
+            name = source["name"]
+            renaming = replaces is not None and replaces != name
+            if renaming and self.origin(str(replaces)) != "user":
+                raise _refuse("belongs to a shipped source and cannot change", f"Write {replaces}")
+            if replaces is not None:
+                self.origin(replaces)
+            if name != replaces and (name in self._shipped or name in self._user):
+                raise _refuse("is already used by another source", "Choose another name.")
+            self.folder.put(name, compact_source(source))
+            if renaming:
+                self.folder.remove(str(replaces))
+            self.load()
+            return Source(source)
+
+    def set_enabled(self, name: str, enabled: bool) -> Source:
+        """Turn a source on or off; a shipped one gets a user copy."""
+        source = {**self._shipped, **self._user}[name]
+        return self.save({**source, "enabled": enabled}, replaces=name)
+
+    def remove(self, name: str) -> str:
+        """Delete a user source, or drop its changes when it is a shipped one."""
+        with self._write_lock:
+            origin = self.origin(name)
+            if origin == "shipped" and self._layered:
+                raise _refuse("is a shipped source and cannot be deleted", "Disable it instead.")
+            self.folder.remove(name)
+            self.load()
+            return "restored" if origin == "modified" else "deleted"
 
     # ----------------------------------------------------------------- fmt --
     def summary(self) -> dict[str, Any]:
@@ -230,10 +266,10 @@ class SourceRegistry:
                 {
                     "name": s["name"],
                     "category": s["category"],
-                    "kind": s.get("kind", "http_api"),
+                    "kind": s["kind"],
                     "requires_key": s["requires_key"],
-                    "contact": s.get("contact", DEFAULT_CONTACT),
-                    "logs_queries": bool(s.get("logs_queries", False)),
+                    "contact": s["contact"],
+                    "logs_queries": s["logs_queries"],
                     "description": s["description"],
                 }
                 for s in sorted(self._by_name.values(), key=lambda x: x["name"])

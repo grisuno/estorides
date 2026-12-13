@@ -56,6 +56,7 @@ DEFAULT_PARSER = "raw_text"
 DEFAULT_TOOL_TIMEOUT = 300
 _MAX_TEXT = 500
 _MAX_URL = 2048
+_MAX_ITEMS = 64
 
 # What a source may declare in `applies_to`: every type the engine detects,
 # the aliases that expand to them, and `any`.
@@ -146,8 +147,8 @@ def _http_value(value: object) -> object:
     return value
 
 
-_Names = Annotated[list[str], BeforeValidator(_split_commas)]
-_Template = Annotated[Any, AfterValidator(_http_value)]
+_Names = Annotated[list[str], Field(max_length=_MAX_ITEMS), BeforeValidator(_split_commas)]
+_Templates = Annotated[dict[str, Annotated[Any, AfterValidator(_http_value)]], Field(max_length=_MAX_ITEMS)]
 
 
 class _Model(BaseModel):
@@ -157,9 +158,9 @@ class _Model(BaseModel):
 class _HttpTool(_Model):
     url: str = Field(description="Address to fetch. {query} is replaced by the target.")
     method: Literal["GET", "POST", "HEAD"] = "GET"
-    headers: dict[str, _Template] | None = None
-    params: dict[str, _Template] | None = Field(default=None, description="Values after ? in the URL.")
-    body: dict[str, _Template] | None = Field(default=None, description="JSON sent with POST.")
+    headers: _Templates | None = None
+    params: _Templates | None = Field(default=None, description="Values after ? in the URL.")
+    body: _Templates | None = Field(default=None, description="JSON sent with POST.")
 
     @field_validator("url")
     @classmethod
@@ -176,7 +177,7 @@ class _HttpTool(_Model):
 
 class _SystemTool(_Model):
     binary: str = Field(description="Name of the program, without a path.")
-    args: list[str] = Field(default_factory=list, description="One item per argument; {query} is the target.")
+    args: list[str] = Field(default_factory=list, max_length=_MAX_ITEMS, description="One item per argument; {query} is the target.")
     output_format: Literal["text", "lines", "json"] = "text"
     output_file: str | None = Field(default=None, description="File the tool writes, inside {outdir}.")
     timeout: int = Field(default=DEFAULT_TOOL_TIMEOUT, ge=1, le=3600, description="Seconds.")
