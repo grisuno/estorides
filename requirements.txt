@@ -34,3 +34,4 @@ pydantic>=2.0,<3.0
 # Safe XML parsing for nmap -oX output (estorides_core/lan_inventory.py).
 # defusedxml caps entity expansion and blocks external entities.
 defusedxml>=0.7,<1.0
+regex>=2024.4

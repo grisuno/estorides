@@ -20,5 +20,4 @@ tool:
   args:
     - '-sn'
     - '{query}'
-  output_format: text
   timeout: 300

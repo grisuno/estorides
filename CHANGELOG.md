@@ -27,6 +27,12 @@
   less exposing than its tool, use an option that runs commands, or name
   files outside its private folder. `estorides tool trust <program>` adds a
   program; `estorides tool list` shows them. `pyinstaller` was dropped.
+- Sources describe their output with `parse:` and rate themselves with
+  `reliability` and `source_type`. The per-tool parsers (`sherlock_text` and
+  the like) and `tool.output_format` are gone.
+- New dependency: `regex`.
+- `kali_amass` ships disabled: amass 5 prints no results and leaves an engine
+  running in the background.
 
 ### Fixed
 - Queries such as `--script=evil.example.com` reached the tool as options.
@@ -43,3 +49,4 @@
 - Disabled sources vanished from the manager, renaming kept the old one,
   deleting could remove a whole multi-source file, and reloading left the
   catalog empty for an instant.
+- The maigret and phoneinfoga sources could not read the output of their tool.

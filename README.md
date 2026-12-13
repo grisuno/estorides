@@ -393,8 +393,7 @@ subdirectories under `sources/` (lazyaddons-style). The loader recurses, so
 add a new source by dropping `sources/<NN_category>/<name>.yaml` — no central
 registry to edit. Grouped multi-document files still load if present. Point
 `ESTORIDES_SOURCES_DIR` at another tree to use your own addon set. The schema
-is documented at the top of `estorides_core/source_loader.py` and the
-system_app schema in `spec/system_app_sources.md`:
+is in `spec/source_schema.md`:
 
 ```yaml
 # sources/20_system_tools/kali_sherlock.yaml — a Kali binary as a source
@@ -404,14 +403,18 @@ category: 20. System Tools (Kali)
 kind: system_app          # local binary vs remote HTTP API
 os: linux                 # platform gate; "any" allowed
 contact: none             # none|broker|active — feeds the passive-only guarantee
-parser: sherlock_text
+reliability: C            # how much to trust it, A to F
+source_type: tertiary
 entity_hints: [username, url]
 applies_to: [username]
 tool:
-  binary: sherlock        # must be in TOOL_ALLOWLIST and on the filesystem
+  binary: sherlock        # listed by `estorides tool list`, or trusted with `estorides tool trust`
   args: ["{query}", "--print-found", "--no-color", "--timeout", "30"]
-  output_format: text     # json | text | lines
   timeout: 300
+parse:                    # how to read the output, see spec/declarative_parser.md
+  format: lines           # lines, regex, json, jsonl, csv or xml
+  match: ^\[\+\]
+  strip: ["[+]"]
 ```
 
 ```
@@ -429,13 +432,13 @@ sources/
 ## Architecture
 
 ```
-sources/                  one YAML per addon, grouped by category dir (126 addons)
+sources/                  one YAML per addon, grouped by category dir
 estorides_core/
     config.py             every tunable (env-overridable)
     source_loader.py      registry, validation, lookup
     async_client.py       aiohttp + circuit breaker + SQLite cache
     parsers.py            50+ structured parsers (ipapi, dns_json, crtsh…)
-    system_app_sources.py Kali CLI tools as sources (tool_runner sandbox + parsers)
+    system_app_sources.py Kali CLI tools as sources (tool_runner sandbox)
     observation_models.py Strict Pydantic v2 data contracts for observations/entities
     entity_extraction.py  regex-based entity finder with dedup
     knowledge_graph.py    NetworkX MultiDiGraph + GraphML export

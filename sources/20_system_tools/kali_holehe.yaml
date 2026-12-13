@@ -7,7 +7,8 @@ kind: system_app
 requires_key: false
 contact: none
 logs_queries: true
-parser: holehe_text
+reliability: C
+source_type: tertiary
 entity_hints:
   - email
   - url
@@ -18,5 +19,8 @@ tool:
   args:
     - '{query}'
     - '--no-color'
-  output_format: text
   timeout: 300
+parse:
+  format: lines
+  match: ^\[\+\]
+  strip: ['[+]']

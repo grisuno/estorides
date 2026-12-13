@@ -7,7 +7,8 @@ kind: system_app
 requires_key: false
 contact: active
 logs_queries: true
-parser: fierce_text
+reliability: B
+source_type: primary
 entity_hints:
   - domain
   - ipv4
@@ -20,5 +21,7 @@ tool:
     - '{query}'
     - '--dns-servers'
     - '8.8.8.8'
-  output_format: text
   timeout: 300
+parse:
+  format: lines
+  match: Found

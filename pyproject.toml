@@ -31,6 +31,7 @@ dependencies = [
     "gunicorn>=22.0,<27.0",
     "pydantic>=2.0,<3.0",
     "defusedxml>=0.7,<1.0",
+    "regex>=2024.4",
 ]
 
 [project.optional-dependencies]
@@ -176,6 +177,7 @@ only_mutate = [
     "estorides_core/airports.py",
     "estorides_core/contact_gate.py",
     "estorides_core/tool_runner.py",
+    "estorides_core/declarative_parser.py",
     "estorides_core/tool_catalog.py",
     "estorides_core/user_catalog.py",
     "estorides_core/source_schema.py",
@@ -189,6 +191,7 @@ pytest_add_cli_args_test_selection = [
     "tests/test_airports.py",
     "tests/test_contact_gate.py",
     "tests/test_tool_runner.py",
+    "tests/test_declarative_parser.py",
     "tests/test_tool_catalog.py",
     "tests/test_user_catalog.py",
     "tests/test_source_schema.py",

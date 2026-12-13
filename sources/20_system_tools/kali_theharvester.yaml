@@ -7,7 +7,8 @@ kind: system_app
 requires_key: false
 contact: none
 logs_queries: true
-parser: theharvester_text
+reliability: B
+source_type: secondary
 entity_hints:
   - email
   - domain
@@ -24,5 +25,7 @@ tool:
     - 'all'
     - '-l'
     - '500'
-  output_format: text
   timeout: 300
+parse:
+  format: lines
+  match: '@|http|^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$'

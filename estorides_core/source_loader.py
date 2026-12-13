@@ -23,6 +23,7 @@ from .config import (
     TEMPLATE_ENVS,
     contact_level,
 )
+from .reliability_scoring import declare_source
 from .source_schema import (
     SourceCheck,
     SourceInvalid,
@@ -167,6 +168,8 @@ class SourceRegistry:
             user = self._read_layer(self.folder.path, "user", shipped.sources)
         self._shipped, self._user = shipped.sources, user.sources
         self.problems = shipped.problems + user.problems
+        for name, source in {**self._shipped, **self._user}.items():
+            declare_source(name, source["reliability"], source["source_type"])
         self._by_name = {n: s for n, s in {**self._shipped, **self._user}.items() if s["enabled"]}
         log.info("loaded %d sources, %d with problems", len(self._by_name), len(self.problems))
 

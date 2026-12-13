@@ -17,5 +17,4 @@ tool:
   binary: example-tool
   args:
     - '{query}'
-  output_format: text
   timeout: 300

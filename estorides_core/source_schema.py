@@ -32,7 +32,6 @@ from pydantic import (
 )
 from pydantic_core import ErrorDetails, PydanticCustomError
 
-from . import system_app_sources  # noqa: F401  registers the tool parsers
 from .config import (
     CONTACT_ACTIVE,
     CONTACT_LEVELS,
@@ -41,6 +40,7 @@ from .config import (
     TEMPLATE_ENVS,
     is_allowed_key_env,
 )
+from .declarative_parser import ParseSpec
 from .parsers import PARSERS
 from .tool_runner import SHELL_METACHAR_RE
 
@@ -178,7 +178,6 @@ class _HttpTool(_Model):
 class _SystemTool(_Model):
     binary: str = Field(description="Name of the program, without a path.")
     args: list[str] = Field(default_factory=list, max_length=_MAX_ITEMS, description="One item per argument; {query} is the target.")
-    output_format: Literal["text", "lines", "json"] = "text"
     output_file: str | None = Field(default=None, description="File the tool writes, inside {outdir}.")
     timeout: int = Field(default=DEFAULT_TOOL_TIMEOUT, ge=1, le=3600, description="Seconds.")
 
@@ -254,6 +253,11 @@ class _Source(_Model):
         description="none: never touches the target. broker: a third party does. active: it connects to it.")
     logs_queries: bool = False
     parser: Annotated[str, AfterValidator(_one_of(PARSERS))] = DEFAULT_PARSER
+    parse: ParseSpec | None = Field(default=None, description="How to read the output, instead of parser.")
+    reliability: Literal["A", "B", "C", "D", "E", "F"] | None = Field(
+        default=None, description="A: official record ... F: not reliable.")
+    source_type: Literal["primary", "secondary", "tertiary"] | None = Field(
+        default=None, description="primary: the original record. secondary: collects them. tertiary: the rest.")
     entity_hints: _Names = Field(default_factory=list)
     applies_to: _Names = Field(default_factory=lambda: ["any"], description="Target types this source accepts.")
     pagination: _Pagination | None = None
@@ -289,6 +293,13 @@ class _Source(_Model):
                        f"Name it {SOURCE_KEY_ENV_PREFIX}<NAME>")
         return value
 
+    @field_validator("parse")
+    @classmethod
+    def _one_reader(cls, value: ParseSpec | None, info: ValidationInfo) -> ParseSpec | None:
+        if value is not None and info.data.get("parser", DEFAULT_PARSER) != DEFAULT_PARSER:
+            raise _bad("cannot be used together with parser", "Keep only one of them.")
+        return value
+
     @field_validator("applies_to")
     @classmethod
     def _applies_to(cls, value: list[str]) -> list[str]:
@@ -314,7 +325,7 @@ _FIXES: dict[str, tuple[str, str]] = {
     "model_attributes_type": ("must be a block of name: value lines", "Indent the lines under this field."),
 }
 _MODELS: dict[str, type[BaseModel]] = {
-    KIND_HTTP: _HttpTool, KIND_TOOL: _SystemTool, "pagination": _Pagination}
+    KIND_HTTP: _HttpTool, KIND_TOOL: _SystemTool, "pagination": _Pagination, "parse": ParseSpec}
 _NOT_A_MAPPING = SourceIssue(
     "(file)", "is not a source", "Start with name: and one field per line.")
 
@@ -365,6 +376,7 @@ def _validate(raw: dict[Any, Any]) -> tuple[dict[str, Any] | None, list[ErrorDet
     source["tool"] = {k: v for k, v in source["tool"].items() if v is not None}
     source["pagination"] = (
         model.pagination.model_dump(exclude_unset=True) if model.pagination else {})
+    source["parse"] = model.parse.model_dump(exclude_unset=True) if model.parse else None
     return source, []
 
 
@@ -392,7 +404,8 @@ _SAFE_VALUES: dict[tuple[str, ...], object] = {
     ("kind",): None,
     ("parser",): DEFAULT_PARSER,
     ("tool", "args"): [],
-    ("tool", "output_format"): None,
+    ("reliability",): None,
+    ("source_type",): None,
     ("tool", "output_file"): None,
 }
 
@@ -408,6 +421,9 @@ def repair_source(raw: object) -> SourceCheck:
     fixed = _drop_blank(raw)
     for error in errors:
         path = _path(error)
+        if path[:1] == ("parse",):  # the generic reader still finds entities
+            fixed.pop("parse", None)
+            continue
         node = fixed
         for key in path[:-1]:
             node = node[key]
