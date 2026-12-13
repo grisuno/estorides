@@ -7,7 +7,8 @@ kind: system_app
 requires_key: false
 contact: none
 logs_queries: true
-parser: maigret_json
+reliability: C
+source_type: tertiary
 entity_hints:
   - username
   - url
@@ -20,7 +21,16 @@ tool:
     - '{query}'
     - '--json'
     - 'simple'
+    - '--folderoutput'
+    - '{outdir}'
     - '--timeout'
     - '30'
-  output_format: json
+  output_file: '{outdir}/report_{query}_simple.json'
   timeout: 300
+parse:
+  format: json
+  each: "*"
+  fields:
+    site: $key
+    url: url_user
+  require: [url]

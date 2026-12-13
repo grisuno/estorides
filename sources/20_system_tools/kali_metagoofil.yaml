@@ -7,7 +7,8 @@ kind: system_app
 requires_key: false
 contact: active
 logs_queries: true
-parser: metagoofil_text
+reliability: B
+source_type: secondary
 entity_hints:
   - email
   - url
@@ -28,5 +29,7 @@ tool:
     - '-o'
     - '{outdir}'
     - '-w'
-  output_format: text
   timeout: 300
+parse:
+  format: lines
+  match: http|@

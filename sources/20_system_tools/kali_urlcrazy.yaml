@@ -7,7 +7,8 @@ kind: system_app
 requires_key: false
 contact: none
 logs_queries: true
-parser: urlcrazy_text
+reliability: C
+source_type: tertiary
 entity_hints:
   - domain
 applies_to:
@@ -17,5 +18,7 @@ tool:
   args:
     - '-p'
     - '{query}'
-  output_format: text
   timeout: 300
+parse:
+  format: lines
+  match: ^[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[a-z]{2,}$

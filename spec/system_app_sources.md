@@ -38,7 +38,6 @@ applies_to: [username]
 tool:
   binary: sherlock          # resolved via shutil.which, must be in TOOL_ALLOWLIST
   args: ["{query}", "--print-found", "--no-color", "--timeout", "30"]
-  output_format: text       # json | text | lines — how to interpret stdout/file
   output_file: "{outdir}/result.json"   # optional; for tools that only write files
   timeout: 300
 ```
@@ -52,7 +51,6 @@ Field rules (validated at load, fail-loud on programmer input):
 - `tool.args`: list of strings. `{query}` and `{outdir}` placeholders are
   substituted per invocation. Unknown `{tokens}` are left verbatim
   (same contract as `_safe_format`). Non-string args are rejected.
-- `tool.output_format` ∈ {json, text, lines}; unknown → `text`.
 - `tool.output_file`: optional string template rendered with the same
   placeholders; the file is read (capped) and preferred over stdout when
   present.
@@ -205,11 +203,10 @@ And `kali_dnsrecon` is dropped with a log line
 
 ### S8 [Registry] kind is exposed, loader validates the system_app schema
 
-Given a YAML with `kind: system_app`, binary present, `output_format: json`
+Given a YAML with `kind: system_app`, binary present
 When the registry loads `sources/`
-Then `source["kind"] == "system_app"`, `tool["output_format"] == "json"`
+Then `source["kind"] == "system_app"`
 And `registry.summary()` exposes `kind` per source
-And a YAML with `output_format: nonsense` normalises to `text`
 And a YAML with non-string args gets `tool.args == []` with a warning
 
 ### S9 [Concurrency] a slow system app never blocks the event loop
@@ -250,3 +247,9 @@ executes, Then the result is `OPTION_INJECTION` and the runner is not called.
 ### S11 [Security] output_file cannot leave the private outdir
 Given `output_file: "{outdir}/{query}"` and the query `../../etc/passwd`,
 When the tool finishes, Then that file is not read.
+
+## Update 2026-12-13
+
+Output is read with a `parse:` block (`spec/declarative_parser.md`); the
+per-tool Python parsers and `output_format` are gone, and reliability is
+declared in each YAML.

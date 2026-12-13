@@ -11,7 +11,7 @@ from estorides_core.source_schema import check_source, repair_source
 _KEYS = st.sampled_from([
     "name", "description", "category", "os", "kind", "enabled", "requires_key", "key_env",
     "contact", "logs_queries", "parser", "entity_hints", "applies_to", "tool", "pagination",
-    "url", "method", "headers", "params", "body", "binary", "args", "output_format",
+    "url", "method", "headers", "params", "body", "binary", "args", "parse", "format", "each", "match",
     "output_file", "timeout", "strategy",
 ]) | st.text(max_size=8)
 _LEAF = st.none() | st.booleans() | st.integers() | st.floats() | st.text(max_size=30) | st.sampled_from(

@@ -33,13 +33,12 @@ SHERLOCK_SOURCE: dict[str, Any] = {
     "requires_key": False,
     "contact": "none",
     "logs_queries": True,
-    "parser": "sherlock_text",
+    "parse": {"format": "lines", "match": r"^\[\+\]", "strip": ["[+]"]},
     "entity_hints": ["username", "url"],
     "applies_to": ["username"],
     "tool": {
         "binary": "sherlock",
         "args": ["{query}", "--print-found", "--no-color", "--timeout", "30"],
-        "output_format": "text",
         "timeout": 120,
     },
 }
@@ -194,12 +193,11 @@ class TestS5JsonFileOutput:
         "kind": "system_app",
         "os": "linux",
         "contact": "none",
-        "parser": "amass_json",
+        "parse": {"format": "jsonl", "fields": {"domain": "name"}},
         "applies_to": ["domain"],
         "tool": {
             "binary": "amass",
             "args": ["enum", "-passive", "-d", "{query}", "-json", "{outdir}/amass.json"],
-            "output_format": "json",
             "output_file": "{outdir}/amass.json",
             "timeout": 300,
         },
@@ -318,20 +316,17 @@ enabled: true
 category: 20. System Tools (Kali)
 kind: system_app
 contact: none
-parser: sherlock_text
 applies_to: [username]
 tool:
   binary: sherlock
   args: ["{query}"]
-  output_format: json
 """
 
-    def test_kind_and_output_format_normalise(self, tmp_path: Path) -> None:
+    def test_kind_is_kept(self, tmp_path: Path) -> None:
         reg = self._load(tmp_path, self.YAML_BASE)
         src = reg.get("kali_test")
         assert src is not None
         assert src["kind"] == "system_app"
-        assert src["tool"]["output_format"] == "json"
 
     def test_kind_derived_from_binary_when_omitted(self, tmp_path: Path) -> None:
         reg = self._load(tmp_path, self.YAML_BASE.replace("kind: system_app\n", ""))
@@ -342,19 +337,12 @@ tool:
         text = self.YAML_BASE.replace(
             "kind: system_app\n", ""
         ).replace(
-            "tool:\n  binary: sherlock\n  args: [\"{query}\"]\n  output_format: json\n",
+            "tool:\n  binary: sherlock\n  args: [\"{query}\"]\n",
             "tool:\n  url: https://api.example.com/{query}\n",
         )
         reg = self._load(tmp_path, text)
         src = reg.get("kali_test")
         assert src is not None and src["kind"] == "http_api"
-
-    def test_bad_output_format_falls_back_to_text(self, tmp_path: Path) -> None:
-        reg = self._load(
-            tmp_path, self.YAML_BASE.replace("output_format: json", "output_format: nonsense")
-        )
-        src = reg.get("kali_test")
-        assert src is not None and src["tool"]["output_format"] == "text"
 
     def test_non_string_args_reset(self, tmp_path: Path) -> None:
         reg = self._load(
@@ -376,6 +364,7 @@ tool:
     def test_real_kali_yamls_load_as_system_app(self) -> None:
         reg = SourceRegistry(Path(__file__).resolve().parent.parent / "sources")
         reg.load()
+        catalog = {s["name"]: s for s in reg.catalog()}
         from estorides_core.tool_catalog import tools
 
         names = [
@@ -386,8 +375,8 @@ tool:
             "kali_whatweb", "kali_wafw00f", "kali_phoneinfoga",
         ]
         for name in names:
-            src = reg.get(name)
-            assert src is not None, f"{name} YAML missing or disabled"
+            src = catalog.get(name)
+            assert src is not None, f"{name} YAML missing"
             assert src["kind"] == "system_app", name
             assert src["tool"]["binary"] in tools(), name
             assert src["contact"] in ("none", "broker", "active"), name
@@ -500,7 +489,7 @@ class TestQueryHardening:
     def test_s11_output_file_cannot_leave_outdir(self, tmp_path: Path) -> None:
         secret = tmp_path / "secret.txt"
         secret.write_text("leaked.example.com", encoding="utf-8")
-        source = {**SHERLOCK_SOURCE, "parser": "raw_text", "tool": {
+        source = {**SHERLOCK_SOURCE, "parse": None, "tool": {
             "binary": "strings", "args": ["{query}"], "output_file": "{query}"}}
         result = execute(source, str(secret), _runner=_stub_runner(stdout="from stdout"))
         assert "leaked" not in json.dumps(result.to_dict())

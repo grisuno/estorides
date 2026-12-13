@@ -1,13 +1,14 @@
 name: kali_amass
-enabled: true
+enabled: false
 category: 20. System Tools (Kali)
-description: "amass enum -passive — subdomains and infrastructure from public DNS/CT data (no target contact)"
+description: "Off: amass 5 prints no results (they stay in its own database) and leaves an engine running. Use subfinder, sublist3r or theHarvester."
 os: linux
 kind: system_app
 requires_key: false
 contact: none
 logs_queries: true
-parser: amass_json
+reliability: B
+source_type: primary
 entity_hints:
   - domain
   - ipv4
@@ -21,8 +22,7 @@ tool:
     - '-passive'
     - '-d'
     - '{query}'
-    - '-json'
-    - '{outdir}/amass.json'
-  output_format: json
-  output_file: '{outdir}/amass.json'
   timeout: 300
+parse:
+  format: lines
+  match: '[A-Za-z0-9-]+\.[a-z]{2,}'

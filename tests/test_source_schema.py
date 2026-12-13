@@ -43,6 +43,7 @@ class TestValid:
             "name": "my_source", "description": "", "category": "01. DNS", "os": "any",
             "kind": "http_api", "enabled": True, "requires_key": False, "key_env": None,
             "contact": "none", "logs_queries": False, "parser": "raw_text",
+            "parse": None, "reliability": None, "source_type": None,
             "entity_hints": [], "applies_to": ["any"], "pagination": {},
             "tool": {"url": "https://example.com/{query}", "method": "GET"},
         }
@@ -52,7 +53,7 @@ class TestValid:
         assert check.source is not None
         assert check.source["kind"] == "system_app"
         assert check.source["tool"] == {
-            "binary": "sherlock", "args": ["{query}"], "output_format": "text", "timeout": 300}
+            "binary": "sherlock", "args": ["{query}"], "timeout": 300}
 
     def test_comma_separated_lists_are_accepted(self) -> None:
         check = check_source(http(applies_to="domain, ipv4", entity_hints="email"))
@@ -127,12 +128,16 @@ class TestProblems:
         (http(tool={}), "tool"),
         (http(tool=None), "tool"),
         (http(pagination={"strategy": "guess"}), "pagination.strategy"),
+        (http(reliability="Z"), "reliability"),
+        (http(source_type="best"), "source_type"),
+        (http(parse={"format": "yaml"}), "parse.format"),
+        (http(parse={"format": "lines", "macth": "x"}), "parse.macth"),
+        (http(parse={"format": "lines"}, parser="text_lines"), "parse"),
         (tool(args=["{query}", 42]), "tool.args"),
         (tool(args="{query}"), "tool.args"),
         (tool(args=["-d", "example.com"]), "tool.args"),
         (tool(args=["{query}", "a;b"]), "tool.args"),
         (tool(binary="/bin/sh"), "tool.binary"),
-        (tool(output_format="yaml"), "tool.output_format"),
         (tool(output_file="/etc/passwd"), "tool.output_file"),
         (tool(output_file="{outdir}/../x"), "tool.output_file"),
         (tool(timeout=0), "tool.timeout"),
@@ -200,7 +205,8 @@ class TestRepair:
         (http(parser="no_such_parser"), ("parser",), "raw_text"),
         (http(kind="weasel"), ("kind",), "http_api"),
         (tool(args=["{query}", 42]), ("tool", "args"), []),
-        (tool(output_format="yaml"), ("tool", "output_format"), "text"),
+        (http(reliability="Z"), ("reliability",), None),
+        (http(parse={"format": "yaml"}), ("parse",), None),
     ])
     def test_s4_safe_values(self, raw: dict[str, Any], path: tuple[str, ...], value: object) -> None:
         check = repair_source(raw)
@@ -208,7 +214,7 @@ class TestRepair:
         for key in path:
             node = node[key]
         assert node == value
-        assert [i.field for i in check.issues] == [".".join(path)]
+        assert len(check.issues) == 1 and check.issues[0].field.startswith(".".join(path))
 
     def test_unknown_field_is_dropped(self) -> None:
         check = repair_source(http(timeuot=3, tool={"url": "https://e.com", "colour": "red"}))

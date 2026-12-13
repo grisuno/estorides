@@ -7,7 +7,8 @@ kind: system_app
 requires_key: false
 contact: active
 logs_queries: true
-parser: whatweb_text
+reliability: B
+source_type: secondary
 entity_hints:
   - url
 applies_to:
@@ -17,5 +18,7 @@ tool:
   binary: whatweb
   args:
     - '{query}'
-  output_format: text
   timeout: 300
+parse:
+  format: lines
+  match: ^http

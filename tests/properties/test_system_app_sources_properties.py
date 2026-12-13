@@ -14,7 +14,6 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from estorides_core.system_app_sources import (
-    TOOL_PARSER_NAMES,
     OptionInjectionError,
     _read_capped,
     parse_tool_output,
@@ -33,23 +32,6 @@ def _not_flag(query: str) -> bool:
 
 
 inject_char_st = st.sampled_from([";", "|", "`", "$", "(", ")", "\n", "\r"])
-
-
-# P1 · registered tool parsers never raise on arbitrary text; output is a list.
-@given(
-    parser_name=st.sampled_from(TOOL_PARSER_NAMES),
-    blob=st.one_of(
-        st.text(max_size=2000),
-        st.binary(max_size=2000).map(lambda b: b.decode("utf-8", errors="replace")),
-    ),
-)
-@settings(max_examples=1000, deadline=None, suppress_health_check=(HealthCheck.too_slow,))
-def test_tool_parsers_never_raise(parser_name: str, blob: str) -> None:
-    from estorides_core.parsers import get_parser
-
-    parser = get_parser(parser_name)
-    out = parser(blob)
-    assert isinstance(out, list), f"{parser_name} returned {type(out)}"
 
 
 # P2 · render_args never crashes and never emits metachars for safe inputs;
@@ -106,20 +88,20 @@ def test_read_capped_respects_limit(blob: bytes, cap: int) -> None:
 
 
 # P4 · parse_tool_output never raises, always returns a list, even with
-#      unknown parser names and hostile payloads.
+#      failing parsers and any result type.
 @given(
-    parser_name=st.one_of(
-        st.sampled_from(TOOL_PARSER_NAMES), st.text(min_size=1, max_size=32)
-    ),
-    data=st.one_of(
-        st.text(max_size=2000),
-        st.binary(max_size=2000).map(lambda b: b.decode("utf-8", errors="replace")),
-    ),
+    result=st.none() | st.text(max_size=20) | st.lists(st.integers(), max_size=3) | st.dictionaries(
+        st.text(max_size=3), st.integers(), max_size=2),
+    fails=st.booleans(), text=st.text(max_size=200),
 )
 @settings(max_examples=1000, deadline=None, suppress_health_check=(HealthCheck.too_slow,))
-def test_parse_tool_output_never_raises(parser_name: str, data: str) -> None:
-    out = parse_tool_output("prop_source", parser_name, data, fallback_text=data)
-    assert isinstance(out, list)
+def test_parse_tool_output_never_raises(result: object, fails: bool, text: str) -> None:
+    def parser(_data: object) -> object:
+        if fails:
+            raise RuntimeError
+        return result
+
+    assert isinstance(parse_tool_output("prop_source", parser, text, fallback_text=text), list)
 
 
 # P5 · adversarial queries are always caught at the runner boundary:

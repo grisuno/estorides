@@ -22,11 +22,9 @@ Public surface:
     render_args            {query}/{outdir} template substitution, pure
     parse_tool_output      parser dispatch with never-raise contract
     execute                full run: sandbox + parse + audit metadata
-    TOOL_PARSER_NAMES      registered tool-output parsers (for fuzzing)
 """
 from __future__ import annotations
 
-import json
 import logging
 import platform
 import re
@@ -39,7 +37,7 @@ from pathlib import Path
 from typing import Any
 
 from .config import TOOL_MAX_OUTPUT_BYTES
-from .parsers import get_parser, register_parser
+from .declarative_parser import parser_for
 from .tool_catalog import find_tool
 from .tool_runner import ToolErrorResult, run_tool
 
@@ -47,11 +45,8 @@ log = logging.getLogger("estorides.system_app_sources")
 
 KIND_SYSTEM_APP: str = "system_app"
 KIND_HTTP_API: str = "http_api"
-VALID_KINDS: frozenset[str] = frozenset({KIND_SYSTEM_APP, KIND_HTTP_API})
-VALID_OUTPUT_FORMATS: frozenset[str] = frozenset({"json", "text", "lines"})
 
 _PLACEHOLDER_RE = re.compile(r"\{([^{}]+)\}")
-
 
 
 class OptionInjectionError(ValueError):
@@ -147,243 +142,10 @@ def _read_capped(path: Path, cap: int) -> str:
     return data.decode("utf-8", errors="replace")
 
 
-def _loads_lenient(text: str) -> Any:
-    """Best-effort JSON parse of tool output (tolerates log-prefix noise)."""
-    try:
-        return json.loads(text)
-    except ValueError:
-        pass
-    idx = text.find("{")
-    if idx == -1:
-        idx = text.find("[")
-    if idx == -1:
-        return None
-    try:
-        obj, _end = json.JSONDecoder().raw_decode(text[idx:])
-        return obj
-    except ValueError:
-        return None
-
-
-# ------------------------------------------------------------------ parsers ----
-def _line_filter_parser(
-    *,
-    startswith: tuple[str, ...] = (),
-    contains: tuple[str, ...] = (),
-    regex: str | None = None,
-    strip_prefixes: tuple[str, ...] = (),
-) -> Callable[[Any], list[str]]:
-    """Factory for noise-reducing line parsers (one definition, N tools).
-
-    Keep-lines must match *every* supplied condition; ``strip_prefixes``
-    are removed from surviving lines so the operator sees data, not noise.
-    """
-
-    rx = re.compile(regex) if regex else None
-
-    def parser(payload: Any) -> list[str]:
-        if payload is None:
-            return []
-        text = payload if isinstance(payload, str) else str(payload)
-        out: list[str] = []
-        for line in text.splitlines():
-            s = line.strip()
-            if not s:
-                continue
-            if startswith and not s.startswith(startswith):
-                continue
-            if contains and not any(c in s for c in contains):
-                continue
-            if rx is not None and not rx.search(s):
-                continue
-            for prefix in strip_prefixes:
-                if s.startswith(prefix):
-                    s = s[len(prefix):].strip()
-            out.append(s)
-        return out
-
-    return parser
-
-
-_HOSTNAME_RE = r"^[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[a-z]{2,}$"
-
-
-@register_parser("amass_json")
-def parse_amass_json(payload: Any) -> list[dict[str, Any]]:
-    """amass ``-json`` output: one JSON object per line (DNS + infra)."""
-    if not isinstance(payload, str):
-        return []
-    out: list[dict[str, Any]] = []
-    for line in payload.splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        obj = _loads_lenient(line)
-        if not isinstance(obj, dict):
-            continue
-        if "ip" in obj and "name" not in obj:
-            out.append({"ip": obj["ip"], "asn": obj.get("asn"), "cidr": obj.get("cidr")})
-            continue
-        addresses = [
-            a.get("ip")
-            for a in obj.get("addresses", [])
-            if isinstance(a, dict) and a.get("ip")
-        ]
-        out.append(
-            {
-                "domain": obj.get("name") or obj.get("domain") or "",
-                "asn": obj.get("asn"),
-                "addresses": addresses,
-                "tags": obj.get("tag") or obj.get("tags"),
-            }
-        )
-    return out
-
-
-@register_parser("maigret_json")
-def parse_maigret_json(payload: Any) -> list[dict[str, Any]]:
-    """maigret ``--json simple``: one object keyed by site name."""
-    if not isinstance(payload, str):
-        return []
-    obj = _loads_lenient(payload)
-    if not isinstance(obj, dict):
-        return []
-    out: list[dict[str, Any]] = []
-    for site, info in obj.items():
-        if not isinstance(info, dict) or not info.get("exists"):
-            continue
-        out.append(
-            {
-                "site": site,
-                "exists": True,
-                "url": info.get("url_user") or info.get("url") or "",
-            }
-        )
-    return out
-
-
-@register_parser("phoneinfoga_json")
-def parse_phoneinfoga_json(payload: Any) -> list[Any]:
-    """phoneinfoga v2 ``scan``: a single JSON object (possibly after logs)."""
-    if not isinstance(payload, str):
-        return []
-    obj = _loads_lenient(payload)
-    if isinstance(obj, dict):
-        return [obj]
-    if isinstance(obj, list):
-        return obj
-    return []
-
-
-@register_parser("sherlock_text")
-def parse_sherlock_text(payload: Any) -> list[str]:
-    return _line_filter_parser(startswith=("[+]",), strip_prefixes=("[+]",))(payload)
-
-
-@register_parser("holehe_text")
-def parse_holehe_text(payload: Any) -> list[str]:
-    return _line_filter_parser(startswith=("[+]",), strip_prefixes=("[+]",))(payload)
-
-
-@register_parser("wafw00f_text")
-def parse_wafw00f_text(payload: Any) -> list[str]:
-    return _line_filter_parser(startswith=("[+]",), strip_prefixes=("[+]",))(payload)
-
-
-@register_parser("sublist3r_lines")
-def parse_sublist3r_lines(payload: Any) -> list[str]:
-    return _line_filter_parser(regex=_HOSTNAME_RE)(payload)
-
-
-@register_parser("dnsrecon_text")
-def parse_dnsrecon_text(payload: Any) -> list[str]:
-    return _line_filter_parser(regex=r"^\s*(?:A|AAAA|CNAME|NS|MX|TXT|PTR|SOA|SRV)\s+\S")(payload)
-
-
-@register_parser("dnsenum_text")
-def parse_dnsenum_text(payload: Any) -> list[str]:
-    return _line_filter_parser(
-        regex=r"^\S+\s+\d{1,3}(?:\.\d{1,3}){3}\s*$|\s(?:NS|MX|TXT|CNAME)\s+"
-    )(payload)
-
-
-@register_parser("fierce_text")
-def parse_fierce_text(payload: Any) -> list[str]:
-    return _line_filter_parser(contains=("Found",))(payload)
-
-
-@register_parser("dmitry_text")
-def parse_dmitry_text(payload: Any) -> list[str]:
-    return _line_filter_parser(regex=r"Found|@")(payload)
-
-
-@register_parser("urlcrazy_text")
-def parse_urlcrazy_text(payload: Any) -> list[str]:
-    return _line_filter_parser(regex=_HOSTNAME_RE)(payload)
-
-
-@register_parser("metagoofil_text")
-def parse_metagoofil_text(payload: Any) -> list[str]:
-    return _line_filter_parser(contains=("http", "@"))(payload)
-
-
-@register_parser("whatweb_text")
-def parse_whatweb_text(payload: Any) -> list[str]:
-    return _line_filter_parser(startswith=("http",))(payload)
-
-
-@register_parser("theharvester_text")
-def parse_theharvester_text(payload: Any) -> list[str]:
-    return _line_filter_parser(regex=r"@|http|^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$")(payload)
-
-
-@register_parser("usufy_text")
-def parse_usufy_text(payload: Any) -> list[str]:
-    return _line_filter_parser(contains=("@", "http", "found", "Found"))(payload)
-
-
-@register_parser("mailfy_text")
-def parse_mailfy_text(payload: Any) -> list[str]:
-    return _line_filter_parser(contains=("@", "http", "found", "Found"))(payload)
-
-
-@register_parser("phonefy_text")
-def parse_phonefy_text(payload: Any) -> list[str]:
-    return _line_filter_parser(contains=("@", "http", "found", "Found"))(payload)
-
-
-@register_parser("searchfy_text")
-def parse_searchfy_text(payload: Any) -> list[str]:
-    return _line_filter_parser(contains=("@", "http", "found", "Found"))(payload)
-
-
-TOOL_PARSER_NAMES: tuple[str, ...] = (
-    "amass_json",
-    "maigret_json",
-    "phoneinfoga_json",
-    "sherlock_text",
-    "holehe_text",
-    "wafw00f_text",
-    "sublist3r_lines",
-    "dnsrecon_text",
-    "dnsenum_text",
-    "fierce_text",
-    "dmitry_text",
-    "urlcrazy_text",
-    "metagoofil_text",
-    "whatweb_text",
-    "theharvester_text",
-    "usufy_text",
-    "mailfy_text",
-    "phonefy_text",
-    "searchfy_text",
-)
-
-
 # -------------------------------------------------------------- dispatch ----
 def parse_tool_output(
     source_name: str,
-    parser_name: str | None,
+    parser: Callable[[Any], Any],
     data: Any,
     *,
     fallback_text: str = "",
@@ -396,11 +158,10 @@ def parse_tool_output(
     """
     from .tool_runner import parse_entities_generic
 
-    parser = get_parser(parser_name or "raw_text")
     try:
         parsed = parser(data)
     except Exception as exc:
-        log.debug("tool parser %r failed for %s: %s", parser_name, source_name, exc)
+        log.debug("tool parser failed for %s: %s", source_name, exc)
         parsed = None
     if parsed is None:
         parsed = []
@@ -508,7 +269,7 @@ def execute(
         if outfile is not None:
             data = _read_capped(outfile, max_output_bytes)
         parsed = parse_tool_output(
-            name, str(source.get("parser") or ""), data, fallback_text=stdout,
+            name, parser_for(source), data, fallback_text=stdout,
         )
         return SystemAppResult(
             source_name=name,

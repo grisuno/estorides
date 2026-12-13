@@ -7,7 +7,8 @@ kind: system_app
 requires_key: false
 contact: none
 logs_queries: true
-parser: dmitry_text
+reliability: C
+source_type: secondary
 entity_hints:
   - domain
   - email
@@ -20,5 +21,7 @@ tool:
     - '-e'
     - '-w'
     - '{query}'
-  output_format: text
   timeout: 300
+parse:
+  format: lines
+  match: Found|@

@@ -7,7 +7,8 @@ kind: system_app
 requires_key: false
 contact: none
 logs_queries: true
-parser: searchfy_text
+reliability: C
+source_type: tertiary
 entity_hints:
   - person
   - email
@@ -20,5 +21,7 @@ tool:
   args:
     - '-q'
     - '{query}'
-  output_format: text
   timeout: 300
+parse:
+  format: lines
+  match: '@|http|[Ff]ound'

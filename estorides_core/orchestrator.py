@@ -39,7 +39,7 @@ from .event_bus import get_bus
 from .knowledge_graph import KnowledgeGraph
 from .mitre_attack import all_techniques_for, map_observations
 from .ontology import ontology
-from .parsers import get_parser
+from .declarative_parser import parser_for
 from .recon_fusion import ReconFusionEngine
 from .relationship_inference import infer_relationship
 from .source_loader import Source, SourceRegistry
@@ -883,7 +883,7 @@ class Orchestrator:
         last_data: Any = None
         last_meta: Dict[str, Any] = {}
         cursor: Optional[str] = None
-        parser = get_parser(source["parser"])
+        parser = parser_for(source)
 
         max_pages = pag_cfg.max_pages if pag_cfg.enabled else 1
 
