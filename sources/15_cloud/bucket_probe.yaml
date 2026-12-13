@@ -1,12 +1,12 @@
 name: bucket_probe
 enabled: true
 category: 15. Cloud Asset Discovery
-description: Passive S3/Azure/GCP bucket name permutation probing
+description: Amazon S3 — checks whether a bucket named like the target exists
 os: any
 requires_key: false
 contact: broker
 logs_queries: false
-parser: pass_through
+parser: raw_text
 entity_hints:
   - cloud_bucket
   - cdn_endpoint
@@ -14,6 +14,6 @@ applies_to:
   - domain
 tool:
   method: GET
-  url: https://{bucket}.s3.amazonaws.com/
+  url: https://s3.amazonaws.com/{query}
   headers:
     User-Agent: Mozilla/5.0

@@ -22,4 +22,3 @@ tool:
   params:
     icao24: '{query}'
     time: '0'
-timeout: 20

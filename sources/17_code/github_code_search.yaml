@@ -7,7 +7,7 @@ requires_key: true
 key_env: GITHUB_TOKEN
 contact: none
 logs_queries: true
-parser: pass_through
+parser: raw_text
 entity_hints:
   - credential
   - api_key

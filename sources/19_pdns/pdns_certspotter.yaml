@@ -7,7 +7,7 @@ requires_key: true
 key_env: CERTSPOTTER_API_KEY
 contact: none
 logs_queries: false
-parser: pass_through
+parser: raw_text
 entity_hints:
   - subdomain
   - certificate

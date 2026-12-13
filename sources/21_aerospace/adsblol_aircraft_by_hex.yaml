@@ -20,4 +20,3 @@ tool:
   headers:
     User-Agent: Estorides/1.0 (open-source OSINT tool)
   params: {}
-timeout: 20

@@ -6,7 +6,7 @@ os: any
 requires_key: false
 contact: broker
 logs_queries: true
-parser: pass_through
+parser: raw_text
 entity_hints:
   - email
   - credential
