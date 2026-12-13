@@ -48,8 +48,8 @@ _HANDLE_RE: re.Pattern[str] = re.compile(r"^@[A-Za-z0-9][A-Za-z0-9._-]{0,38}$")
 
 
 def _looks_like_phone(query: str) -> bool:
-    """True for E.164-ish numbers with 7-15 digits (never consumes hashes)."""
-    if not _PHONE_RE.match(query):
+    """True for E.164-ish numbers with 7-15 digits (never hashes or addresses)."""
+    if not _PHONE_RE.match(query) or _COMPILED["ipv4"].fullmatch(query):
         return False
     digits = re.sub(r"\D", "", query)
     return 7 <= len(digits) <= 15

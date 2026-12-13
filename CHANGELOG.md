@@ -47,6 +47,8 @@
 - Stopping a web run also stops its local tools.
 - `on_request: true` marks sources that run only when named: nuclei, nikto,
   gobuster, nmap services, enum4linux and sslyze.
+- **Source editor** at `/admin/sources`: local programs and websites, the real YAML, problems next to each field, try before saving, import, export, turn off and restore.
+- **`estorides source new|validate|test|list`**, and a profile selector on the main page.
 
 ### Fixed
 - Queries such as `--script=evil.example.com` reached the tool as options.
@@ -66,3 +68,5 @@
 - The maigret and phoneinfoga sources could not read the output of their tool.
 - A tool that found nothing no longer reports the addresses in its own banner.
 - `Node.js` and `index.html` are no longer taken for domains.
+- An IPv4 address of seven or more digits, such as `192.168.1.10`, was detected as a phone number, so no IP source ran on it.
+- The bundle view failed with an error before the first graph.

@@ -63,7 +63,7 @@ input, select, textarea { font-family: inherit; color: var(--text-0); }
   letter-spacing: 1px;
   text-transform: uppercase;
 }
-.search { display: flex; flex: 1; max-width: 700px; gap: 8px; }
+.search { display: flex; flex: 1 0 auto; max-width: 980px; gap: 8px; }
 .search input {
   flex: 1;
   padding: 9px 14px;
@@ -77,7 +77,8 @@ input, select, textarea { font-family: inherit; color: var(--text-0); }
 }
 .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(95,180,255,0.15); }
 .search button {
-  padding: 9px 18px;
+  white-space: nowrap;
+  padding: 9px 14px;
   border: 0;
   border-radius: 4px;
   cursor: pointer;
@@ -86,6 +87,15 @@ input, select, textarea { font-family: inherit; color: var(--text-0); }
   letter-spacing: 0.5px;
   text-transform: uppercase;
   transition: all 0.15s;
+}
+.search select {
+  max-width: 140px;
+  padding: 0 8px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  color: var(--text-0);
+  font-size: 12px;
 }
 .search .primary {
   background: linear-gradient(180deg, var(--accent) 0%, #2c7fc7 100%);
@@ -99,7 +109,9 @@ input, select, textarea { font-family: inherit; color: var(--text-0); }
 .consent-checks { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
 .lan-active-check input { accent-color: var(--accent); flex: none; padding: 0; }
 
-.status { display: flex; gap: 8px; }
+.status { display: flex; gap: 8px; min-width: 0; }
+#last-run { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1800px) { .topbar .search ~ .status #query-chip, .topbar:has(.search) .subtitle { display: none; } }
 .badge {
   font-size: 11px;
   padding: 4px 9px;

@@ -20,7 +20,8 @@ from typing import Any
 from flask import Blueprint, current_app, jsonify, request
 
 from estorides_core.audit import audit_log
-from estorides_core.tool_doctor import doctor
+from estorides_core.tool_catalog import find_tool, tools
+from estorides_core.tool_doctor import doctor, tool_help
 from estorides_core.tool_install import (
     install_tool,
     is_valid_binary,
@@ -36,6 +37,8 @@ from estorides_web import (
 )
 
 log = logging.getLogger("estorides.web")
+
+MAX_HELP_CHARS = 60_000
 
 tools_bp = Blueprint("tools", __name__)
 
@@ -69,6 +72,29 @@ def api_tools_doctor() -> Any:
     orchestrator = current_app.extensions["estorides_orchestrator"]
     check = request.args.get("check") == "1"
     return jsonify(doctor(orchestrator.registry.catalog(), check=check))
+
+
+@tools_bp.route("/api/tools/catalog")
+@_rate_limit_decorator(event="api_tools_catalog")
+@require_auth
+def api_tools_catalog() -> Any:
+    """Programs a source made on the web may use."""
+    return jsonify({"tools": [
+        {"binary": binary, "description": spec.description, "min_contact": spec.min_contact,
+         "active_args": spec.active_args, "forbidden_args": spec.forbidden_args,
+         "available": tool_available(binary), "installable": recipe_available(spec.name)}
+        for binary, spec in sorted(tools().items(), key=lambda item: item[0].lower()) if spec.web_authorable
+    ]})
+
+
+@tools_bp.route("/api/tools/<name>/help")
+@_rate_limit_decorator(event="api_tool_help")
+@require_auth
+def api_tool_help(name: str) -> Any:
+    spec = find_tool(name)
+    if spec is None or not spec.web_authorable or not tool_available(name):
+        return jsonify({"error": "program not available"}), 404
+    return jsonify({"help": tool_help(name)[:MAX_HELP_CHARS]})
 
 
 @tools_bp.route("/api/tools/<name>/install", methods=["POST"])

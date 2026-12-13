@@ -36,3 +36,10 @@ def test_backward_compat() -> None:
     assert detect_query_type("example.com") == "domain"
     assert detect_query_type("") == "empty"
     assert normalize_query("  example.com  ") == "example.com"
+
+
+def test_addresses_are_not_phones() -> None:
+    for address in ("192.168.1.10", "151.101.1.69", "203.0.113.7", "255.255.255.255"):
+        assert detect_query_type(address) == "ipv4"
+    for phone in ("600.123.456", "555.123.4567", "+34 600 123 456", "192.168.1"):
+        assert detect_query_type(phone) == "phone"

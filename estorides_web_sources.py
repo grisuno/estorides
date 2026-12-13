@@ -9,24 +9,31 @@ does the work; here live only HTTP codes, auth and the audit trail. See
 """
 from __future__ import annotations
 
+import asyncio
 from typing import Any
 
 from flask import Blueprint, Response, current_app, jsonify, render_template, request
 
 from estorides_core.audit import audit_log
+from estorides_core.contact_gate import grant_from_request
+from estorides_core.lan_web import guard, is_lan_request
 from estorides_core.parsers import PARSERS
-from estorides_core.source_loader import SourceRegistry, dump_yaml
+from estorides_core.source_loader import Source, SourceRegistry, dump_yaml
 from estorides_core.source_schema import (
     SELECTOR_TYPES,
     SourceInvalid,
     SourceIssue,
+    compact_source,
     source_json_schema,
 )
+from estorides_core.source_trial import read_sample, try_source
 from estorides_core.user_catalog import parse_yaml_documents
+from estorides_core.validation import validate_query
 from estorides_core.web_security import AUTH_META, require_auth
 from estorides_web import _client_ip, _rate_limit_decorator
 
 MAX_YAML_CHARS = 65_536
+MAX_SAMPLE_CHARS = 1_000_000
 
 sources_bp = Blueprint("sources", __name__)
 
@@ -38,7 +45,10 @@ def _registry() -> SourceRegistry:
 
 def _body() -> object:
     """The source in the request: the JSON itself, or the text under `yaml`."""
-    body: object = request.get_json(silent=True)
+    return _source_in(request.get_json(silent=True))
+
+
+def _source_in(body: object) -> object:
     if not isinstance(body, dict) or "yaml" not in body:
         return body
     text = body["yaml"]
@@ -146,7 +156,58 @@ def api_sources_validate() -> Any:
     except SourceInvalid as exc:
         source, issues = None, exc.issues
     return jsonify({"ok": source is not None, "issues": [i.to_dict() for i in issues],
-                    "yaml": dump_yaml(source) if source is not None else ""})
+                    "yaml": dump_yaml(source) if source is not None else "",
+                    "source": compact_source(source) if source is not None else None})
+
+
+def _checked(body: dict[str, Any]) -> Source:
+    """The source of a trial, after every check a save from the web passes."""
+    source, issues = _registry().check(_source_in(body.get("source", body)), web=True)
+    if source is None:
+        raise SourceInvalid(issues)
+    return Source(source)
+
+
+def _field(body: dict[str, Any], name: str) -> str:
+    value = body.get(name)
+    if not isinstance(value, str) or not value.strip() or len(value) > MAX_SAMPLE_CHARS:
+        raise SourceInvalid([SourceIssue(name, "is empty or too long", "Write or paste a text.")])
+    return value
+
+
+def _json_body() -> dict[str, Any]:
+    body = request.get_json(silent=True)
+    return body if isinstance(body, dict) else {}
+
+
+@sources_bp.route("/api/sources/preview", methods=["POST"])
+@_rate_limit_decorator(event="api_sources_preview")
+@require_auth
+def api_sources_preview() -> Any:
+    """Read pasted output with a source. Runs nothing."""
+    body = _json_body()
+    return jsonify(read_sample(_checked(body), _field(body, "sample")).to_dict())
+
+
+@sources_bp.route("/api/sources/test", methods=["POST"])
+@_rate_limit_decorator(event="api_sources_test")
+@require_auth
+def api_sources_test() -> Any:
+    """Run a source once, saved or not, under the same gates as a run."""
+    body = _json_body()
+    source = _checked(body)
+    query = validate_query(_field(body, "query")).normalised
+    lan_ceiling = None
+    if is_lan_request(body, query):
+        verdict = guard(body)
+        if not verdict.permitted:
+            answer, status = verdict.to_response()
+            return jsonify(answer), status
+        lan_ceiling = verdict.max_contact
+    grant = grant_from_request(body, query, lan_ceiling)
+    _audit("api_sources_test", f"{source['name']} {query}")
+    orchestrator = current_app.extensions["estorides_orchestrator"]
+    return jsonify(asyncio.run(try_source(orchestrator, source, query, grant)).to_dict())
 
 
 @sources_bp.route("/api/sources/schema")
