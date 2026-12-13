@@ -934,17 +934,19 @@
     _runStartTs = Date.now();
     clearMap();
 
+    const profile = $('#run-profile').value;
     let start;
     try {
       const r = await fetch('/api/run/stream/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.assign({ query: q }, lanRunFields(q))),
+        body: JSON.stringify(Object.assign({ query: q, profile }, lanRunFields(q))),
       });
       start = await r.json();
-      // A LAN policy denial is final: falling back to the blocking run
-      // would just fail the same gate and hide the real message.
-      if (start && typeof start.error === 'string' && start.error.indexOf('lan-') === 0) {
+      // These refusals are final: falling back to the blocking run would
+      // fail the same gate, or ignore the profile.
+      if (start && typeof start.error === 'string'
+          && (start.error.indexOf('lan-') === 0 || start.error === 'profile-unusable')) {
         const msg = start.message || start.error;
         setStatus('error: ' + msg);
         setStatusDot('error');
@@ -956,6 +958,15 @@
       }
       if (!r.ok || start.error) throw new Error(start.error || ('HTTP ' + r.status));
     } catch (e) {
+      if (profile) {
+        // The blocking run knows no profiles: it would ask every source.
+        setStatus('error: ' + e.message);
+        setStatusDot('error');
+        showFriendlyError(e.message, runQuery);
+        $('#run-btn').disabled = false;
+        hideWorkingIndicator();
+        return;
+      }
       // Streaming layer unavailable — fall back to the blocking run so
       // the feature degrades cleanly rather than failing.
       setStatus('stream unavailable, falling back…');
@@ -2689,8 +2700,22 @@
   const caseSearch = $('#case-search');
   if (caseSearch) {
     caseSearch.addEventListener('input', debounce(loadCases, 250));
+    loadProfiles();
     loadCases();
   }
+  async function loadProfiles() {
+    try {
+      const data = await (await fetch('/api/profiles')).json();
+      (data.profiles || []).forEach(function(profile) {
+        const option = document.createElement('option');
+        option.value = profile.name;
+        option.textContent = profile.name.replace(/_/g, ' ');
+        option.title = profile.description;
+        $('#run-profile').append(option);
+      });
+    } catch (_) { /* without profiles the search still works */ }
+  }
+
   function loadCases() {
     const q = (caseSearch && caseSearch.value) || '';
     const list = $('#cases-list');

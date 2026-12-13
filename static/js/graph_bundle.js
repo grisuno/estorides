@@ -147,7 +147,7 @@ function buildCurves() {
 }
 
 function resize() {
-  if (!stage) return;
+  if (!stage || !CFG) return;  // before the first graph there is nothing to draw
   var r = stage.getBoundingClientRect();
   S.dpr = window.devicePixelRatio || 1;
   S.w = Math.max(1, r.width); S.h = Math.max(1, r.height);

@@ -69,6 +69,8 @@ class SystemAppResult:
     stderr: str
     duration_s: float
     parsed: Any = None
+    # The text that was parsed: the output file, or what it printed.
+    answer: str = ""
     raw_output_sha1: str = ""
     truncated: bool = False
     error_code: str | None = None
@@ -283,6 +285,7 @@ def execute(
             stderr=result.stderr,
             duration_s=result.duration_s,
             parsed=parsed,
+            answer=data,
             raw_output_sha1=result.raw_output_sha1,
             truncated=result.truncated,
             error_code=result.error_code,

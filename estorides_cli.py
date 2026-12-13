@@ -25,6 +25,7 @@ from typing import TYPE_CHECKING, Any
 
 from estorides_cli_catalog import add_parsers as add_catalog_parsers
 from estorides_cli_catalog import run_profile
+from estorides_cli_sources import add_parsers as add_source_parsers
 from estorides_core.config import DATASET_PATH, FLASK_HOST, FLASK_PORT, GRAPH_PATH, REPORTS_DIR
 from estorides_core.knowledge_graph import KnowledgeGraph
 from estorides_core.orchestrator import Orchestrator
@@ -39,8 +40,12 @@ if TYPE_CHECKING:
 TOR_DEFAULT_PROXY = "socks5://127.0.0.1:9050"
 
 
-def _setup_logging(verbose: bool) -> None:
-    level = logging.DEBUG if verbose else logging.INFO
+# Commands whose output is meant to be read, not followed.
+_QUIET_COMMANDS = frozenset({"source", "tool", "profile"})
+
+
+def _setup_logging(verbose: bool, command: str = "") -> None:
+    level = logging.DEBUG if verbose else logging.ERROR if command in _QUIET_COMMANDS else logging.INFO
     logging.basicConfig(level=level,
                         format="%(asctime)s [%(name)s] %(levelname)s: %(message)s",
                         datefmt="%H:%M:%S")
@@ -800,6 +805,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("status", help="list sources and categories").set_defaults(func=cmd_status)
 
     add_catalog_parsers(sub)
+    add_source_parsers(sub)
 
     fu = sub.add_parser("fusion", help="query the cross-run fusion datastore")
     fu.add_argument("action", choices=["stats", "sources", "entities", "entity"],
@@ -878,7 +884,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    _setup_logging(args.verbose)
+    _setup_logging(args.verbose, args.cmd)
     return int(args.func(args))
 
 

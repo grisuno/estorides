@@ -167,6 +167,14 @@ def _expand_query_type(query_type: str) -> frozenset:
     return hit if hit is not None else frozenset({query_type})
 
 
+def accepts(source: Source, query_type: str) -> bool:
+    """True when a source takes this kind of target, aliases included."""
+    applies_to = source.get("applies_to", ["any"])
+    if "any" in applies_to and query_type not in _ONLY_WHEN_NAMED:
+        return True
+    return bool(_expand_query_type(query_type) & set(applies_to))
+
+
 def _domain_from_query(q: str) -> Optional[str]:
     """Heuristic: if the query looks like a domain, return it; if it's an IP, return None."""
     q = q.strip()
@@ -714,8 +722,7 @@ class Orchestrator:
         max_contact: Optional[str] = None,
     ) -> List[Source]:
         if names:
-            chosen = [self.registry.get(n) for n in names]
-            chosen = [s for s in chosen if s is not None]
+            chosen = [s for s in map(self.registry.get, names) if s is not None]
         else:
             chosen = [s for s in self.registry.all() if not s["on_request"]]
         if not include_paid:
@@ -723,11 +730,7 @@ class Orchestrator:
         if query_type:
             # Alias-aware routing (M2): a url query also matches domain
             # sources, hash matches md5/sha1/sha256, etc. `any` matches all.
-            wanted = _expand_query_type(query_type)
-            chosen = [s for s in chosen
-                      if (query_type not in _ONLY_WHEN_NAMED
-                          and "any" in s.get("applies_to", ["any"]))
-                      or bool(wanted & set(s.get("applies_to", [])))]
+            chosen = [s for s in chosen if accepts(s, query_type)]
         if max_contact is not None:
             # Drop any source whose traffic would reach the target above the
             # requested ceiling. Applied even for explicit --only-sources so a
@@ -791,6 +794,23 @@ class Orchestrator:
             "description": "", "parser": "raw",
             "requires_key": False, "applies_to": ["any"],
         }  # type: ignore[return-value]
+
+    async def fetch_one(
+        self, source: Source, query: str, limits: ToolLimits,
+    ) -> tuple[Any, Any, dict[str, Any]]:
+        """Run a single source, not necessarily saved: (parsed, raw, meta)."""
+        wait = limits.wait_s or HTTP_TIMEOUT
+        if is_system_app(source):
+            # A failed tool keeps its output here: the person needs to read it.
+            result = await asyncio.to_thread(
+                execute_system_app, source, query, timeout=int(min(wait, source["tool"]["timeout"])),
+                _runner=functools.partial(run_tool, should_stop=limits.should_stop))
+            return result.parsed, result.answer or result.stderr, {
+                "error": result.error_code, "error_detail": result.error_message}
+        async with AsyncClient(timeout=HTTP_TIMEOUT, max_parallel=1, proxies=effective_proxies()) as client:
+            _, parsed, raw, meta = await asyncio.wait_for(
+                self._run_http_source(client, source, query), timeout=wait)
+        return parsed, raw, meta
 
     async def _run_system_app(
         self,

@@ -17,7 +17,7 @@ from .tool_catalog import ToolSpec, tools
 from .tool_install import recipe_available, tool_available
 from .tool_runner import run_tool
 
-__all__ = ["ToolStatus", "doctor"]
+__all__ = ["ToolStatus", "doctor", "tool_help"]
 
 _CHECK_TIMEOUT_S = 10
 _CHECK_WORKERS = 8
@@ -63,6 +63,11 @@ def _version(text: str) -> str | None:
 def _subcommand(args: list[str]) -> tuple[str, ...]:
     """`("dir",)` for tools such as gobuster, whose help depends on it."""
     return tuple(args[:1]) if args and args[0].isalpha() else ()
+
+
+def tool_help(binary: str, *, _run: Callable[..., Any] = run_tool) -> str:
+    """The program's own help; some answer to `--help`, some only to `-h`."""
+    return max((_output(binary, [flag], _run).strip() for flag in _HELP_ARGS), key=len)
 
 
 def _unknown_options(args: Iterable[str], known: set[str]) -> list[str]:

@@ -30,6 +30,7 @@
         </div>
         <div class="search">
             <input id="query" type="text" placeholder="domain, IP, email, person, BTC address, CVE..." autocomplete="off" />
+            <select id="run-profile" aria-label="Profile" title="A ready-made investigation: which sources run and how far it goes"><option value="">All sources</option></select>
             <button id="run-btn" class="primary">Run</button>
             <button id="discover-btn" class="primary" title="Background fanout: subdomains + sibling domains. Discovers the full attack surface interactively.">Discover</button>
             <button id="lan-scan-btn" class="primary" title="Passive-first local network discovery: asks for permission, then inventories every device on your LAN. Uses the query box scope when it looks like LAN, otherwise the auto-detected private network.">Scan LAN</button>
