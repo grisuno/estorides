@@ -1,4 +1,7 @@
 name: msfconsole
-description: "Kali/OSINT CLI tool installed via the 'metasploit-framework' apt package."
+description: Exploitation framework console.
+min_contact: active
+forbidden_args: [-x, --execute-command, -r, --resource]
+web_authorable: false
 os: any
 apt: metasploit-framework

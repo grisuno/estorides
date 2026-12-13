@@ -1,4 +1,6 @@
 name: holehe
-description: Kali/OSINT CLI tool installed via the PyPI package 'holehe'.
+description: Checks on which sites an email is registered.
+min_contact: none
+web_authorable: true
 os: any
 pipx: holehe

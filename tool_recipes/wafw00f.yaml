@@ -1,4 +1,6 @@
 name: wafw00f
-description: "Kali/OSINT CLI tool installed via the 'wafw00f' apt package."
+description: Detects the web application firewall of a site.
+min_contact: active
+web_authorable: true
 os: any
 apt: wafw00f

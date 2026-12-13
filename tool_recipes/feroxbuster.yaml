@@ -1,4 +1,6 @@
 name: feroxbuster
-description: "Kali/OSINT CLI tool installed via the 'feroxbuster' apt package."
+description: Finds hidden paths of a website, recursively.
+min_contact: active
+web_authorable: true
 os: any
 apt: feroxbuster

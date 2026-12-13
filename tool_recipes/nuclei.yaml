@@ -1,4 +1,7 @@
 name: nuclei
-description: "Kali/OSINT CLI tool installed via the 'nuclei' apt package."
+description: Checks a target against vulnerability templates.
+min_contact: active
+forbidden_args: [-code, -enable-self-contained, -esc, -template-url, -turl, -workflow-url, -wurl, -headless, -allow-local-file-access, -lfa, -dashboard, -dashboard-upload, -update, -update-templates, -up, -ut, -config]
+web_authorable: true
 os: any
 apt: nuclei

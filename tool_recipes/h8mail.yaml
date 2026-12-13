@@ -1,5 +1,7 @@
 name: h8mail
-description: Kali/OSINT CLI tool installed via the apt package 'h8mail' or PyPI package 'h8mail'.
+description: Looks for an email in known breaches.
+min_contact: none
+web_authorable: true
 os: any
 apt: h8mail
 pipx: h8mail

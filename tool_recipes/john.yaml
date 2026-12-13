@@ -1,4 +1,6 @@
 name: john
-description: "Kali/OSINT CLI tool installed via the 'john' apt package."
+description: Password hash cracker.
+min_contact: none
+web_authorable: false
 os: any
 apt: john

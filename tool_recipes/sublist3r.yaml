@@ -1,4 +1,7 @@
 name: sublist3r
-description: Kali/OSINT CLI tool installed via the apt package 'sublist3r'.
+description: Subdomains from search engines.
+min_contact: none
+active_args: [-b, --bruteforce, -p, --ports]
+web_authorable: true
 os: any
 apt: sublist3r

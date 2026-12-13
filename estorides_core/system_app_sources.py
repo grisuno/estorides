@@ -38,8 +38,9 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-from .config import TOOL_ALLOWLIST, TOOL_MAX_OUTPUT_BYTES
+from .config import TOOL_MAX_OUTPUT_BYTES
 from .parsers import get_parser, register_parser
+from .tool_catalog import find_tool
 from .tool_runner import ToolErrorResult, run_tool
 
 log = logging.getLogger("estorides.system_app_sources")
@@ -452,9 +453,15 @@ def execute(
     if not binary:
         log.warning("system_app source %s declares no tool.binary", name)
         return fail("NO_BINARY", "source declares no tool.binary")
-    if binary not in TOOL_ALLOWLIST:
-        log.warning("system_app source %s: tool not allowlisted: %s", name, binary)
-        return fail("TOOL_NOT_ALLOWED", f"tool not in allowlist: {binary}")
+    spec = find_tool(binary)
+    if spec is None:
+        log.warning("system_app source %s: tool not in the catalog: %s", name, binary)
+        return fail("TOOL_NOT_ALLOWED", f"tool not in the catalog: run `estorides tool trust {binary}`")
+    template = [a for a in tool.get("args") or [] if isinstance(a, str)]
+    refused = spec.refused_arg(template)
+    if refused is not None:
+        log.warning("system_app source %s: refused argument: %s", name, refused)
+        return fail("ARG_NOT_ALLOWED", refused)
     if not tool_available(binary):
         log.warning("system_app source %s: binary not found: %s", name, binary)
         return fail("TOOL_NOT_FOUND", f"binary not found on system: {binary}")

@@ -1,4 +1,6 @@
 name: sslscan
-description: "Kali/OSINT CLI tool installed via the 'sslscan' apt package."
+description: TLS protocols, ciphers and certificate of a server.
+min_contact: active
+web_authorable: true
 os: any
 apt: sslscan

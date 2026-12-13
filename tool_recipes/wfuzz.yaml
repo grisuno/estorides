@@ -1,4 +1,6 @@
 name: wfuzz
-description: "Kali/OSINT CLI tool installed via the 'wfuzz' apt package."
+description: Web fuzzer.
+min_contact: active
+web_authorable: false
 os: any
 apt: wfuzz

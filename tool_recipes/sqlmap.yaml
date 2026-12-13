@@ -1,4 +1,7 @@
 name: sqlmap
-description: "Kali/OSINT CLI tool installed via the 'sqlmap' apt package."
+description: Finds and exploits SQL injection.
+min_contact: active
+forbidden_args: [--os-shell, --os-cmd, --os-pwn, --eval, --sql-shell, --wizard]
+web_authorable: false
 os: any
 apt: sqlmap

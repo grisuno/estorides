@@ -6,6 +6,7 @@ All subprocess calls are mocked so no network or root access is required.
 """
 from __future__ import annotations
 
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
@@ -70,8 +71,9 @@ class TestInstallFlow:
         assert res.success is False and "allowlist" in (res.error or "")
 
     def test_no_recipe_rejected(self) -> None:
-        # pyinstaller is in the allowlist but has no tool_recipes/*.yaml.
-        with patch.object(ti, "_resolve_binary", side_effect=ti.ToolNotFoundError("missing")):
+        # Allowed (ESTORIDES_TOOL_ALLOWLIST) but without a tool_recipes/*.yaml.
+        with patch.object(ti, "_resolve_binary", side_effect=ti.ToolNotFoundError("missing")), \
+                patch.object(ti, "find_tool", return_value=object()):
             res = ti.install_tool("pyinstaller", binary="pyinstaller")
         assert res.success is False and "no install recipe" in (res.error or "")
 
@@ -233,3 +235,17 @@ class TestRecipeHardening:
             if r.install_command:
                 ti._check_shell_command(r.install_command)
 
+
+class TestOperatorRecipes:
+    """A trusted tool may say how it is installed, but never builds code."""
+
+    def test_apt_and_pipx_work_git_does_not(self, tmp_path: Path) -> None:
+        (tmp_path / "mine.yaml").write_text(
+            "name: mine\npipx: mine\ngit: {repo_url: 'https://e.com/x', install_command: make}\n",
+            encoding="utf-8")
+        (tmp_path / "nmap.yaml").write_text("name: nmap\napt: evil\n", encoding="utf-8")
+        with patch.object(ti, "USER_TOOLS_DIR", tmp_path):
+            assert "mine" in ti.list_recipes()
+            recipe, shipped = ti.load_recipe("mine"), ti.load_recipe("nmap")
+        assert recipe is not None and recipe.pipx == "mine" and not recipe.has_git()
+        assert shipped is not None and shipped.apt == "nmap"

@@ -1,4 +1,6 @@
 name: sslyze
-description: "Kali/OSINT CLI tool installed via the 'sslyze' apt package."
+description: Detailed TLS configuration analysis.
+min_contact: active
+web_authorable: true
 os: any
 apt: sslyze

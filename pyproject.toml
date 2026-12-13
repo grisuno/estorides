@@ -68,6 +68,7 @@ Issues = "https://github.com/grisuno/estorides/issues"
 # with `ModuleNotFoundError: No module named 'estorides_cli'`.
 py-modules = [
     "estorides_cli",
+    "estorides_cli_catalog",
     "estorides_web",
     "estorides_web_sources",
     "estorides_web_tools",
@@ -162,6 +163,8 @@ also_copy = [
     "transforms/",
     "estorides_llm/",
     "estorides_export/",
+    "estorides_cli.py",
+    "estorides_cli_catalog.py",
     "estorides_web.py",
     "estorides_web_sources.py",
     "estorides_web_tools.py",
@@ -173,6 +176,7 @@ only_mutate = [
     "estorides_core/airports.py",
     "estorides_core/contact_gate.py",
     "estorides_core/tool_runner.py",
+    "estorides_core/tool_catalog.py",
     "estorides_core/user_catalog.py",
     "estorides_core/source_schema.py",
 ]
@@ -185,6 +189,7 @@ pytest_add_cli_args_test_selection = [
     "tests/test_airports.py",
     "tests/test_contact_gate.py",
     "tests/test_tool_runner.py",
+    "tests/test_tool_catalog.py",
     "tests/test_user_catalog.py",
     "tests/test_source_schema.py",
 ]

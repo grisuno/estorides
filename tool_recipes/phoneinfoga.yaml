@@ -1,5 +1,8 @@
 name: phoneinfoga
-description: Kali/OSINT CLI tool installed via the 'phoneinfoga' apt package.
+description: Country, carrier and traces of a phone number.
+min_contact: none
+forbidden_args: [--plugin]
+web_authorable: true
 os: any
 apt: phoneinfoga
 git:

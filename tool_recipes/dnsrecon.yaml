@@ -1,4 +1,6 @@
 name: dnsrecon
-description: "Kali/OSINT CLI tool installed via the 'dnsrecon' apt package."
+description: DNS records and zone transfer checks.
+min_contact: active
+web_authorable: true
 os: any
 apt: dnsrecon

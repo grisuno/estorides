@@ -1,4 +1,7 @@
 name: smbclient
-description: "Kali/OSINT CLI tool installed via the 'smbclient' apt package."
+description: Windows share client.
+min_contact: active
+forbidden_args: [-c, --command]
+web_authorable: false
 os: any
 apt: smbclient

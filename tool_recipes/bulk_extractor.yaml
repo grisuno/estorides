@@ -1,4 +1,6 @@
 name: bulk_extractor
-description: "Kali/OSINT CLI tool installed via the 'bulk-extractor' apt package."
+description: Extracts emails, URLs and more from a disk image.
+min_contact: none
+web_authorable: false
 os: any
 apt: bulk-extractor

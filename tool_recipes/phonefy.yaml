@@ -1,4 +1,6 @@
 name: phonefy
-description: Kali/OSINT CLI tool installed via the apt package 'osrframework'.
+description: Looks a phone number up in spam databases.
+min_contact: none
+web_authorable: true
 os: any
 apt: osrframework

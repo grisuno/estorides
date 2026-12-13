@@ -1,4 +1,7 @@
 name: ffuf
-description: "Kali/OSINT CLI tool installed via the 'ffuf' apt package."
+description: Finds hidden paths and parameters of a website.
+min_contact: active
+forbidden_args: [-input-cmd, -input-shell, -config]
+web_authorable: true
 os: any
 apt: ffuf

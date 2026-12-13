@@ -1,4 +1,7 @@
 name: spiderfoot
-description: Kali/OSINT CLI tool installed via the apt package 'spiderfoot'.
+description: Automated OSINT collection with many modules.
+min_contact: none
+forbidden_args: [-l]
+web_authorable: true
 os: any
 apt: spiderfoot

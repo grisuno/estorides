@@ -1,4 +1,6 @@
 name: whatweb
-description: "Kali/OSINT CLI tool installed via the 'whatweb' apt package."
+description: Identifies the technologies of a website.
+min_contact: active
+web_authorable: true
 os: any
 apt: whatweb

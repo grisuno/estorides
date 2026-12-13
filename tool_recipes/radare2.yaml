@@ -1,4 +1,7 @@
 name: radare2
-description: "Kali/OSINT CLI tool installed via the 'radare2' apt package."
+description: Reverse engineering console.
+min_contact: none
+forbidden_args: [-c, -i, -I, -q]
+web_authorable: false
 os: any
 apt: radare2

@@ -1,4 +1,7 @@
 name: nmap
-description: "Kali/OSINT CLI tool installed via the 'nmap' apt package."
+description: Port and service scanner.
+min_contact: active
+forbidden_args: [-iR, --iflist]
+web_authorable: true
 os: any
 apt: nmap

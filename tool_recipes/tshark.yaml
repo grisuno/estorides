@@ -1,4 +1,7 @@
 name: tshark
-description: "Kali/OSINT CLI tool installed via the 'tshark' apt package."
+description: Captures and decodes network traffic.
+min_contact: none
+forbidden_args: [-X]
+web_authorable: false
 os: any
 apt: tshark

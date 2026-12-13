@@ -1,4 +1,6 @@
 name: eyewitness
-description: Kali/OSINT CLI tool installed via the apt package 'eyewitness'.
+description: Screenshots of websites.
+min_contact: active
+web_authorable: true
 os: any
 apt: eyewitness

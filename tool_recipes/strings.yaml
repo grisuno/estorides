@@ -1,4 +1,6 @@
 name: strings
-description: "Kali/OSINT CLI tool installed via the 'binutils' apt package."
+description: Readable text inside a file.
+min_contact: none
+web_authorable: false
 os: any
 apt: binutils

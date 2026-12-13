@@ -17,6 +17,7 @@ from urllib.parse import urlsplit
 import yaml
 
 from .config import (
+    CONTACT_ACTIVE,
     SOURCE_KEY_ENV_PREFIX,
     SOURCE_KEY_ENVS,
     TEMPLATE_ENVS,
@@ -30,6 +31,7 @@ from .source_schema import (
     compact_source,
     repair_source,
 )
+from .tool_catalog import below_floor, find_tool
 from .user_catalog import YamlFolder, read_yaml_documents, yaml_paths
 
 log = logging.getLogger("estorides.sources")
@@ -93,6 +95,51 @@ def _refuse(problem: str, fix: str) -> SourceInvalid:
     return SourceInvalid([SourceIssue("name", problem, fix)])
 
 
+def _tool_issues(source: dict[str, Any], *, web: bool = False) -> tuple[SourceIssue, ...]:
+    """What the tool catalog refuses about a local-program source."""
+    binary = source["tool"].get("binary")
+    if binary is None:
+        return ()
+    spec = find_tool(binary)
+    if spec is None:
+        return (SourceIssue("tool.binary", f"{binary!r} is not a tool of the catalog",
+                            f"Run in a terminal: estorides tool trust {binary}"),)
+    if web and not spec.web_authorable:
+        return (SourceIssue("tool.binary", f"{binary!r} cannot be used in sources made from the web",
+                            "Write the YAML by hand in the user folder."),)
+    args = source["tool"]["args"]
+    refused = spec.refused_arg(args)
+    if refused is not None:
+        return (SourceIssue("tool.args", refused, "Change or remove that argument."),)
+    floor = spec.contact_floor(args)
+    if below_floor(source["contact"], floor):
+        return (SourceIssue("contact", f"cannot be {source['contact']}: {binary} used this way is {floor}",
+                            f"Write contact: {floor}"),)
+    return ()
+
+
+def _apply_policy(
+    source: dict[str, Any], shipped: dict[str, Source] | None,
+) -> tuple[dict[str, Any] | None, tuple[SourceIssue, ...]]:
+    """Policy for files on disk; `shipped` is None for the shipped layer itself."""
+    if shipped is not None:
+        issues = _secret_issues(source, shipped)
+        if issues:
+            return None, issues
+    issues = _tool_issues(source)
+    for issue in issues:
+        if issue.field == "contact":
+            spec = find_tool(source["tool"]["binary"])
+            floor = spec.contact_floor(source["tool"]["args"]) if spec else CONTACT_ACTIVE
+            return {**source, "contact": floor}, issues
+        if issue.field == "tool.args":
+            return None, issues
+        # Unknown program: it cannot run until trusted, which needs no reload.
+        # A list restricted on purpose does not make shipped files a problem.
+        return source, issues if shipped is not None else ()
+    return source, ()
+
+
 class SourceRegistry:
     """The shipped catalog with the operator's own sources on top.
 
@@ -141,9 +188,9 @@ class SourceRegistry:
                 continue
             for raw in docs:
                 source, issues = repair_source(raw)
-                if source is not None and shipped is not None:
-                    secret = _secret_issues(source, shipped)
-                    source, issues = (None, issues + secret) if secret else (source, issues)
+                if source is not None:
+                    source, found = _apply_policy(source, shipped)
+                    issues += found
                 declared = raw.get("name") if isinstance(raw, dict) else None
                 if issues:
                     report(path, str(declared or "")[:64], source is not None, issues)
@@ -210,17 +257,19 @@ class SourceRegistry:
         raise KeyError(name)
 
     # --------------------------------------------------------------- write --
-    def check(self, data: object) -> SourceCheck:
+    def check(self, data: object, *, web: bool = False) -> SourceCheck:
         """Everything a save would refuse about `data` itself."""
         source, issues = check_source(data)
-        if source is not None and self._layered:
-            issues = _secret_issues(source, self._shipped)
+        if source is not None:
+            issues = _tool_issues(source, web=web)
+            if self._layered:
+                issues += _secret_issues(source, self._shipped)
         return SourceCheck(None if issues else source, issues)
 
-    def save(self, data: object, *, replaces: str | None = None) -> Source:
+    def save(self, data: object, *, replaces: str | None = None, web: bool = False) -> Source:
         """Validate and store a source, then reload. SourceInvalid if refused."""
         with self._write_lock:
-            source, issues = self.check(data)
+            source, issues = self.check(data, web=web)
             if source is None:
                 raise SourceInvalid(issues)
             name = source["name"]

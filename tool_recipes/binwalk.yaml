@@ -1,4 +1,7 @@
 name: binwalk
-description: "Kali/OSINT CLI tool installed via the 'binwalk' apt package."
+description: Finds files inside a firmware image.
+min_contact: none
+forbidden_args: [-D, --dd, --run-as]
+web_authorable: false
 os: any
 apt: binwalk

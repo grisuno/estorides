@@ -1,4 +1,6 @@
 name: arp-scan
-description: "Kali/OSINT CLI tool installed via the 'arp-scan' apt package."
+description: Devices of the local network by ARP.
+min_contact: active
+web_authorable: true
 os: any
 apt: arp-scan

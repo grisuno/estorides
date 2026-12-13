@@ -1,4 +1,7 @@
 name: nikto
-description: "Kali/OSINT CLI tool installed via the 'nikto' apt package."
+description: Checks a web server for known problems.
+min_contact: active
+forbidden_args: [-update]
+web_authorable: true
 os: any
 apt: nikto

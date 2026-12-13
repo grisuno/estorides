@@ -22,7 +22,8 @@ import time
 from dataclasses import asdict, dataclass
 from typing import IO, Any, cast
 
-from .config import TOOL_ALLOWLIST, TOOL_ENV_ALLOWLIST, TOOL_MAX_OUTPUT_BYTES, TOOL_TIMEOUT
+from .config import TOOL_ENV_ALLOWLIST, TOOL_MAX_OUTPUT_BYTES, TOOL_TIMEOUT
+from .tool_catalog import find_tool
 
 log = logging.getLogger("estorides.tool_runner")
 
@@ -104,7 +105,7 @@ def _resolve_binary(tool_name: str) -> str:
 
 
 def _check_allowlist(tool_name: str) -> None:
-    if tool_name not in TOOL_ALLOWLIST:
+    if find_tool(tool_name) is None:
         raise ToolNotAllowedError(
             f"tool not in allowlist: {tool_name}"
         )

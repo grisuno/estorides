@@ -1,4 +1,6 @@
 name: patator
-description: "Kali/OSINT CLI tool installed via the 'patator' apt package."
+description: Multi-purpose brute forcer.
+min_contact: active
+web_authorable: false
 os: any
 apt: patator
