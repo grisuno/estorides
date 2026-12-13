@@ -1,0 +1,22 @@
+name: dominio_pasivo
+description: Todo lo público sobre un dominio, sin tocar sus servidores
+applies_to: [domain]
+contact: none
+sources:
+  - crt_sh_certificates
+  - certspotter_issuances
+  - dns_google
+  - rdap_domain
+  - otx_domain_passive
+  - urlscan_public
+  - wayback_machine_cdx
+  - supply_chain_dns
+  - shodan_internetdb
+  - rdap_ip
+  - kali_whois
+  - kali_subfinder
+  - kali_theharvester
+  - kali_dnstwist
+depth: 1
+max_targets: 15
+deadline: 1200

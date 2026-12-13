@@ -1,0 +1,15 @@
+name: red_local
+description: Equipos de tu red, sus puertos y los nombres que anuncian
+applies_to: [cidr, ipv4]
+contact: active
+sources:
+  - kali_nmap_hosts
+  - kali_nmap_ports
+  - kali_nmap_services
+  - kali_nbtscan
+  - kali_onesixtyone
+  - kali_snmpwalk
+  - kali_enum4linux
+depth: 1
+max_targets: 30
+deadline: 3600

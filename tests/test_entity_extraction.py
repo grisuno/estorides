@@ -46,3 +46,10 @@ class TestEE2FuzzyCanonical:
         merged = merge([many], [few], fuzzy=True)
         canon = next(e for e in merged if e.type == "domain")
         assert set(canon.sources) >= {"a", "b", "c"}
+
+
+def test_file_names_are_not_domains() -> None:
+    from estorides_core.entity_extraction import extract_from_text
+
+    found = extract_from_text("Node.js index.html style.CSS real.example.org setup.py", "t")
+    assert {e.value for e in found if e.type == "domain"} == {"real.example.org", "setup.py"}

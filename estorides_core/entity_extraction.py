@@ -138,6 +138,12 @@ def detect_query_type(query: str) -> str:
 _VALID_DOMAIN_RE: re.Pattern[str] = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
 
 
+# File endings that are no top-level domain: `Node.js`, `index.html`.
+_FILE_ENDINGS: frozenset[str] = frozenset(
+    "asp aspx conf css dll doc docx exe gif htm html ini jpeg jpg js json jsp log pdf php png svg txt "
+    "xml yaml yml".split())
+
+
 def _is_valid_domain(candidate: str) -> bool:
     cand = candidate.lower().rstrip(".")
     if cand in DOMAIN_BLACKLIST:
@@ -146,7 +152,7 @@ def _is_valid_domain(candidate: str) -> bool:
     parts = cand.split(".")
     if len(parts) == 2 and all(p.isdigit() for p in parts):
         return False
-    if not _VALID_DOMAIN_RE.match(cand):
+    if parts[-1] in _FILE_ENDINGS or not _VALID_DOMAIN_RE.match(cand):
         return False
     return True
 

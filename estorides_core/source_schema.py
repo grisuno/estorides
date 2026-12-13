@@ -45,8 +45,8 @@ from .parsers import PARSERS
 from .tool_runner import SHELL_METACHAR_RE
 
 __all__ = [
-    "SELECTOR_TYPES", "SourceCheck", "SourceInvalid", "SourceIssue",
-    "check_source", "compact_source", "repair_source", "source_json_schema",
+    "SELECTOR_TYPES", "EntryModel", "SourceCheck", "SourceInvalid", "SourceIssue",
+    "check_contact", "check_name", "check_selectors", "check_source", "compact_source", "explain", "repair_source", "source_json_schema",
 ]
 
 KIND_HTTP = "http_api"
@@ -151,11 +151,31 @@ _Names = Annotated[list[str], Field(max_length=_MAX_ITEMS), BeforeValidator(_spl
 _Templates = Annotated[dict[str, Annotated[Any, AfterValidator(_http_value)]], Field(max_length=_MAX_ITEMS)]
 
 
-class _Model(BaseModel):
+def check_name(value: str) -> str:
+    """Names double as file names, for sources and profiles."""
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_]{0,63}", value):
+        slug = re.sub(r"[^a-z0-9]+", "_", value.lower()[:64]).strip("_") or "my_source"
+        raise _bad("may only have lowercase letters, numbers and _", f"Write for example: {slug}")
+    return value
+
+
+def check_selectors(value: list[str]) -> list[str]:
+    """Target types of an ``applies_to`` list."""
+    if not value:
+        raise _bad("is empty", "Write the target types, or any")
+    return [_one_of(SELECTOR_TYPES)(v) for v in value]
+
+
+check_contact = _one_of(CONTACT_LEVELS)
+
+
+class EntryModel(BaseModel):
+    """A block of a YAML written by a person: exact types, no unknown fields."""
+
     model_config = ConfigDict(strict=True, extra="forbid")
 
 
-class _HttpTool(_Model):
+class _HttpTool(EntryModel):
     url: str = Field(description="Address to fetch. {query} is replaced by the target.")
     method: Literal["GET", "POST", "HEAD"] = "GET"
     headers: _Templates | None = None
@@ -175,7 +195,7 @@ class _HttpTool(_Model):
         return value
 
 
-class _SystemTool(_Model):
+class _SystemTool(EntryModel):
     binary: str = Field(description="Name of the program, without a path.")
     args: list[str] = Field(default_factory=list, max_length=_MAX_ITEMS, description="One item per argument; {query} is the target.")
     output_file: str | None = Field(default=None, description="File the tool writes, inside {outdir}.")
@@ -209,7 +229,7 @@ class _SystemTool(_Model):
         return value
 
 
-class _Pagination(_Model):
+class _Pagination(EntryModel):
     strategy: Literal["", "page", "offset", "cursor"] = ""
     param: str = "page"
     page_size: int = Field(default=0, ge=0, le=10_000)
@@ -233,7 +253,7 @@ def _tool_tag(value: object) -> str | None:
     return None
 
 
-class _Source(_Model):
+class _Source(EntryModel):
     name: str = Field(description="Unique name: lowercase letters, numbers and _.")
     description: str = Field(default="", max_length=_MAX_TEXT)
     category: str = Field(min_length=1, max_length=80, description='Like "20. System Tools (Kali)".')
@@ -244,11 +264,12 @@ class _Source(_Model):
     ] = Field(description="Either a web request (url) or a local program (binary).")
     kind: str = Field(default="", validate_default=True)
     enabled: bool = True
+    on_request: bool = Field(default=False, description="Run only when a profile or the operator names it.")
     requires_key: bool = False
     key_env: str | None = Field(
         default=None, validate_default=True,
         description=f"Environment variable with the API key, like {SOURCE_KEY_ENV_PREFIX}MYSITE.")
-    contact: Annotated[str, AfterValidator(_one_of(CONTACT_LEVELS))] = Field(
+    contact: Annotated[str, AfterValidator(check_contact)] = Field(
         default=DEFAULT_CONTACT,
         description="none: never touches the target. broker: a third party does. active: it connects to it.")
     logs_queries: bool = False
@@ -262,13 +283,8 @@ class _Source(_Model):
     applies_to: _Names = Field(default_factory=lambda: ["any"], description="Target types this source accepts.")
     pagination: _Pagination | None = None
 
-    @field_validator("name")
-    @classmethod
-    def _name(cls, value: str) -> str:
-        if not re.fullmatch(r"[a-z0-9][a-z0-9_]{0,63}", value):
-            slug = re.sub(r"[^a-z0-9]+", "_", value.lower()[:64]).strip("_") or "my_source"
-            raise _bad("may only have lowercase letters, numbers and _", f"Write for example: {slug}")
-        return value
+    _name = field_validator("name")(check_name)
+    _applies_to = field_validator("applies_to")(check_selectors)
 
     @field_validator("kind")
     @classmethod
@@ -299,13 +315,6 @@ class _Source(_Model):
         if value is not None and info.data.get("parser", DEFAULT_PARSER) != DEFAULT_PARSER:
             raise _bad("cannot be used together with parser", "Keep only one of them.")
         return value
-
-    @field_validator("applies_to")
-    @classmethod
-    def _applies_to(cls, value: list[str]) -> list[str]:
-        if not value:
-            raise _bad("is empty", "Write the target types, or any")
-        return [_one_of(SELECTOR_TYPES)(v) for v in value]
 
 
 # ------------------------------------------------------------- explaining ----
@@ -345,12 +354,12 @@ def _label(path: tuple[str, ...]) -> str:
     return ".".join(p if re.fullmatch(r"[\w-]{1,64}", p) else _repr.repr(p) for p in path)
 
 
-def _explain(error: ErrorDetails) -> SourceIssue:
+def _explain(error: ErrorDetails, root: type[BaseModel]) -> SourceIssue:
     path, kind = _path(error), error["type"]
     if kind == "estorides":
         return SourceIssue(_label(path), error["ctx"]["problem"], error["ctx"]["fix"])
     if kind == "extra_forbidden":
-        parent = next((_MODELS[str(p)] for p in reversed(error["loc"][:-1]) if p in _MODELS), _Source)
+        parent = next((_MODELS[str(p)] for p in reversed(error["loc"][:-1]) if p in _MODELS), root)
         return SourceIssue(_label(path), "is not a known field", _did_you_mean(path[-1], parent.model_fields))
     if kind in _FIXES:
         return SourceIssue(_label(path), *_FIXES[kind])
@@ -380,13 +389,18 @@ def _validate(raw: dict[Any, Any]) -> tuple[dict[str, Any] | None, list[ErrorDet
     return source, []
 
 
-def _issues(errors: Iterable[ErrorDetails]) -> tuple[SourceIssue, ...]:
+def _issues(errors: Iterable[ErrorDetails], root: type[BaseModel] = _Source) -> tuple[SourceIssue, ...]:
     """One issue per field: several bad items of a list are one mistake."""
     seen: dict[str, SourceIssue] = {}
     for error in errors:
-        issue = _explain(error)
+        issue = _explain(error, root)
         seen.setdefault(issue.field, issue)
     return tuple(seen.values())
+
+
+def explain(exc: ValidationError, model: type[BaseModel]) -> tuple[SourceIssue, ...]:
+    """The issues of any other file kind validated with an `EntryModel`."""
+    return _issues(exc.errors(include_url=False, include_input=False), model)
 
 
 # ------------------------------------------------------------- public API ----

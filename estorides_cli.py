@@ -24,9 +24,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from estorides_cli_catalog import add_parsers as add_catalog_parsers
+from estorides_cli_catalog import run_profile
 from estorides_core.config import DATASET_PATH, FLASK_HOST, FLASK_PORT, GRAPH_PATH, REPORTS_DIR
 from estorides_core.knowledge_graph import KnowledgeGraph
 from estorides_core.orchestrator import Orchestrator
+from estorides_core.tool_runner import ToolLimits
 from estorides_core.validation import QueryValidationError, validate_query
 from estorides_export import export_misp, export_stix
 
@@ -216,6 +218,9 @@ async def cmd_run(args: argparse.Namespace) -> int:
         return 2
     args.query = q.normalised
 
+    if args.profile:
+        return await run_profile(args, q.type, _resolve_proxy(args))
+
     orch = Orchestrator()
     sources = None
     if args.only_sources:
@@ -242,6 +247,7 @@ async def cmd_run(args: argparse.Namespace) -> int:
         on_source_done=_on_done,
         passive_only=args.passive_only,
         proxy=proxy,
+        tool_limits=ToolLimits(wait_s=args.deadline),
     )
     if "error" in result and not result.get("observations"):
         print(json.dumps(result, indent=2))
@@ -717,11 +723,14 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("query")
     run.add_argument("--include-paid", action="store_true", help="enable sources that need an API key")
     run.add_argument("--only-sources", help="comma-separated list of source names")
+    run.add_argument("--profile", help="ready-made investigation, see `estorides profile list`; "
+                                       "replaces the source, depth and time options")
     run.add_argument("--parallel", type=int, default=8, help="max concurrent sources (default 8)")
     run.add_argument("--timeout", type=float, default=8.0, help="per-source HTTP timeout in seconds (default 8)")
     run.add_argument("--deadline", type=float, default=30.0,
                      help="hard wall-clock cap for the whole run in seconds (default 30). "
-                          "Sources still running at this point are dropped.")
+                          "Web sources still running then are dropped; local tools are "
+                          "killed and what they printed is kept.")
     run.add_argument("--out-json", help="path to write full result JSON")
     _add_opsec_flags(run)
     run.set_defaults(func=lambda a: asyncio.run(cmd_run(a)))

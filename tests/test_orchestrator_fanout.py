@@ -53,17 +53,6 @@ def test_mixed_http_and_system_app_keep_own_source() -> None:
     assert [o[0]["name"] for o in out] == ["http1", "sys1"]
 
 
-def test_execute_source_forwards_on_done_to_system_app() -> None:
-    import inspect
-
-    sig = inspect.signature(oc.Orchestrator._run_system_app)
-    assert "on_done" in sig.parameters
-    sig2 = inspect.signature(oc.Orchestrator._execute_source)
-    src = inspect.getsource(oc.Orchestrator._execute_source)
-    assert "on_done" in src
-    assert sig2.parameters["on_done"] is not None
-
-
 def test_system_app_failure_fires_on_done() -> None:
     async def go() -> list[tuple]:
         fired: list[tuple] = []

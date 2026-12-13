@@ -14,7 +14,7 @@ program can act on: which field, what is wrong, how to fix it.
 
 Fields: `name`, `description`, `category`, `os`, `kind`, `enabled`,
 `requires_key`, `key_env`, `contact`, `logs_queries`, `parser`,
-`parse`, `reliability`, `source_type`, `entity_hints`, `applies_to`, `tool`, `pagination`. Anything else is an
+`parse`, `reliability`, `source_type`, `on_request`, `entity_hints`, `applies_to`, `tool`, `pagination`. Anything else is an
 error. `tool` is either HTTP (`url`, `method`, `headers`, `params`, `body`)
 or a system tool (`binary`, `args`, `output_file`,
 `timeout`), never both.

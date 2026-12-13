@@ -1,5 +1,6 @@
 name: kali_nmap_services
 enabled: true
+on_request: true
 category: 20. System Tools (Kali)
 description: Programs and versions behind the 1000 most common open ports of a host
 os: linux

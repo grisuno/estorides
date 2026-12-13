@@ -1,5 +1,6 @@
 name: kali_sslyze
 enabled: true
+on_request: true
 category: 20. System Tools (Kali)
 description: Certificate, Heartbleed, ROBOT and other known TLS problems of a server
 os: linux

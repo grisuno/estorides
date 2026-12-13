@@ -1,5 +1,6 @@
 name: kali_nuclei
 enabled: true
+on_request: true
 category: 20. System Tools (Kali)
 description: Known vulnerabilities of medium severity or higher. Leaves out templates that attack, overload or guess passwords
 os: linux

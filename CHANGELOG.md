@@ -40,6 +40,13 @@
 - A run through a proxy or Tor leaves local tools out and lists them in
   `skipped_tools`: they ignore the proxy and would reveal the real address.
 - Removed `estorides_core/active_recon.py`, which nothing used.
+- Profiles: `estorides run <target> --profile dominio_pasivo`, `estorides profile
+  list`, and `profile` in `/api/run/stream/start`.
+- CLI `run` waits for local tools up to `--deadline` and then kills them, keeping
+  what they printed. Before, the process hung until they ended and lost it.
+- Stopping a web run also stops its local tools.
+- `on_request: true` marks sources that run only when named: nuclei, nikto,
+  gobuster, nmap services, enum4linux and sslyze.
 
 ### Fixed
 - Queries such as `--script=evil.example.com` reached the tool as options.
@@ -58,3 +65,4 @@
   catalog empty for an instant.
 - The maigret and phoneinfoga sources could not read the output of their tool.
 - A tool that found nothing no longer reports the addresses in its own banner.
+- `Node.js` and `index.html` are no longer taken for domains.

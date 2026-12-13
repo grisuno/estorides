@@ -1,5 +1,6 @@
 name: kali_nikto
 enabled: true
+on_request: true
 category: 20. System Tools (Kali)
 description: Missing headers, old versions and exposed files of a web server
 os: linux

@@ -1,5 +1,6 @@
 name: kali_gobuster
 enabled: true
+on_request: true
 category: 20. System Tools (Kali)
 description: Hidden folders and files of a website, from a list of common names (needs the dirb package)
 os: linux

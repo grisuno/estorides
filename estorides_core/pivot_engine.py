@@ -37,8 +37,9 @@ from dataclasses import dataclass, field
 from typing import (Any, Callable, Dict, List, Optional, Protocol, Set, Tuple,
                     runtime_checkable)
 
-from .config import PIVOT, PivotConfig, PivotPolicyConfig
+from .config import CONTACT_ACTIVE, PIVOT, PivotConfig, PivotPolicyConfig, contact_level
 from .contact_gate import ContactGrant
+from .tool_runner import ToolLimits
 
 log = logging.getLogger("estorides.pivot")
 
@@ -132,6 +133,8 @@ class EntityRunner(Protocol):
         passive_only: bool = False,
         proxy: Optional[str] = None,
         max_contact: Optional[str] = None,
+        source_names: list[str] | None = None,
+        tool_limits: ToolLimits | None = None,
     ) -> Dict[str, Any]:
         ...
 
@@ -217,7 +220,12 @@ class PivotEngine:
         passive_only: bool = False,
         proxy: Optional[str] = None,
         grant: Optional[ContactGrant] = None,
+        source_names: list[str] | None = None,
+        max_contact: str = CONTACT_ACTIVE,
+        tool_timeout: float | None = None,
     ) -> None:
+        """`max_contact` lowers what `grant` allows, never raises it. With
+        `tool_timeout` each target waits that long for its local tools."""
         self._runner = runner
         self._grant = grant if grant is not None else ContactGrant()
         self._sink = sink
@@ -241,6 +249,9 @@ class PivotEngine:
         self._persist = persist
         self._passive_only = passive_only
         self._proxy = proxy
+        self._source_names = source_names
+        self._max_contact = max_contact
+        self._tool_timeout = tool_timeout
         self._seen: Set[Tuple[str, str]] = set()
         # Tie-break counter keeps the heap total-ordered without ever
         # comparing two PivotLead instances (which are not orderable).
@@ -376,6 +387,7 @@ class PivotEngine:
 
         # Never let a single target run past the global wall-clock.
         per_target_deadline = max(1.0, min(self._per_target_timeout, budget.time_left()))
+        wait = None if self._tool_timeout is None else max(1.0, min(self._tool_timeout, budget.time_left()))
         try:
             result = await self._runner.run(
                 lead.value,
@@ -388,7 +400,9 @@ class PivotEngine:
                 case_id=self._case_id,
                 passive_only=self._passive_only,
                 proxy=self._proxy,
-                max_contact=self._grant.ceiling_for(lead.value),
+                max_contact=min(self._grant.ceiling_for(lead.value), self._max_contact, key=contact_level),
+                source_names=self._source_names,
+                tool_limits=ToolLimits(wait_s=wait, should_stop=self._should_stop),
             )
         except Exception as e:  # noqa: BLE001
             budget.steps_done += 1

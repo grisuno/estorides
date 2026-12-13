@@ -1,5 +1,6 @@
 name: kali_enum4linux
 enabled: true
+on_request: true
 category: 20. System Tools (Kali)
 description: Users, groups, shares and domain of a Windows or Samba host
 os: linux
