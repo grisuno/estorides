@@ -19,7 +19,7 @@ log = logging.getLogger("estorides.lan_inventory")
 try:
     from defusedxml.ElementTree import fromstring as _xml_fromstring
 except ImportError:  # pragma: no cover - declared dependency
-    _xml_fromstring = None  # type: ignore[assignment]
+    _xml_fromstring = None
 
 _MAC_COLON_RE = re.compile(r"^([0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}$")
 _MAC_NODOT_RE = re.compile(r"^[0-9a-fA-F]{12}$")

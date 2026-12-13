@@ -11,12 +11,13 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import logging
 import re
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any
 
-from .config import (DOMAIN_BLACKLIST, ENTITY_MAX_PER_TYPE,
-                     ENTITY_MAX_SCAN_CHARS, ENTITY_REGEX)
+from .config import DOMAIN_BLACKLIST, ENTITY_MAX_PER_TYPE, ENTITY_MAX_SCAN_CHARS, ENTITY_REGEX
 
 
 @dataclass
@@ -26,18 +27,20 @@ class Entity:
     source: str                # the OSINT source that produced it
     context: str = ""          # ~80 chars of surrounding text
     confidence: float = 1.0
-    attributes: Dict[str, Any] = field(default_factory=dict)
+    attributes: dict[str, Any] = field(default_factory=dict)
     # New field: a list of source names that have observed this entity.
     # Populated by `merge()` to make "seen in N places" a first-class
     # property of the entity instead of a hidden side-channel.
-    sources: List[str] = field(default_factory=list)
+    sources: list[str] = field(default_factory=list)
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
 # Pre-compile every pattern once.
-_COMPILED: Dict[str, re.Pattern[str]] = {
+log = logging.getLogger("estorides.entity_extraction")
+
+_COMPILED: dict[str, re.Pattern[str]] = {
     name: re.compile(pat) for name, pat in ENTITY_REGEX.items()
 }
 
@@ -82,7 +85,7 @@ def normalize_query(query: str) -> str:
 # Type detection of a free-form query — used to auto-skip sources that
 # cannot meaningfully process the target. This is the difference between
 # "national state level" and "fire 90 sources blindly".
-_QUERY_TYPE_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
+_QUERY_TYPE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("ipv4", re.compile(r"^(?:\d{1,3}\.){3}\d{1,3}$")),
     ("ipv6", re.compile(r"^[0-9a-fA-F:]+::?[\w:]+$")),
     ("url", re.compile(r"^https?://", re.IGNORECASE)),
@@ -167,8 +170,8 @@ def extract_from_text(
     text: str,
     source: str,
     *,
-    types: Optional[List[str]] = None,
-) -> List[Entity]:
+    types: list[str] | None = None,
+) -> list[Entity]:
     """Find every recognised entity in a raw text blob.
 
     `types` optionally restricts which kinds of entity to look for.
@@ -180,11 +183,11 @@ def extract_from_text(
     # core for ~80 seconds; truncation makes the stage bounded and predictable.
     if len(text) > ENTITY_MAX_SCAN_CHARS:
         text = text[:ENTITY_MAX_SCAN_CHARS]
-    out: List[Entity] = []
+    out: list[Entity] = []
     # `types=None` means "all patterns"; an explicit empty list means
     # "extract nothing" (passing `[]` must not silently scan everything).
     active = list(_COMPILED.keys()) if types is None else list(types)
-    seen: set[Tuple[str, str]] = set()
+    seen: set[tuple[str, str]] = set()
 
     for ent_type in active:
         pat = _COMPILED.get(ent_type)
@@ -231,8 +234,8 @@ def extract_from_json(
     payload: Any,
     source: str,
     *,
-    types: Optional[List[str]] = None,
-) -> List[Entity]:
+    types: list[str] | None = None,
+) -> list[Entity]:
     """Pull entities out of a JSON-like structure.
 
     Earlier this recursed into every string and ran all patterns on each one,
@@ -283,7 +286,7 @@ _ORG_KEYS = frozenset({
 })
 
 _USERNAME_RE: re.Pattern[str] = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{1,38}$")
-_PERSON_RE: re.Pattern[str] = re.compile(r"^[\w'’.\- ]{3,80}$", re.UNICODE)
+_PERSON_RE: re.Pattern[str] = re.compile(r"^[\w'\u2019.\- ]{3,80}$", re.UNICODE)
 _EMAIL_VALUE_RE: re.Pattern[str] = re.compile(ENTITY_REGEX["email"])
 _PHONE_VALUE_RE: re.Pattern[str] = re.compile(r"^\+?[0-9][0-9()\s.\-]{5,20}[0-9]$")
 # Tokens that are structurally a key match but semantically worthless as a
@@ -295,7 +298,7 @@ _SELECTOR_STOPWORDS = frozenset({
 })
 
 
-def _clean_scalar(value: Any) -> Optional[str]:
+def _clean_scalar(value: Any) -> str | None:
     """Return a stripped string for a scalar leaf, or None for non-scalars."""
     if isinstance(value, str):
         v = value.strip()
@@ -323,7 +326,7 @@ def _looks_like_username(value: str) -> bool:
     return bool(_USERNAME_RE.match(value))
 
 
-def _classify_keyed_value(key: str, value: str) -> Optional[str]:
+def _classify_keyed_value(key: str, value: str) -> str | None:
     """Map a (key, scalar value) pair to a human-selector entity type, or None."""
     k = key.lower()
     if k in _EMAIL_KEYS or (("email" in k or "mail" in k) and "@" in value):
@@ -347,7 +350,7 @@ def _classify_keyed_value(key: str, value: str) -> Optional[str]:
     return None
 
 
-def extract_structured(payload: Any, source: str) -> List[Entity]:
+def extract_structured(payload: Any, source: str) -> list[Entity]:
     """Extract human selectors (email, username, person, org, phone) by key.
 
     Walks the JSON structure and types values by the key they sit under,
@@ -355,13 +358,13 @@ def extract_structured(payload: Any, source: str) -> List[Entity]:
     (they have no lexical signature for a regex to catch). Bounded by
     `ENTITY_MAX_PER_TYPE` per type and a node-visit cap so a pathological
     response cannot turn this into a CPU stall."""
-    out: List[Entity] = []
-    seen: set[Tuple[str, str]] = set()
-    per_type: Dict[str, int] = {}
+    out: list[Entity] = []
+    seen: set[tuple[str, str]] = set()
+    per_type: dict[str, int] = {}
     visits = 0
     max_visits = ENTITY_MAX_SCAN_CHARS  # reuse the scan budget as a node ceiling
 
-    def visit(node: Any, key: Optional[str]) -> None:
+    def visit(node: Any, key: str | None) -> None:
         nonlocal visits
         if visits >= max_visits:
             return
@@ -399,7 +402,7 @@ def extract_structured(payload: Any, source: str) -> List[Entity]:
     return out
 
 
-def merge(*entity_lists: Iterable[Entity], fuzzy: bool = True) -> List[Entity]:
+def merge(*entity_lists: Iterable[Entity], fuzzy: bool = True) -> list[Entity]:
     """Deduplicate by (type, value) and merge sources / contexts.
 
     Two entities with the same (type, value) collapse into a single
@@ -428,7 +431,7 @@ def merge(*entity_lists: Iterable[Entity], fuzzy: bool = True) -> List[Entity]:
     for example, silently fuse two distinct domain registrations the
     resolver intends to keep separate and merely *link*.
     """
-    by_key: Dict[Tuple[str, str], Entity] = {}
+    by_key: dict[tuple[str, str], Entity] = {}
     for lst in entity_lists:
         for e in lst:
             key = (e.type, e.value.lower())
@@ -476,14 +479,13 @@ def merge(*entity_lists: Iterable[Entity], fuzzy: bool = True) -> List[Entity]:
     # `evilcorp.com` (ratio = 1.0 case-insensitive) and
     # `EvilCorp.com` vs `evil-corp.com` (ratio ~ 0.92) but not
     # `evilcorp.com` vs `apple.com` (ratio ~ 0.42).
-    out: List[Entity] = list(by_key.values())
+    out: list[Entity] = list(by_key.values())
     if fuzzy:
         try:
             out = _fuzzy_cluster(out)
-        except Exception:  # noqa: BLE001
-            # Fuzzy pass is best-effort; an exact-key dedup is still
-            # a valid result.
-            pass
+        except Exception as exc:
+            # Best effort: an exact-key dedup is still a valid result.
+            log.debug("fuzzy merge skipped: %s", exc)
     return out
 
 
@@ -493,7 +495,7 @@ def merge(*entity_lists: Iterable[Entity], fuzzy: bool = True) -> List[Entity]:
 FUZZY_THRESHOLD: float = 0.85
 
 
-def _fuzzy_cluster(entities: List[Entity]) -> List[Entity]:
+def _fuzzy_cluster(entities: list[Entity]) -> list[Entity]:
     """Group entities of the same type by string similarity and merge.
 
     Uses `difflib.SequenceMatcher.ratio()`. We compare normalised
@@ -503,26 +505,26 @@ def _fuzzy_cluster(entities: List[Entity]) -> List[Entity]:
     semantics where fuzzy would be a bug, not a feature."""
     import difflib
     eligible_types = {"domain", "email", "person", "org"}
-    by_type: Dict[str, List[Entity]] = {}
+    by_type: dict[str, list[Entity]] = {}
     for e in entities:
         if e.type in eligible_types:
             by_type.setdefault(e.type, []).append(e)
     non_fuzzy = [e for e in entities if e.type not in eligible_types]
 
-    merged: List[Entity] = []
+    merged: list[Entity] = []
     for _ent_type, items in by_type.items():
         # Union-find by ratio. `parent` is bound as a default arg so the
         # closure captures this iteration's dict rather than the loop cell
         # (the loop rebinds `parent` on every pass).
-        parent: Dict[int, int] = {i: i for i in range(len(items))}
+        parent: dict[int, int] = {i: i for i in range(len(items))}
 
-        def find(x: int, parent: Dict[int, int] = parent) -> int:
+        def find(x: int, parent: dict[int, int] = parent) -> int:
             while parent[x] != x:
                 parent[x] = parent[parent[x]]
                 x = parent[x]
             return x
 
-        def union(a: int, b: int, parent: Dict[int, int] = parent) -> None:
+        def union(a: int, b: int, parent: dict[int, int] = parent) -> None:
             ra, rb = find(a), find(b)
             if ra != rb:
                 parent[ra] = rb
@@ -542,7 +544,7 @@ def _fuzzy_cluster(entities: List[Entity]) -> List[Entity]:
                 if r >= FUZZY_THRESHOLD:
                     union(i, j)
         # Collapse by cluster.
-        clusters: Dict[int, List[int]] = {}
+        clusters: dict[int, list[int]] = {}
         for i in range(n):
             clusters.setdefault(find(i), []).append(i)
         for ids in clusters.values():
@@ -555,7 +557,7 @@ def _fuzzy_cluster(entities: List[Entity]) -> List[Entity]:
             # *least*-observed variant as the canonical name.
             canon = min((items[i] for i in ids),
                         key=lambda e: (-len(e.sources), len(e.value)))
-            seen_sources: List[str] = []
+            seen_sources: list[str] = []
             for i in ids:
                 for s in (items[i].sources or [items[i].source]):
                     if s not in seen_sources:

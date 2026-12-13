@@ -1,35 +1,34 @@
 from __future__ import annotations
 
 import logging
+from typing import Any
 
-from .tech_fingerprint import TechFingerprintResult, fingerprint
-from .vuln_correlation import VulnCorrelationResult, correlate_technologies
 from .cloud_asset_discovery import CloudAssetDiscoveryResult
-from .people_intel import Employee, PeopleIntelResult, analyse_employees
-from .code_exposure import CodeExposureResult, analyse_findings
-from .supply_chain import ThirdParty, SupplyChainResult, analyse_third_parties
-from .pdns_monitor import PDNSResult, analyse_pdns_data
+from .code_exposure import analyse_findings
+from .pdns_monitor import analyse_pdns_data
+from .people_intel import Employee, analyse_employees
+from .supply_chain import ThirdParty, analyse_third_parties
 from .target_scoring import (
-    TargetScoringConfig,
-    TargetScoringResult,
     score_all_targets,
     score_target,
 )
+from .tech_fingerprint import fingerprint
+from .vuln_correlation import correlate_technologies
 
 log = logging.getLogger("estorides.recon_pipeline")
 
 
 def run_passive_recon(
     query: str,
-    headers: dict | None = None,
+    headers: dict[str, str] | None = None,
     html: str | None = None,
     cookies: list[str] | None = None,
     employees: list[Employee] | None = None,
-    code_findings: list | None = None,
+    code_findings: list[Any] | None = None,
     third_parties: list[ThirdParty] | None = None,
-    pdns_subdomains: list | None = None,
-    cloud_assets: list | None = None,
-) -> dict:
+    pdns_subdomains: list[Any] | None = None,
+    cloud_assets: list[Any] | None = None,
+) -> dict[str, Any]:
     headers = headers or {}
     html = html or ""
     employees = employees or []
@@ -38,13 +37,13 @@ def run_passive_recon(
     pdns_subdomains = pdns_subdomains or []
     cloud_assets = cloud_assets or []
 
-    result: dict = {}
+    result: dict[str, Any] = {}
 
     tech_result = fingerprint(headers, html, cookies)
     result["tech_fingerprint"] = tech_result.to_dict() if hasattr(tech_result, "to_dict") else {}
 
     vuln_result = correlate_technologies(
-        tech_result.technologies if hasattr(tech_result, "technologies") else []
+        [tech.to_dict() for tech in tech_result.technologies]
     )
     result["vuln_correlation"] = vuln_result.to_dict() if hasattr(vuln_result, "to_dict") else {}
 

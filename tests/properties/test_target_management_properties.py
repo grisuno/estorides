@@ -1,15 +1,17 @@
 from __future__ import annotations
 
 import re
-from hypothesis import given, strategies as st
+
+from hypothesis import given
+from hypothesis import strategies as st
 
 from estorides_core.target_management import (
+    VALID_TYPES,
     TargetManager,
     auto_detect_type,
     make_target_id,
     validate_target,
     validate_value,
-    VALID_TYPES,
 )
 
 _NON_EMPTY_TEXT = st.text(min_size=1, max_size=200).filter(

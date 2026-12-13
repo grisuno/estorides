@@ -40,15 +40,13 @@ from __future__ import annotations
 
 import csv
 import io
-import json
 import logging
 import re
 import threading
 import time
 from collections import OrderedDict
 from dataclasses import asdict, dataclass, field
-from typing import Any, Dict, FrozenSet, List, Optional, Tuple
-from urllib.parse import urlparse
+from typing import Any
 
 from .config import DATA_DIR
 from .ssrf_guard import assert_safe
@@ -71,12 +69,12 @@ class SanctionEntry:
     id: str
     schema: str          # Person, Organization, Vessel, Airplane, LegalEntity
     name: str
-    aliases: List[str] = field(default_factory=list)
-    countries: List[str] = field(default_factory=list)
-    programs: List[str] = field(default_factory=list)
+    aliases: list[str] = field(default_factory=list)
+    countries: list[str] = field(default_factory=list)
+    programs: list[str] = field(default_factory=list)
     sanctions: str = ""
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
@@ -123,32 +121,29 @@ class SanctionsIndex:
         self.ttl = ttl_seconds
         self.local_cache_path = local_cache_path
         self._lock = threading.Lock()
-        self._inflight: Optional[threading.Event] = None
-        self._loaded: Optional[Tuple[float, List[SanctionEntry], Dict[str, List[SanctionEntry]]]] = None
+        self._inflight: threading.Event | None = None
+        self._loaded: tuple[float, list[SanctionEntry], dict[str, list[SanctionEntry]]] | None = None
         # ^ (fetched_at, entries, by_norm)
 
     # --- public ---
     def is_ready(self) -> bool:
         return self._loaded is not None
 
-    def entries(self) -> List[SanctionEntry]:
+    def entries(self) -> list[SanctionEntry]:
         """Return the current snapshot, loading if necessary."""
         if self._loaded is None or (time.time() - self._loaded[0]) > self.ttl:
             self._refresh()
-        assert self._loaded is not None
-        return self._loaded[1]
+        return self._loaded[1] if self._loaded else []
 
-    def lookup(self, name: str) -> List[SanctionEntry]:
+    def lookup(self, name: str) -> list[SanctionEntry]:
         """Find sanction entries whose name or alias matches `name`."""
         norm = _normalise_name(name)
         if not norm:
             return []
         self.entries()  # ensure loaded
-        assert self._loaded is not None
-        _, _, by_norm = self._loaded
-        return list(by_norm.get(norm, ()))
+        return list(self._loaded[2].get(norm, ())) if self._loaded else []
 
-    def lookup_crypto(self, address: str) -> List[SanctionEntry]:
+    def lookup_crypto(self, address: str) -> list[SanctionEntry]:
         """Cross-check a BTC/ETH address against the SDN list.
 
         The OpenSanctions CSV includes a `crypto_address` (BTC) field
@@ -185,7 +180,7 @@ class SanctionsIndex:
             self._loaded = (time.time(), entries, by_norm)
             self._persist(text)
             log.info("Sanctions index loaded: %d entries", len(entries))
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             # On failure, keep whatever we had. Better stale than blind.
             if self._loaded is None:
                 log.warning("Sanctions index unavailable, returning empty: %s", e)
@@ -223,10 +218,10 @@ class SanctionsIndex:
         except OSError as e:
             log.debug("local sanctions cache write failed (non-fatal): %s", e)
 
-    def _parse(self, text: str) -> List[SanctionEntry]:
+    def _parse(self, text: str) -> list[SanctionEntry]:
         """Parse the OpenSanctions simple CSV into SanctionEntry records."""
         reader = csv.DictReader(io.StringIO(text))
-        out: List[SanctionEntry] = []
+        out: list[SanctionEntry] = []
         for row in reader:
             name = (row.get("name") or "").strip()
             if not name:
@@ -252,9 +247,9 @@ class SanctionsIndex:
             ))
         return out
 
-    def _index(self, entries: List[SanctionEntry]) -> Dict[str, List[SanctionEntry]]:
+    def _index(self, entries: list[SanctionEntry]) -> dict[str, list[SanctionEntry]]:
         """Build a normalised-name → entries lookup."""
-        out: Dict[str, List[SanctionEntry]] = {}
+        out: dict[str, list[SanctionEntry]] = {}
         for e in entries:
             for n in (e.name, *e.aliases):
                 norm = _normalise_name(n)
@@ -277,9 +272,9 @@ class WikidataCache:
         self.max_items = max_items
         self.ttl = ttl
         self._lock = threading.Lock()
-        self._store: "OrderedDict[Tuple[str, str], Tuple[float, List[Dict[str, Any]]]]" = OrderedDict()
+        self._store: OrderedDict[tuple[str, str], tuple[float, list[dict[str, Any]]]] = OrderedDict()
 
-    def get(self, kind: str, value: str) -> Optional[List[Dict[str, Any]]]:
+    def get(self, kind: str, value: str) -> list[dict[str, Any]] | None:
         key = (kind, _normalise_name(value))
         with self._lock:
             entry = self._store.get(key)
@@ -293,7 +288,7 @@ class WikidataCache:
             self._store.move_to_end(key)
             return payload
 
-    def put(self, kind: str, value: str, payload: List[Dict[str, Any]]) -> None:
+    def put(self, kind: str, value: str, payload: list[dict[str, Any]]) -> None:
         key = (kind, _normalise_name(value))
         with self._lock:
             self._store[key] = (time.time(), payload)
@@ -301,7 +296,7 @@ class WikidataCache:
             while len(self._store) > self.max_items:
                 self._store.popitem(last=False)
 
-    def stats(self) -> Dict[str, int]:
+    def stats(self) -> dict[str, int]:
         with self._lock:
             return {"size": len(self._store), "max": self.max_items}
 
@@ -318,7 +313,7 @@ class OntologyEngine:
         self.sanctions = SanctionsIndex()
         self.wikidata = WikidataCache()
 
-    def check_observation(self, observation: Dict[str, Any]) -> Dict[str, Any]:
+    def check_observation(self, observation: dict[str, Any]) -> dict[str, Any]:
         """Run a single observation through the ontology.
 
         Returns a dict describing the sanctions verdict:
@@ -333,8 +328,8 @@ class OntologyEngine:
         LLM analyst stage so the system prompt can include a verdict
         line ("SANCTIONED — OFAC SDN match on registrant").
         """
-        hits: List[SanctionEntry] = []
-        fields: List[str] = []
+        hits: list[SanctionEntry] = []
+        fields: list[str] = []
         parsed = observation.get("parsed") or {}
         if not isinstance(parsed, dict):
             return {"sanctioned": False, "hits": [], "fields": []}
@@ -356,14 +351,14 @@ class OntologyEngine:
         }
 
     @staticmethod
-    def _candidate_fields(source: str, parsed: Dict[str, Any]) -> List[Tuple[str, str]]:
+    def _candidate_fields(source: str, parsed: dict[str, Any]) -> list[tuple[str, str]]:
         """Return (field_name, value) pairs to check against sanctions.
 
         Different sources expose different field names. Rather than
         a giant if/elif, this is a small dispatch table — adding a
         new source is a one-line edit.
         """
-        TABLE: Dict[str, List[Tuple[str, str]]] = {
+        TABLE: dict[str, list[tuple[str, str]]] = {
             "hackertarget_whois": [
                 ("registrant_name", str(parsed.get("registrant name", ""))),
                 ("registrant_org", str(parsed.get("registrant organization", ""))),

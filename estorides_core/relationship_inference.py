@@ -26,7 +26,8 @@ and skip.
 from __future__ import annotations
 
 import logging
-from typing import Any, Callable, Dict, List, Protocol, runtime_checkable
+from collections.abc import Callable
+from typing import Any, Protocol, runtime_checkable
 
 log = logging.getLogger("estorides.inferers")
 
@@ -50,14 +51,14 @@ class RelationshipInferer(Protocol):
     """
     def __call__(
         self,
-        observation: Dict[str, Any],
+        observation: dict[str, Any],
         query: str,
         kg: Any,
     ) -> None: ...
 
 
 # ----------------------------------------------------------------- registry
-INFERERS: Dict[str, RelationshipInferer] = {}
+INFERERS: dict[str, RelationshipInferer] = {}
 
 
 def register_inferer(source_name: str) -> Callable[[RelationshipInferer], RelationshipInferer]:
@@ -76,7 +77,7 @@ def register_inferer(source_name: str) -> Callable[[RelationshipInferer], Relati
 
 
 def infer_relationship(
-    observation: Dict[str, Any],
+    observation: dict[str, Any],
     query: str,
     kg: Any,
 ) -> bool:
@@ -92,7 +93,7 @@ def infer_relationship(
         return False
     try:
         fn(observation, query, kg)
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         log.warning("inferer for source %r failed: %s", src, e)
         return False
     return True
@@ -102,7 +103,7 @@ def infer_relationship(
 @register_inferer("dns_google")
 @register_inferer("dns_cloudflare")
 @register_inferer("dns_lookup")
-def _infer_dns(observation: Dict[str, Any], query: str, kg: Any) -> None:
+def _infer_dns(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     records = parsed.get("records") or {}
     for ip in records.get("1", []):
@@ -111,7 +112,7 @@ def _infer_dns(observation: Dict[str, Any], query: str, kg: Any) -> None:
 
 
 @register_inferer("crtsh_certificates")
-def _infer_crtsh(observation: Dict[str, Any], query: str, kg: Any) -> None:
+def _infer_crtsh(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     for sub in (parsed.get("subdomains") or [])[:30]:
         kg.add_relationship("domain", query.lower(), "has_subdomain",
@@ -119,7 +120,7 @@ def _infer_crtsh(observation: Dict[str, Any], query: str, kg: Any) -> None:
 
 
 @register_inferer("shodan_internetdb")
-def _infer_shodan(observation: Dict[str, Any], query: str, kg: Any) -> None:
+def _infer_shodan(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     ip = parsed.get("ip")
     if not ip:
@@ -131,7 +132,7 @@ def _infer_shodan(observation: Dict[str, Any], query: str, kg: Any) -> None:
 
 
 @register_inferer("greynoise_community")
-def _infer_greynoise(observation: Dict[str, Any], query: str, kg: Any) -> None:
+def _infer_greynoise(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     ip = parsed.get("ip")
     if ip and parsed.get("classification"):
@@ -140,7 +141,7 @@ def _infer_greynoise(observation: Dict[str, Any], query: str, kg: Any) -> None:
 
 
 @register_inferer("abuseipdb_check")
-def _infer_abuseipdb(observation: Dict[str, Any], query: str, kg: Any) -> None:
+def _infer_abuseipdb(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     ip = parsed.get("ip")
     if ip and parsed.get("abuseConfidenceScore") is not None:
@@ -149,7 +150,7 @@ def _infer_abuseipdb(observation: Dict[str, Any], query: str, kg: Any) -> None:
 
 
 @register_inferer("hackertarget_whois")
-def _infer_whois(observation: Dict[str, Any], query: str, kg: Any) -> None:
+def _infer_whois(observation: dict[str, Any], query: str, kg: Any) -> None:
     whois = observation.get("parsed") or {}
     if not isinstance(whois, dict):
         return
@@ -160,7 +161,7 @@ def _infer_whois(observation: Dict[str, Any], query: str, kg: Any) -> None:
 
 
 @register_inferer("urlscan_public")
-def _infer_urlscan(observation: Dict[str, Any], query: str, kg: Any) -> None:
+def _infer_urlscan(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     for r in (parsed.get("results") or [])[:10]:
         for tech in (r.get("technologies") or []):
@@ -172,7 +173,7 @@ def _infer_urlscan(observation: Dict[str, Any], query: str, kg: Any) -> None:
 
 @register_inferer("phonebook_email")
 @register_inferer("phonebook_domain")
-def _infer_phonebook(observation: Dict[str, Any], query: str, kg: Any) -> None:
+def _infer_phonebook(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     for r in (parsed.get("results") or [])[:30]:
         email = r.get("email") or r.get("domain")
@@ -183,7 +184,7 @@ def _infer_phonebook(observation: Dict[str, Any], query: str, kg: Any) -> None:
 
 
 @register_inferer("ipapi_free")
-def _infer_ipapi(observation: Dict[str, Any], query: str, kg: Any) -> None:
+def _infer_ipapi(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     ip = parsed.get("ip")
     if ip and parsed.get("country"):
@@ -192,7 +193,7 @@ def _infer_ipapi(observation: Dict[str, Any], query: str, kg: Any) -> None:
 
 
 @register_inferer("alienvault_otx")
-def _infer_otx(observation: Dict[str, Any], query: str, kg: Any) -> None:
+def _infer_otx(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     for p in (parsed.get("pulses") or [])[:20]:
         adv = p.get("adversary")
@@ -205,7 +206,7 @@ def _infer_otx(observation: Dict[str, Any], query: str, kg: Any) -> None:
 
 
 @register_inferer("nvd_cve")
-def _infer_nvd(observation: Dict[str, Any], query: str, kg: Any) -> None:
+def _infer_nvd(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     for item in (parsed.get("items") or [])[:20]:
         cve = item.get("cve")

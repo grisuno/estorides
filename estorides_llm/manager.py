@@ -21,7 +21,7 @@ from __future__ import annotations
 import json
 import logging
 import os
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Any, Protocol, cast
 
 import requests
@@ -126,7 +126,7 @@ class OllamaBackend:
         try:
             r = requests.get(f"{OLLAMA_URL.rstrip('/')}/api/tags", timeout=3.0)
             r.raise_for_status()
-            available = [m.get("name", "") for m in r.json().get("models", [])]
+            available: list[str] = [str(m.get("name", "")) for m in r.json().get("models", [])]
             return {"reachable": True, "models": available, "error": None}
         except requests.exceptions.RequestException as e:
             return {"reachable": False, "models": [], "error": str(e)}
@@ -144,7 +144,7 @@ class OllamaBackend:
                 timeout=min(request_timeout, 3.0),
             )
             r.raise_for_status()
-            available = [m.get("name", "") for m in r.json().get("models", [])]
+            available: list[str] = [str(m.get("name", "")) for m in r.json().get("models", [])]
         except requests.exceptions.RequestException as e:
             raise RuntimeError(
                 f"ollama unreachable at {OLLAMA_URL}. "
@@ -185,7 +185,10 @@ class OllamaBackend:
         log.info("auto-detected ollama model: %r", chosen)
         return chosen
 
-    def stream_generate(self, prompt, context, model, temperature, request_timeout):
+    def stream_generate(
+        self, prompt: str, context: list[dict[str, Any]] | None, model: str,
+        temperature: float, request_timeout: float,
+    ) -> Iterator[dict[str, str]]:
         """Stream an ollama response as (kind, text) chunks.
 
         kind ∈ {"thinking", "content"} so the UI can render the model's
@@ -224,7 +227,10 @@ class OllamaBackend:
             if done:
                 return
 
-    def __call__(self, prompt, context, max_tokens, temperature, request_timeout) -> tuple[str, str]:
+    def __call__(
+        self, prompt: str, context: list[dict[str, Any]] | None, max_tokens: int,
+        temperature: float, request_timeout: float,
+    ) -> tuple[str, str]:
         model = self._resolve_model(request_timeout)
         url = f"{OLLAMA_URL.rstrip('/')}/api/generate"
         full = f"{SYSTEM_PROMPT}\n\n{format_context(context or [])}\n\nUser question: {prompt}"
@@ -261,6 +267,7 @@ class OllamaBackend:
                 )
             except requests.exceptions.RequestException as e:
                 raise RuntimeError(f"ollama: {e}") from e
+        raise RuntimeError(f"ollama: no answer from {model!r}")
 
 
 class _OpenAICompatibleBackend:
@@ -271,7 +278,10 @@ class _OpenAICompatibleBackend:
     env_key: str = ""
     base_url: str = ""
 
-    def __call__(self, prompt, context, max_tokens, temperature, request_timeout) -> tuple[str, str]:
+    def __call__(
+        self, prompt: str, context: list[dict[str, Any]] | None, max_tokens: int,
+        temperature: float, request_timeout: float,
+    ) -> tuple[str, str]:
         api_key = os.environ.get(self.env_key)
         if not api_key:
             raise RuntimeError(f"{self.env_key} not set")
@@ -316,7 +326,10 @@ class OpenRouterBackend(_OpenAICompatibleBackend):
 class AnthropicBackend:
     name = "anthropic"
 
-    def __call__(self, prompt, context, max_tokens, temperature, request_timeout) -> tuple[str, str]:
+    def __call__(
+        self, prompt: str, context: list[dict[str, Any]] | None, max_tokens: int,
+        temperature: float, request_timeout: float,
+    ) -> tuple[str, str]:
         api_key = os.environ.get("ANTHROPIC_API_KEY")
         if not api_key:
             raise RuntimeError("ANTHROPIC_API_KEY not set")

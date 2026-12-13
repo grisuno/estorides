@@ -51,15 +51,16 @@ import json
 import logging
 import sqlite3
 import time
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any
 
 from .config import FUSION_DB_PATH
 from .ids import stable_id
 from .reliability_scoring import (
+    DEFAULT_HALF_LIFE_DAYS,
     ConfidenceInput,
     Credibility,
-    DEFAULT_HALF_LIFE_DAYS,
     compute_confidence,
     merge_confidence,
     reliability_from_name,
@@ -69,8 +70,8 @@ from .sqlite_store import SqliteStore
 
 try:
     from .entity_resolution import normalize_value
-except Exception:  # noqa: BLE001 — resolver is optional; fall back to casefold
-    def normalize_value(etype: str, value: str) -> str:  # type: ignore[misc]
+except Exception:
+    def normalize_value(etype: str, value: str) -> str:
         return (value or "").strip().lower()
 
 log = logging.getLogger("estorides.fusion")
@@ -78,7 +79,7 @@ log = logging.getLogger("estorides.fusion")
 # Edge relations that are pure graph plumbing rather than analytic facts.
 # They are skipped when mirroring the knowledge graph so the fusion store
 # holds only relationships an analyst would pivot on.
-_NON_FUSION_RELATIONS: frozenset = frozenset({"observed_by", "co_occurs", "mentions"})
+_NON_FUSION_RELATIONS: frozenset[str] = frozenset({"observed_by", "co_occurs", "mentions"})
 
 # Cap on how many flat scalar properties a single observation contributes,
 # so one pathological source returning a thousand-key blob cannot dominate
@@ -90,7 +91,7 @@ _MAX_PROPS_PER_OBSERVATION: int = 64
 _MAX_PROPERTY_VALUE_LEN: int = 500
 
 
-_DDL: List[str] = [
+_DDL: list[str] = [
     """CREATE TABLE IF NOT EXISTS fusion_sources (
         name          TEXT PRIMARY KEY,
         category      TEXT,
@@ -174,7 +175,7 @@ _DDL: List[str] = [
 ]
 
 
-def entity_id(etype: str, value: str, normalized: Optional[str] = None) -> str:
+def entity_id(etype: str, value: str, normalized: str | None = None) -> str:
     """Deterministic, run-independent id for an entity.
 
     Derived from the type and the normalised value so the same real-world
@@ -219,7 +220,7 @@ class FusionStore(SqliteStore):
         return eid
 
     # ------------------------------------------------------------- catalogue
-    def register_sources(self, sources: Iterable[Dict[str, Any]]) -> None:
+    def register_sources(self, sources: Iterable[dict[str, Any]]) -> None:
         """Mirror the YAML source catalogue into the store.
 
         Idempotent: an existing source keeps its ``first_seen`` and its
@@ -258,11 +259,11 @@ class FusionStore(SqliteStore):
     # ----------------------------------------------------------- observations
     def add_observation(
         self,
-        observation: Dict[str, Any],
+        observation: dict[str, Any],
         *,
         query: str = "",
         query_type: str = "",
-        case_id: Optional[str] = None,
+        case_id: str | None = None,
     ) -> None:
         """Fuse a single source response into the cross-run observation log
         and bump the source's fetch/ok counters."""
@@ -299,9 +300,9 @@ class FusionStore(SqliteStore):
     # ------------------------------------------------------------- entities
     def fuse_entity(
         self,
-        entity: Dict[str, Any],
+        entity: dict[str, Any],
         *,
-        case_id: Optional[str] = None,
+        case_id: str | None = None,
     ) -> str:
         """Fuse one entity into the canonical store and return its id.
 
@@ -402,10 +403,10 @@ class FusionStore(SqliteStore):
 
     def fuse_entities(
         self,
-        entities: Iterable[Dict[str, Any]],
+        entities: Iterable[dict[str, Any]],
         *,
-        case_id: Optional[str] = None,
-    ) -> List[str]:
+        case_id: str | None = None,
+    ) -> list[str]:
         """Fuse a batch of entities, returning the list of fused ids."""
         return [
             eid for eid in (
@@ -431,7 +432,7 @@ class FusionStore(SqliteStore):
         if not eid or not isinstance(parsed, dict):
             return 0
         now = time.time()
-        rows = []
+        rows: list[tuple[Any, ...]] = []
         for key, raw in parsed.items():
             if len(rows) >= _MAX_PROPS_PER_OBSERVATION:
                 break
@@ -560,12 +561,12 @@ class FusionStore(SqliteStore):
                     source=str(attrs.get("source", "")),
                 )
                 count += 1
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log.debug("fuse_graph partial failure after %d edges: %s", count, e)
         return count
 
     # ----------------------------------------------------------- read surface
-    def get_entity(self, eid: str) -> Optional[Dict[str, Any]]:
+    def get_entity(self, eid: str) -> dict[str, Any] | None:
         """Return one fused entity with its provenance, properties and edges."""
         with self._lock:
             row = self._conn.execute(
@@ -618,7 +619,7 @@ class FusionStore(SqliteStore):
         *,
         min_sources: int = 0,
         limit: int = 50,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Search fused entities by value substring and/or type.
 
         ``min_sources`` filters to entities corroborated by at least N feeds —
@@ -629,8 +630,8 @@ class FusionStore(SqliteStore):
             "SELECT id, type, value, confidence, source_count, "
             "observation_count, last_seen FROM fusion_entities"
         )
-        clauses: List[str] = []
-        params: List[Any] = []
+        clauses: list[str] = []
+        params: list[Any] = []
         if term:
             clauses.append("(value LIKE ? OR normalized LIKE ?)")
             params.extend([f"%{term}%", f"%{term.lower()}%"])
@@ -654,7 +655,7 @@ class FusionStore(SqliteStore):
             for r in rows
         ]
 
-    def corroborated_properties(self, eid: str, min_sources: int = 2) -> List[Dict[str, Any]]:
+    def corroborated_properties(self, eid: str, min_sources: int = 2) -> list[dict[str, Any]]:
         """Return an entity's properties that at least ``min_sources`` distinct
         feeds independently asserted — the fusion store's confidence signal."""
         with self._lock:
@@ -671,7 +672,7 @@ class FusionStore(SqliteStore):
             for r in rows
         ]
 
-    def list_sources(self, limit: int = 200) -> List[Dict[str, Any]]:
+    def list_sources(self, limit: int = 200) -> list[dict[str, Any]]:
         """Return the source catalogue with accumulated fetch/ok counters."""
         with self._lock:
             rows = self._conn.execute(
@@ -689,14 +690,14 @@ class FusionStore(SqliteStore):
             for r in rows
         ]
 
-    def stats(self) -> Dict[str, Any]:
+    def stats(self) -> dict[str, Any]:
         """One-glance dashboard of the fused store's size."""
         with self._lock:
             def _count(table: str) -> int:
                 # `table` is one of the internal literals below, never user input.
-                return self._conn.execute(
+                return int(self._conn.execute(
                     f"SELECT COUNT(*) FROM {table}"  # noqa: S608  # nosec B608
-                ).fetchone()[0]
+                ).fetchone()[0])
             entities = _count("fusion_entities")
             sources = _count("fusion_sources")
             observations = _count("fusion_observations")
@@ -720,7 +721,7 @@ class FusionStore(SqliteStore):
             "db": str(self.path),
         }
 
-def open_store(path: Optional[Path] = None) -> Optional[FusionStore]:
+def open_store(path: Path | None = None) -> FusionStore | None:
     """Open the fusion store, returning None instead of raising on failure.
 
     The orchestrator calls this so an unwritable or locked data directory
@@ -729,6 +730,6 @@ def open_store(path: Optional[Path] = None) -> Optional[FusionStore]:
     """
     try:
         return FusionStore(path)
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         log.warning("fusion store unavailable, running without fusion: %s", e)
         return None

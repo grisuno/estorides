@@ -20,7 +20,7 @@ import sys
 import tempfile
 import threading
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from functools import wraps
 from pathlib import Path
 from typing import Any
@@ -180,7 +180,7 @@ class _RunStreamJob:
         return self.sink.done
 
 
-RUN_STREAM_JOBS: BoundedJobRegistry = BoundedJobRegistry(
+RUN_STREAM_JOBS: BoundedJobRegistry[_RunStreamJob] = BoundedJobRegistry(
     max_size=STREAM.job_registry_max_size,
     ttl_seconds=STREAM.job_registry_ttl_seconds,
 )
@@ -191,16 +191,16 @@ def _new_stream_job_id() -> str:
     return f"r{int(time.time() * 1000) % 10 ** 11:011d}"
 
 
-def _rate_limit_decorator(*, event: str) -> Callable:
+def _rate_limit_decorator(*, event: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     """Decorator: enforce per-IP rate limit, write an audit row either way.
 
     Catches the rate-limit denial BEFORE doing real work, so a flood
     can't tie up the orchestrator. Audit row written for both allow
     and deny so the trail is complete.
     """
-    def deco(view: Callable) -> Callable:
+    def deco(view: Callable[..., Any]) -> Callable[..., Any]:
         @wraps(view)
-        def wrapper(*args: Any, **kwargs: Any) -> Response:
+        def wrapper(*args: Any, **kwargs: Any) -> Any:
             ip = _client_ip()
             allowed, retry = rate_limiter.allow(ip)
             if not allowed:
@@ -242,15 +242,13 @@ def _graph_rag_block(query: str, budget_tokens: int = 500) -> str:
     analysis prompt goes out unchanged. CWE-209: detail stays in logs.
     """
     try:
-        import networkx as nx
 
         from estorides_core.graph_rag_search import graph_context_block
         from estorides_core.knowledge_graph import KnowledgeGraph
 
         if not GRAPH_PATH.exists():
             return ""
-        kg = KnowledgeGraph()
-        kg.graph = nx.read_graphml(GRAPH_PATH)
+        kg = KnowledgeGraph.load(GRAPH_PATH)
         return graph_context_block(query, kg.graph, kg.communities(), budget_tokens)
     except Exception:
         log.exception("graphrag context failed")
@@ -310,7 +308,7 @@ def create_app() -> Flask:
     def readyz() -> Any:
         """Return readiness based on source registry state."""
         try:
-            count = len(orch.registry.sources)
+            count = len(orch.registry.all())
             dir_ok = orch.registry.sources_dir.exists()
         except Exception:
             count = 0
@@ -483,9 +481,7 @@ def create_app() -> Flask:
     def api_graph() -> Any:
         if not GRAPH_PATH.exists():
             return jsonify({"nodes": [], "edges": []})
-        import networkx as nx
-        kg = KnowledgeGraph()
-        kg.graph = nx.read_graphml(GRAPH_PATH)
+        kg = KnowledgeGraph.load(GRAPH_PATH)
         # Limit to N nodes for rendering.
         n = _arg_int("limit", WEB.graph_render_node_limit)
         g = kg.graph
@@ -500,7 +496,7 @@ def create_app() -> Flask:
         # intel. Bridge endpoints feed the intelligence-tier classifier.
         comm = kg.communities(nodes=keep)
         edges = []
-        bridge_nodes: set = set()
+        bridge_nodes: set[str] = set()
         for u, v, attrs in sub.edges(data=True):
             if u not in keep or v not in keep:
                 continue
@@ -597,7 +593,7 @@ def create_app() -> Flask:
             try:
                 parts = [float(x) for x in bbox_str.split(",")]
                 if len(parts) == 4:
-                    bbox = tuple(parts)  # type: ignore[assignment]
+                    bbox = (parts[0], parts[1], parts[2], parts[3])
             except ValueError:
                 return jsonify({"error": "invalid bbox"}), 400
         valid_feeds = sorted(FEEDS)
@@ -628,11 +624,9 @@ def create_app() -> Flask:
     @_rate_limit_decorator(event="api_export")
     @require_auth
     def api_export(fmt: str) -> Any:
-        import networkx as nx
         if not GRAPH_PATH.exists():
             return jsonify({"error": "no graph — run a query first"}), 400
-        kg = KnowledgeGraph()
-        kg.graph = nx.read_graphml(GRAPH_PATH)
+        kg = KnowledgeGraph.load(GRAPH_PATH)
         # Optional encrypted export: client passes `?key=age1xxx`.
         # When the key is present and the format supports it we
         # produce an .age file; otherwise we fall back to plaintext
@@ -687,11 +681,12 @@ def create_app() -> Flask:
         from estorides_core.intel_resolver import resolver as intel_resolver
     except Exception:
         intel_resolver = None  # type: ignore[assignment]
+    fusion_store: Any = None
     try:
         from estorides_core.fusion_store import open_store as _open_fusion_store
         fusion_store = _open_fusion_store()
     except Exception:
-        fusion_store = None  # type: ignore[assignment]
+        log.exception("fusion store unavailable")
 
     fusion_analytics: Any = None
     if fusion_store is not None:
@@ -699,7 +694,7 @@ def create_app() -> Flask:
             from estorides_core.fusion_analytics import FusionAnalytics
             fusion_analytics = FusionAnalytics(fusion_store)
         except Exception:
-            fusion_analytics = None  # type: ignore[assignment]
+            log.exception("fusion analytics unavailable")
 
     @app.route("/api/cases", methods=["GET"])
     @_rate_limit_decorator(event="api_cases")
@@ -1481,7 +1476,7 @@ def create_app() -> Flask:
         if not job:
             return jsonify({"error": "unknown job_id"}), 404
 
-        def gen():
+        def gen() -> Iterator[str]:
             # Initial event: tell the client the cursor so reconnects
             # can resume from the right offset.
             cursor = 0
@@ -1628,7 +1623,7 @@ def create_app() -> Flask:
         if job is None:
             return jsonify({"error": "unknown job_id"}), 404
 
-        def gen():
+        def gen() -> Iterator[str]:
             cursor = 0
             yield (
                 "event: hello\n"
@@ -1680,7 +1675,7 @@ def create_app() -> Flask:
             float(body.get("timeout_s", LLM_REQUEST_TIMEOUT))
         )
 
-        q_in = queue.Queue(maxsize=64)
+        q_in: queue.Queue[dict[str, Any]] = queue.Queue(maxsize=64)
 
         def _run() -> None:
             try:
@@ -1704,7 +1699,7 @@ def create_app() -> Flask:
 
         threading.Thread(target=_run, daemon=True, name="estorides-analyze").start()
 
-        def gen():
+        def gen() -> Iterator[str]:
             yield (
                 "event: hello\n"
                 f"data: {json.dumps({'query': q.normalised, 'model': model or 'auto'})}\n\n"

@@ -35,9 +35,9 @@ import json
 import logging
 import re
 from abc import ABC, abstractmethod
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Dict, Iterable, List, Optional, Sequence
 
 log = logging.getLogger("estorides.scope")
 
@@ -130,7 +130,7 @@ class ExactHostRule(ScopeRule):
 class CidrRule(ScopeRule):
     """An IPv4/IPv6 network; matches any address inside it."""
 
-    network: ipaddress._BaseNetwork
+    network: ipaddress.IPv4Network | ipaddress.IPv6Network
 
     def matches(self, asset: str) -> bool:
         if not is_ip(asset):
@@ -148,7 +148,7 @@ class CidrRule(ScopeRule):
 class RegexRule(ScopeRule):
     """A compiled regex matched against the raw normalised asset."""
 
-    pattern: "re.Pattern[str]"
+    pattern: re.Pattern[str]
 
     def matches(self, asset: str) -> bool:
         return self.pattern.search(asset) is not None
@@ -158,14 +158,14 @@ class RegexRule(ScopeRule):
 
 
 # ----------------------------------------------------------- rule factories
-def _wildcard_factory(text: str) -> Optional[ScopeRule]:
+def _wildcard_factory(text: str) -> ScopeRule | None:
     if text.startswith("*."):
         suffix = normalise_asset(text[2:])
         return WildcardRule(suffix) if suffix else None
     return None
 
 
-def _regex_factory(text: str) -> Optional[ScopeRule]:
+def _regex_factory(text: str) -> ScopeRule | None:
     if text.startswith("re:"):
         body = text[3:].strip()
         try:
@@ -176,7 +176,7 @@ def _regex_factory(text: str) -> Optional[ScopeRule]:
     return None
 
 
-def _cidr_factory(text: str) -> Optional[ScopeRule]:
+def _cidr_factory(text: str) -> ScopeRule | None:
     if "/" in text:
         try:
             return CidrRule(ipaddress.ip_network(text, strict=False))
@@ -185,21 +185,21 @@ def _cidr_factory(text: str) -> Optional[ScopeRule]:
     return None
 
 
-def _ip_factory(text: str) -> Optional[ScopeRule]:
+def _ip_factory(text: str) -> ScopeRule | None:
     if is_ip(text):
         # A bare IP is a /32 or /128 network so one code path covers it.
         return CidrRule(ipaddress.ip_network(text, strict=False))
     return None
 
 
-def _exact_host_factory(text: str) -> Optional[ScopeRule]:
+def _exact_host_factory(text: str) -> ScopeRule | None:
     host = normalise_asset(text)
     return ExactHostRule(host) if host else None
 
 
 # Order matters: the first factory that claims a line wins. The exact-host
 # fallback is last because it accepts almost anything.
-_RULE_FACTORIES: Sequence[Callable[[str], Optional[ScopeRule]]] = (
+_RULE_FACTORIES: Sequence[Callable[[str], ScopeRule | None]] = (
     _wildcard_factory,
     _regex_factory,
     _cidr_factory,
@@ -208,7 +208,7 @@ _RULE_FACTORIES: Sequence[Callable[[str], Optional[ScopeRule]]] = (
 )
 
 
-def parse_rule(line: str) -> Optional[ScopeRule]:
+def parse_rule(line: str) -> ScopeRule | None:
     """Parse one rule line into a ScopeRule, or None for blank/comment/invalid."""
     text = line.strip()
     if not text or text.startswith("#"):
@@ -220,9 +220,9 @@ def parse_rule(line: str) -> Optional[ScopeRule]:
     return None
 
 
-def parse_rules(lines: Iterable[str]) -> List[ScopeRule]:
+def parse_rules(lines: Iterable[str]) -> list[ScopeRule]:
     """Parse many rule lines, skipping blanks, comments and invalid entries."""
-    rules: List[ScopeRule] = []
+    rules: list[ScopeRule] = []
     for line in lines:
         rule = parse_rule(line)
         if rule is not None:
@@ -248,11 +248,11 @@ class ScopeMatcher:
         self._out = list(out_of_scope)
 
     @property
-    def in_rules(self) -> List[ScopeRule]:
+    def in_rules(self) -> list[ScopeRule]:
         return list(self._in)
 
     @property
-    def out_rules(self) -> List[ScopeRule]:
+    def out_rules(self) -> list[ScopeRule]:
         return list(self._out)
 
     def classify(self, raw_asset: str) -> str:
@@ -266,13 +266,13 @@ class ScopeMatcher:
             return IN_SCOPE
         return UNKNOWN
 
-    def partition(self, assets: Iterable[str]) -> Dict[str, List[str]]:
+    def partition(self, assets: Iterable[str]) -> dict[str, list[str]]:
         """Bucket many assets, returning sorted, de-duplicated lists.
 
         Keys are IN_SCOPE, OUT_OF_SCOPE and UNKNOWN. De-duplication is on
         the normalised form so `HTTPS://Example.com/` and `example.com`
         collapse to one entry."""
-        buckets: Dict[str, set] = {IN_SCOPE: set(), OUT_OF_SCOPE: set(), UNKNOWN: set()}
+        buckets: dict[str, set[str]] = {IN_SCOPE: set(), OUT_OF_SCOPE: set(), UNKNOWN: set()}
         for raw in assets:
             asset = normalise_asset(raw)
             if not asset:
@@ -288,8 +288,8 @@ def load_rules_file(path: Path) -> ScopeMatcher:
     Lines above a ``## out-of-scope`` divider (case-insensitive) are
     in-scope; lines below are out-of-scope. A file with no divider is all
     in-scope."""
-    in_lines: List[str] = []
-    out_lines: List[str] = []
+    in_lines: list[str] = []
+    out_lines: list[str] = []
     current = in_lines
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.strip().lower() == OUT_OF_SCOPE_DIVIDER:
@@ -300,7 +300,7 @@ def load_rules_file(path: Path) -> ScopeMatcher:
 
 
 # ----------------------------------------------------------- asset loading
-def load_assets(path: Path) -> List[str]:
+def load_assets(path: Path) -> list[str]:
     """Read assets from a file: a discover surface JSON or a flat host list.
 
     A JSON document is mined for assets in `domains`, `entities` (values of
@@ -319,9 +319,9 @@ def load_assets(path: Path) -> List[str]:
 _HOST_ENTITY_TYPES = frozenset({"domain", "ipv4", "ipv6", "url", "host"})
 
 
-def _assets_from_json(doc: object) -> List[str]:
+def _assets_from_json(doc: object) -> list[str]:
     """Extract candidate assets from a parsed discover/result JSON document."""
-    assets: List[str] = []
+    assets: list[str] = []
     if isinstance(doc, list):
         assets.extend(str(item) for item in doc if isinstance(item, (str, int)))
         return assets
@@ -344,21 +344,21 @@ def _assets_from_json(doc: object) -> List[str]:
 class ScopeReport:
     """Classified assets plus the flat lists an operator pipes onward."""
 
-    in_scope: List[str]
-    out_of_scope: List[str]
-    unknown: List[str]
+    in_scope: list[str]
+    out_of_scope: list[str]
+    unknown: list[str]
 
     @property
-    def hosts(self) -> List[str]:
+    def hosts(self) -> list[str]:
         """In-scope hostnames (everything in-scope that is not an IP)."""
         return [a for a in self.in_scope if not is_ip(a)]
 
     @property
-    def ips(self) -> List[str]:
+    def ips(self) -> list[str]:
         """In-scope bare IP addresses."""
         return [a for a in self.in_scope if is_ip(a)]
 
-    def to_dict(self) -> Dict[str, List[str]]:
+    def to_dict(self) -> dict[str, list[str]]:
         return {
             "in_scope": self.in_scope,
             "out_of_scope": self.out_of_scope,
@@ -378,7 +378,7 @@ def build_report(matcher: ScopeMatcher, assets: Iterable[str]) -> ScopeReport:
     )
 
 
-def write_flat_lists(report: ScopeReport, out_dir: Path) -> Dict[str, Path]:
+def write_flat_lists(report: ScopeReport, out_dir: Path) -> dict[str, Path]:
     """Write newline-delimited flat lists for piping into active tooling.
 
     Produces `in_scope_hosts.txt`, `in_scope_ips.txt` and `unknown.txt`
@@ -389,7 +389,7 @@ def write_flat_lists(report: ScopeReport, out_dir: Path) -> Dict[str, Path]:
         "in_scope_ips": report.ips,
         "unknown": report.unknown,
     }
-    written: Dict[str, Path] = {}
+    written: dict[str, Path] = {}
     for label, items in files.items():
         target = out_dir / f"{label}.txt"
         target.write_text("\n".join(items) + ("\n" if items else ""), encoding="utf-8")

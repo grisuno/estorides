@@ -1,11 +1,6 @@
 """AuditLog rotation: file size cap, in-place .N rotation (issue #48)."""
 from __future__ import annotations
 
-import os
-from pathlib import Path
-
-import pytest
-
 from estorides_core.audit import AuditEvent, AuditLog
 
 

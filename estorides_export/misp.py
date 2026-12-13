@@ -14,7 +14,7 @@ import logging
 import time
 import uuid
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 from estorides_core.config import MISP_EVENT_PATH
 from estorides_core.knowledge_graph import KnowledgeGraph
@@ -33,12 +33,12 @@ TYPE_MAP = {
 }
 
 
-def event_from_graph(kg: KnowledgeGraph, *, name: str = "Estorides Run") -> Dict[str, Any]:
+def event_from_graph(kg: KnowledgeGraph, *, name: str = "Estorides Run") -> dict[str, Any]:
     attributes = []
     for _, data in kg.graph.nodes(data=True):
         ent_type = data.get("type")
         misp_type = TYPE_MAP.get(ent_type or "")
-        if not misp_type:
+        if not ent_type or not misp_type:
             continue
         attributes.append({
             "uuid": str(uuid.uuid4()),

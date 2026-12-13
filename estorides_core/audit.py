@@ -41,7 +41,7 @@ from collections import deque
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Deque, Dict, Optional, Tuple
+from typing import Any
 
 from .config import DATA_DIR
 
@@ -63,7 +63,7 @@ class AuditEvent:
     observations: int = 0
     status: str = "ok"
     runtime_ms: float = 0.0
-    extra: Dict[str, Any] = field(default_factory=dict)
+    extra: dict[str, Any] = field(default_factory=dict)
 
     def to_jsonl(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, default=str)
@@ -189,7 +189,7 @@ class RateLimiter:
     For a multi-worker deployment there are two safe options:
 
     1.  Set `ESTORIDES_RATE_LIMIT = ceil(desired_total / N_workers)`,
-        so the per-worker cap × worker count approximates the
+        so the per-worker cap x worker count approximates the
         documented limit. This is the recommended shape for a
         single-tenant deployment behind a reverse proxy that does
         not share state.
@@ -208,10 +208,10 @@ class RateLimiter:
             os.environ.get("ESTORIDES_RATE_LIMIT", str(max_requests))
         )
         self.window_seconds = window_seconds
-        self._buckets: Dict[str, Deque[float]] = {}
+        self._buckets: dict[str, deque[float]] = {}
         self._lock = threading.Lock()
 
-    def allow(self, key: str) -> Tuple[bool, int]:
+    def allow(self, key: str) -> tuple[bool, int]:
         """Return (allowed, retry_after_seconds).
 
         `retry_after_seconds` is 0 when allowed, otherwise the number of
@@ -235,7 +235,7 @@ class RateLimiter:
             bucket.append(now)
             return True, 0
 
-    def reset(self, key: Optional[str] = None) -> None:
+    def reset(self, key: str | None = None) -> None:
         with self._lock:
             if key is None:
                 self._buckets.clear()

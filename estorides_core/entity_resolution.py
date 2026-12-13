@@ -35,24 +35,27 @@ The engine is stdlib-only. The optional cross-run identity store lives in
 from __future__ import annotations
 
 import ipaddress
+import logging
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Protocol, TypedDict
 
-from .config import (ER_LINK_THRESHOLD, ER_MAX_BUCKET, ER_MERGE_THRESHOLD)
+from .config import ER_LINK_THRESHOLD, ER_MAX_BUCKET, ER_MERGE_THRESHOLD
 from .entity_extraction import Entity
 from .ids import stable_id
 from .transliteration import consonant_skeleton, is_non_latin, to_latin
 
+log = logging.getLogger("estorides.entity_resolution")
+
 # Types whose identity is exact: a single differing character denotes a
 # different object, so they are merged only on normalised equality.
-DETERMINISTIC_TYPES: frozenset = frozenset({
+DETERMINISTIC_TYPES: frozenset[str] = frozenset({
     "ipv4", "ipv6", "ip", "md5", "sha1", "sha256", "sha512", "hash",
     "cve", "asn", "btc_address", "eth_address", "mac",
 })
 
 # Types eligible for probabilistic (name/string-similarity) matching.
-FUZZY_TYPES: frozenset = frozenset({
+FUZZY_TYPES: frozenset[str] = frozenset({
     "domain", "email", "person", "org", "organization", "username", "keyword",
 })
 
@@ -61,13 +64,13 @@ FUZZY_TYPES: frozenset = frozenset({
 # or an email address denotes one specific resource), so a near match is
 # surfaced as a SAME_AS candidate link for an analyst to adjudicate, never
 # fused. This is the difference between "looks alike" and "is the same".
-MERGE_ELIGIBLE_TYPES: frozenset = frozenset({
+MERGE_ELIGIBLE_TYPES: frozenset[str] = frozenset({
     "person", "org", "organization", "username", "keyword",
 })
 
 # Common organisation suffixes stripped before matching so that
 # "Evil Corp" and "Evil Corp LLC" share a normalised form.
-_ORG_SUFFIXES: frozenset = frozenset({
+_ORG_SUFFIXES: frozenset[str] = frozenset({
     "llc", "inc", "incorporated", "ltd", "limited", "corp", "corporation",
     "co", "company", "gmbh", "ag", "sa", "srl", "bv", "plc", "llp", "lp",
     "group", "holdings", "holding", "ooo", "pao", "oao", "zao",
@@ -133,7 +136,7 @@ def jaro_winkler(s1: str, s2: str, prefix_weight: float = 0.1) -> float:
     """
     j = jaro(s1, s2)
     prefix = 0
-    for a, b in zip(s1, s2):
+    for a, b in zip(s1, s2, strict=False):
         if a == b:
             prefix += 1
             if prefix == 4:
@@ -254,7 +257,7 @@ def canonical_id(etype: str, normalized: str) -> str:
     return f"{etype}:{stable_id(f'{etype}:{normalized}')}"
 
 
-def blocking_keys(etype: str, normalized: str, value: str) -> List[str]:
+def blocking_keys(etype: str, normalized: str, value: str) -> list[str]:
     """Return the blocking keys that bucket an entity for comparison.
 
     Two entities are only ever scored against each other if they share at
@@ -278,7 +281,7 @@ def blocking_keys(etype: str, normalized: str, value: str) -> List[str]:
     if etype == "username":
         return [f"usr:{normalized[:4]}"]
     if etype in ("person", "org", "organization"):
-        keys: List[str] = []
+        keys: list[str] = []
         for token in normalized.split():
             keys.append(f"nm:{_soundex(token)}")
         skel = consonant_skeleton(value)
@@ -346,15 +349,15 @@ class CanonicalEntity:
     value: str
     normalized: str
     confidence: float = 1.0
-    sources: List[str] = field(default_factory=list)
-    aliases: List[str] = field(default_factory=list)
-    scripts: List[str] = field(default_factory=list)
+    sources: list[str] = field(default_factory=list)
+    aliases: list[str] = field(default_factory=list)
+    scripts: list[str] = field(default_factory=list)
     member_count: int = 1
     match_method: str = "exact"
     match_score: float = 1.0
-    attributes: Dict[str, object] = field(default_factory=dict)
+    attributes: dict[str, object] = field(default_factory=dict)
 
-    def to_dict(self) -> Dict[str, object]:
+    def to_dict(self) -> dict[str, object]:
         return {
             "canonical_id": self.canonical_id,
             "type": self.type,
@@ -406,7 +409,7 @@ class SameAsLink:
     score: float
     method: str
 
-    def to_dict(self) -> Dict[str, object]:
+    def to_dict(self) -> dict[str, object]:
         return {
             "left": self.left,
             "right": self.right,
@@ -419,13 +422,13 @@ class SameAsLink:
 class ResolutionResult:
     """Output of a resolve() call: fused entities plus candidate links."""
 
-    entities: List[CanonicalEntity]
-    same_as: List[SameAsLink] = field(default_factory=list)
+    entities: list[CanonicalEntity]
+    same_as: list[SameAsLink] = field(default_factory=list)
 
-    def to_dict(self) -> Dict[str, object]:
+    def to_dict(self) -> dict[str, object]:
         return {
             "entities": [e.to_dict() for e in self.entities],
-            "same_as": [l.to_dict() for l in self.same_as],
+            "same_as": [link.to_dict() for link in self.same_as],
         }
 
 
@@ -451,6 +454,24 @@ def _script_of(value: str) -> str:
     return "non-latin" if is_non_latin(value) else "latin"
 
 
+class _Record(TypedDict):
+    """One observed entity plus the keys used to compare it."""
+
+    entity: Entity
+    type: str
+    value: str
+    norm: str
+    block: list[str]
+
+
+class IdentityStore(Protocol):
+    """Where canonical ids live between runs."""
+
+    def lookup(self, etype: str, normalized: str, aliases: list[str]) -> str | None: ...
+
+    def upsert(self, entity: CanonicalEntity) -> None: ...
+
+
 class EntityResolver:
     """Resolve a per-run entity list into canonical identities.
 
@@ -472,14 +493,14 @@ class EntityResolver:
         merge_threshold: float = ER_MERGE_THRESHOLD,
         link_threshold: float = ER_LINK_THRESHOLD,
         max_bucket: int = ER_MAX_BUCKET,
-        store: Optional[object] = None,
+        store: IdentityStore | None = None,
     ) -> None:
         self.merge_threshold = merge_threshold
         self.link_threshold = link_threshold
         self.max_bucket = max_bucket
         self.store = store
 
-    def resolve(self, entities: List[Entity]) -> ResolutionResult:
+    def resolve(self, entities: list[Entity]) -> ResolutionResult:
         """Resolve ``entities`` into canonical identities and links."""
         if not entities:
             return ResolutionResult(entities=[])
@@ -495,8 +516,8 @@ class EntityResolver:
         return ResolutionResult(entities=canonicals, same_as=same_as)
 
     # -- internals --------------------------------------------------------
-    def _build_records(self, entities: List[Entity]) -> List[Dict[str, object]]:
-        records: List[Dict[str, object]] = []
+    def _build_records(self, entities: list[Entity]) -> list[_Record]:
+        records: list[_Record] = []
         for ent in entities:
             etype = ent.type
             norm = normalize_value(etype, ent.value)
@@ -510,8 +531,8 @@ class EntityResolver:
         return records
 
     @staticmethod
-    def _exact_merge(records: List[Dict[str, object]], uf: _UnionFind) -> None:
-        first_by_key: Dict[Tuple[str, str], int] = {}
+    def _exact_merge(records: list[_Record], uf: _UnionFind) -> None:
+        first_by_key: dict[tuple[str, str], int] = {}
         for idx, rec in enumerate(records):
             key = (rec["type"], rec["norm"])
             if not rec["norm"]:
@@ -522,8 +543,8 @@ class EntityResolver:
             else:
                 uf.union(anchor, idx)
 
-    def _fuzzy_merge(self, records: List[Dict[str, object]],
-                     uf: _UnionFind) -> List[Tuple[int, int, MatchScore]]:
+    def _fuzzy_merge(self, records: list[_Record],
+                     uf: _UnionFind) -> list[tuple[int, int, MatchScore]]:
         """Block, score, merge at threshold, and collect link candidates.
 
         Merges (union) happen eagerly as pairs clear the merge bar. Pairs
@@ -531,14 +552,14 @@ class EntityResolver:
         index triples for the caller to translate into canonical-id links
         once clusters are materialised.
         """
-        buckets: Dict[str, List[int]] = {}
+        buckets: dict[str, list[int]] = {}
         for idx, rec in enumerate(records):
             if rec["type"] not in FUZZY_TYPES or not rec["norm"]:
                 continue
             for key in rec["block"]:
                 buckets.setdefault(key, []).append(idx)
 
-        candidates: List[Tuple[int, int, MatchScore]] = []
+        candidates: list[tuple[int, int, MatchScore]] = []
         for members in buckets.values():
             if len(members) < 2:
                 continue
@@ -564,17 +585,17 @@ class EntityResolver:
 
     @staticmethod
     def _build_links(
-        candidates: List[Tuple[int, int, MatchScore]],
+        candidates: list[tuple[int, int, MatchScore]],
         uf: _UnionFind,
-        root_to_cid: Dict[int, str],
-    ) -> List[SameAsLink]:
+        root_to_cid: dict[int, str],
+    ) -> list[SameAsLink]:
         """Translate index-pair link candidates into canonical-id links.
 
         Pairs whose clusters ended up merged (a later, stronger edge pulled
         them together) are dropped; the rest are deduplicated per
         canonical-id pair, keeping the highest-scoring justification.
         """
-        best: Dict[Tuple[str, str], MatchScore] = {}
+        best: dict[tuple[str, str], MatchScore] = {}
         for a, b, ms in candidates:
             ra, rb = uf.find(a), uf.find(b)
             if ra == rb:
@@ -592,14 +613,14 @@ class EntityResolver:
         ]
 
     def _materialise(
-        self, records: List[Dict[str, object]], uf: _UnionFind
-    ) -> Tuple[List[CanonicalEntity], Dict[int, str]]:
-        clusters: Dict[int, List[int]] = {}
+        self, records: list[_Record], uf: _UnionFind
+    ) -> tuple[list[CanonicalEntity], dict[int, str]]:
+        clusters: dict[int, list[int]] = {}
         for idx in range(len(records)):
             clusters.setdefault(uf.find(idx), []).append(idx)
 
-        out: List[CanonicalEntity] = []
-        root_to_cid: Dict[int, str] = {}
+        out: list[CanonicalEntity] = []
+        root_to_cid: dict[int, str] = {}
         for root, member_ids in clusters.items():
             members = [records[i] for i in member_ids]
             rep = self._representative(members)
@@ -609,14 +630,14 @@ class EntityResolver:
                 etype, rep["value"].lower()
             )
 
-            sources: List[str] = []
-            aliases: List[str] = []
-            scripts: List[str] = []
+            sources: list[str] = []
+            aliases: list[str] = []
+            scripts: list[str] = []
             max_conf = 0.0
             best_method = "exact"
             best_score = 1.0 if len(members) == 1 else 0.0
             for rec in members:
-                ent: Entity = rec["entity"]
+                ent = rec["entity"]
                 for s in (ent.sources or [ent.source]):
                     if s and s not in sources:
                         sources.append(s)
@@ -633,7 +654,7 @@ class EntityResolver:
             extra_sources = max(0, len(sources) - 1)
             confidence = min(1.0, max(max_conf, 0.5) + 0.05 * extra_sources)
 
-            attributes: Dict[str, object] = {}
+            attributes: dict[str, object] = {}
             non_rep_aliases = [a for a in aliases if a != rep["value"]]
             if non_rep_aliases:
                 attributes["also_known_as"] = non_rep_aliases
@@ -658,7 +679,7 @@ class EntityResolver:
         return out, root_to_cid
 
     @staticmethod
-    def _representative(members: List[Dict[str, object]]) -> Dict[str, object]:
+    def _representative(members: list[_Record]) -> _Record:
         """Pick a stable representative for a cluster.
 
         Preference order: most corroborated (appears in most sources), then
@@ -667,8 +688,8 @@ class EntityResolver:
         deterministic for a given member set, which keeps the canonical id
         stable run to run.
         """
-        def rank(rec: Dict[str, object]) -> Tuple[int, int, str]:
-            ent: Entity = rec["entity"]
+        def rank(rec: _Record) -> tuple[int, int, str]:
+            ent = rec["entity"]
             source_count = len(ent.sources or [ent.source])
             latin_first = 0 if _script_of(rec["value"]) == "latin" else 1
             return (-source_count, latin_first, rec["value"].lower())
@@ -676,7 +697,7 @@ class EntityResolver:
         return min(members, key=rank)
 
     @staticmethod
-    def _best_internal_match(members: List[Dict[str, object]]) -> Tuple[str, float]:
+    def _best_internal_match(members: list[_Record]) -> tuple[str, float]:
         """Return the (method, score) of the strongest non-exact pair.
 
         Surfaces *why* a multi-member cluster was fused, so the analyst can
@@ -703,8 +724,8 @@ class EntityResolver:
         return best_method, best_score
 
     def _reconcile_with_store(
-        self, canonicals: List[CanonicalEntity]
-    ) -> List[CanonicalEntity]:
+        self, canonicals: list[CanonicalEntity]
+    ) -> list[CanonicalEntity]:
         """Map canonicals onto persisted ids and record their aliases.
 
         Looked up alias-first so a brand-new surface form of a known entity
@@ -713,21 +734,23 @@ class EntityResolver:
         id in place rather than aborting the run.
         """
         store = self.store
+        if store is None:
+            return canonicals
         for ce in canonicals:
             try:
-                existing = store.lookup(ce.type, ce.normalized, ce.aliases)  # type: ignore[attr-defined]
+                existing = store.lookup(ce.type, ce.normalized, ce.aliases)
                 if existing:
                     ce.canonical_id = existing
-                store.upsert(ce)  # type: ignore[attr-defined]
-            except Exception:  # noqa: BLE001
-                continue
+                store.upsert(ce)
+            except Exception as exc:
+                log.debug("identity store refused %s: %s", ce.canonical_id, exc)
         return canonicals
 
 
 def resolve_entities(
-    entities: List[Entity],
+    entities: list[Entity],
     *,
-    store: Optional[object] = None,
+    store: IdentityStore | None = None,
 ) -> ResolutionResult:
     """Module-level convenience wrapper around :class:`EntityResolver`."""
     return EntityResolver(store=store).resolve(entities)

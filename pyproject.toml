@@ -48,6 +48,9 @@ dev = [
     "ruff>=0.4",
     "mypy>=1.10",
     "bandit>=1.7",
+    "types-PyYAML>=6.0",
+    "types-requests>=2.32",
+    "types-networkx>=3.2",
     "hypothesis>=6.100",
     "mutmut>=2.5",
 ]
@@ -130,6 +133,8 @@ exclude = ["env*", "data*", "reports*", "tests*"]
 
 [tool.ruff]
 line-length = 110
+# Throwaway scripts of past sessions and the mutation sandbox.
+extend-exclude = [".scratchpad", "mutants"]
 target-version = "py310"
 
 [tool.ruff.lint]
@@ -143,6 +148,8 @@ ignore = ["E501", "B008", "RUF012"]
 # Tests use ``assert`` as the contract primitive — that's the whole point.
 # S101 (assert) and S105/S106 (hardcoded passwords / fake secrets) are
 # expected inside pytest; bandit runs separately over the production code.
+# A transliteration table is made of look-alike letters.
+"estorides_core/transliteration.py" = ["RUF001"]
 "tests/**/*.py" = ["S101", "S105", "S106"]
 "tests/properties/**/*.py" = ["S101", "S105", "S106"]
 
@@ -151,6 +158,13 @@ python_version = "3.10"
 strict = true
 warn_unused_ignores = true
 warn_return_any = true
+
+# Optional packages, or packages without published types. Listed here so the
+# answer is the same whether or not they are installed.
+[[tool.mypy.overrides]]
+module = ["aiohttp_socks.*", "cryptography.*", "defusedxml.*", "kuzu.*", "regex.*", "sgp4.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
 
 [tool.mutmut]
 source_paths = ["estorides_core"]

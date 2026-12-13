@@ -24,24 +24,39 @@ import os
 import re
 import time
 from collections.abc import Callable
-from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 from estorides_llm import LLMManager
+
 from .async_client import AsyncClient
-from .config import (DATASET_PATH, DEFAULT_CONTACT, ER_ENABLED, ER_PERSIST,
-                     FUSION_ENABLED, GRAPH_PATH, HTTP_MAX_PARALLEL,
-                     HTTP_TIMEOUT, LLM_BACKSTOP_S, LLM_REQUEST_TIMEOUT,
-                     PASSIVE_ONLY, RECON_FUSION, RUN_DEADLINE, SOURCES_DIR, USER_SOURCES_DIR,
-                     TEMPLATE_ENVS, TOOL_TIMEOUT,
-                     contact_level, effective_proxies, is_allowed_key_env)
-from .entity_extraction import (Entity, detect_query_type, extract_from_json,
-                                 extract_structured, merge)
+from .config import (
+    DATASET_PATH,
+    DEFAULT_CONTACT,
+    ER_ENABLED,
+    ER_PERSIST,
+    FUSION_ENABLED,
+    GRAPH_PATH,
+    HTTP_MAX_PARALLEL,
+    HTTP_TIMEOUT,
+    LLM_BACKSTOP_S,
+    LLM_REQUEST_TIMEOUT,
+    PASSIVE_ONLY,
+    RECON_FUSION,
+    RUN_DEADLINE,
+    SOURCES_DIR,
+    TEMPLATE_ENVS,
+    TOOL_TIMEOUT,
+    USER_SOURCES_DIR,
+    contact_level,
+    effective_proxies,
+    is_allowed_key_env,
+)
+from .declarative_parser import parser_for
+from .entity_extraction import Entity, detect_query_type, extract_from_json, extract_structured, merge
 from .event_bus import get_bus
 from .knowledge_graph import KnowledgeGraph
 from .mitre_attack import all_techniques_for, map_observations
 from .ontology import ontology
-from .declarative_parser import parser_for
 from .recon_fusion import ReconFusionEngine
 from .relationship_inference import infer_relationship
 from .source_loader import Source, SourceRegistry
@@ -54,7 +69,7 @@ log = logging.getLogger("estorides.orchestrator")
 # Detached background system_app tool runs (slow CLI tools launched so they
 # are NOT killed by the run deadline). The web layer keeps its SSE stream open
 # while this set is non-empty so late results still reach the UI.
-_BG_SYS_TASKS: set[asyncio.Task] = set()
+_BG_SYS_TASKS: set[asyncio.Task[Any]] = set()
 
 
 def pending_system_app_tasks() -> int:
@@ -64,23 +79,31 @@ def pending_system_app_tasks() -> int:
 # New modules (v1.0 → v1.1 wiring). Each is wrapped in a try/except
 # so a missing optional dep (kuzu, etc.) can never break a run that
 # doesn't actually need it.
+kuzu_backend: Any = None
+case_store: Any = None
+intel_resolver: Any = None
+_fusion_store: Any = None
+_fusion_entity_id: Any = None
+_resolve_entities: Any = None
+_entity_store: Any = None
+
 try:
-    from .graph_kuzu import backend as kuzu_backend
-except Exception as _e:  # noqa: BLE001
+    from .graph_kuzu import backend
+    kuzu_backend = backend
+except Exception as _e:
     log.info("kuzu backend unavailable, running without persistent graph: %s", _e)
-    kuzu_backend = None  # type: ignore[assignment]
 
 try:
-    from .cases import store as case_store
-except Exception as _e:  # noqa: BLE001
+    from .cases import store
+    case_store = store
+except Exception as _e:
     log.warning("case store unavailable, runs will be ephemeral: %s", _e)
-    case_store = None  # type: ignore[assignment]
 
 try:
-    from .intel_resolver import resolver as intel_resolver
-except Exception as _e:  # noqa: BLE001
+    from .intel_resolver import resolver
+    intel_resolver = resolver
+except Exception as _e:
     log.warning("intel resolver unavailable: %s", _e)
-    intel_resolver = None  # type: ignore[assignment]
 
 # Fusion datastore. The cross-run, source-attributed, deduplicated fact base
 # that turns every per-case silo into one fused intelligence picture. Like
@@ -88,32 +111,48 @@ except Exception as _e:  # noqa: BLE001
 # returns, it just leaves nothing behind in the fused store.
 try:
     if FUSION_ENABLED:
-        from .fusion_store import entity_id as _fusion_entity_id
+        from .fusion_store import entity_id
         from .fusion_store import open_store as _open_fusion_store
+        _fusion_entity_id = entity_id
         _fusion_store = _open_fusion_store()
-    else:
-        _fusion_store = None
-        _fusion_entity_id = None  # type: ignore[assignment]
-except Exception as _e:  # noqa: BLE001
+except Exception as _e:
     log.warning("fusion store unavailable: %s", _e)
-    _fusion_store = None  # type: ignore[assignment]
-    _fusion_entity_id = None  # type: ignore[assignment]
 
 # Canonical identity layer. The resolver fuses near-duplicate and
 # cross-script entities into stable canonical ids; the optional store
 # persists those ids across runs. Both fail soft: without them the run
 # falls back to the exact-dedup output of merge().
 try:
-    from .entity_resolution import resolve_entities as _resolve_entities
+    from .entity_resolution import resolve_entities
+    _resolve_entities = resolve_entities
     if ER_PERSIST:
         from .entity_store import open_store as _open_entity_store
         _entity_store = _open_entity_store()
-    else:
-        _entity_store = None
-except Exception as _e:  # noqa: BLE001
+except Exception as _e:
     log.warning("entity resolution unavailable: %s", _e)
-    _resolve_entities = None  # type: ignore[assignment]
-    _entity_store = None  # type: ignore[assignment]
+    _resolve_entities = None
+
+
+def _notify(subscriber: Callable[..., Any] | None, *args: Any) -> None:
+    """Call a subscriber. One that fails never breaks the run."""
+    if subscriber is None:
+        return
+    try:
+        subscriber(*args)
+    except Exception as exc:
+        log.debug("subscriber failed: %s", exc)
+
+
+def _result_event(source: Source, parsed: Any, meta: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "source": source["name"],
+        "category": source["category"],
+        "description": source["description"],
+        "parser": source["parser"],
+        "parsed": parsed,
+        "meta": meta,
+        "observed_at": time.time(),
+    }
 
 
 def _safe_format(template: Any, **kwargs: Any) -> Any:
@@ -128,7 +167,7 @@ def _safe_format(template: Any, **kwargs: Any) -> Any:
     return re.sub(r"\{([^}]+)\}", repl, template)
 
 
-def _resolve_auth(source: Source) -> Optional[str]:
+def _resolve_auth(source: Source) -> str | None:
     """Look up the API key for a source that needs one."""
     if not source.get("requires_key"):
         return None
@@ -144,7 +183,7 @@ def _resolve_auth(source: Source) -> Optional[str]:
 # Query-type alias expansion for source routing (M2). Directional: a URL
 # query can fall back to domain sources (host extraction), but a bare
 # domain never fans out to URL-only sources that need a full URL.
-_QUERY_TYPE_EXPANSION: Dict[str, frozenset] = {
+_QUERY_TYPE_EXPANSION: dict[str, frozenset[str]] = {
     "url": frozenset({"url", "domain"}),
     "ip": frozenset({"ip", "ipv4", "ipv6"}),
     "btc": frozenset({"btc", "btc_address"}),
@@ -161,7 +200,7 @@ _QUERY_TYPE_EXPANSION: Dict[str, frozenset] = {
 _ONLY_WHEN_NAMED: frozenset[str] = frozenset({"cidr", "mac"})
 
 
-def _expand_query_type(query_type: str) -> frozenset:
+def _expand_query_type(query_type: str) -> frozenset[str]:
     """Return the set of applies_to tags a query_type matches."""
     hit = _QUERY_TYPE_EXPANSION.get(query_type)
     return hit if hit is not None else frozenset({query_type})
@@ -175,7 +214,7 @@ def accepts(source: Source, query_type: str) -> bool:
     return bool(_expand_query_type(query_type) & set(applies_to))
 
 
-def _domain_from_query(q: str) -> Optional[str]:
+def _domain_from_query(q: str) -> str | None:
     """Heuristic: if the query looks like a domain, return it; if it's an IP, return None."""
     q = q.strip()
     if re.match(r"^\d{1,3}(\.\d{1,3}){3}$", q):
@@ -203,7 +242,7 @@ class Orchestrator:
         if _fusion_store is not None:
             try:
                 _fusion_store.register_sources(list(self.registry.all()))
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 log.debug("fusion source registration failed: %s", e)
 
     # -------------------------------------------------------------- single
@@ -211,20 +250,20 @@ class Orchestrator:
         self,
         query: str,
         *,
-        source_names: Optional[List[str]] = None,
+        source_names: list[str] | None = None,
         include_paid: bool = False,
         parallel: int = HTTP_MAX_PARALLEL,
         timeout: float = HTTP_TIMEOUT,
         deadline: float = RUN_DEADLINE,
-        on_source_done: Optional[Any] = None,
-        on_source_result: Optional[Any] = None,
+        on_source_done: Any | None = None,
+        on_source_result: Any | None = None,
         persist: bool = True,
-        case_id: Optional[str] = None,
+        case_id: str | None = None,
         passive_only: bool = False,
-        proxy: Optional[str] = None,
-        max_contact: Optional[str] = None,
-        tool_limits: Optional[ToolLimits] = None,
-    ) -> Dict[str, Any]:
+        proxy: str | None = None,
+        max_contact: str | None = None,
+        tool_limits: ToolLimits | None = None,
+    ) -> dict[str, Any]:
         """Run a full intelligence cycle. Returns a structured result.
 
         `deadline` is a hard wall-clock cap (seconds) for the whole fanout.
@@ -293,7 +332,7 @@ class Orchestrator:
         if case_id is None and persist and case_store is not None:
             try:
                 case_id = case_store.create_case(query, query_type)
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 log.warning("case create failed, running ephemeral: %s", e)
 
         log.info("query_type=%s, running %d sources for query=%r (deadline=%.0fs)",
@@ -314,7 +353,7 @@ class Orchestrator:
 
             limits = tool_limits or ToolLimits()
             tools_end = None if limits.wait_s is None else time.monotonic() + limits.wait_s
-            bg_tasks: List[asyncio.Task[Any]] = []
+            bg_tasks: list[asyncio.Task[Any]] = []
             for s in sys_sources:
                 task = asyncio.ensure_future(
                     self._run_system_app(s, query, on_source_done, on_source_result,
@@ -324,12 +363,13 @@ class Orchestrator:
                 _BG_SYS_TASKS.add(task)
                 task.add_done_callback(_BG_SYS_TASKS.discard)
 
-            tasks: List[asyncio.Task] = [
+            tasks: list[asyncio.Task[Any]] = [
                 asyncio.create_task(
                     self._run_http_source(client, s, query, on_source_done, on_source_result)
                 )
                 for s in http_sources
             ]
+            raw_results: list[Any]
             try:
                 raw_results = await asyncio.wait_for(
                     asyncio.gather(*tasks, return_exceptions=True),
@@ -344,7 +384,7 @@ class Orchestrator:
                 # give cancelled tasks a moment to clean up
                 await asyncio.gather(*tasks, return_exceptions=True)
                 raw_results = []
-                for t, s in zip(tasks, http_sources):
+                for t, s in zip(tasks, http_sources, strict=True):
                     if (
                         t.done()
                         and not t.cancelled()
@@ -352,7 +392,7 @@ class Orchestrator:
                     ):
                         try:
                             raw_results.append(t.result())
-                        except Exception as e:  # noqa: BLE001
+                        except Exception as e:
                             log.warning("source %s result() raised: %s",
                                         s["name"], e)
                             raw_results.append((s, None, None, {
@@ -371,10 +411,7 @@ class Orchestrator:
                 if on_source_done is not None:
                     for s, _, _, meta in raw_results:
                         if meta.get("error") == "deadline_exceeded":
-                            try:
-                                on_source_done(s["name"], False, "deadline", deadline * 1000.0)
-                            except Exception:
-                                pass
+                            _notify(on_source_done, s["name"], False, "deadline", deadline * 1000.0)
 
             # Each tool ends itself at `tools_end`, so this wait is bounded.
             if tools_end is not None and bg_tasks:
@@ -384,10 +421,7 @@ class Orchestrator:
             # deadline window (the slow ones keep streaming via on_source_result).
             for t in bg_tasks:
                 if t.done() and not t.cancelled() and t.exception() is None:
-                    try:
-                        raw_results.append(t.result())
-                    except Exception:  # noqa: BLE001
-                        pass
+                    raw_results.append(t.result())
 
 
         # ----- post-process -----
@@ -399,8 +433,8 @@ class Orchestrator:
         # the whole list into a normalised form here so the rest of
         # the post-process pipeline can iterate uniformly without
         # ever tripping on a non-iterable element.
-        observations: List[Dict[str, Any]] = []
-        all_entities: List[Entity] = []
+        observations: list[dict[str, Any]] = []
+        all_entities: list[Entity] = []
         normalised = self._normalise_results(list(raw_results), list(targets))
 
         for source, parsed, raw, meta in normalised:
@@ -420,13 +454,10 @@ class Orchestrator:
                     }
                     try:
                         obs["ontology"] = ontology.check_observation(obs)
-                    except Exception as e:  # noqa: BLE001
+                    except Exception as e:
                         log.debug("ontology check failed for %s: %s", source["name"], e)
                         obs["ontology"] = {"sanctioned": False, "hits": [], "fields": [], "error": str(e)}
-                    try:
-                        obs["mitre"] = {"techniques": []}
-                    except Exception:  # noqa: BLE001
-                        pass
+                    obs["mitre"] = {"techniques": []}
                     observations.append(obs)
                     # Persist the error observation too — failure trails
                     # are exactly the kind of thing you want when you
@@ -434,7 +465,7 @@ class Orchestrator:
                     if case_id is not None and case_store is not None:
                         try:
                             case_store.add_observation(case_id, obs)
-                        except Exception as e:  # noqa: BLE001
+                        except Exception as e:
                             log.debug("case observation write failed: %s", e)
                 continue
             obs = {
@@ -455,7 +486,7 @@ class Orchestrator:
             # quickly and the result is preserved for the analyst.
             try:
                 obs["ontology"] = ontology.check_observation(obs)
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 log.debug("ontology check failed for %s: %s", source["name"], e)
                 obs["ontology"] = {"sanctioned": False, "hits": [], "fields": [], "error": str(e)}
             observations.append(obs)
@@ -464,7 +495,7 @@ class Orchestrator:
             if case_id is not None and case_store is not None:
                 try:
                     case_store.add_observation(case_id, obs)
-                except Exception as e:  # noqa: BLE001
+                except Exception as e:
                     log.debug("case observation write failed: %s", e)
 
             # 1) extract entities once, from the parsed view if we have one
@@ -489,7 +520,7 @@ class Orchestrator:
                         kuzu_backend.upsert_entity(
                             ent.type, ent.value, source=source["name"]
                         )
-                    except Exception as e:  # noqa: BLE001
+                    except Exception as e:
                         log.debug("kuzu mirror entity failed: %s", e)
                         break  # one bad entity should not poison the rest
 
@@ -502,7 +533,7 @@ class Orchestrator:
         # mention the relevant tactics without re-deriving them.
         try:
             map_observations(observations)
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log.debug("mitre mapping failed: %s", e)
         mitre_techniques = all_techniques_for(observations)
 
@@ -513,13 +544,13 @@ class Orchestrator:
         # candidate links for the analyst.
         resolver_active = ER_ENABLED and _resolve_entities is not None
         merged = merge(all_entities, fuzzy=not resolver_active)
-        same_as_links: List[Dict[str, Any]] = []
+        same_as_links: list[dict[str, Any]] = []
         if resolver_active:
             try:
                 resolution = _resolve_entities(merged, store=_entity_store)
                 merged = [ce.to_entity() for ce in resolution.entities]
                 same_as_links = [link.to_dict() for link in resolution.same_as]
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 log.debug("entity resolution failed, using merge() output: %s", e)
 
         # ----- LLM analysis (also bounded — never let a slow LLM block the run) -----
@@ -561,13 +592,13 @@ class Orchestrator:
                 case_store.add_entities(
                     case_id, [e.to_dict() for e in merged]
                 )
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 log.debug("case entity write failed: %s", e)
             try:
-                kg_path_str: Optional[str] = None
+                kg_path_str: str | None = None
                 try:
                     kg_path_str = str(self.kg.export_graphml(GRAPH_PATH))
-                except Exception as e:  # noqa: BLE001
+                except Exception as e:
                     log.debug("kg export for case failed: %s", e)
                 case_store.finalise(
                     case_id,
@@ -579,7 +610,7 @@ class Orchestrator:
                     entity_count=len(merged),
                     status="ok",
                 )
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 log.debug("case finalise failed: %s", e)
 
         # ----- fuse everything into the cross-run fusion datastore -----
@@ -617,7 +648,7 @@ class Orchestrator:
                                 target_id, obs["parsed"], obs.get("source", "")
                             )
                 _fusion_store.fuse_graph(self.kg)
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 log.debug("fusion store write failed: %s", e)
 
         # ----- passive recon fusion (tiered relevance classification) -----
@@ -629,14 +660,14 @@ class Orchestrator:
                     query, query_type, observations, [e.to_dict() for e in merged],
                 )
                 recon_tiers = fusion_result.to_dict()
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 log.debug("recon fusion failed, skipping tiered classification: %s", e)
 
         # ----- cross-feed enrichment (best-effort, post-LLM) -----
         # Resolve the top entities through the intel resolver to wire
         # them to OFAC + Wikidata + IP-API. The resolver does its own
         # caching, so a case reopened later won't re-fetch the world.
-        enrichment: Dict[str, Any] = {}
+        enrichment: dict[str, Any] = {}
         if intel_resolver is not None and case_id is not None:
             try:
                 # Pick the top 5 entities by seen_count to enrich.
@@ -654,7 +685,6 @@ class Orchestrator:
                     # Also mirror the resolver's nodes/edges into Kùzu.
                     if kuzu_backend is not None:
                         for n in res.get("nodes", []):
-                            nprops = n.get("properties", {})
                             kuzu_backend.upsert_entity(
                                 n.get("type", "entity"),
                                 n.get("label", n.get("id", "")),
@@ -673,9 +703,9 @@ class Orchestrator:
                                     kuzu_backend.upsert_relationship(
                                         s_t, s_v, rel, d_t, d_v
                                     )
-                                except Exception:
-                                    pass
-            except Exception as e:  # noqa: BLE001
+                                except Exception as exc:
+                                    log.debug("kuzu refused %s: %s", rel, exc)
+            except Exception as e:
                 log.debug("intel enrichment failed: %s", e)
 
         try:
@@ -687,8 +717,8 @@ class Orchestrator:
                     {"source": str(meta.get("source", "unknown")), "query": query},
                 )
             bus.publish("run_finished", {"query": query, "sources": len(observations)})
-        except Exception:
-            pass
+        except Exception as exc:
+            log.debug("event bus failed: %s", exc)
         return {
             "query": query,
             "generated_at": time.time(),
@@ -715,12 +745,12 @@ class Orchestrator:
     # ----------------------------------------------------------- internals
     def _select_sources(
         self,
-        names: Optional[List[str]],
+        names: list[str] | None,
         *,
         include_paid: bool,
-        query_type: Optional[str] = None,
-        max_contact: Optional[str] = None,
-    ) -> List[Source]:
+        query_type: str | None = None,
+        max_contact: str | None = None,
+    ) -> list[Source]:
         if names:
             chosen = [s for s in map(self.registry.get, names) if s is not None]
         else:
@@ -747,9 +777,9 @@ class Orchestrator:
 
     def _normalise_results(
         self,
-        raw_results: List[Any],
-        targets: List[Source],
-    ) -> List[Tuple[Source, Any, Any, Dict[str, Any]]]:
+        raw_results: list[Any],
+        targets: list[Source],
+    ) -> list[tuple[Source, Any, Any, dict[str, Any]]]:
         """Sweep gather output into uniform 4-tuples.
 
         Each successful task already returns its own originating source
@@ -757,7 +787,7 @@ class Orchestrator:
         against the target list. The zip fallback only supplies a source
         name for exceptions and bad shapes.
         """
-        normalised: List[Tuple[Source, Any, Any, Dict[str, Any]]] = []
+        normalised: list[tuple[Source, Any, Any, dict[str, Any]]] = []
         fallbacks = list(targets)
         for idx, item in enumerate(raw_results):
             fb: Source | None = fallbacks[idx] if idx < len(fallbacks) else None
@@ -785,7 +815,7 @@ class Orchestrator:
         return normalised
 
     @staticmethod
-    def _source_of(item: Any, fallback: Optional[Source], raw: List[Any]) -> Source:
+    def _source_of(item: Any, fallback: Source | None, raw: list[Any]) -> Source:
         """Best-effort source for a broken result: positional fallback."""
         if fallback is not None:
             return fallback
@@ -816,11 +846,11 @@ class Orchestrator:
         self,
         source: Source,
         query: str,
-        on_done: Optional[Any] = None,
-        on_result: Optional[Any] = None,
-        end: Optional[float] = None,
+        on_done: Any | None = None,
+        on_result: Any | None = None,
+        end: float | None = None,
         should_stop: Callable[[], bool] = lambda: False,
-    ) -> Tuple[Source, Any, Any, Dict[str, Any]]:
+    ) -> tuple[Source, Any, Any, dict[str, Any]]:
         """Run a `system_app` source through the tool_runner sandbox, until
         the monotonic time `end` at most."""
         t0 = time.monotonic()
@@ -858,29 +888,9 @@ class Orchestrator:
             stdout_data = None
 
         if on_result is not None:
-            try:
-                on_result({
-                    "source": source["name"],
-                    "category": source["category"],
-                    "description": source["description"],
-                    "parser": source["parser"],
-                    "parsed": parsed,
-                    "meta": meta,
-                    "observed_at": time.time(),
-                })
-            except Exception:  # never let a subscriber break the run
-                pass
-
-        if on_done is not None:
-            try:
-                ok = not bool(raw_result.error_code)
-                elapsed_ms = (time.monotonic() - t0) * 1000.0
-                on_done(
-                    source["name"], ok,
-                    raw_result.error_code or "ok", elapsed_ms,
-                )
-            except Exception:  # never let a subscriber break the run
-                pass
+            _notify(on_result, _result_event(source, parsed, meta))
+        _notify(on_done, source["name"], not raw_result.error_code,
+                raw_result.error_code or "ok", (time.monotonic() - t0) * 1000.0)
 
         return source, parsed, stdout_data, meta
 
@@ -889,9 +899,9 @@ class Orchestrator:
         client: AsyncClient,
         source: Source,
         query: str,
-        on_done: Optional[Any] = None,
-        on_result: Optional[Any] = None,
-    ) -> Tuple[Source, Any, Any, Dict[str, Any]]:
+        on_done: Any | None = None,
+        on_result: Any | None = None,
+    ) -> tuple[Source, Any, Any, dict[str, Any]]:
         from .pagination import PaginationConfig, build_page_params, count_results
 
         tool = source["tool"]
@@ -919,8 +929,8 @@ class Orchestrator:
         total_pages = 0
         last_parsed: Any = None
         last_data: Any = None
-        last_meta: Dict[str, Any] = {}
-        cursor: Optional[str] = None
+        last_meta: dict[str, Any] = {}
+        cursor: str | None = None
         parser = parser_for(source)
 
         max_pages = pag_cfg.max_pages if pag_cfg.enabled else 1
@@ -945,7 +955,7 @@ class Orchestrator:
             try:
                 if data is not None:
                     parsed = parser(data)
-            except Exception as e:  # noqa: BLE001
+            except Exception as e:
                 log.debug("parser %s failed for %s: %s", source["parser"], source["name"], e)
 
             last_parsed = parsed
@@ -955,18 +965,7 @@ class Orchestrator:
             # Stream each page's result immediately so subscribers
             # (SSE layer) render progressively.
             if on_result is not None:
-                try:
-                    on_result({
-                        "source": source["name"],
-                        "category": source["category"],
-                        "description": source["description"],
-                        "parser": source["parser"],
-                        "parsed": parsed,
-                        "meta": {**meta, "page": page},
-                        "observed_at": time.time(),
-                    })
-                except Exception:  # never let a subscriber break the run
-                    pass
+                _notify(on_result, _result_event(source, parsed, {**meta, "page": page}))
 
             # ----- stop conditions -----
             if not pag_cfg.enabled:
@@ -985,23 +984,18 @@ class Orchestrator:
                 break
 
         # Fire on_done once (overall success if any page resolved)
-        if on_done is not None:
-            try:
-                ok = last_data is not None
-                on_done(source["name"], ok, meta.get("status", "—"), total_elapsed)
-            except Exception:  # never let the callback break the run
-                pass
+        _notify(on_done, source["name"], last_data is not None, meta.get("status", "—"), total_elapsed)
 
         last_meta["pages"] = total_pages
         return source, last_parsed, last_data, last_meta
 
     @staticmethod
-    def _extract_cursor(data: Any, cfg: Any) -> Optional[str]:
+    def _extract_cursor(data: Any, cfg: Any) -> str | None:
         """Extract the next-page cursor from a parsed response body."""
         from .pagination import extract_cursor
         return extract_cursor(data, cfg)
 
-    def _infer_relationships(self, observations: List[Dict[str, Any]], query: str) -> None:
+    def _infer_relationships(self, observations: list[dict[str, Any]], query: str) -> None:
         """Delegate each observation to its registered inferer.
 
         The previous version of this method was a 90-line `if/elif`
@@ -1014,7 +1008,9 @@ class Orchestrator:
         for obs in observations:
             infer_relationship(obs, query, self.kg)
 
-    def _write_dataset(self, query: str, observations, entities, analysis):
+    def _write_dataset(
+        self, query: str, observations: list[dict[str, Any]], entities: list[Entity], analysis: Any,
+    ) -> None:
         record = {
             "query": query,
             "timestamp": time.time(),

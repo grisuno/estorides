@@ -38,7 +38,7 @@ os.environ.setdefault("ESTORIDES_HOST", "127.0.0.1")
 
 # Lazy import: the app factory reads the env, so the os.environ overrides
 # above have to land first.
-from estorides_web import create_app  # noqa: E402
+from estorides_web import create_app
 
 log = logging.getLogger("estorides.wsgi")
 log.info(

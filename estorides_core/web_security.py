@@ -47,7 +47,7 @@ from functools import wraps
 from typing import Any
 from urllib.parse import quote, urlsplit, urlunsplit
 
-from flask import Flask, jsonify, request
+from flask import Flask, Response, jsonify, request
 
 from .envutil import env_bool as _env_bool
 from .envutil import env_int as _env_int
@@ -214,7 +214,7 @@ def install_security(app: Flask, cfg: WebSecurityConfig | None = None) -> WebSec
 
     # 4) Security headers + CORS, applied last so they always win.
     @app.after_request
-    def _security_headers(resp):
+    def _security_headers(resp: Response) -> Response:
         # Hardening headers — always on, regardless of CORS.
         resp.headers.setdefault("Content-Security-Policy", cfg.csp_policy)
         resp.headers.setdefault("X-Content-Type-Options", "nosniff")
@@ -247,13 +247,14 @@ def install_security(app: Flask, cfg: WebSecurityConfig | None = None) -> WebSec
 
     # 5) Short-circuit OPTIONS preflights once the route is matched.
     @app.before_request
-    def _cors_preflight():
+    def _cors_preflight() -> Response | None:
         if request.method == "OPTIONS" and cfg.is_cors_enabled:
             origin = request.headers.get("Origin")
             if origin and origin in cfg.allow_origins:
                 # Return an empty 204 with the CORS headers. The after_request
                 # hook above will stamp them.
-                return ("", 204)
+                return Response(status=204)
+        return None
 
     log.info(
         "web security: cors=%s hsts=%s force_https=%s max_body=%dB",

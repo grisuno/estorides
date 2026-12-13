@@ -33,9 +33,9 @@ import heapq
 import itertools
 import logging
 import time
-from dataclasses import dataclass, field
-from typing import (Any, Callable, Dict, List, Optional, Protocol, Set, Tuple,
-                    runtime_checkable)
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Any, Protocol, runtime_checkable
 
 from .config import CONTACT_ACTIVE, PIVOT, PivotConfig, PivotPolicyConfig, contact_level
 from .contact_gate import ContactGrant
@@ -54,7 +54,7 @@ class PivotEvent:
     """
 
     type: str
-    data: Dict[str, Any]
+    data: dict[str, Any]
 
 
 @runtime_checkable
@@ -70,7 +70,7 @@ class ListEventSink:
     """In-memory sink. Useful for tests and synchronous embedding."""
 
     def __init__(self) -> None:
-        self.events: List[PivotEvent] = []
+        self.events: list[PivotEvent] = []
 
     def emit(self, event: PivotEvent) -> None:
         self.events.append(event)
@@ -88,13 +88,13 @@ class BufferedEventSink:
 
     def __init__(self, capacity: int) -> None:
         self._capacity = max(1, capacity)
-        self.events: List[Dict[str, Any]] = []
+        self.events: list[dict[str, Any]] = []
         self.done: bool = False
         self.status: str = "running"
-        self.error: Optional[str] = None
+        self.error: str | None = None
 
     def emit(self, event: PivotEvent) -> None:
-        item: Dict[str, Any] = {"type": event.type, "ts": time.time()}
+        item: dict[str, Any] = {"type": event.type, "ts": time.time()}
         item.update(event.data)
         self.events.append(item)
         if len(self.events) > self._capacity:
@@ -126,16 +126,16 @@ class EntityRunner(Protocol):
         parallel: int,
         timeout: float,
         deadline: float,
-        on_source_done: Optional[Callable[..., None]],
-        on_source_result: Optional[Callable[..., None]],
+        on_source_done: Callable[..., None] | None,
+        on_source_result: Callable[..., None] | None,
         persist: bool,
-        case_id: Optional[str],
+        case_id: str | None,
         passive_only: bool = False,
-        proxy: Optional[str] = None,
-        max_contact: Optional[str] = None,
+        proxy: str | None = None,
+        max_contact: str | None = None,
         source_names: list[str] | None = None,
         tool_limits: ToolLimits | None = None,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         ...
 
 
@@ -161,7 +161,7 @@ class PivotBudget:
         """Seconds remaining before the global wall-clock deadline."""
         return self.deadline_seconds - (time.monotonic() - self.started_monotonic)
 
-    def exhausted(self) -> Optional[str]:
+    def exhausted(self) -> str | None:
         """Reason the run must stop, or None while budget remains."""
         if self.steps_done >= self.max_steps:
             return f"max_steps={self.max_steps}"
@@ -192,8 +192,8 @@ class PivotResult:
     status: str
     steps_done: int
     entities_seen: int
-    stop_reason: Optional[str] = None
-    error: Optional[str] = None
+    stop_reason: str | None = None
+    error: str | None = None
 
 
 # ------------------------------------------------------------------- engine
@@ -206,20 +206,20 @@ class PivotEngine:
         sink: EventSink,
         *,
         config: PivotConfig = PIVOT,
-        policy: Optional[PivotPolicyConfig] = None,
-        max_depth: Optional[int] = None,
-        max_steps: Optional[int] = None,
-        max_entities: Optional[int] = None,
-        per_target_timeout: Optional[float] = None,
-        deadline_seconds: Optional[float] = None,
-        parallel: Optional[int] = None,
-        breadth_per_step: Optional[int] = None,
-        case_id: Optional[str] = None,
-        should_stop: Optional[Callable[[], bool]] = None,
+        policy: PivotPolicyConfig | None = None,
+        max_depth: int | None = None,
+        max_steps: int | None = None,
+        max_entities: int | None = None,
+        per_target_timeout: float | None = None,
+        deadline_seconds: float | None = None,
+        parallel: int | None = None,
+        breadth_per_step: int | None = None,
+        case_id: str | None = None,
+        should_stop: Callable[[], bool] | None = None,
         persist: bool = True,
         passive_only: bool = False,
-        proxy: Optional[str] = None,
-        grant: Optional[ContactGrant] = None,
+        proxy: str | None = None,
+        grant: ContactGrant | None = None,
         source_names: list[str] | None = None,
         max_contact: str = CONTACT_ACTIVE,
         tool_timeout: float | None = None,
@@ -252,7 +252,7 @@ class PivotEngine:
         self._source_names = source_names
         self._max_contact = max_contact
         self._tool_timeout = tool_timeout
-        self._seen: Set[Tuple[str, str]] = set()
+        self._seen: set[tuple[str, str]] = set()
         # Tie-break counter keeps the heap total-ordered without ever
         # comparing two PivotLead instances (which are not orderable).
         self._counter = itertools.count()
@@ -262,14 +262,14 @@ class PivotEngine:
         """Build and publish an event, swallowing any sink failure."""
         try:
             self._sink.emit(PivotEvent(type=event_type, data=data))
-        except Exception:  # noqa: BLE001 - a sink must never break a run
+        except Exception:
             log.debug("event sink raised for %s", event_type, exc_info=True)
 
     # ------------------------------------------------------------- frontier
     @staticmethod
     def _heap_push(
-        heap: List[Tuple[float, int, PivotLead]],
-        counter: "itertools.count[int]",
+        heap: list[tuple[float, int, PivotLead]],
+        counter: itertools.count[int],
         lead: PivotLead,
     ) -> None:
         """Push a lead as a max-heap by score (negated for heapq)."""
@@ -294,7 +294,7 @@ class PivotEngine:
             self._emit("fatal", error="empty seed")
             return PivotResult(status="error", steps_done=0, entities_seen=0, error="empty seed")
 
-        frontier: List[Tuple[float, int, PivotLead]] = []
+        frontier: list[tuple[float, int, PivotLead]] = []
         seed_lead = PivotLead(
             entity_type=seed_type,
             value=seed_value,
@@ -314,7 +314,7 @@ class PivotEngine:
             max_entities=self._max_entities,
         )
 
-        stop_reason: Optional[str] = None
+        stop_reason: str | None = None
         try:
             while frontier:
                 if self._should_stop():
@@ -342,7 +342,7 @@ class PivotEngine:
                 entities_seen=budget.entities_seen,
                 stop_reason=stop_reason,
             )
-        except Exception as e:  # noqa: BLE001 - report, never propagate to the loop owner
+        except Exception as e:
             log.exception("pivot engine crashed")
             self._emit("fatal", error=f"{type(e).__name__}: {e}")
             return PivotResult(
@@ -356,7 +356,7 @@ class PivotEngine:
     async def _expand_lead(
         self,
         lead: PivotLead,
-        frontier: List[Tuple[float, int, PivotLead]],
+        frontier: list[tuple[float, int, PivotLead]],
         budget: PivotBudget,
     ) -> None:
         """Run the fan-out for one lead and enqueue its scored children."""
@@ -378,7 +378,7 @@ class PivotEngine:
                 elapsed_ms=round(float(elapsed_ms), 1),
             )
 
-        def _on_source_result(observation: Dict[str, Any]) -> None:
+        def _on_source_result(observation: dict[str, Any]) -> None:
             self._emit(
                 "source_result",
                 target={"type": lead.entity_type, "value": lead.value},
@@ -404,7 +404,7 @@ class PivotEngine:
                 source_names=self._source_names,
                 tool_limits=ToolLimits(wait_s=wait, should_stop=self._should_stop),
             )
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             budget.steps_done += 1
             self._emit(
                 "target_error",
@@ -430,8 +430,8 @@ class PivotEngine:
     def _ingest_children(
         self,
         parent: PivotLead,
-        result: Dict[str, Any],
-        frontier: List[Tuple[float, int, PivotLead]],
+        result: dict[str, Any],
+        frontier: list[tuple[float, int, PivotLead]],
         budget: PivotBudget,
     ) -> int:
         """Score the entities a target produced and enqueue the best ones.

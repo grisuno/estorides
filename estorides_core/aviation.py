@@ -436,7 +436,7 @@ def haversine_km(lat1: Any, lon1: Any, lat2: Any, lon2: Any) -> float | None:
     """Great-circle distance in kilometres, or ``None`` for bad input."""
     a_lat, a_lon, b_lat, b_lon = (_finite(lat1), _finite(lon1),
                                   _finite(lat2), _finite(lon2))
-    if None in (a_lat, a_lon, b_lat, b_lon):
+    if a_lat is None or a_lon is None or b_lat is None or b_lon is None:
         return None
     if abs(a_lat) > 90 or abs(b_lat) > 90 or abs(a_lon) > 180 or abs(b_lon) > 180:
         return None

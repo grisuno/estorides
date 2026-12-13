@@ -16,6 +16,7 @@ Two modes:
 from __future__ import annotations
 
 import asyncio
+import concurrent.futures
 import json
 import logging
 import os
@@ -152,6 +153,25 @@ class WatchTarget:
 # ---------------------------------------------------------------------------
 # WatchStore — SQLite persistence
 # ---------------------------------------------------------------------------
+Runner = Callable[["WatchTarget"], dict[str, Any] | Awaitable[dict[str, Any]]]
+
+
+def _finish(answer: Any) -> dict[str, Any]:
+    """The result of a runner, sync or async, from any thread."""
+    if isinstance(answer, Awaitable):
+        pending = answer
+
+        async def wait() -> Any:
+            return await pending
+
+        # Its own thread: the caller may already be inside an event loop.
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            answer = pool.submit(lambda: asyncio.run(wait())).result()
+    if not isinstance(answer, dict):
+        raise TypeError("a watch runner must return a dict")
+    return answer
+
+
 class WatchStore(SqliteStore):
     """Thread-safe SQLite store for watch targets."""
 
@@ -230,8 +250,7 @@ class WatchStore(SqliteStore):
                 "INSERT INTO watch_history (watch_id, started_at) VALUES (?, ?)",
                 (watch_id, time.time()),
             )
-            hid: int = cur.lastrowid  # type: ignore[arg-type]
-            return hid
+            return int(cur.lastrowid or 0)
 
     def record_run_complete(
         self, history_id: int, status: str = "ok",
@@ -287,11 +306,11 @@ class WatchScheduler:
     def __init__(
         self,
         store: WatchStore | None = None,
-        runner: Callable[[WatchTarget], dict[str, Any]] | None = None,
+        runner: Runner | None = None,
         alerter: Any | None = None,
     ) -> None:
         self.store = store or WatchStore()
-        self._runner = runner  # type: ignore[assignment]
+        self._runner: Runner | None = runner
         self._alerter = alerter
         self._thread: threading.Thread | None = None
         self._stop = threading.Event()
@@ -322,9 +341,9 @@ class WatchScheduler:
             self._thread.join(timeout=5)
             log.info("scheduler stopped")
 
-    def set_runner(self, runner: Callable[[WatchTarget], dict[str, Any] | Awaitable[dict[str, Any]]]) -> None:
+    def set_runner(self, runner: Runner) -> None:
         """Set the orchestrator runner function (sync or async)."""
-        self._runner = runner  # type: ignore[assignment]
+        self._runner = runner
 
     def set_alerter(self, alerter: Any) -> None:
         """Set the alert dispatcher."""
@@ -351,18 +370,7 @@ class WatchScheduler:
 
         try:
             if self._runner:
-                raw = self._runner(watch)
-                # Support both sync and async runners
-                if isinstance(raw, Awaitable):
-                    try:
-                        raw = asyncio.run(raw)
-                    except RuntimeError:
-                        # Already in an event loop — run in a new thread
-                        import concurrent.futures
-                        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-                            future = pool.submit(asyncio.run, raw)
-                            raw = future.result(timeout=120)
-                result = raw  # type: ignore[assignment]
+                result = _finish(self._runner(watch))
                 entity_count = len(result.get("entities", []))
                 obs_count = result.get("sources_succeeded", 0)
                 if result.get("error"):

@@ -51,18 +51,17 @@ table.
 from __future__ import annotations
 
 import ipaddress
-import json
 import logging
 import os
 import re
 import threading
 import time
 from collections import OrderedDict
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from collections.abc import Callable
+from typing import Any
 
 import requests
 
-from .config import DATA_DIR
 from .ssrf_guard import assert_safe
 
 log = logging.getLogger("estorides.resolver")
@@ -87,7 +86,7 @@ _SPARQL_HEADERS = {
 }
 
 
-def _run_sparql(query: str) -> List[Dict[str, Any]]:
+def _run_sparql(query: str) -> list[dict[str, Any]]:
     """Execute a SPARQL SELECT against the Wikidata endpoint.
 
     Returns the list of result rows. SSRF-guarded via the URL."""
@@ -102,13 +101,14 @@ def _run_sparql(query: str) -> List[Dict[str, Any]]:
         if r.status_code != 200:
             log.debug("wikidata %s: %s", r.status_code, r.text[:120])
             return []
-        return r.json().get("results", {}).get("bindings", [])
-    except Exception as e:  # noqa: BLE001
+        rows: list[dict[str, Any]] = r.json().get("results", {}).get("bindings", [])
+        return rows
+    except Exception as e:
         log.debug("wikidata error: %s", e)
         return []
 
 
-def _val(row: Dict[str, Any], key: str) -> str:
+def _val(row: dict[str, Any], key: str) -> str:
     """Pull a string value out of a SPARQL JSON row."""
     cell = row.get(key) or {}
     return str(cell.get("value") or "").strip()
@@ -122,9 +122,9 @@ class _TTLCache:
         self.max_items = max_items
         self.ttl = ttl
         self._lock = threading.Lock()
-        self._store: "OrderedDict[Tuple[str, str], Tuple[float, Any]]" = OrderedDict()
+        self._store: OrderedDict[tuple[str, str], tuple[float, Any]] = OrderedDict()
 
-    def get(self, kind: str, key: str) -> Optional[Any]:
+    def get(self, kind: str, key: str) -> Any | None:
         k = (kind, key.lower())
         with self._lock:
             entry = self._store.get(k)
@@ -145,7 +145,7 @@ class _TTLCache:
             while len(self._store) > self.max_items:
                 self._store.popitem(last=False)
 
-    def stats(self) -> Dict[str, int]:
+    def stats(self) -> dict[str, int]:
         with self._lock:
             return {"size": len(self._store), "max": self.max_items}
 
@@ -171,7 +171,7 @@ class EntityResolver:
         self._ontology = ontology
 
     # ------------------------------------------------------ public API
-    def resolve(self, ent_type: str, ent_id: str) -> Dict[str, Any]:
+    def resolve(self, ent_type: str, ent_id: str) -> dict[str, Any]:
         ent_type = (ent_type or "").lower().strip()
         ent_id = (ent_id or "").strip()
         if not ent_type or not ent_id:
@@ -179,9 +179,9 @@ class EntityResolver:
 
         cached = self.cache.get(ent_type, ent_id)
         if cached is not None:
-            return cached
+            return dict(cached)
 
-        dispatch: Dict[str, Callable[[str], Dict[str, Any]]] = {
+        dispatch: dict[str, Callable[[str], dict[str, Any]]] = {
             "ip": self._resolve_ip,
             "domain": self._resolve_domain,
             "company": self._resolve_company,
@@ -211,7 +211,7 @@ class EntityResolver:
         return out
 
     # ------------------------------------------------------ VirusTotal
-    def _vt_get(self, path: str, limit: Optional[int] = 10) -> Optional[Dict[str, Any]]:
+    def _vt_get(self, path: str, limit: int | None = 10) -> dict[str, Any] | None:
         """GET a VirusTotal v3 path, returning parsed JSON or None.
 
         Reads the API key from `VT_API_KEY`; if it is absent the call
@@ -237,8 +237,9 @@ class EntityResolver:
             if r.status_code != 200:
                 log.debug("virustotal %s %s: %s", r.status_code, path, r.text[:120])
                 return None
-            return r.json()
-        except Exception as e:  # noqa: BLE001
+            answer: dict[str, Any] = r.json()
+            return answer
+        except Exception as e:
             log.debug("virustotal error %s: %s", path, e)
             return None
 
@@ -251,10 +252,10 @@ class EntityResolver:
         node_type: str,
         node_kind: str,
         id_prefix: str,
-        nodes: List[Dict[str, Any]],
-        links: List[Dict[str, Any]],
-        sources: List[str],
-        attr_field: Optional[str] = None,
+        nodes: list[dict[str, Any]],
+        links: list[dict[str, Any]],
+        sources: list[str],
+        attr_field: str | None = None,
         limit: int = 10,
     ) -> None:
         """Expand one VirusTotal relationship endpoint into nodes/links.
@@ -287,7 +288,7 @@ class EntityResolver:
         if added and "virustotal" not in sources:
             sources.append("virustotal")
 
-    def _vt_flag_malicious(self, path: str, node: Dict[str, Any], sources: List[str]) -> None:
+    def _vt_flag_malicious(self, path: str, node: dict[str, Any], sources: list[str]) -> None:
         """Stamp a node with VirusTotal detection stats (counter-intel signal)."""
         data = self._vt_get(path, limit=None)
         if not data:
@@ -303,10 +304,10 @@ class EntityResolver:
             sources.append("virustotal")
 
     # ------------------------------------------------------ IP
-    def _resolve_ip(self, ip: str) -> Dict[str, Any]:
-        nodes: List[Dict[str, Any]] = []
-        links: List[Dict[str, Any]] = []
-        sources: List[str] = []
+    def _resolve_ip(self, ip: str) -> dict[str, Any]:
+        nodes: list[dict[str, Any]] = []
+        links: list[dict[str, Any]] = []
+        sources: list[str] = []
         root_id = f"ip:{ip}"
         nodes.append({
             "id": root_id, "label": ip, "type": "ip", "kind": "ip",
@@ -365,7 +366,7 @@ class EntityResolver:
                             "source": root_id, "target": place_id,
                             "relation": "located_in",
                         })
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log.debug("ip-api lookup failed: %s", e)
 
         # ---- VirusTotal related elements (no-op without VT_API_KEY) ----
@@ -409,10 +410,10 @@ class EntityResolver:
         }
 
     # ------------------------------------------------------ Domain
-    def _resolve_domain(self, domain: str) -> Dict[str, Any]:
-        nodes: List[Dict[str, Any]] = []
-        links: List[Dict[str, Any]] = []
-        sources: List[str] = []
+    def _resolve_domain(self, domain: str) -> dict[str, Any]:
+        nodes: list[dict[str, Any]] = []
+        links: list[dict[str, Any]] = []
+        sources: list[str] = []
         root_id = f"domain:{domain.lower()}"
         nodes.append({
             "id": root_id, "label": domain, "type": "domain",
@@ -443,7 +444,7 @@ class EntityResolver:
                     "source": root_id, "target": org_id,
                     "relation": "registered_by",
                 })
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log.debug("wikidata domain lookup failed: %s", e)
 
         # ---- VirusTotal related elements (no-op without VT_API_KEY) ----
@@ -470,16 +471,16 @@ class EntityResolver:
         }
 
     # ------------------------------------------------------ File
-    def _resolve_file(self, file_hash: str) -> Dict[str, Any]:
+    def _resolve_file(self, file_hash: str) -> dict[str, Any]:
         """Resolve a file hash via VirusTotal relationships.
 
         Surfaces the network footprint of a sample (contacted IPs and
         domains, dropped/bundled files) and stamps the detection count
         so a malicious sample lights up the counter-intelligence tier."""
         h = file_hash.lower().strip()
-        nodes: List[Dict[str, Any]] = []
-        links: List[Dict[str, Any]] = []
-        sources: List[str] = []
+        nodes: list[dict[str, Any]] = []
+        links: list[dict[str, Any]] = []
+        sources: list[str] = []
         root_id = f"file:{h}"
         nodes.append({
             "id": root_id, "label": file_hash, "type": "file",
@@ -507,10 +508,10 @@ class EntityResolver:
         }
 
     # ------------------------------------------------------ Company
-    def _resolve_company(self, name: str) -> Dict[str, Any]:
-        nodes: List[Dict[str, Any]] = []
-        links: List[Dict[str, Any]] = []
-        sources: List[str] = []
+    def _resolve_company(self, name: str) -> dict[str, Any]:
+        nodes: list[dict[str, Any]] = []
+        links: list[dict[str, Any]] = []
+        sources: list[str] = []
         root_id = f"company:{_norm(name)}"
         nodes.append({
             "id": root_id, "label": name, "type": "company",
@@ -558,7 +559,7 @@ class EntityResolver:
                     "source": root_id, "target": pid,
                     "relation": "subsidiary_of",
                 })
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log.debug("wikidata company lookup failed: %s", e)
         return {
             "root_id": root_id, "nodes": nodes, "links": links,
@@ -566,10 +567,10 @@ class EntityResolver:
         }
 
     # ------------------------------------------------------ Person
-    def _resolve_person(self, name: str) -> Dict[str, Any]:
-        nodes: List[Dict[str, Any]] = []
-        links: List[Dict[str, Any]] = []
-        sources: List[str] = []
+    def _resolve_person(self, name: str) -> dict[str, Any]:
+        nodes: list[dict[str, Any]] = []
+        links: list[dict[str, Any]] = []
+        sources: list[str] = []
         root_id = f"person:{_norm(name)}"
         nodes.append({
             "id": root_id, "label": name, "type": "person",
@@ -627,7 +628,7 @@ class EntityResolver:
                         "source": root_id, "target": cid,
                         "relation": "nationality",
                     })
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log.debug("wikidata person lookup failed: %s", e)
         return {
             "root_id": root_id, "nodes": nodes, "links": links,
@@ -635,10 +636,10 @@ class EntityResolver:
         }
 
     # ------------------------------------------------------ Country
-    def _resolve_country(self, name: str) -> Dict[str, Any]:
-        nodes: List[Dict[str, Any]] = []
-        links: List[Dict[str, Any]] = []
-        sources: List[str] = []
+    def _resolve_country(self, name: str) -> dict[str, Any]:
+        nodes: list[dict[str, Any]] = []
+        links: list[dict[str, Any]] = []
+        sources: list[str] = []
         root_id = f"country:{_norm(name)}"
         nodes.append({
             "id": root_id, "label": name, "type": "country",
@@ -667,7 +668,7 @@ class EntityResolver:
                     "source": root_id, "target": nid,
                     "relation": "borders",
                 })
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log.debug("wikidata country lookup failed: %s", e)
         return {
             "root_id": root_id, "nodes": nodes, "links": links,
@@ -675,11 +676,11 @@ class EntityResolver:
         }
 
     # ------------------------------------------------------ CVE
-    def _resolve_cve(self, cve_id: str) -> Dict[str, Any]:
+    def _resolve_cve(self, cve_id: str) -> dict[str, Any]:
         cve_id = cve_id.upper().strip()
-        nodes: List[Dict[str, Any]] = []
-        links: List[Dict[str, Any]] = []
-        sources: List[str] = []
+        nodes: list[dict[str, Any]] = []
+        links: list[dict[str, Any]] = []
+        sources: list[str] = []
         root_id = f"cve:{cve_id.lower()}"
         nodes.append({
             "id": root_id, "label": cve_id, "type": "cve",
@@ -739,7 +740,7 @@ class EntityResolver:
                                     "source": vid, "target": pid,
                                     "relation": "produces",
                                 })
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log.debug("nvd lookup failed: %s", e)
         return {
             "root_id": root_id, "nodes": nodes, "links": links,
@@ -747,16 +748,16 @@ class EntityResolver:
         }
 
     # ------------------------------------------------------ Crypto (sanctions only)
-    def _resolve_btc(self, addr: str) -> Dict[str, Any]:
+    def _resolve_btc(self, addr: str) -> dict[str, Any]:
         return self._resolve_crypto(addr, "btc")
 
-    def _resolve_eth(self, addr: str) -> Dict[str, Any]:
+    def _resolve_eth(self, addr: str) -> dict[str, Any]:
         return self._resolve_crypto(addr, "eth")
 
-    def _resolve_crypto(self, addr: str, kind: str) -> Dict[str, Any]:
-        nodes: List[Dict[str, Any]] = []
-        links: List[Dict[str, Any]] = []
-        sources: List[str] = []
+    def _resolve_crypto(self, addr: str, kind: str) -> dict[str, Any]:
+        nodes: list[dict[str, Any]] = []
+        links: list[dict[str, Any]] = []
+        sources: list[str] = []
         root_id = f"{kind}_address:{addr.lower()}"
         nodes.append({
             "id": root_id, "label": addr, "type": f"{kind}_address",

@@ -47,8 +47,8 @@ import ipaddress
 import logging
 import os
 import socket
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import FrozenSet, Optional, Sequence
 from urllib.parse import urlparse
 
 log = logging.getLogger("estorides.ssrf")
@@ -56,7 +56,7 @@ log = logging.getLogger("estorides.ssrf")
 
 # --------------------------------------------------------------------- ranges
 # IPv4 reserved/blocked ranges: (network, prefix_length).
-_IPV4_BLOCKS: Sequence[ipaddress._BaseNetwork] = tuple(
+_IPV4_BLOCKS: Sequence[ipaddress.IPv4Network | ipaddress.IPv6Network] = tuple(
     ipaddress.ip_network(net) for net in (
         "0.0.0.0/8",           # "this" network
         "10.0.0.0/8",          # RFC1918
@@ -78,7 +78,7 @@ _IPV4_BLOCKS: Sequence[ipaddress._BaseNetwork] = tuple(
 # IPv6 reserved prefixes. We match on the textual representation rather
 # than building full networks, so a hex prefix like 'fe8' catches the
 # entire fe80::/10 block in a single substring test.
-_IPV6_BLOCK_PREFIXES: FrozenSet[str] = frozenset((
+_IPV6_BLOCK_PREFIXES: frozenset[str] = frozenset((
     "::",                # unspecified
     "::1",               # loopback
     "::ffff:",           # IPv4-mapped (::ffff:127.0.0.1, ::ffff:10.x, etc.)
@@ -100,7 +100,7 @@ class GuardResult:
     allowed: bool
     reason: str = ""
     host: str = ""
-    resolved: FrozenSet[str] = frozenset()
+    resolved: frozenset[str] = frozenset()
 
     def __bool__(self) -> bool:  # so `if guard(url):` works
         return self.allowed
@@ -123,7 +123,7 @@ def _is_blocked_v6(addr: str) -> bool:
     return any(a.startswith(prefix) for prefix in _IPV6_BLOCK_PREFIXES)
 
 
-def _normalise_host(host: str) -> Optional[str]:
+def _normalise_host(host: str) -> str | None:
     """Lowercase, strip brackets from IPv6 literals, return None if empty."""
     if not host:
         return None
@@ -131,7 +131,7 @@ def _normalise_host(host: str) -> Optional[str]:
     return h or None
 
 
-def _is_host_in_blocked_literal(host: str) -> Optional[str]:
+def _is_host_in_blocked_literal(host: str) -> str | None:
     """If `host` is a literal IP in a blocked range, return a reason string.
     Otherwise return None."""
     # IPv4 literal?
@@ -152,7 +152,7 @@ def _is_host_in_blocked_literal(host: str) -> Optional[str]:
     return None
 
 
-def _resolve(host: str) -> FrozenSet[str]:
+def _resolve(host: str) -> frozenset[str]:
     """Resolve `host` to its A + AAAA records. Empty on failure."""
     out: set[str] = set()
     try:

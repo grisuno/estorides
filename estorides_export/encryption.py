@@ -37,7 +37,6 @@ import logging
 import shutil
 import subprocess
 from pathlib import Path
-from typing import Any
 
 from estorides_core.knowledge_graph import KnowledgeGraph
 
@@ -77,8 +76,8 @@ def encrypt_file(plaintext_path: Path, recipient_pubkey: str) -> Path:
         # ciphertext to stdout — the right shape for non-trusting
         # local-only execution.
         with src.open("rb") as fh_in, dst.open("wb") as fh_out:
-            proc = subprocess.run(
-                ["age", "-e", "-r", recipient_pubkey],
+            proc = subprocess.run(  # noqa: S603 - fixed command, validated key
+                [shutil.which("age") or "age", "-e", "-r", recipient_pubkey],
                 stdin=fh_in,
                 stdout=fh_out,
                 stderr=subprocess.PIPE,

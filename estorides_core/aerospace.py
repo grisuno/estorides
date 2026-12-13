@@ -345,7 +345,7 @@ def kepler_subsatellite_point(
 def _sgp4_point(line1: str, line2: str, when_unix: float) -> dict[str, Any] | None:
     """SGP4 sub-satellite point when the optional package is present."""
     try:
-        from sgp4.api import Satrec, jday  # type: ignore[import-untyped]
+        from sgp4.api import Satrec, jday
     except ImportError:
         return None
     try:

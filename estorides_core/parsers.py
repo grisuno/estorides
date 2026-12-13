@@ -15,14 +15,14 @@ import json
 import logging
 import re
 from collections.abc import Callable
-from typing import Any, Union
+from typing import Any
 
 # A parser takes whatever the HTTP client produced (dict / list / str /
 # None) and returns the structured view. Parsers MUST be total: any
 # unrecognised input must return an empty container, not raise. The
 # orchestrator trusts this contract.
 ParserFunc = Callable[[Any], Any]
-ParserSpec = Union[ParserFunc, tuple[ParserFunc, str]]  # (func, description)
+ParserSpec = ParserFunc | tuple[ParserFunc, str]  # (func, description)
 
 log = logging.getLogger("estorides.parsers")
 
@@ -456,12 +456,12 @@ def parse_nominatim(payload: Any) -> list[dict[str, Any]]:
 def parse_urlscan(payload: Any) -> dict[str, Any]:
     if not isinstance(payload, dict):
         return {}
-    out = {"results": [], "stats": {}}
+    results: list[dict[str, Any]] = []
     for r in _list(payload.get("results")):
         if not isinstance(r, dict):
             continue
         page = _d(r.get("page"))
-        out["results"].append({
+        results.append({
             "url": page.get("url"),
             "domain": page.get("domain"),
             "ip": page.get("ip"),
@@ -472,7 +472,7 @@ def parse_urlscan(payload: Any) -> dict[str, Any]:
             "submittedAt": _d(r.get("task")).get("submittedAt"),
             "technologies": [t.get("app") for t in _list(r.get("tech")) if isinstance(t, dict)],
         })
-    return out
+    return {"results": results, "stats": {}}
 
 
 def parse_wayback_cdx(payload: Any) -> list[dict[str, Any]]:
@@ -486,7 +486,7 @@ def parse_wayback_cdx(payload: Any) -> list[dict[str, Any]]:
     for row in payload[1:50]:
         if not isinstance(row, list):
             continue
-        out.append(dict(zip(header, row)))
+        out.append(dict(zip(header, row, strict=False)))
     return out
 
 
@@ -983,7 +983,7 @@ def parse_text_lines(payload: Any) -> list[str]:
 
 def parse_raw_text(payload: Any) -> str:
     if isinstance(payload, dict) and "raw_text" in payload:
-        return payload.get("raw_text", "")
+        return str(payload.get("raw_text") or "")
     if isinstance(payload, (str, int, float)):
         return str(payload)
     return json.dumps(payload, ensure_ascii=False)
@@ -1151,6 +1151,7 @@ def parse_discord_discovery(payload: Any) -> dict[str, Any]:
 
 def _normalise_discord_server(raw: dict[str, Any]) -> dict[str, Any]:
     """Normalise a single raw Discord server dict into a standard shape."""
+    icon = raw.get("icon")
     return {
         "kind": "discord_server",
         "id": str(raw.get("id") or raw.get("guild_id") or ""),
@@ -1160,7 +1161,7 @@ def _normalise_discord_server(raw: dict[str, Any]) -> dict[str, Any]:
         "approximate_presence_count": int(raw.get("approximate_presence_count") or raw.get("online", 0) or 0),
         "vanity_url_code": raw.get("vanity_url_code"),
         "features": raw.get("features", []) or [],
-        "icon_url": (raw.get("icon") or "") if isinstance(raw.get("icon"), str) and raw.get("icon").startswith("http") else None,
+        "icon_url": icon if isinstance(icon, str) and icon.startswith("http") else None,
     }
 
 
@@ -1227,7 +1228,7 @@ def parse_hexdb_route(payload: Any) -> dict[str, Any]:
 
 
 # ------------------------------------------------------------- registry ----
-PARSERS = {
+PARSERS: dict[str, ParserSpec] = {
     "dns_json": parse_dns_json,
     "crtsh_json": parse_crtsh_json,
     "rdap_domain": parse_rdap,
@@ -1328,7 +1329,8 @@ def get_parser(name: str) -> ParserFunc:
     """
     spec = PARSERS.get(name, parse_raw_text)
     if isinstance(spec, tuple):
-        return spec[0]
+        func: ParserFunc = spec[0]
+        return func
     return spec
 
 

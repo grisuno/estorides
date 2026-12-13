@@ -26,14 +26,15 @@ rather than breaking a run.
 from __future__ import annotations
 
 import time
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable, List, Optional
+from typing import Any
 
 from .config import ENTITY_STORE_PATH
 from .entity_resolution import CanonicalEntity, normalize_value
 from .sqlite_store import SqliteStore
 
-_DDL: tuple = (
+_DDL: tuple[str, ...] = (
     """CREATE TABLE IF NOT EXISTS entities (
         canonical_id  TEXT PRIMARY KEY,
         type          TEXT NOT NULL,
@@ -65,7 +66,7 @@ class EntityStore(SqliteStore):
 
     def lookup(
         self, etype: str, normalized: str, aliases: Iterable[str]
-    ) -> Optional[str]:
+    ) -> str | None:
         """Return an existing canonical id for any known form, or None.
 
         Checks every normalised key the entity can present — its own and
@@ -73,7 +74,7 @@ class EntityStore(SqliteStore):
         ``aliases`` table. The first established id wins, so a never-before
         spelling of a known target still resolves to its prior identity.
         """
-        keys: List[str] = []
+        keys: list[str] = []
         if normalized:
             keys.append(normalized)
         for alias in aliases:
@@ -91,14 +92,14 @@ class EntityStore(SqliteStore):
                 (etype, *keys),
             ).fetchone()
             if row:
-                return row[0]
+                return str(row[0])
             row = self._conn.execute(
                 f"SELECT canonical_id FROM aliases "  # noqa: S608  # nosec B608
                 f"WHERE type=? AND alias_normalized IN ({placeholders}) LIMIT 1",
                 (etype, *keys),
             ).fetchone()
             if row:
-                return row[0]
+                return str(row[0])
         return None
 
     def upsert(self, entity: CanonicalEntity) -> None:
@@ -140,7 +141,7 @@ class EntityStore(SqliteStore):
                     (entity.canonical_id, entity.type, alias, alias_norm),
                 )
 
-    def stats(self) -> dict:
+    def stats(self) -> dict[str, Any]:
         """Return a one-glance summary of store size."""
         with self._lock:
             entities = self._conn.execute(
@@ -152,7 +153,7 @@ class EntityStore(SqliteStore):
         return {"entities": entities, "aliases": aliases, "db": str(self.path)}
 
 
-def open_store(path: Optional[Path] = None) -> Optional[EntityStore]:
+def open_store(path: Path | None = None) -> EntityStore | None:
     """Open the store, returning None instead of raising on failure.
 
     The resolver calls this so that an unwritable or locked data directory
@@ -161,5 +162,5 @@ def open_store(path: Optional[Path] = None) -> Optional[EntityStore]:
     """
     try:
         return EntityStore(path)
-    except Exception:  # noqa: BLE001
+    except Exception:
         return None

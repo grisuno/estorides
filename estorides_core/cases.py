@@ -40,8 +40,9 @@ import logging
 import sqlite3
 import time
 import uuid
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any
 
 from .case_crypto import decrypt_text, encrypt_text
 from .config import DATA_DIR
@@ -60,7 +61,7 @@ DB_PATH: Path = Path(
 # ---------------------------------------------------------------------------
 # DDL
 # ---------------------------------------------------------------------------
-_DDL: List[str] = [
+_DDL: list[str] = [
     """CREATE TABLE IF NOT EXISTS cases (
         id              TEXT PRIMARY KEY,
         query           TEXT NOT NULL,
@@ -186,7 +187,7 @@ class CaseStore(SqliteStore):
             )
         return case_id
 
-    def add_observation(self, case_id: str, observation: Dict[str, Any]) -> None:
+    def add_observation(self, case_id: str, observation: dict[str, Any]) -> None:
         """Persist a single observation row.
 
         The full parsed/raw payload is JSON-encoded so we can
@@ -195,7 +196,7 @@ class CaseStore(SqliteStore):
         raw = observation.get("raw")
         # Truncate raw to keep the DB lean; the parsed view is the
         # useful shape and the raw is just for forensics.
-        raw_excerpt: Optional[str] = None
+        raw_excerpt: str | None = None
         if raw is not None:
             try:
                 raw_excerpt = json.dumps(raw, ensure_ascii=False, default=str)[:4000]
@@ -220,7 +221,7 @@ class CaseStore(SqliteStore):
                 ),
             )
 
-    def add_entities(self, case_id: str, entities: Iterable[Dict[str, Any]]) -> None:
+    def add_entities(self, case_id: str, entities: Iterable[dict[str, Any]]) -> None:
         """Persist the merged entity list. Duplicate (type, value) rows
         for the same case are silently ignored — the PK is the guard."""
         rows = []
@@ -246,9 +247,9 @@ class CaseStore(SqliteStore):
     def finalise(
         self,
         case_id: str,
-        analysis: Optional[Dict[str, Any]] = None,
-        kg_path: Optional[str] = None,
-        mitre: Optional[Dict[str, Any]] = None,
+        analysis: dict[str, Any] | None = None,
+        kg_path: str | None = None,
+        mitre: dict[str, Any] | None = None,
         source_count: int = 0,
         obs_count: int = 0,
         entity_count: int = 0,
@@ -288,7 +289,7 @@ class CaseStore(SqliteStore):
             c.execute("UPDATE cases SET notes=? WHERE id=?", (encrypt_text(notes), case_id))
 
     # ----------------------------------------------------------- read API
-    def get_case(self, case_id: str) -> Optional[Dict[str, Any]]:
+    def get_case(self, case_id: str) -> dict[str, Any] | None:
         with self._lock:
             row = self._conn.execute(
                 "SELECT id, query, query_type, created_at, finalised_at, status, "
@@ -301,7 +302,7 @@ class CaseStore(SqliteStore):
             return None
         return self._row_to_case(row)
 
-    def list_observations(self, case_id: str) -> List[Dict[str, Any]]:
+    def list_observations(self, case_id: str) -> list[dict[str, Any]]:
         with self._lock:
             rows = self._conn.execute(
                 "SELECT id, source, category, parser, parsed_json, raw_excerpt, "
@@ -324,7 +325,7 @@ class CaseStore(SqliteStore):
             })
         return out
 
-    def list_entities(self, case_id: str) -> List[Dict[str, Any]]:
+    def list_entities(self, case_id: str) -> list[dict[str, Any]]:
         with self._lock:
             rows = self._conn.execute(
                 "SELECT type, value, source, confidence, sources_json "
@@ -341,7 +342,7 @@ class CaseStore(SqliteStore):
 
     def diff_entities(
         self, case_a: str, case_b: str,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Compare two cases by entity (type, value) keys.
 
         Returns the symmetric difference plus counts and the per-type
@@ -360,13 +361,13 @@ class CaseStore(SqliteStore):
         removed = a - b
         common = a & b
 
-        def _per_type(pairs):
-            out: Dict[str, int] = {}
+        def _per_type(pairs: set[tuple[str, str]]) -> dict[str, int]:
+            out: dict[str, int] = {}
             for t, _ in pairs:
                 out[t] = out.get(t, 0) + 1
             return out
 
-        def _serialise(pairs):
+        def _serialise(pairs: set[tuple[str, str]]) -> list[dict[str, str]]:
             return sorted(
                 ({"type": t, "value": v} for t, v in pairs),
                 key=lambda x: (x["type"], x["value"]),
@@ -391,7 +392,7 @@ class CaseStore(SqliteStore):
         query_substring: str = "",
         limit: int = 20,
         query_type: str = "",
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Lightweight case search. LIKE on `query` (not indexed, but
         acceptable for the OSINT scale of a few thousand cases)."""
         sql = (
@@ -400,8 +401,8 @@ class CaseStore(SqliteStore):
             "mitre_json, analysis_json, kg_path "
             "FROM cases"
         )
-        clauses: List[str] = []
-        params: List[Any] = []
+        clauses: list[str] = []
+        params: list[Any] = []
         if query_substring:
             clauses.append("query LIKE ?")
             params.append(f"%{query_substring}%")
@@ -421,7 +422,7 @@ class CaseStore(SqliteStore):
         ent_type: str,
         value: str,
         limit: int = 20,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Find every case that observed a given entity.
 
         This is the cross-run memory query — the heart of "have I
@@ -444,7 +445,7 @@ class CaseStore(SqliteStore):
             for r in rows
         ]
 
-    def stats(self) -> Dict[str, Any]:
+    def stats(self) -> dict[str, Any]:
         with self._lock:
             total = self._conn.execute("SELECT count(*) FROM cases").fetchone()[0]
             ents = self._conn.execute("SELECT count(*) FROM case_entities").fetchone()[0]
@@ -452,7 +453,7 @@ class CaseStore(SqliteStore):
         return {"cases": total, "entities": ents, "observations": obs, "db": str(self.path)}
 
     # ----------------------------------------------------------- helpers
-    def _row_to_case(self, row: sqlite3.Row) -> Dict[str, Any]:
+    def _row_to_case(self, row: sqlite3.Row) -> dict[str, Any]:
         notes_raw = row[6] if isinstance(row[6], str) else ""
         analysis_raw = row[11] if isinstance(row[11], str) else ""
         notes = decrypt_text(notes_raw) if notes_raw else ""
@@ -478,7 +479,7 @@ class CaseStore(SqliteStore):
         }
 
     @staticmethod
-    def _safe_json(text: Optional[str]) -> Any:
+    def _safe_json(text: str | None) -> Any:
         if not text:
             return None
         try:

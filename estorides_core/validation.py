@@ -31,7 +31,6 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
-from typing import Optional
 
 from .entity_extraction import detect_query_type
 

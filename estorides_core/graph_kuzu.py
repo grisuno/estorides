@@ -39,13 +39,12 @@ Public surface:
 """
 from __future__ import annotations
 
-import json
 import logging
 import os
 import threading
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import kuzu
 
@@ -62,7 +61,7 @@ KUZU_PATH: Path = Path(
 # Kuzu is strict about types and labels: keep a canonical mapping from
 # our internal Entity.type strings to Kuzu node label names. Anything
 # not in here gets normalised to the catch-all "Entity" label.
-_TYPE_TO_LABEL: Dict[str, str] = {
+_TYPE_TO_LABEL: dict[str, str] = {
     "domain": "Domain",
     "ipv4": "IPv4",
     "ipv6": "IPv6",
@@ -92,7 +91,7 @@ _TYPE_TO_LABEL: Dict[str, str] = {
 # estorides_core/relationship_inference.py. Anything missing here
 # is silently dropped on the Kuzu side (the in-memory NetworkX
 # graph still keeps the edge).
-_RELATION_TO_EDGE: Dict[str, str] = {
+_RELATION_TO_EDGE: dict[str, str] = {
     "observed_by": "OBSERVED_BY",
     "co_occurs": "CO_OCCURS",
     "resolved_to": "RESOLVED_TO",
@@ -141,7 +140,7 @@ def _node_id(type_: str, value: str) -> str:
 # ---------------------------------------------------------------------------
 # DDL — run once on first open. Idempotent via IF NOT EXISTS.
 # ---------------------------------------------------------------------------
-_DDL: List[str] = [
+_DDL: list[str] = [
     # Catch-all Ent table for anything not in the typed labels.
     # `Ent` not `Entity` — `Entity` is a reserved Cypher keyword
     # in Kuzu.
@@ -202,7 +201,7 @@ class KuzuGraphBackend:
     being dramatically faster at cross-run joins.
     """
 
-    def __init__(self, path: Optional[Path] = None) -> None:
+    def __init__(self, path: Path | None = None) -> None:
         # Lazy import: graph_kuzu is initialised once at module load,
         # and we must never let one import path crash the whole CLI.
         self.path = Path(path) if path else KUZU_PATH
@@ -215,7 +214,7 @@ class KuzuGraphBackend:
         # the failure mode explicit.
         try:
             self._db: Any = kuzu.Database(str(self.path))
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log.warning(
                 "could not lock on-disk Kuzu DB at %s (%s) — "
                 "falling back to in-memory for this process. "
@@ -235,7 +234,7 @@ class KuzuGraphBackend:
             for stmt in _DDL:
                 try:
                     self._conn.execute(stmt)
-                except Exception as e:  # noqa: BLE001
+                except Exception as e:
                     # IF NOT EXISTS should prevent duplicates, but if
                     # the user pointed us at an older DB we don't want
                     # to crash the import path.
@@ -246,7 +245,7 @@ class KuzuGraphBackend:
         self,
         ent_type: str,
         value: str,
-        source: Optional[str] = None,
+        source: str | None = None,
         **attrs: Any,
     ) -> str:
         """Insert (or merge) an entity. Returns its canonical node id.
@@ -347,9 +346,9 @@ class KuzuGraphBackend:
         self,
         node_id: str,
         hops: int = 1,
-        relation: Optional[str] = None,
+        relation: str | None = None,
         limit: int = 100,
-    ) -> List[Dict[str, Any]]:
+    ) -> list[dict[str, Any]]:
         """Return nodes reachable from `node_id` within `hops` edges.
 
         `relation` optionally filters to a single edge label.
@@ -379,8 +378,8 @@ class KuzuGraphBackend:
     def cypher(
         self,
         query: str,
-        params: Optional[Dict[str, Any]] = None,
-    ) -> List[Dict[str, Any]]:
+        params: dict[str, Any] | None = None,
+    ) -> list[dict[str, Any]]:
         """Run a Cypher query and return rows as a list of dicts.
 
         Column names are taken from the RETURN clause. Missing
@@ -393,7 +392,7 @@ class KuzuGraphBackend:
                 if hasattr(result, "get_column_names")
                 else []
             )
-            out: List[Dict[str, Any]] = []
+            out: list[dict[str, Any]] = []
             while result.has_next():
                 row = result.get_next()
                 if cols:
@@ -403,9 +402,9 @@ class KuzuGraphBackend:
             return out
 
     # ----------------------------------------------------------- introspection
-    def stats(self) -> Dict[str, Any]:
+    def stats(self) -> dict[str, Any]:
         """Return counts of every node label and edge rel type."""
-        out: Dict[str, Any] = {"path": str(self.path), "labels": {}, "rels": {}}
+        out: dict[str, Any] = {"path": str(self.path), "labels": {}, "rels": {}}
         try:
             label_set = sorted(
                 set(_TYPE_TO_LABEL.values())
@@ -418,8 +417,8 @@ class KuzuGraphBackend:
                     )
                     if r.has_next():
                         out["labels"][label] = int(r.get_next()[0])
-                except Exception:
-                    pass
+                except Exception as exc:
+                    log.debug("no count for %s: %s", label, exc)
             for rel in sorted(set(_RELATION_TO_EDGE.values())):
                 try:
                     r = self._conn.execute(
@@ -427,8 +426,8 @@ class KuzuGraphBackend:
                     )
                     if r.has_next():
                         out["rels"][rel] = int(r.get_next()[0])
-                except Exception:
-                    pass
+                except Exception as exc:
+                    log.debug("no count for %s: %s", rel, exc)
         except Exception:
             out["error"] = "stats-query-failed"
         return out
@@ -436,8 +435,8 @@ class KuzuGraphBackend:
     def close(self) -> None:
         # Kuzu has no explicit close; the destructor does it. Drop the
         # connection/db refs so a future open() can take the lock.
-        self._conn = None  # type: ignore[assignment]
-        self._db = None    # type: ignore[assignment]
+        self._conn = None
+        self._db = None
 
 
 # Module-level singleton — orchestrator imports this directly.

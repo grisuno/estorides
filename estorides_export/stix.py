@@ -15,7 +15,7 @@ import logging
 import time
 import uuid
 from pathlib import Path
-from typing import Any, Dict, Iterable, List
+from typing import Any
 
 from estorides_core.config import STIX_BUNDLE_PATH
 from estorides_core.knowledge_graph import KnowledgeGraph
@@ -52,8 +52,8 @@ ENTITY_TO_STIX = {
 }
 
 
-def bundle_from_graph(kg: KnowledgeGraph, *, name: str = "Estorides Run") -> Dict[str, Any]:
-    objects: List[Dict[str, Any]] = []
+def bundle_from_graph(kg: KnowledgeGraph, *, name: str = "Estorides Run") -> dict[str, Any]:
+    objects: list[dict[str, Any]] = []
 
     # ---- identity ----
     objects.append({
@@ -70,7 +70,7 @@ def bundle_from_graph(kg: KnowledgeGraph, *, name: str = "Estorides Run") -> Dic
     })
 
     # ---- per-node STIX objects ----
-    node_id_to_stix: Dict[str, str] = {}
+    node_id_to_stix: dict[str, str] = {}
     for nid, data in kg.graph.nodes(data=True):
         ent_type = data.get("type")
         stix_type = ENTITY_TO_STIX.get(ent_type or "")
@@ -79,7 +79,7 @@ def bundle_from_graph(kg: KnowledgeGraph, *, name: str = "Estorides Run") -> Dic
         value = data.get("value")
         stix_id = _id(stix_type)
         node_id_to_stix[nid] = stix_id
-        obj: Dict[str, Any] = {
+        obj: dict[str, Any] = {
             "type": stix_type,
             "spec_version": "2.1",
             "id": stix_id,

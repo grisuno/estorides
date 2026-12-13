@@ -21,19 +21,20 @@ import json
 import logging
 import time
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any
 
 import networkx as nx
 
-from .config import CATEGORY_PALETTE, GRAPH_PATH, KG_MAX_COOCCUR_ENTITIES
+from .config import GRAPH_PATH, KG_MAX_COOCCUR_ENTITIES
 from .entity_extraction import Entity
 
 log = logging.getLogger("estorides.kg")
 
 
 # Each entity type gets a node kind and a default visualisation color.
-NODE_KIND: Dict[str, str] = {
+NODE_KIND: dict[str, str] = {
     "ipv4": "ip", "ipv6": "ip", "asn": "infrastructure",
     "domain": "domain", "url": "url",
     "email": "person", "btc_address": "crypto", "eth_address": "crypto",
@@ -48,7 +49,7 @@ CO_OCCUR_EDGE = "co_occurs"
 
 # Ordered intelligence tiers — the data -> information -> intelligence ->
 # counter-intelligence pipeline the graph UI visualises as node rings.
-INTEL_LEVELS: Tuple[str, ...] = (
+INTEL_LEVELS: tuple[str, ...] = (
     "data", "information", "intelligence", "counter_intelligence",
 )
 
@@ -70,7 +71,7 @@ RESOLVER_RELATIONS = frozenset({
 })
 
 
-def _node_sources(node: Dict[str, Any]) -> set:
+def _node_sources(node: dict[str, Any]) -> set[str]:
     """Read the distinct source set off a node, tolerating GraphML's
     JSON-string serialisation of the original Python set/list."""
     raw = node.get("sources")
@@ -90,8 +91,16 @@ def _node_sources(node: Dict[str, Any]) -> set:
 class KnowledgeGraph:
     def __init__(self, name: str = "estorides") -> None:
         self.name = name
-        self.graph = nx.MultiDiGraph()
+        self.graph: nx.MultiDiGraph[str] = nx.MultiDiGraph()
         self._node_seq = 0
+
+    @classmethod
+    def load(cls, path: Path) -> KnowledgeGraph:
+        """The graph saved by the last run. networkx reads a file without
+        parallel edges as a plain DiGraph, so the type is restored here."""
+        kg = cls()
+        kg.graph = nx.MultiDiGraph(nx.read_graphml(path))
+        return kg
 
     # ---------------------------------------------------------------- ndoes
     def add_entity(self, entity: Entity) -> str:
@@ -124,7 +133,7 @@ class KnowledgeGraph:
                             source=entity.source, target=entity.value)
         return node_id
 
-    def add_observation(self, source: str, entities: List[Entity]) -> None:
+    def add_observation(self, source: str, entities: list[Entity]) -> None:
         """Add every entity + every co-occurrence edge within the same response."""
         if not entities:
             return
@@ -161,7 +170,7 @@ class KnowledgeGraph:
         self.graph.add_edge(a, b, relation=rel, **attrs)
 
     # ----------------------------------------------------------------- io
-    def export_graphml(self, path: Optional[Path] = None) -> Path:
+    def export_graphml(self, path: Path | None = None) -> Path:
         path = path or GRAPH_PATH
         path.parent.mkdir(parents=True, exist_ok=True)
         # NetworkX requires attribute types to be simple; we serialise sets/lists
@@ -180,7 +189,7 @@ class KnowledgeGraph:
                  path, self.graph.number_of_nodes(), self.graph.number_of_edges())
         return path
 
-    def export_json(self) -> Dict[str, Any]:
+    def export_json(self) -> dict[str, Any]:
         return {
             "name": self.name,
             "nodes": [
@@ -197,14 +206,14 @@ class KnowledgeGraph:
     # (modules/estorides_fusion.py). Entities map to host/domain/finding
     # plus generic intel/url/email/asn/mac buckets; edges resolve to
     # (kind, value) endpoints so nodes fuse on matching values.
-    LAZYOWN_TYPE_MAP: Dict[str, str] = {
+    LAZYOWN_TYPE_MAP: dict[str, str] = {
         "ipv4": "host", "ipv6": "host",
         "domain": "domain",
         "cve": "finding", "ghsa": "finding",
         "url": "url", "email": "email", "asn": "asn", "mac": "mac",
     }
 
-    def export_lazyown(self) -> Dict[str, Any]:
+    def export_lazyown(self) -> dict[str, Any]:
         """Emit the graph in LazyOwn intel vocabulary (JSON-serializable)."""
         nodes = []
         for node_id, data in self.graph.nodes(data=True):
@@ -240,7 +249,7 @@ class KnowledgeGraph:
         return {"source": "estorides", "nodes": nodes, "edges": edges}
 
     # ------------------------------------------------------------- analytics
-    def summary(self) -> Dict[str, Any]:
+    def summary(self) -> dict[str, Any]:
         g = self.graph
         type_counts: Counter[str] = Counter()
         for _, d in g.nodes(data=True):
@@ -258,7 +267,7 @@ class KnowledgeGraph:
             "components": nx.number_weakly_connected_components(g),
         }
 
-    def top_entities(self, n: int = 20, by: str = "degree") -> List[Dict[str, Any]]:
+    def top_entities(self, n: int = 20, by: str = "degree") -> list[dict[str, Any]]:
         g = self.graph
         if by == "betweenness":
             scores = nx.betweenness_centrality(g)
@@ -278,7 +287,7 @@ class KnowledgeGraph:
             for nid, score in ranked
         ]
 
-    def communities(self, nodes: Optional[Iterable[str]] = None) -> Dict[str, int]:
+    def communities(self, nodes: Iterable[str] | None = None) -> dict[str, int]:
         """Partition entity nodes into communities (clusters).
 
         Runs greedy modularity on the undirected projection, restricted
@@ -288,7 +297,7 @@ class KnowledgeGraph:
         components when modularity cannot be computed (e.g. no edges)."""
         g = self.graph
         sub = g.subgraph(nodes) if nodes is not None else g
-        und: "nx.Graph" = nx.Graph()
+        und: nx.Graph[str] = nx.Graph()
         for nid, data in sub.nodes(data=True):
             if data.get("type") == "source":
                 continue
@@ -296,20 +305,20 @@ class KnowledgeGraph:
         for u, v, _ in sub.edges(data=True):
             if u != v and u in und and v in und:
                 und.add_edge(u, v)
-        out: Dict[str, int] = {}
+        out: dict[str, int] = {}
         if und.number_of_nodes() == 0:
             return out
         try:
             from networkx.algorithms.community import greedy_modularity_communities
             groups = greedy_modularity_communities(und)
-        except Exception:  # noqa: BLE001
+        except Exception:
             groups = [set(c) for c in nx.connected_components(und)]
         for idx, group in enumerate(groups):
             for nid in group:
                 out[nid] = idx
         return out
 
-    def intel_level(self, node_id: str, bridge_nodes: Optional[set] = None) -> str:
+    def intel_level(self, node_id: str, bridge_nodes: set[str] | None = None) -> str:
         """Classify a node into the intelligence pipeline tier.
 
         data                  single corroborating source
@@ -354,7 +363,7 @@ class KnowledgeGraph:
         n_sources = len(src_neighbors) or len(sources)
         return "information" if n_sources >= 2 else "data"
 
-    def ego_subgraph(self, node_id: str, radius: int = 1) -> "KnowledgeGraph":
+    def ego_subgraph(self, node_id: str, radius: int = 1) -> KnowledgeGraph:
         if node_id not in self.graph:
             raise KeyError(node_id)
         nodes = {node_id} | set(nx.single_source_shortest_path_length(
@@ -365,7 +374,7 @@ class KnowledgeGraph:
         kg.graph = sub
         return kg
 
-    def neighbours(self, node_id: str, relation: Optional[str] = None) -> List[Dict[str, Any]]:
+    def neighbours(self, node_id: str, relation: str | None = None) -> list[dict[str, Any]]:
         if node_id not in self.graph:
             return []
         out = []

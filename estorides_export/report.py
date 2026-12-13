@@ -26,7 +26,8 @@ from __future__ import annotations
 import datetime as _dt
 import logging
 from collections import Counter
-from typing import Any, Dict, Iterable, List, Optional
+from collections.abc import Iterable
+from typing import Any
 
 log = logging.getLogger("estorides.export.report")
 
@@ -34,11 +35,11 @@ log = logging.getLogger("estorides.export.report")
 # --------------------------------------------------------------------------- #
 # Section builders                                                            #
 # --------------------------------------------------------------------------- #
-def _tldr(case: Dict[str, Any], entities: List[Dict[str, Any]],
+def _tldr(case: dict[str, Any], entities: list[dict[str, Any]],
           sources_queried: int, sources_succeeded: int,
-          diff: Optional[Dict[str, Any]]) -> List[str]:
+          diff: dict[str, Any] | None) -> list[str]:
     """Top-of-page executive summary. 6-10 lines max."""
-    out: List[str] = []
+    out: list[str] = []
     out.append(f"# {case.get('query', 'unknown')} — OSINT Report")
     out.append("")
     out.append(
@@ -74,10 +75,10 @@ def _tldr(case: Dict[str, Any], entities: List[Dict[str, Any]],
     return out
 
 
-def _iocs(entities: Iterable[Dict[str, Any]]) -> List[str]:
+def _iocs(entities: Iterable[dict[str, Any]]) -> list[str]:
     """The sections the next responder (CTI team, SOC) actually pastes
     into a ticket. Domains, IPs, emails, hashes, CVEs, crypto addresses."""
-    bucket: Dict[str, List[str]] = {
+    bucket: dict[str, list[str]] = {
         "domains": [], "ips": [], "emails": [],
         "hashes": [], "cves": [], "crypto": [],
     }
@@ -98,7 +99,7 @@ def _iocs(entities: Iterable[Dict[str, Any]]) -> List[str]:
             bucket["cves"].append(v)
         elif t in ("btc_address", "eth_address"):
             bucket["crypto"].append(v)
-    out: List[str] = []
+    out: list[str] = []
     out.append("## IOCs")
     out.append("")
     for label, key in (
@@ -118,11 +119,11 @@ def _iocs(entities: Iterable[Dict[str, Any]]) -> List[str]:
     return out
 
 
-def _diff_section(diff: Optional[Dict[str, Any]]) -> List[str]:
+def _diff_section(diff: dict[str, Any] | None) -> list[str]:
     """The "what's new since last run" block. Empty when no baseline."""
     if not diff:
         return []
-    out: List[str] = []
+    out: list[str] = []
     out.append("## Diff vs previous run")
     out.append("")
     out.append(
@@ -155,9 +156,9 @@ def _diff_section(diff: Optional[Dict[str, Any]]) -> List[str]:
     return out
 
 
-def _analysis(case: Dict[str, Any]) -> List[str]:
+def _analysis(case: dict[str, Any]) -> list[str]:
     """The LLM analysis (or stub) embedded verbatim in a code block."""
-    out: List[str] = []
+    out: list[str] = []
     raw = case.get("analysis_json")
     if not raw:
         return out
@@ -176,9 +177,9 @@ def _analysis(case: Dict[str, Any]) -> List[str]:
     return out
 
 
-def _meta_footer(case: Dict[str, Any], sources_queried: int,
-                 sources_succeeded: int) -> List[str]:
-    out: List[str] = []
+def _meta_footer(case: dict[str, Any], sources_queried: int,
+                 sources_succeeded: int) -> list[str]:
+    out: list[str] = []
     out.append("---")
     out.append("")
     out.append(
@@ -194,11 +195,11 @@ def _meta_footer(case: Dict[str, Any], sources_queried: int,
 # Public entry point                                                          #
 # --------------------------------------------------------------------------- #
 def render_markdown_report(
-    case: Dict[str, Any],
-    entities: Optional[List[Dict[str, Any]]] = None,
+    case: dict[str, Any],
+    entities: list[dict[str, Any]] | None = None,
     sources_queried: int = 0,
     sources_succeeded: int = 0,
-    diff: Optional[Dict[str, Any]] = None,
+    diff: dict[str, Any] | None = None,
 ) -> str:
     """Build a Markdown report for `case`.
 
@@ -221,7 +222,7 @@ def render_markdown_report(
         newline (callers add their own if writing to a file).
     """
     entities = entities or []
-    sections: List[List[str]] = [
+    sections: list[list[str]] = [
         _tldr(case, entities, sources_queried, sources_succeeded, diff),
         ["---", ""],
         _iocs(entities),

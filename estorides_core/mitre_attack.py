@@ -22,7 +22,7 @@ the result to the observation dict.
 from __future__ import annotations
 
 import logging
-from typing import Any, Dict, List, Tuple
+from typing import Any
 
 log = logging.getLogger("estorides.mitre")
 
@@ -31,7 +31,7 @@ log = logging.getLogger("estorides.mitre")
 # Source-keyed (and observation-keyed) -> list of (technique_id, label)
 # Curated; not exhaustive. Add new entries by appending to this table.
 # Reference: https://attack.mitre.org/techniques/enterprise/
-_TECHNIQUE_TABLE: Dict[str, List[Tuple[str, str]]] = {
+_TECHNIQUE_TABLE: dict[str, list[tuple[str, str]]] = {
     "shodan_internetdb": [
         ("T1595", "Active Scanning"),
         ("T1595.001", "Scanning IP Blocks"),
@@ -114,16 +114,13 @@ _TECHNIQUE_TABLE: Dict[str, List[Tuple[str, str]]] = {
     "emergingthreats_compromised": [
         ("T1071", "Application Layer Protocol"),
     ],
-    "feodo_tracker": [
-        ("T1071.001", "Application Layer Protocol: Web Protocols"),
-    ],
 }
 
 
 # Heuristic keyword patterns observed in parsed payloads.
 # These are applied on top of the source-based table to catch
 # "malware family" mentions, c2 framework names, etc.
-_KEYWORD_PATTERNS: List[Tuple[str, str, str]] = [
+_KEYWORD_PATTERNS: list[tuple[str, str, str]] = [
     # (regex_substring, technique_id, technique_label) — case-insensitive
     ("cobalt strike", "T1071.001", "Application Layer Protocol: Web Protocols"),
     ("cobaltstrike", "T1071.001", "Application Layer Protocol: Web Protocols"),
@@ -153,12 +150,12 @@ _KEYWORD_PATTERNS: List[Tuple[str, str, str]] = [
 ]
 
 
-def _scan_keywords(text: str) -> List[Tuple[str, str]]:
+def _scan_keywords(text: str) -> list[tuple[str, str]]:
     """Scan a text blob for ATT&CK-relevant keywords."""
     if not text:
         return []
     lower = text.lower()
-    out: List[Tuple[str, str]] = []
+    out: list[tuple[str, str]] = []
     seen: set[str] = set()
     for needle, tid, label in _KEYWORD_PATTERNS:
         if needle in lower and tid not in seen:
@@ -167,7 +164,7 @@ def _scan_keywords(text: str) -> List[Tuple[str, str]]:
     return out
 
 
-def map_observation(observation: Dict[str, Any]) -> Dict[str, Any]:
+def map_observation(observation: dict[str, Any]) -> dict[str, Any]:
     """Return ATT&CK techniques associated with an observation.
 
     Output:
@@ -180,7 +177,7 @@ def map_observation(observation: Dict[str, Any]) -> Dict[str, Any]:
         }
     """
     src = observation.get("source", "")
-    techniques: List[Dict[str, str]] = []
+    techniques: list[dict[str, str]] = []
     seen: set[str] = set()
 
     for tid, label in _TECHNIQUE_TABLE.get(src, []):
@@ -191,7 +188,7 @@ def map_observation(observation: Dict[str, Any]) -> Dict[str, Any]:
 
     # Keyword scan on the raw + parsed payloads.
     import json
-    blob_parts: List[str] = []
+    blob_parts: list[str] = []
     for k in ("raw", "parsed"):
         v = observation.get(k)
         if v is None:
@@ -210,7 +207,7 @@ def map_observation(observation: Dict[str, Any]) -> Dict[str, Any]:
     return {"techniques": techniques}
 
 
-def map_observations(observations: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def map_observations(observations: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Bulk mapper. Stamps each observation in place with `_mitre` key.
 
     Returns the list of observations (for chaining). Mutates in place
@@ -220,15 +217,15 @@ def map_observations(observations: List[Dict[str, Any]]) -> List[Dict[str, Any]]
     for obs in observations:
         try:
             obs["mitre"] = map_observation(obs)
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             log.debug("mitre mapping failed for %s: %s", obs.get("source"), e)
             obs["mitre"] = {"techniques": [], "error": str(e)}
     return observations
 
 
-def all_techniques_for(observations: List[Dict[str, Any]]) -> List[Dict[str, str]]:
+def all_techniques_for(observations: list[dict[str, Any]]) -> list[dict[str, str]]:
     """Aggregate: unique techniques across all observations, sorted by id."""
-    seen: Dict[str, Dict[str, str]] = {}
+    seen: dict[str, dict[str, str]] = {}
     for obs in observations:
         for t in obs.get("mitre", {}).get("techniques", []):
             tid = t["id"]

@@ -306,8 +306,8 @@ class Feed(ABC):
         each other.
         """
         cache_path = self.cache_path(bbox)
-        regional = bbox is not None and self._answers_regionally()
-        ttl = self.bbox_ttl_s if regional and self.bbox_ttl_s else self.default_ttl_s
+        region = bbox if self._answers_regionally() else None
+        ttl = self.bbox_ttl_s if region is not None and self.bbox_ttl_s else self.default_ttl_s
         if use_cache and cache_path.exists():
             try:
                 blob = json.loads(cache_path.read_text(encoding="utf-8"))
@@ -317,7 +317,7 @@ class Feed(ABC):
                 pass  # corrupt cache, fall through to refetch
 
         try:
-            points = self._fetch_bbox(bbox) if regional else None
+            points = self._fetch_bbox(region) if region is not None else None
             if points is None:
                 points = self._fetch()
         except Exception as e:
@@ -383,7 +383,7 @@ class EarthquakesFeed(Feed):
             geom = feat.get("geometry") or {}
             coords = geom.get("coordinates") or [None, None, None]
             props = feat.get("properties") or {}
-            lon, lat, depth = (coords + [None, None, None])[:3]
+            lon, lat, depth = [*coords, None, None, None][:3]
             if lat is None or lon is None:
                 continue
             out.append(FeedPoint(

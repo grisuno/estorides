@@ -26,9 +26,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev,kuzu]"
       - name: Lint (ruff)
-        run: ruff check estorides_core estorides_export estorides_llm estorides_web*.py estorides_cli*.py tests
+        run: ruff check .
       - name: Type check (mypy)
-        run: mypy --strict estorides_core estorides_export
+        run: mypy --strict estorides_core estorides_export estorides_llm estorides_web*.py estorides_cli*.py
       - name: Security scan (bandit)
         run: bandit -r estorides_core estorides_export estorides_llm estorides_web*.py estorides_cli*.py -ll
       - name: Run tests

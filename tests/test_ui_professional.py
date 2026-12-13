@@ -7,7 +7,6 @@ structure, plus direct Python-side logic for the tier+loading helpers.
 """
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 

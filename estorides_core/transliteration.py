@@ -28,14 +28,13 @@ Two representations are produced:
 from __future__ import annotations
 
 import unicodedata
-from typing import Dict
 
 # --------------------------------------------------------------------------
 # Per-script romanisation tables. Keys are single source characters; values
 # are their Latin replacements (which may be multi-character, e.g. щ -> shch).
 # --------------------------------------------------------------------------
 
-_CYRILLIC: Dict[str, str] = {
+_CYRILLIC: dict[str, str] = {
     "а": "a", "б": "b", "в": "v", "г": "g", "ґ": "g", "д": "d", "е": "e",
     "ё": "e", "є": "ye", "ж": "zh", "з": "z", "и": "i", "і": "i", "ї": "yi",
     "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p",
@@ -45,14 +44,14 @@ _CYRILLIC: Dict[str, str] = {
     "ћ": "c", "џ": "dz",
 }
 
-_GREEK: Dict[str, str] = {
+_GREEK: dict[str, str] = {
     "α": "a", "β": "v", "γ": "g", "δ": "d", "ε": "e", "ζ": "z", "η": "i",
     "θ": "th", "ι": "i", "κ": "k", "λ": "l", "μ": "m", "ν": "n", "ξ": "x",
     "ο": "o", "π": "p", "ρ": "r", "σ": "s", "ς": "s", "τ": "t", "υ": "y",
     "φ": "f", "χ": "ch", "ψ": "ps", "ω": "o",
 }
 
-_ARABIC: Dict[str, str] = {
+_ARABIC: dict[str, str] = {
     "ا": "a", "أ": "a", "إ": "i", "آ": "a", "ب": "b", "ت": "t", "ث": "th",
     "ج": "j", "ح": "h", "خ": "kh", "د": "d", "ذ": "dh", "ر": "r", "ز": "z",
     "س": "s", "ش": "sh", "ص": "s", "ض": "d", "ط": "t", "ظ": "z", "ع": "a",
@@ -66,7 +65,7 @@ _ARABIC: Dict[str, str] = {
 }
 
 # Merge into one lookup. Disjoint code points, so a flat dict is safe.
-_CHAR_MAP: Dict[str, str] = {}
+_CHAR_MAP: dict[str, str] = {}
 for _table in (_CYRILLIC, _GREEK, _ARABIC):
     _CHAR_MAP.update(_table)
 

@@ -25,14 +25,12 @@ Source map (Osiris → here):
 """
 from __future__ import annotations
 
-import csv
-import io
 import json
 import logging
 import re
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any
 
 import requests
 
@@ -44,7 +42,7 @@ log = logging.getLogger("estorides.osiris")
 # Local country centroid table — borrowed from Osiris' malware route.
 # Used to jitter malware C2 markers around a country centroid so they
 # don't all stack on the same pixel.
-COUNTRY_CENTROIDS: Dict[str, Tuple[float, float]] = {
+COUNTRY_CENTROIDS: dict[str, tuple[float, float]] = {
     "AF": (65, 33), "AL": (20, 41), "DZ": (3, 28), "AO": (18.5, -12.5),
     "AR": (-64, -34), "AM": (45, 40), "AU": (134, -25), "AT": (14, 47.5),
     "AZ": (50, 40.5), "BD": (90, 24), "BY": (28, 53), "BE": (4, 50.8),
@@ -79,7 +77,7 @@ CACHE_DIR.mkdir(parents=True, exist_ok=True)
 # helpers
 # ---------------------------------------------------------------------------
 def _cached_get(url: str, *, cache_name: str, ttl: int = 3600,
-                params: Optional[Dict[str, Any]] = None) -> Optional[Any]:
+                params: dict[str, Any] | None = None) -> Any | None:
     """GET with a small on-disk JSON cache. Returns parsed JSON or None.
 
     Used for the slow-changing feeds (CISA KEV, malware lists) so a
@@ -92,7 +90,7 @@ def _cached_get(url: str, *, cache_name: str, ttl: int = 3600,
             pass
     try:
         assert_safe(url)
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         log.debug("ssrf blocked %s: %s", url, e)
         return None
     try:
@@ -108,7 +106,7 @@ def _cached_get(url: str, *, cache_name: str, ttl: int = 3600,
         except OSError:
             pass
         return data
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         log.debug("cached_get failed for %s: %s", url, e)
         return None
 
@@ -116,7 +114,7 @@ def _cached_get(url: str, *, cache_name: str, ttl: int = 3600,
 # ---------------------------------------------------------------------------
 # BGP / ASN
 # ---------------------------------------------------------------------------
-def fetch_bgp(query: str) -> Dict[str, Any]:
+def fetch_bgp(query: str) -> dict[str, Any]:
     """Look up an IP or AS number against bgpview.io (free, no key)."""
     query = (query or "").strip()
     if not query:
@@ -125,7 +123,7 @@ def fetch_bgp(query: str) -> Dict[str, Any]:
     is_ip = bool(re.match(r"^(\d{1,3}\.){3}\d{1,3}$", query))
     is_asn = bool(re.match(r"^(AS)?\d+$", query, re.IGNORECASE))
 
-    out: Dict[str, Any] = {"query": query, "timestamp": time.time()}
+    out: dict[str, Any] = {"query": query, "timestamp": time.time()}
     try:
         if is_ip:
             url = f"https://api.bgpview.io/ip/{query}"
@@ -143,7 +141,7 @@ def fetch_bgp(query: str) -> Dict[str, Any]:
                 f"https://api.bgpview.io/asn/{asn_num}/prefixes",
                 f"https://api.bgpview.io/asn/{asn_num}/peers",
             ]
-            results: Dict[str, Any] = {}
+            results: dict[str, Any] = {}
             for u in urls:
                 try:
                     assert_safe(u)
@@ -152,7 +150,7 @@ def fetch_bgp(query: str) -> Dict[str, Any]:
                         d = rr.json()
                         if d.get("status") == "ok":
                             results[u.rsplit("/", 1)[-1]] = d.get("data")
-                except Exception as e:  # noqa: BLE001
+                except Exception as e:
                     log.debug("bgp partial %s: %s", u, e)
             if "asn" in results:
                 out["asn"] = results["asn"]
@@ -182,7 +180,7 @@ def fetch_bgp(query: str) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 # MAC vendor
 # ---------------------------------------------------------------------------
-def fetch_mac(mac: str) -> Dict[str, Any]:
+def fetch_mac(mac: str) -> dict[str, Any]:
     """Look up a MAC address against macvendors.co (free, no key)."""
     mac = (mac or "").strip().upper()
     if not mac:
@@ -230,7 +228,7 @@ _REGION_NAMES = {
 }
 
 
-def fetch_phone(number: str) -> Dict[str, Any]:
+def fetch_phone(number: str) -> dict[str, Any]:
     """Best-effort phone geolocation.
 
     The implementation is intentionally simple (regex + region
@@ -257,7 +255,7 @@ def fetch_phone(number: str) -> Dict[str, Any]:
         "27": "ZA", "972": "IL", "90": "TR", "380": "UA", "971": "AE",
         "966": "SA",
     }
-    cc: Optional[str] = None
+    cc: str | None = None
     for k in sorted(cc_map, key=len, reverse=True):
         if digits.startswith(k):
             cc = cc_map[k]
@@ -265,7 +263,7 @@ def fetch_phone(number: str) -> Dict[str, Any]:
             break
     region = _REGION_NAMES.get(cc or "", "Unknown")
     # NANP area code → coords (very rough, the big US/CA metros).
-    coords: Optional[Tuple[float, float]] = None
+    coords: tuple[float, float] | None = None
     if cc == "US" and len(digits) == 10:
         area = digits[:3]
         # We only ship a handful of metro area codes here to keep
@@ -299,7 +297,7 @@ def fetch_phone(number: str) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 # GitHub user
 # ---------------------------------------------------------------------------
-def fetch_github_user(username: str) -> Dict[str, Any]:
+def fetch_github_user(username: str) -> dict[str, Any]:
     """Look up a GitHub user (keyless, rate-limited)."""
     username = (username or "").strip()
     if not username:
@@ -313,7 +311,7 @@ def fetch_github_user(username: str) -> Dict[str, Any]:
         if not r1.ok:
             return {"error": f"github http {r1.status_code}", "username": username}
         data = r1.json()
-        repos: List[Dict[str, Any]] = []
+        repos: list[dict[str, Any]] = []
         if data.get("public_repos", 0) > 0:
             try:
                 u2 = f"https://api.github.com/users/{username}/repos?sort=updated&per_page=5"
@@ -328,8 +326,8 @@ def fetch_github_user(username: str) -> Dict[str, Any]:
                              "updated": x.get("updated_at")}
                             for x in arr
                         ]
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as exc:
+                log.debug("repository list unavailable: %s", exc)
         return {
             "username": data.get("login"),
             "name": data.get("name"),
@@ -353,7 +351,7 @@ def fetch_github_user(username: str) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 # XposedOrNot leaks (alternative to HIBP with more detail)
 # ---------------------------------------------------------------------------
-def fetch_leaks(email: str) -> Dict[str, Any]:
+def fetch_leaks(email: str) -> dict[str, Any]:
     """Breach analytics for `email` via xposedornot (free, no key)."""
     email = (email or "").strip()
     if not email:
@@ -374,12 +372,12 @@ def fetch_leaks(email: str) -> Dict[str, Any]:
         if not r.ok:
             return {"error": f"xposedornot http {r.status_code}", "email": email}
         data = r.json()
-        breach_list: List[str] = []
+        breach_list: list[str] = []
         if (data.get("BreachesSummary") or {}).get("site"):
             breach_list = [
                 s for s in data["BreachesSummary"]["site"].split(";") if s
             ]
-        exposed: set = set()
+        exposed: set[str] = set()
         for item in data.get("ExposedData") or []:
             for dc in item.get("data_classes") or []:
                 exposed.add(dc)
@@ -397,7 +395,7 @@ def fetch_leaks(email: str) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 # CISA Known Exploited Vulnerabilities
 # ---------------------------------------------------------------------------
-def fetch_cisa_kev(limit: int = 10, days: int = 30) -> Dict[str, Any]:
+def fetch_cisa_kev(limit: int = 10, days: int = 30) -> dict[str, Any]:
     """Recently-added CVEs from the CISA KEV feed (authoritative)."""
     limit = max(1, min(int(limit), 100))
     days = max(1, min(int(days), 365))
@@ -410,7 +408,7 @@ def fetch_cisa_kev(limit: int = 10, days: int = 30) -> Dict[str, Any]:
         return {"threats": [], "stats": {}, "error": "cisa feed unavailable"}
     vulns = data.get("vulnerabilities") or []
     cutoff = time.time() - days * 86400
-    recent: List[Dict[str, Any]] = []
+    recent: list[dict[str, Any]] = []
     for v in vulns:
         added = v.get("dateAdded") or ""
         try:
@@ -449,14 +447,14 @@ def fetch_cisa_kev(limit: int = 10, days: int = 30) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 # Malware C2 (Feodo Tracker + URLhaus)
 # ---------------------------------------------------------------------------
-def fetch_malware_c2(limit: int = 200) -> Dict[str, Any]:
+def fetch_malware_c2(limit: int = 200) -> dict[str, Any]:
     """Active botnet C2 (Feodo) + recent malware URLs (URLhaus).
 
     Both abuse.ch, both keyless. Each entry is geolocated against the
     country centroid table with deterministic jitter so multiple
     threats in the same country don't stack on the same pixel."""
     limit = max(1, min(int(limit), 500))
-    threats: List[Dict[str, Any]] = []
+    threats: list[dict[str, Any]] = []
     nxt = 0
 
     # Feodo Tracker

@@ -88,3 +88,21 @@ def test_metrics_thread_safe():
     for t in threads:
         t.join()
     assert '} 1000' in render_metrics()
+
+
+def test_readyz_counts_the_loaded_sources(monkeypatch):
+    monkeypatch.setenv("ESTORIDES_AUTH_TOKEN", "tok")
+    from estorides_web import create_app
+
+    res = create_app().test_client().get("/readyz", headers={"Authorization": "Bearer tok"})
+    assert res.status_code == 200 and res.get_json()["sources"] > 100
+
+
+def test_saved_graph_keeps_its_type(tmp_path):
+    import networkx as nx
+
+    from estorides_core.knowledge_graph import KnowledgeGraph
+
+    nx.write_graphml(nx.MultiDiGraph([("a", "b")]), tmp_path / "g.graphml")
+    graph = KnowledgeGraph.load(tmp_path / "g.graphml").graph
+    assert graph.is_multigraph() and graph.is_directed() and list(graph.edges()) == [("a", "b")]

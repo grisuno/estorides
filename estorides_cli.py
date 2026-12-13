@@ -51,12 +51,12 @@ def _setup_logging(verbose: bool, command: str = "") -> None:
                         datefmt="%H:%M:%S")
 
 
-def _collect_selectors(events: list[dict], types: tuple) -> dict:
+def _collect_selectors(events: list[dict[str, Any]], types: tuple[str, ...]) -> dict[str, list[str]]:
     """Group discovered entity values by type for the requested type set.
 
     Used to surface the human selectors (emails, usernames, persons, orgs,
     phones) a discover run found, separately from the infrastructure list."""
-    buckets: dict = {t: set() for t in types}
+    buckets: dict[str, set[str]] = {t: set() for t in types}
     for ev in events:
         if ev.get("type") != "node_found":
             continue
@@ -74,7 +74,7 @@ def _resolve_proxy(args: argparse.Namespace) -> str | None:
     an explicit `--proxy` wins over it. Returns None when neither is set,
     in which case the engine still honours the env-configured proxy pool."""
     if getattr(args, "proxy", None):
-        return args.proxy
+        return str(args.proxy)
     if getattr(args, "tor", False):
         return TOR_DEFAULT_PROXY
     return None
@@ -139,7 +139,7 @@ async def cmd_discover(args: argparse.Namespace) -> int:
     # Poll the job's event buffer until the worker ends, printing
     # a one-line summary per event so the operator sees the surface
     # grow in real time.
-    last_emit = 0
+    last_emit = 0.0
     while True:
         s = job.status
         if s in ("done", "error", "stopped"):
@@ -166,7 +166,7 @@ async def cmd_discover(args: argparse.Namespace) -> int:
     case = case_store.get_case(job.case_id) or {}
     # Build a minimal surface JSON: seed + every domain/ip entity
     # the discoverer recorded.
-    surface = {
+    surface: dict[str, Any] = {
         "seed": {"type": job.seed_type, "value": job.seed_value},
         "case_id": job.case_id,
         "steps_done": job.steps_done,
@@ -345,8 +345,7 @@ def cmd_graph_export(args: argparse.Namespace) -> int:
     # The orchestrator only persists via the dataset, not the graph.
     # For now, we re-load the latest graphml if it exists; otherwise return empty.
     if GRAPH_PATH.exists():
-        import networkx as nx
-        kg.graph = nx.read_graphml(GRAPH_PATH)
+        kg = KnowledgeGraph.load(GRAPH_PATH)
         print(f"Loaded {kg.graph.number_of_nodes()} nodes / {kg.graph.number_of_edges()} edges")
     else:
         print("No graph found — run a query first.")
@@ -370,20 +369,18 @@ def cmd_graph_export(args: argparse.Namespace) -> int:
 
 
 def cmd_export_stix(args: argparse.Namespace) -> int:
-    import networkx as nx
     kg = KnowledgeGraph()
     if GRAPH_PATH.exists():
-        kg.graph = nx.read_graphml(GRAPH_PATH)
+        kg = KnowledgeGraph.load(GRAPH_PATH)
     p = export_stix(kg, path=Path(args.out))
     print(f"STIX bundle: {p}")
     return 0
 
 
 def cmd_export_misp(args: argparse.Namespace) -> int:
-    import networkx as nx
     kg = KnowledgeGraph()
     if GRAPH_PATH.exists():
-        kg.graph = nx.read_graphml(GRAPH_PATH)
+        kg = KnowledgeGraph.load(GRAPH_PATH)
     p = export_misp(kg, path=Path(args.out))
     print(f"MISP event: {p}")
     return 0

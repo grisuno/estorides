@@ -254,7 +254,7 @@ def create_discover_job(
     import estorides_core.graph_kuzu as _gk
     _gk.backend = None  # type: ignore[assignment]
     import estorides_core.orchestrator as _oc
-    _oc.kuzu_backend = None  # type: ignore[assignment]
+    _oc.kuzu_backend = None
     return job
 
 
