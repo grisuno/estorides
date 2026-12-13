@@ -49,6 +49,7 @@
   gobuster, nmap services, enum4linux and sslyze.
 - **Source editor** at `/admin/sources`: local programs and websites, the real YAML, problems next to each field, try before saving, import, export, turn off and restore.
 - **`estorides source new|validate|test|list`**, and a profile selector on the main page.
+- **Guide** in Spanish to write your own sources: `docs/crear_tu_fuente.md`. Its examples are tested.
 
 ### Fixed
 - Queries such as `--script=evil.example.com` reached the tool as options.

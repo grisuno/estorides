@@ -217,7 +217,7 @@ Then: it refuses (`ok=False`, error mentions escaping the tools dir) and
 ### S22 — install_tool validates binary before the allowlist (CodeQL #48/#49 depth)
 Given: `install_tool("nmap", binary="/bin/sh")`,
   `install_tool("nmap", binary="../../bin/x")`, or a binary not in
-  `TOOL_ALLOWLIST`
+  the tool catalog
 When: the install runs
 Then: it returns `success=False` with an error (`invalid binary` / `not in
   allowlist`) WITHOUT probing PATH — the already-installed shortcut may

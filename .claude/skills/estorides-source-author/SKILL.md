@@ -5,78 +5,63 @@ description: Create, feed, modify, improve, and maintain Estorides source and to
 
 # Estorides source author
 
-One registry, three origin kinds. Every YAML in `sources/` becomes a
-`Source` through `estorides_core/source_loader.py`. The loader is
-lenient by design (unknown contact becomes `active`, bad args reset to
-`[]`), so the author must be strict.
+Every YAML becomes a `Source` through `SourceRegistry`
+(`estorides_core/source_loader.py`) after `source_schema.check_source`. A new
+source needs no Python. Two layers: `sources/` ships with the project;
+`~/.config/estorides/sources/` belongs to the person and wins by name. Put a
+source for everybody in the first one, a personal one in the second.
+
+User guide, in Spanish: `docs/crear_tu_fuente.md`.
 
 ## 1. Pick the kind
 
-- HTTP API (`kind` omitted, `tool.url` + `tool.params`): third-party
-  database, resolver, CT log. `contact` is almost always `none`.
-- System tool (`kind: system_app`, `tool.binary` + `tool.args` with
-  `{query}`/`{outdir}` placeholders): local Kali binary run through
-  `tool_runner` sandbox. `contact` follows `lan_inventory`:
-  local readers are `none`, anything touching the target is `active`.
-- LAN discovery (lives in `sources/20_system_tools/`, `applies_to`
-  includes `ipv4`, `cidr`, or `mac`): passive readers first
-  (`ip-neigh`, `dhcp-leases` style local state). Active tools
-  (`nmap`, `arp-scan`, `nbtscan`, `netdiscover`, `snmpwalk`,
-  `enum4linux`, `smbclient`) require `contact: active` plus the LAN
-  consent triple gate (`lan_policy` + checkbox + env ceiling).
+- Website or API: `tool.url`, `tool.method`, `tool.params`.
+- Program: `tool.binary` and `tool.args`, with `{query}` and `{outdir}`.
 
-## 2. Scaffold from a template
+Start from the closest file in `templates/` or with
+`estorides source new <name> --tool <binary>`.
 
-Copy the closest template in this skill directory, never start blank:
+## 2. Fields
 
-- `templates/http_source.yaml` for HTTP APIs.
-- `templates/system_tool.yaml` for Kali binaries.
-- `templates/lan_tool.yaml` for LAN discovery tools.
+- `name` equals the file name: `sources/<NN_category>/<name>.yaml`.
+- `contact`: `none` (the target sees nothing), `broker` (a third party
+  contacts it), `active` (we do). A tool has a floor in its recipe and the
+  YAML cannot go below it. When in doubt, `active`.
+- `applies_to`: the types in `source_schema.SELECTOR_TYPES`. `cidr` and `mac`
+  reach only sources that name them.
+- `parse`: how to read the answer (`lines`, `regex`, `json`, `jsonl`, `csv`,
+  `xml`), see `spec/declarative_parser.md`. Prefer the tool's structured
+  output. Field names such as `domain`, `ipv4`, `email` and `username` are what
+  the entity extractor recognises. Use `parser:` only for a reader that already
+  exists in `parsers.py`.
+- `reliability` (A to F) and `source_type`.
+- `on_request: true` for slow or noisy tools: they run only when a profile or
+  `--only-sources` names them.
+- Keys: `requires_key: true` and `key_env`, either a variable the shipped
+  catalog already uses for that same host, or `ESTORIDES_SRC_<NAME>`. Never a
+  key in the file.
 
-Name the file `<tool>_<function>.yaml` in the category directory
-(`sources/20_system_tools/` for tools, numbered category dirs for
-APIs). The filename stem should match `name`.
+## 3. A program that is not in the catalog
 
-## 3. Required fields
+Add `tool_recipes/<tool>.yaml` with `binary`, `min_contact`, `forbidden_args`
+(anything that runs code, reads a list of targets or writes outside
+`{outdir}`) and `web_authorable`. See `spec/tool_catalog.md`. For one machine
+only: `estorides tool trust <binary>`.
 
-`name`, `description`, `category`, `contact`, `parser`,
-`entity_hints`, `applies_to`, `tool`. Optional: `os`,
-`requires_key` plus `key_env`, `logs_queries`, `output_file`,
-`timeout`, `pagination`.
-
-Rules:
-
-- `contact`: `none` (target never sees anything), `broker` (third
-  party probes on your behalf), `active` (you touch the target).
-  Unknown strings become `active`. When in doubt, pick `active`.
-- `parser`: must exist in `estorides_core/parsers.py` registry or be
-  added there with the same SDD cycle (spec plus tests plus code).
-  `raw_text` is the fallback, never a goal.
-- `entity_hints` and `applies_to`: use the ontology vocabulary
-  (`domain`, `ipv4`, `ipv6`, `cidr`, `mac`, `email`, `asn`, `cve`).
-- `tool.args`: argument list only, no shell. `{query}` and `{outdir}`
-  are the only placeholders. New binaries must join `TOOL_ALLOWLIST`
-  in `estorides_core/config.py`.
-- Secrets: never hardcode keys. Use `requires_key: true` plus
-  `key_env: ESTORIDES_<NAME>_KEY`.
-
-## 4. Validate
+## 4. Check
 
 ```bash
-python3 -c "from estorides_core.source_loader import SourceLoader; l=SourceLoader(); print(len(l.all()))"
-python3 -m pytest tests/test_source_loader.py -q
-python3 -m ruff check sources/<dir>/<file>.yaml
+estorides source validate sources/<dir>/<name>.yaml
+estorides source test <name> <a target you may contact> --raw
+estorides tool doctor --check
+python3 -m pytest tests/test_source_schema.py tests/test_kali_pack.py -q
 ```
 
-Checklist before done: loader parses the file with no warnings,
-`contact` is deliberate, parser exists and is covered by tests,
-`TOOL_ALLOWLIST` includes the binary, category directory matches the
-`category` label, no secrets in YAML.
+Record a fixture of the real output in `tests/fixtures/kali/`, with
+documentation addresses (203.0.113.0/24, example.com) instead of real ones.
 
 ## 5. Maintain
 
-- Improve a weak parser before adding a duplicate source.
-- Retire dead endpoints: set `enabled: false`, never delete history.
-- Active tools stay `contact: active` even when they feel passive.
-  Downgrading contact is a security change and needs explicit review.
-- Record decisions with `readmenator . remember "<note>" --kind decision`.
+- Improve a weak `parse:` before adding a second source for the same thing.
+- A dead endpoint gets `enabled: false`.
+- Lowering `contact` is a security change and needs an explicit review.

@@ -5,7 +5,7 @@ Estorides currently executes all OSINT sources via HTTP (aiohttp). This module a
 
 ## Inputs
 
-- `tool_name: str` — name of the binary to execute. Must be in `TOOL_ALLOWLIST`.
+- `tool_name: str` — name of the binary to execute. Must be in the tool catalog.
 - `args: list[str]` — argument list passed directly to `subprocess.run()`. No shell expansion.
 - `target: str` — the OSINT query (domain, IP, email, etc.) being investigated. Already validated by `validate_query()`.
 - `timeout: int` — maximum seconds before the subprocess is killed. Default from `config.TOOL_TIMEOUT` (300s).
@@ -16,7 +16,7 @@ Estorides currently executes all OSINT sources via HTTP (aiohttp). This module a
   with a predictable path. Existing callers are unaffected (default None).
 
 Preconditions:
-- `tool_name` must be in `TOOL_ALLOWLIST` (raises `ToolNotAllowedError` otherwise).
+- `tool_name` must be in the tool catalog (raises `ToolNotAllowedError` otherwise).
 - `target` must pass `validate_query()` (raises `QueryValidationError` otherwise).
 - No element in `args` may contain shell metacharacters (`;`, `|`, `&&`, `||`, backtick, `$()`, newline, carriage return).
 
@@ -61,7 +61,7 @@ ToolErrorResult {
 
 | Condition | Code | Behaviour |
 |-----------|------|-----------|
-| `tool_name` not in `TOOL_ALLOWLIST` | `TOOL_NOT_ALLOWED` | Return `ToolErrorResult` with code `TOOL_NOT_ALLOWED`, log warning, no subprocess spawned |
+| `tool_name` not in the tool catalog | `TOOL_NOT_ALLOWED` | Return `ToolErrorResult` with code `TOOL_NOT_ALLOWED`, log warning, no subprocess spawned |
 | Binary not found on filesystem | `TOOL_NOT_FOUND` | Return `ToolErrorResult` with code `TOOL_NOT_FOUND`, log warning |
 | `args` contain shell metacharacters | `TOOL_INJECTION` | Return `ToolErrorResult` with code `TOOL_INJECTION`, log security event, no subprocess spawned |
 | Subprocess exceeds `timeout` seconds | `TOOL_TIMEOUT` | Kill process group, log warning. `ToolResult` with what it printed until then, `ToolErrorResult` if nothing |
@@ -75,7 +75,7 @@ ToolErrorResult {
 ## Security guarantees
 
 1. **No shell execution** — `subprocess.run()` is always called with `shell=False` and an argument list. No string ever undergoes shell expansion.
-2. **Tool allowlist** — only binaries in `TOOL_ALLOWLIST` (configurable via `ESTORIDES_TOOL_ALLOWLIST` env var) can be executed. The allowlist is resolved via `shutil.which()` so only system-installed binaries are permitted.
+2. **Tool allowlist** — only binaries in the tool catalog (configurable via `ESTORIDES_TOOL_ALLOWLIST` env var) can be executed. The allowlist is resolved via `shutil.which()` so only system-installed binaries are permitted.
 3. **Input validation** — every argument is checked against the shell metacharacter blocklist (`;`, `|`, `&&`, `||`, `` ` ``, `$()`, `\n`, `\r`). Any match raises `ToolInjectionError`.
 4. **Timeout enforcement** — `subprocess.run(timeout=...)` kills the process and its group after the configured seconds. The default is 300s; max is 3600s (enforced by config).
 5. **Output size cap** — stdout and stderr are truncated to `max_output_bytes` (default 10MB) to prevent memory exhaustion from verbose tool output.
@@ -98,7 +98,7 @@ ToolErrorResult {
 
 ### S1 [Happy path] nmap -sV against a domain returns parsed entities
 
-Given `tool_name = "nmap"` is in `TOOL_ALLOWLIST`
+Given `tool_name = "nmap"` is in the tool catalog
 And `args = ["-sV", "-T4", "-p", "22,80,443", "example.com"]`
 And `target = "example.com"` passes `validate_query()`
 When `run_tool("nmap", args, target="example.com", timeout=120)` is called
@@ -139,7 +139,7 @@ And a warning is logged
 
 ### S5 [Not allowed] a tool outside the allowlist is rejected
 
-Given `tool_name = "malware"` (not in `TOOL_ALLOWLIST`)
+Given `tool_name = "malware"` (not in the tool catalog)
 When `run_tool("malware", ["--help"], target="example.com")` is called
 Then a `ToolErrorResult` is returned with `error_code == "TOOL_NOT_ALLOWED"`
 And no subprocess is spawned

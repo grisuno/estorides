@@ -1,20 +1,15 @@
 name: kali_example
-enabled: true
+description: What the program answers about a domain.
 category: 20. System Tools (Kali)
-description: Binary plus flags and what the output contains.
 os: linux
-kind: system_app
-requires_key: false
-contact: active
-logs_queries: true
-parser: raw_text
-entity_hints:
-  - domain
-  - ipv4
-applies_to:
-  - domain
+contact: none
+applies_to: [domain]
 tool:
-  binary: example-tool
-  args:
-    - '{query}'
-  timeout: 300
+  binary: whois
+  args: ["{query}"]
+  timeout: 60
+parse:
+  format: regex
+  match: '(?i)name server:\s*(?P<domain>\S+)'
+reliability: A
+source_type: primary

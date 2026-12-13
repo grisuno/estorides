@@ -1,7 +1,7 @@
 # transforms — Spec (Maltego-style pivoting)
 
 ## Purpose
-The current fan-out is "collection" (99 sources fired blindly). This module is
+The current fan-out is "collection" (every source fired blindly). This module is
 "analysis": given one graph node `(type, value)`, it runs only the exact source
 needed and returns `nodes/links` to merge without clearing the existing graph.
 It enables chained pivoting (domain → IP → ASN → siblings), saves API quota,

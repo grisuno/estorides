@@ -67,7 +67,7 @@ def pending_system_app_tasks() -> int:
 try:
     from .graph_kuzu import backend as kuzu_backend
 except Exception as _e:  # noqa: BLE001
-    log.warning("kuzu backend unavailable, running without persistent graph: %s", _e)
+    log.info("kuzu backend unavailable, running without persistent graph: %s", _e)
     kuzu_backend = None  # type: ignore[assignment]
 
 try:

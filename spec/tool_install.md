@@ -56,7 +56,7 @@ terminal).
 | Código | Condición | Mensaje |
 | --- | --- | --- |
 | `ALREADY_INSTALLED` (method=none, success=True) | binario resuelve | — |
-| `not-in-allowlist` (error) | binario fuera de `TOOL_ALLOWLIST` | `tool '<b>' not in allowlist` |
+| `not-in-allowlist` (error) | binario fuera de the tool catalog | `tool '<b>' not in allowlist` |
 | `no-recipe` (error) | no hay `tool_recipes/<name>.yaml` | `no install recipe found for '<n>'` |
 | `install-failed` (error) | apt/git fallaron y el binario sigue ausente | `all install methods failed for '<n>'` |
 | `forbidden-command` (ValueError) | `install_command` con tokens hostiles | rechazado antes de ejecutar |
@@ -65,7 +65,7 @@ terminal).
 
 - Todo subprocess es **argument-list** (`shell=False`); `install_command` se
   shlex-split — cero inyección de subcomando.
-- El binario debe pasar `TOOL_ALLOWLIST`.
+- El binario debe pasar the tool catalog.
 - `install_command` se escanea contra tokens hostiles (`;|`, `rm -rf /`, …).
 - Output limitado y cada run con timeout.
 - `run0` para elevación (gráfico), nunca `sudo` por defecto.
