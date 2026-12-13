@@ -17,11 +17,13 @@ Public surface:
 from __future__ import annotations
 
 import asyncio
+import functools
 import json
 import logging
 import os
 import re
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -43,7 +45,9 @@ from .declarative_parser import parser_for
 from .recon_fusion import ReconFusionEngine
 from .relationship_inference import infer_relationship
 from .source_loader import Source, SourceRegistry
+from .system_app_sources import execute as execute_system_app
 from .system_app_sources import is_system_app
+from .tool_runner import ToolLimits, run_tool
 
 log = logging.getLogger("estorides.orchestrator")
 
@@ -211,6 +215,7 @@ class Orchestrator:
         passive_only: bool = False,
         proxy: Optional[str] = None,
         max_contact: Optional[str] = None,
+        tool_limits: Optional[ToolLimits] = None,
     ) -> Dict[str, Any]:
         """Run a full intelligence cycle. Returns a structured result.
 
@@ -299,10 +304,13 @@ class Orchestrator:
             sys_sources = [s for s in targets if is_system_app(s)]
             http_sources = [s for s in targets if not is_system_app(s)]
 
-            bg_tasks: List[asyncio.Task] = []
+            limits = tool_limits or ToolLimits()
+            tools_end = None if limits.wait_s is None else time.monotonic() + limits.wait_s
+            bg_tasks: List[asyncio.Task[Any]] = []
             for s in sys_sources:
                 task = asyncio.ensure_future(
-                    self._execute_source(client, s, query, on_source_done, on_source_result)
+                    self._run_system_app(s, query, on_source_done, on_source_result,
+                                         end=tools_end, should_stop=limits.should_stop)
                 )
                 bg_tasks.append(task)
                 _BG_SYS_TASKS.add(task)
@@ -310,7 +318,7 @@ class Orchestrator:
 
             tasks: List[asyncio.Task] = [
                 asyncio.create_task(
-                    self._execute_source(client, s, query, on_source_done, on_source_result)
+                    self._run_http_source(client, s, query, on_source_done, on_source_result)
                 )
                 for s in http_sources
             ]
@@ -359,6 +367,10 @@ class Orchestrator:
                                 on_source_done(s["name"], False, "deadline", deadline * 1000.0)
                             except Exception:
                                 pass
+
+            # Each tool ends itself at `tools_end`, so this wait is bounded.
+            if tools_end is not None and bg_tasks:
+                await asyncio.wait(bg_tasks)
 
             # Fold in any system_app results that finished within the
             # deadline window (the slow ones keep streaming via on_source_result).
@@ -705,7 +717,7 @@ class Orchestrator:
             chosen = [self.registry.get(n) for n in names]
             chosen = [s for s in chosen if s is not None]
         else:
-            chosen = list(self.registry.all())
+            chosen = [s for s in self.registry.all() if not s["on_request"]]
         if not include_paid:
             chosen = [s for s in chosen if not s["requires_key"]]
         if query_type:
@@ -729,23 +741,6 @@ class Orchestrator:
             chosen = [s for s in chosen
                       if contact_level(s.get("contact", DEFAULT_CONTACT)) <= ceiling]
         return chosen
-
-    async def _execute_source(
-        self,
-        client: AsyncClient,
-        source: Source,
-        query: str,
-        on_done: Optional[Any] = None,
-        on_result: Optional[Any] = None,
-    ) -> Tuple[Source, Any, Any, Dict[str, Any]]:
-        """Dispatch a source to its execution strategy."""
-        if source["tool"].get("binary"):
-            return await self._run_system_app(
-                source, query, on_done=on_done, on_result=on_result
-            )
-        return await self._run_http_source(
-            client, source, query, on_done=on_done, on_result=on_result
-        )
 
     def _normalise_results(
         self,
@@ -803,10 +798,11 @@ class Orchestrator:
         query: str,
         on_done: Optional[Any] = None,
         on_result: Optional[Any] = None,
+        end: Optional[float] = None,
+        should_stop: Callable[[], bool] = lambda: False,
     ) -> Tuple[Source, Any, Any, Dict[str, Any]]:
-        """Run a `system_app` source through the tool_runner sandbox."""
-        from .system_app_sources import execute as execute_system_app
-
+        """Run a `system_app` source through the tool_runner sandbox, until
+        the monotonic time `end` at most."""
         t0 = time.monotonic()
         tool = source["tool"]
         binary_name = tool.get("binary")
@@ -815,9 +811,13 @@ class Orchestrator:
         # run_tool blocks on a subprocess — offload to a worker thread so
         # a slow Kali tool cannot freeze the event loop and stall every
         # other source's fanout (HTTP sources run concurrently here).
-        raw_result = await asyncio.to_thread(
-            execute_system_app, source, query, timeout=timeout
-        )
+        def work() -> Any:
+            # Measured here: the thread may have waited for a free worker.
+            left = timeout if end is None else max(0, min(timeout, int(end - time.monotonic())))
+            return execute_system_app(source, query, timeout=left,
+                                      _runner=functools.partial(run_tool, should_stop=should_stop))
+
+        raw_result = await asyncio.to_thread(work)
 
         meta = {
             "source": source["name"],

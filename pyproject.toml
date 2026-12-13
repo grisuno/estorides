@@ -115,6 +115,7 @@ exclude = ["env*", "data*", "reports*", "tests*"]
 "share/estorides/sources/20_system_tools" = ["sources/20_system_tools/*.yaml"]
 "share/estorides/sources/21_aerospace" = ["sources/21_aerospace/*.yaml"]
 "share/estorides/transforms" = ["transforms/*.yaml"]
+"share/estorides/profiles" = ["profiles/*.yaml"]
 "share/estorides/tool_recipes" = ["tool_recipes/*.yaml"]
 "share/estorides/templates" = ["templates/*.html"]
 "share/estorides/static/css" = ["static/css/*.css"]
@@ -162,6 +163,7 @@ also_copy = [
     "static/",
     "tool_recipes/",
     "transforms/",
+    "profiles/",
     "estorides_llm/",
     "estorides_export/",
     "estorides_cli.py",
@@ -177,6 +179,7 @@ only_mutate = [
     "estorides_core/airports.py",
     "estorides_core/contact_gate.py",
     "estorides_core/tool_runner.py",
+    "estorides_core/profiles.py",
     "estorides_core/tool_doctor.py",
     "estorides_core/declarative_parser.py",
     "estorides_core/tool_catalog.py",
@@ -192,6 +195,7 @@ pytest_add_cli_args_test_selection = [
     "tests/test_airports.py",
     "tests/test_contact_gate.py",
     "tests/test_tool_runner.py",
+    "tests/test_profiles.py",
     "tests/test_kali_pack.py",
     "tests/test_declarative_parser.py",
     "tests/test_tool_catalog.py",

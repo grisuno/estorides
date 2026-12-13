@@ -426,7 +426,6 @@ class TestS9LoopResponsiveness:
         import asyncio
         import time as _time
 
-        import estorides_core.system_app_sources as sas
         from estorides_core.orchestrator import Orchestrator
         from estorides_core.source_loader import Source
 
@@ -443,7 +442,7 @@ class TestS9LoopResponsiveness:
                 parsed=[],
             )
 
-        monkeypatch.setattr(sas, "execute", slow_execute)
+        monkeypatch.setattr("estorides_core.orchestrator.execute_system_app", slow_execute)
 
         orch = Orchestrator.__new__(Orchestrator)
         source = Source(dict(SHERLOCK_SOURCE))
@@ -451,7 +450,7 @@ class TestS9LoopResponsiveness:
 
         async def scenario() -> None:
             task = asyncio.create_task(
-                orch._execute_source(None, source, "testuser")  # type: ignore[arg-type]
+                orch._run_system_app(source, "testuser")
             )
             started = _time.monotonic()
             await asyncio.sleep(0.2)

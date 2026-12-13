@@ -80,6 +80,7 @@ def _resolve_writable_dir(env_key: str, dirname: str) -> Path:
 
 SOURCES_DIR: Path = _resolve_dir("ESTORIDES_SOURCES_DIR", "sources")
 TRANSFORMS_DIR: Path = _resolve_dir("ESTORIDES_TRANSFORMS_DIR", "transforms")
+PROFILES_DIR: Path = _resolve_dir("ESTORIDES_PROFILES_DIR", "profiles")
 TEMPLATES_DIR: Path = _resolve_dir("ESTORIDES_TEMPLATES_DIR", "templates")
 STATIC_DIR: Path = _resolve_dir("ESTORIDES_STATIC_DIR", "static")
 DATA_DIR: Path = _resolve_writable_dir("ESTORIDES_DATA_DIR", "data")
@@ -93,6 +94,7 @@ USER_DIR: Path = Path(
 USER_SOURCES_DIR: Path = USER_DIR / "sources"
 USER_TOOLS_DIR: Path = USER_DIR / "tools"
 USER_TRANSFORMS_DIR: Path = USER_DIR / "transforms"
+USER_PROFILES_DIR: Path = USER_DIR / "profiles"
 
 # Issue #49: do NOT call .mkdir() at import time. The previous code
 # did, which violated the project's "no side effects at import" rule:

@@ -1,0 +1,17 @@
+name: infra_activa
+description: Qué expone una empresa en internet y qué fallos conocidos tiene. Se conecta a sus servidores
+applies_to: [domain, ipv4]
+contact: active
+sources:
+  - crt_sh_certificates
+  - kali_subfinder
+  - kali_dnsrecon
+  - kali_httpx
+  - kali_whatweb
+  - kali_wafw00f
+  - kali_sslscan
+  - kali_nmap_services
+  - kali_nuclei
+depth: 1
+max_targets: 10
+deadline: 7200

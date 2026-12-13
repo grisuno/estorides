@@ -43,7 +43,7 @@ class TestValid:
             "name": "my_source", "description": "", "category": "01. DNS", "os": "any",
             "kind": "http_api", "enabled": True, "requires_key": False, "key_env": None,
             "contact": "none", "logs_queries": False, "parser": "raw_text",
-            "parse": None, "reliability": None, "source_type": None,
+            "parse": None, "on_request": False, "reliability": None, "source_type": None,
             "entity_hints": [], "applies_to": ["any"], "pagination": {},
             "tool": {"url": "https://example.com/{query}", "method": "GET"},
         }

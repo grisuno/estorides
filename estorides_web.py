@@ -53,6 +53,7 @@ from estorides_core.openapi import build_openapi
 from estorides_core.ops_observability import OPS, health_payload, ready_payload, render_metrics
 from estorides_core.orchestrator import Orchestrator, pending_system_app_tasks
 from estorides_core.pivot_engine import BufferedEventSink, PivotEngine
+from estorides_core.profiles import ProfileUnusable, choose, engine_options, load_profiles
 from estorides_core.search_telemetry import SearchTelemetry
 from estorides_core.validation import QueryValidationError, validate_query
 from estorides_core.web_security import (
@@ -1514,6 +1515,14 @@ def create_app() -> Flask:
     # source result and every discovered selector as it lands — so the UI
     # populates within seconds instead of blocking on the slowest source.
 
+    @app.route("/api/profiles", methods=["GET"])
+    @_rate_limit_decorator(event="api_profiles")
+    @require_auth
+    def api_profiles() -> Any:
+        found = load_profiles(orch.registry)
+        return jsonify({"profiles": [p.model_dump() for p in found.profiles.values()],
+                        "problems": found.problems})
+
     @app.route("/api/run/stream/start", methods=["POST"])
     @_rate_limit_decorator(event="api_run_stream_start")
     @require_auth
@@ -1539,6 +1548,15 @@ def create_app() -> Flask:
         except (TypeError, ValueError):
             return jsonify({"error": "numeric bound expected"}), 400
 
+        profile_options: dict[str, Any] = {}
+        if body.get("profile"):
+            try:
+                profile_options = engine_options(choose(str(body["profile"]), q.type, orch.registry))
+            except ProfileUnusable as exc:
+                return jsonify({"error": "profile-unusable", "message": str(exc)}), 400
+            max_depth = profile_options["max_depth"]
+            max_steps = profile_options["max_steps"]
+
         # One case spans the whole cross-search when the store is available.
         case_id: Any = None
         if case_store is not None:
@@ -1560,22 +1578,21 @@ def create_app() -> Flask:
             # sanctions index and source YAMLs is seconds of synchronous
             # CPU that would otherwise stall every other job on the loop.
             orchestrator = await asyncio.to_thread(Orchestrator)
-            engine = PivotEngine(
-                runner=orchestrator,
-                sink=job.sink,
-                config=PIVOT,
-                policy=PIVOT.policy,
-                max_depth=max_depth,
-                max_steps=max_steps,
-                max_entities=max_entities,
-                per_target_timeout=target_timeout,
-                deadline_seconds=deadline_s,
-                parallel=parallel,
-                case_id=job.case_id,
-                should_stop=job.should_stop,
-                persist=case_store is not None,
-                grant=grant,
-            )
+            engine = PivotEngine(**{
+                "runner": orchestrator,
+                "sink": job.sink,
+                "max_depth": max_depth,
+                "max_steps": max_steps,
+                "max_entities": max_entities,
+                "per_target_timeout": target_timeout,
+                "deadline_seconds": deadline_s,
+                "parallel": parallel,
+                "case_id": job.case_id,
+                "should_stop": job.should_stop,
+                "persist": case_store is not None,
+                "grant": grant,
+                **profile_options,
+            })
             await engine.run(job.query_type, job.query)
 
         asyncio.run_coroutine_threadsafe(_drive(), _background_loop)

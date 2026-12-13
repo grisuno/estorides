@@ -1,0 +1,20 @@
+name: persona
+description: Cuentas y filtraciones ligadas a un usuario, correo o teléfono
+applies_to: [username, email, phone]
+contact: none
+sources:
+  - whatsmyname_username
+  - github_user
+  - keybase_lookup
+  - reddit_about
+  - hackernews_user
+  - emailrep_email
+  - leakcheck_public
+  - scylla_email
+  - kali_sherlock
+  - kali_maigret
+  - kali_holehe
+  - kali_phoneinfoga
+depth: 1
+max_targets: 5
+deadline: 900

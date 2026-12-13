@@ -19,6 +19,7 @@ import shutil
 import signal
 import subprocess  # nosec B404 - argument lists only, see module docstring
 import time
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from typing import IO, Any, cast
 
@@ -168,14 +169,34 @@ def _kill_group(proc: subprocess.Popen[bytes]) -> None:
         os.killpg(proc.pid, signal.SIGKILL)
 
 
+def _never() -> bool:
+    return False
+
+
+@dataclass(frozen=True)
+class ToolLimits:
+    """How long a run waits for its tools, and whether it was stopped.
+
+    Without `wait_s` the run does not wait: tools finish on their own time."""
+
+    wait_s: float | None = None
+    should_stop: Callable[[], bool] = _never
+
+
+class ToolStopped(subprocess.TimeoutExpired):
+    """The run was stopped while the tool was working."""
+
+
 def _read_streams(
     proc: subprocess.Popen[bytes], cap: int, deadline: float,
+    should_stop: Callable[[], bool] = _never,
 ) -> tuple[bytes, bytes, bool, bool]:
     """Read both pipes up to `cap` bytes each.
 
     Returns ``(stdout, stderr, truncated, cut_at_cap)``. Reaching the cap on
     stdout stops the read; stderr is drained so a noisy tool can finish.
-    Raises ``subprocess.TimeoutExpired`` at `deadline`."""
+    Raises ``subprocess.TimeoutExpired`` at `deadline` and :class:`ToolStopped`
+    when stopped, both with what was read so far."""
     out, err = bytearray(), bytearray()
     truncated = False
     exit_seen: float | None = None
@@ -185,7 +206,9 @@ def _read_streams(
         while sel.get_map():
             now = time.monotonic()
             if now >= deadline:
-                raise subprocess.TimeoutExpired(proc.args, 0)
+                raise subprocess.TimeoutExpired(proc.args, 0, bytes(out), bytes(err))
+            if should_stop():
+                raise ToolStopped(proc.args, 0, bytes(out), bytes(err))
             if proc.poll() is not None:
                 exit_seen = exit_seen if exit_seen is not None else now
                 if now - exit_seen >= _EXIT_GRACE_S:
@@ -205,7 +228,9 @@ def _read_streams(
     return bytes(out), bytes(err), truncated, False
 
 
-def _capture(cmd: list[str], *, timeout: float, cap: int, cwd: str | None) -> _Captured:
+def _capture(
+    cmd: list[str], *, timeout: float, cap: int, cwd: str | None, should_stop: Callable[[], bool] = _never,
+) -> _Captured:
     """Run `cmd` in its own session. Raises OSError or TimeoutExpired."""
     deadline = time.monotonic() + timeout
     with subprocess.Popen(  # noqa: S603  # nosec B603 - allowlisted argument list
@@ -219,7 +244,7 @@ def _capture(cmd: list[str], *, timeout: float, cap: int, cwd: str | None) -> _C
         start_new_session=True,
     ) as proc:
         try:
-            out, err, truncated, cut = _read_streams(proc, cap, deadline)
+            out, err, truncated, cut = _read_streams(proc, cap, deadline, should_stop)
             if not cut:
                 # Pipes closed but the process may still be running.
                 proc.wait(timeout=deadline - time.monotonic())
@@ -235,6 +260,7 @@ def run_tool(
     timeout: int | None = None,
     max_output_bytes: int = TOOL_MAX_OUTPUT_BYTES,
     cwd: str | None = None,
+    should_stop: Callable[[], bool] = _never,
 ) -> ToolResult | ToolErrorResult:
     """Run an allowlisted tool. Failures are values, never exceptions."""
     start = time.monotonic()
@@ -268,20 +294,27 @@ def run_tool(
         return fail("TOOL_NOT_FOUND", str(exc))
 
     effective_timeout = min(timeout if timeout is not None else TOOL_TIMEOUT, _MAX_TIMEOUT_S)
+    if effective_timeout <= 0:
+        return fail("TOOL_TIMEOUT", "the run had no time left to start it")
     log.info(
         "tool_runner: executing %s (target=%s, timeout=%ds)",
         tool_name, target, effective_timeout,
     )
+    cut: tuple[str, str] | None = None
     try:
         captured = _capture(
             [binary_path, *args], timeout=effective_timeout, cap=max_output_bytes, cwd=cwd or None,
+            should_stop=should_stop,
         )
-    except subprocess.TimeoutExpired:
-        log.warning(
-            "tool_runner: %s timed out after %ds for target=%s",
-            tool_name, effective_timeout, target,
-        )
-        return fail("TOOL_TIMEOUT", f"tool exceeded {effective_timeout}s timeout")
+    except subprocess.TimeoutExpired as exc:
+        stopped = isinstance(exc, ToolStopped)
+        cut = ("TOOL_STOPPED", "the run was stopped") if stopped else (
+            "TOOL_TIMEOUT", f"tool exceeded {effective_timeout}s timeout")
+        log.warning("tool_runner: %s %s for target=%s", tool_name,
+                    "stopped" if stopped else f"timed out after {effective_timeout}s", target)
+        if not exc.output:
+            return fail(cut[0], cut[1])
+        captured = _Captured(-1, exc.output, exc.stderr or b"", False, True)
     except OSError as exc:
         log.warning("tool_runner: OSError for %s: %s", tool_name, exc)
         return fail("TOOL_NOT_FOUND", str(exc))
@@ -325,6 +358,6 @@ def run_tool(
         confidence=confidence,
         raw_output_sha1=sha1,
         truncated=captured.truncated,
-        error_code="TOOL_CRASH" if crashed else None,
-        error_message=(stderr_str.strip() or None) if crashed else None,
+        error_code=cut[0] if cut else "TOOL_CRASH" if crashed else None,
+        error_message=cut[1] if cut else (stderr_str.strip() or None) if crashed else None,
     )

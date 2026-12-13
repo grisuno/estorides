@@ -64,7 +64,8 @@ ToolErrorResult {
 | `tool_name` not in `TOOL_ALLOWLIST` | `TOOL_NOT_ALLOWED` | Return `ToolErrorResult` with code `TOOL_NOT_ALLOWED`, log warning, no subprocess spawned |
 | Binary not found on filesystem | `TOOL_NOT_FOUND` | Return `ToolErrorResult` with code `TOOL_NOT_FOUND`, log warning |
 | `args` contain shell metacharacters | `TOOL_INJECTION` | Return `ToolErrorResult` with code `TOOL_INJECTION`, log security event, no subprocess spawned |
-| Subprocess exceeds `timeout` seconds | `TOOL_TIMEOUT` | Kill process group, return `ToolErrorResult` with code `TOOL_TIMEOUT`, log warning |
+| Subprocess exceeds `timeout` seconds | `TOOL_TIMEOUT` | Kill process group, log warning. `ToolResult` with what it printed until then, `ToolErrorResult` if nothing |
+| `should_stop()` turns true | `TOOL_STOPPED` | Same, within about a second |
 | Subprocess exits non-zero | `TOOL_CRASH` | Return `ToolResult` with `exit_code != 0`, attempt to parse stdout anyway |
 | stdout+stderr exceed `max_output_bytes` | `OUTPUT_TOO_LARGE` | Truncate to `max_output_bytes`, set `stdout_truncated`/`stderr_truncated` flags, log warning |
 | SHA1 computation failure | `OUTPUT_HASH_ERR` | Return `ToolResult` with `raw_output_sha1 = ""`, log error |
