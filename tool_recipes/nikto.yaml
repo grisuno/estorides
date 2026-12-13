@@ -5,3 +5,4 @@ forbidden_args: [-update]
 web_authorable: true
 os: any
 apt: nikto
+version_args: [-Version]

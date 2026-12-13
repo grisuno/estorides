@@ -1,0 +1,8 @@
+name: subfinder
+description: Subdomains from public sources.
+min_contact: none
+forbidden_args: [-config, -pc, -provider-config, -up, -update, -active, -nW, -proxy, -rL]
+version_args: [-version]
+web_authorable: true
+os: any
+apt: subfinder

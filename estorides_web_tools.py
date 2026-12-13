@@ -17,11 +17,11 @@ import logging
 import threading
 from typing import Any
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 
 from estorides_core.audit import audit_log
+from estorides_core.tool_doctor import doctor
 from estorides_core.tool_install import (
-    doctor,
     install_tool,
     is_valid_binary,
     is_valid_recipe_name,
@@ -66,7 +66,9 @@ def api_tools_list() -> Any:
 @_rate_limit_decorator(event="api_tools_doctor")
 @require_auth
 def api_tools_doctor() -> Any:
-    return jsonify(doctor())
+    orchestrator = current_app.extensions["estorides_orchestrator"]
+    check = request.args.get("check") == "1"
+    return jsonify(doctor(orchestrator.registry.catalog(), check=check))
 
 
 @tools_bp.route("/api/tools/<name>/install", methods=["POST"])

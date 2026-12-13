@@ -1,0 +1,8 @@
+name: httpx-toolkit
+description: Probes websites.
+min_contact: active
+forbidden_args: [-config, -update, -up, -screenshot, -ss, -dashboard, -dashboard-upload, -pd, -headless-options, -ho, -use-installed-chrome, -system-chrome]
+version_args: [-version]
+web_authorable: true
+os: any
+apt: httpx-toolkit

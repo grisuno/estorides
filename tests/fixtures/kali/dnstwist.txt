@@ -1,0 +1,1 @@
+[{"dns_a": ["104.20.23.154"], "dns_aaaa": ["2606:4700:10::6814:179a"], "dns_mx": [""], "dns_ns": ["elliott.ns.cloudflare.com"], "domain": "example.com", "fuzzer": "*original"}, {"dns_a": ["103.168.172.37"], "dns_mx": ["us1-smtp.messagingengine.com"], "dns_ns": ["ns1.messagingengine.com"], "domain": "exampler.com", "fuzzer": "addition"}]

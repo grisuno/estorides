@@ -4,3 +4,4 @@ min_contact: active
 web_authorable: true
 os: any
 apt: nbtscan
+version_args: [-h]

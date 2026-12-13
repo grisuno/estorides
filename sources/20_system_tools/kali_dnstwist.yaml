@@ -1,0 +1,36 @@
+name: kali_dnstwist
+enabled: true
+category: 20. System Tools (Kali)
+description: Registered domains that look like yours, with their addresses and mail servers
+os: linux
+kind: system_app
+requires_key: false
+contact: none
+logs_queries: true
+reliability: B
+source_type: primary
+entity_hints:
+  - domain
+  - ipv4
+applies_to:
+  - domain
+tool:
+  binary: dnstwist
+  args:
+    - -r
+    - -f
+    - json
+    - '{query}'
+  timeout: 600
+parse:
+  format: json
+  each: '*'
+  fields:
+    domain: domain
+    trick: fuzzer
+    ipv4: dns_a.*
+    ipv6: dns_aaaa.*
+    nameservers: dns_ns.*
+    mailservers: dns_mx.*
+  require:
+    - domain

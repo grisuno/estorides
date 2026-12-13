@@ -137,7 +137,7 @@ exactly like "hunter_email".
   (spiderfoot, recon-ng, h8mail) — batch 2 with `key_env` support.
 - `exiftool` on uploaded files (query flow is a file path, not a selector).
 - Active-recon tools (nmap, nikto, sqlmap) — already covered by
-  `active_recon.py`; system_app batch 1 stays OSINT.
+  `spec/kali_pack.md`; system_app batch 1 stays OSINT.
 - GUI tools (maltego), interactive/TTY tools, tor/proxy chaining per tool.
 - Tool installation: missing tools surface as `TOOL_NOT_FOUND`, estorides
   does not apt-install anything.

@@ -1,0 +1,1 @@
+{name: ike-scan, description: Finds IPsec VPN gateways., min_contact: active, web_authorable: true, os: any, apt: ike-scan}

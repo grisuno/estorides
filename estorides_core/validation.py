@@ -48,7 +48,7 @@ _BIDI_OVERRIDE_RE = re.compile(r"[\u202a-\u202e\u2066-\u2069]")
 _ALLOWED_TYPES: frozenset[str] = frozenset((
     "ipv4", "ipv6", "url", "email", "btc_address", "eth_address",
     "md5", "sha1", "sha256", "cve", "asn", "domain", "username",
-    "phone", "keyword",  # 'keyword' is for free-form text searches
+    "phone", "cidr", "mac", "keyword",  # 'keyword' is for free-form text searches
 ))
 
 

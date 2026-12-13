@@ -1,0 +1,31 @@
+name: kali_subfinder
+enabled: true
+category: 20. System Tools (Kali)
+description: Subdomains found in dozens of public sources
+os: linux
+kind: system_app
+requires_key: false
+contact: none
+logs_queries: true
+reliability: B
+source_type: secondary
+entity_hints:
+  - domain
+applies_to:
+  - domain
+tool:
+  binary: subfinder
+  args:
+    - -d
+    - '{query}'
+    - -silent
+    - -duc
+    - -oJ
+  timeout: 300
+parse:
+  format: jsonl
+  fields:
+    domain: host
+    found_in: source
+  require:
+    - domain

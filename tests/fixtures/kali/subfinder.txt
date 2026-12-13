@@ -1,0 +1,3 @@
+{"host":"s75.denisov.example.com","input":"example.com","source":"anubis"}
+{"host":"sdf5.net.example.com","input":"example.com","source":"anubis"}
+{"host":"triv.example.com","input":"example.com","source":"anubis"}

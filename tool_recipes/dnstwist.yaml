@@ -1,0 +1,8 @@
+name: dnstwist
+description: Domains that look like another one.
+min_contact: none
+forbidden_args: [-b, --banners, -p, --phash, --screenshots, --useragent, -d, --dictionary, --tld, --lsh-url]
+web_authorable: true
+os: any
+apt: dnstwist
+pipx: dnstwist

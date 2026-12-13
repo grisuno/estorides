@@ -1,0 +1,44 @@
+name: kali_sslyze
+enabled: true
+category: 20. System Tools (Kali)
+description: Certificate, Heartbleed, ROBOT and other known TLS problems of a server
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: B
+source_type: primary
+entity_hints:
+  - domain
+  - ipv4
+applies_to:
+  - domain
+  - ipv4
+tool:
+  binary: sslyze
+  args:
+    - --json_out={outdir}/out.json
+    - --certinfo
+    - --heartbleed
+    - --robot
+    - --openssl_ccs
+    - --compression
+    - '{query}'
+  output_file: '{outdir}/out.json'
+  timeout: 300
+parse:
+  format: json
+  each: server_scan_results.*
+  fields:
+    host: server_location.hostname
+    ipv4: server_location.ip_address
+    certificate_domains: scan_result.certificate_info.result.certificate_deployments.*.received_certificate_chain.0.subject_alternative_name.dns_names.*
+    expires: scan_result.certificate_info.result.certificate_deployments.*.received_certificate_chain.0.not_valid_after
+    certificate_sha1: scan_result.certificate_info.result.certificate_deployments.*.received_certificate_chain.0.fingerprint_sha1
+    heartbleed: scan_result.heartbleed.result.is_vulnerable_to_heartbleed
+    robot: scan_result.robot.result.robot_result
+    ccs_injection: scan_result.openssl_ccs_injection.result.is_vulnerable_to_ccs_injection
+    compression: scan_result.tls_compression.result.supports_compression
+  require:
+    - ipv4

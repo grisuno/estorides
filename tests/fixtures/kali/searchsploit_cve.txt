@@ -1,0 +1,11 @@
+{
+	"SEARCH": "CVE-2021-44228",
+	"DB_PATH_EXPLOIT": "/usr/share/exploitdb",
+	"RESULTS_EXPLOIT": [
+		{"Title":"AD Manager Plus 7122 - Remote Code Execution (RCE)","EDB-ID":"51183","Date_Published":"2023-04-01","Date_Added":"2023-04-01","Date_Updated":"2023-04-01","Author":"Chan Nyein Wai","Type":"remote","Platform":"java","Port":"","Verified":"0","Codes":"CVE-2021-44228","Tags":"","Aliases":"","Screenshot":"","Application":"","Source":"","Path":"/usr/share/exploitdb/exploits/java/remote/51183.txt"},
+		{"Title":"Apache Log4j 2 - Remote Code Execution (RCE)","EDB-ID":"50592","Date_Published":"2021-12-14","Date_Added":"2021-12-14","Date_Updated":"2021-12-15","Author":"kozmer","Type":"remote","Platform":"java","Port":"","Verified":"0","Codes":"CVE-2021-44228","Tags":"","Aliases":"","Screenshot":"","Application":"","Source":"","Path":"/usr/share/exploitdb/exploits/java/remote/50592.py"},
+		{"Title":"Apache Log4j2 2.14.1 - Information Disclosure","EDB-ID":"50590","Date_Published":"2021-12-14","Date_Added":"2021-12-14","Date_Updated":"2021-12-14","Author":"leonjza","Type":"remote","Platform":"java","Port":"","Verified":"0","Codes":"CVE-2021-44228","Tags":"","Aliases":"","Screenshot":"","Application":"","Source":"","Path":"/usr/share/exploitdb/exploits/java/remote/50590.py"}
+	],
+	"DB_PATH_SHELLCODE": "/usr/share/exploitdb",
+	"RESULTS_SHELLCODE": [	]
+}

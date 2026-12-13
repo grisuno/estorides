@@ -152,6 +152,11 @@ _QUERY_TYPE_EXPANSION: Dict[str, frozenset] = {
 }
 
 
+# Types that `any` does not cover: no general source understands them, and a
+# private range is nobody else's business.
+_ONLY_WHEN_NAMED: frozenset[str] = frozenset({"cidr", "mac"})
+
+
 def _expand_query_type(query_type: str) -> frozenset:
     """Return the set of applies_to tags a query_type matches."""
     hit = _QUERY_TYPE_EXPANSION.get(query_type)
@@ -257,6 +262,17 @@ class Orchestrator:
         if not targets:
             return {"error": f"no sources matched for query_type={query_type}", "results": []}
 
+        # A local program does not go through our proxy: it would show the
+        # target the address the operator asked to hide.
+        proxies = effective_proxies(proxy)
+        skipped_tools = [s["name"] for s in targets if is_system_app(s)] if proxies else []
+        if skipped_tools:
+            log.warning("proxied run: left out %d local tool(s)", len(skipped_tools))
+            targets = [s for s in targets if not is_system_app(s)]
+            if not targets:
+                return {"error": "local tools cannot use the proxy; run without it to allow them",
+                        "results": [], "skipped_tools": skipped_tools}
+
         # ----- open a case (if persistence is enabled) -----
         # A caller-supplied case_id means "append to this case" (the pivot
         # engine sharing one case across hops); only mint a fresh case when
@@ -278,7 +294,7 @@ class Orchestrator:
         # stay bounded by the run deadline so a hung endpoint can't stall
         # the whole fanout.
         async with AsyncClient(
-            timeout=timeout, max_parallel=parallel, proxies=effective_proxies(proxy)
+            timeout=timeout, max_parallel=parallel, proxies=proxies
         ) as client:
             sys_sources = [s for s in targets if is_system_app(s)]
             http_sources = [s for s in targets if not is_system_app(s)]
@@ -673,6 +689,7 @@ class Orchestrator:
                 "same_as": same_as_links,
             },
             "recon_tiers": recon_tiers,
+            "skipped_tools": skipped_tools,
         }
 
     # ----------------------------------------------------------- internals
@@ -696,7 +713,8 @@ class Orchestrator:
             # sources, hash matches md5/sha1/sha256, etc. `any` matches all.
             wanted = _expand_query_type(query_type)
             chosen = [s for s in chosen
-                      if "any" in s.get("applies_to", ["any"])
+                      if (query_type not in _ONLY_WHEN_NAMED
+                          and "any" in s.get("applies_to", ["any"]))
                       or bool(wanted & set(s.get("applies_to", [])))]
         if max_contact is not None:
             # Drop any source whose traffic would reach the target above the

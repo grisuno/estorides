@@ -1,0 +1,47 @@
+name: kali_nuclei
+enabled: true
+category: 20. System Tools (Kali)
+description: Known vulnerabilities of medium severity or higher. Leaves out templates that attack, overload or guess passwords
+os: linux
+kind: system_app
+requires_key: false
+contact: active
+logs_queries: true
+reliability: C
+source_type: secondary
+entity_hints:
+  - cve
+  - url
+applies_to:
+  - domain
+  - ipv4
+tool:
+  binary: nuclei
+  args:
+    - -u
+    - '{query}'
+    - -silent
+    - -duc
+    - -ni
+    - -no-color
+    - -jsonl
+    - -omit-raw
+    - -omit-template
+    - -rate-limit
+    - '50'
+    - -severity
+    - medium,high,critical
+    - -exclude-tags
+    - intrusive,dos,fuzz,bruteforce,default-login
+  timeout: 1800
+parse:
+  format: jsonl
+  fields:
+    template: template-id
+    finding: info.name
+    severity: info.severity
+    cve: info.classification.cve-id.*
+    url: matched-at
+    ipv4: ip
+  require:
+    - template
