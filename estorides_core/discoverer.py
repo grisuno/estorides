@@ -32,6 +32,7 @@ from typing import Any
 
 from .cases import store as case_store
 from .config import PIVOT, PIVOT_POLICY_INFRA, STREAM
+from .contact_gate import ContactGrant
 from .job_registry import BoundedJobRegistry
 from .pivot_engine import EventSink, PivotEngine, PivotEvent
 
@@ -65,6 +66,7 @@ class DiscoverJob:
     parallel: int = PIVOT.parallel
     passive_only: bool = False
     proxy: str | None = None
+    grant: ContactGrant = field(default_factory=ContactGrant)
     started_at: float = field(default_factory=time.time)
     status: str = "queued"  # queued | running | done | error | stopped
     steps_done: int = 0
@@ -186,6 +188,11 @@ DISCOVER_JOBS = BoundedJobRegistry[DiscoverJob](
 )
 
 
+# asyncio keeps only weak references to tasks: without this set a crawl
+# could be garbage-collected half way.
+_BACKGROUND_TASKS: set[asyncio.Task[None]] = set()
+
+
 def _new_job_id() -> str:
     """Monotonic-ish id with a timestamp prefix for natural sort."""
     return f"d{int(time.time() * 1000) % 10 ** 11:011d}"
@@ -202,6 +209,7 @@ def create_discover_job(
     parallel: int = PIVOT.parallel,
     passive_only: bool = False,
     proxy: str | None = None,
+    grant: ContactGrant | None = None,
 ) -> DiscoverJob:
     """Create and register a discovery job synchronously.
 
@@ -228,6 +236,7 @@ def create_discover_job(
         parallel=PIVOT.clamp_parallel(parallel),
         passive_only=passive_only,
         proxy=proxy,
+        grant=grant if grant is not None else ContactGrant(),
     )
     DISCOVER_JOBS.register(job.job_id, job)
     job.push_event({
@@ -260,6 +269,7 @@ async def start_discover(
     parallel: int = PIVOT.parallel,
     passive_only: bool = False,
     proxy: str | None = None,
+    grant: ContactGrant | None = None,
 ) -> DiscoverJob:
     """Create a discovery job and schedule its worker on the current loop.
 
@@ -277,8 +287,11 @@ async def start_discover(
         parallel=parallel,
         passive_only=passive_only,
         proxy=proxy,
+        grant=grant,
     )
-    asyncio.create_task(_run_discoverer(job))
+    task = asyncio.create_task(_run_discoverer(job))
+    _BACKGROUND_TASKS.add(task)
+    task.add_done_callback(_BACKGROUND_TASKS.discard)
     return job
 
 
@@ -294,6 +307,7 @@ def start_discover_threadsafe(
     parallel: int = PIVOT.parallel,
     passive_only: bool = False,
     proxy: str | None = None,
+    grant: ContactGrant | None = None,
 ) -> DiscoverJob:
     """Create the job in the calling thread, fire its worker on `loop`.
 
@@ -311,6 +325,7 @@ def start_discover_threadsafe(
         parallel=parallel,
         passive_only=passive_only,
         proxy=proxy,
+        grant=grant,
     )
     asyncio.run_coroutine_threadsafe(_run_discoverer(job), loop)
     return job
@@ -342,6 +357,7 @@ async def _run_discoverer(job: DiscoverJob) -> None:
         persist=True,
         passive_only=job.passive_only,
         proxy=job.proxy,
+        grant=job.grant,
     )
     await engine.run(job.seed_type, job.seed_value)
 

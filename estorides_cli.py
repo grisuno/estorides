@@ -99,6 +99,7 @@ async def cmd_discover(args: argparse.Namespace) -> int:
     --out-json if provided.
     """
     from estorides_core.cases import store as case_store
+    from estorides_core.contact_gate import grant_for_seed
     from estorides_core.discoverer import start_discover
     seed_type = args.type
     if seed_type == "auto":
@@ -124,6 +125,8 @@ async def cmd_discover(args: argparse.Namespace) -> int:
         parallel=args.parallel,
         passive_only=args.passive_only,
         proxy=proxy,
+        # Naming the seed is the consent; pivots stay inside its scope.
+        grant=grant_for_seed(args.query, True),
     )
     # Poll the job's event buffer until the worker ends, printing
     # a one-line summary per event so the operator sees the surface

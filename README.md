@@ -505,6 +505,10 @@ Every source declares how its traffic reaches the target:
 | `broker` | A third party actively probes the target on your behalf (ping, traceroute, header fetch) | excluded |
 | `active` | The engine connects to the target's own infrastructure directly | excluded |
 
+From the web, `active` sources run only with **Active tools** ticked
+(`"active_consent": true` in the API), and only against the target you typed
+and its subdomains.
+
 An unknown/typo class is treated as `active`, so a passive-only run can
 never be silently widened. `--passive-only` is enforced even for an
 explicit `--only-sources` list. Sources that log your lookups also carry

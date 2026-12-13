@@ -34,7 +34,10 @@
             <button id="discover-btn" class="primary" title="Background fanout: subdomains + sibling domains. Discovers the full attack surface interactively.">Discover</button>
             <button id="lan-scan-btn" class="primary" title="Passive-first local network discovery: asks for permission, then inventories every device on your LAN. Uses the query box scope when it looks like LAN, otherwise the auto-detected private network.">Scan LAN</button>
             <button id="clear-btn" class="ghost">Clear</button>
+            <div class="consent-checks">
             <label class="lan-active-check" title="Allow active LAN scanning (nmap, arp-scan, nbtscan). Passive sources stay default. Requires explicit network permission."><input id="lan-allow-active" type="checkbox" /> Active LAN scan</label>
+            <label class="lan-active-check" title="Also run tools that connect directly to the target (whatweb, dnsrecon, wafw00f...). They cover the target you typed and its subdomains, never third parties found along the way. Tick it only for targets you are authorized to test."><input id="active-consent" type="checkbox" /> Active tools</label>
+            </div>
         </div>
         <div class="status">
             <span id="query-chip" class="query-chip hidden">type</span>

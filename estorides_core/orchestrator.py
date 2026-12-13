@@ -32,7 +32,7 @@ from .config import (DATASET_PATH, DEFAULT_CONTACT, ER_ENABLED, ER_PERSIST,
                      HTTP_TIMEOUT, LLM_BACKSTOP_S, LLM_REQUEST_TIMEOUT,
                      PASSIVE_ONLY, RECON_FUSION, RUN_DEADLINE, SOURCES_DIR,
                      TEMPLATE_ENVS, TOOL_TIMEOUT,
-                     contact_level, effective_proxies)
+                     contact_level, effective_proxies, is_allowed_key_env)
 from .entity_extraction import (Entity, detect_query_type, extract_from_json,
                                  extract_structured, merge)
 from .event_bus import get_bus
@@ -131,6 +131,9 @@ def _resolve_auth(source: Source) -> Optional[str]:
     env_name = source.get("key_env")
     if not env_name:
         return None
+    if not is_allowed_key_env(env_name):
+        log.warning("source %s: key_env %r is not allowed", source.get("name"), env_name)
+        return None
     return os.environ.get(env_name)
 
 
@@ -202,6 +205,7 @@ class Orchestrator:
         case_id: Optional[str] = None,
         passive_only: bool = False,
         proxy: Optional[str] = None,
+        max_contact: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Run a full intelligence cycle. Returns a structured result.
 
@@ -229,6 +233,9 @@ class Orchestrator:
         bug-bounty scoping where a probe attributable to the operator's
         recon window must not appear in the target's logs.
 
+        `max_contact` caps the contact class of this run (see
+        `contact_gate`). `passive_only` always wins over it.
+
         `proxy`, when supplied (e.g. `socks5://127.0.0.1:9050` for Tor),
         routes every outbound request through it so the queried brokers
         never see the operator's real egress IP. Falls back to the
@@ -241,7 +248,8 @@ class Orchestrator:
         # ESTORIDES_PASSIVE_ONLY=1 is an operator-wide policy: it forces the
         # passive ceiling on even when a caller forgets the flag (the README
         # documents it as equivalent to --passive-only).
-        max_contact = "none" if (passive_only or PASSIVE_ONLY) else None
+        if passive_only or PASSIVE_ONLY:
+            max_contact = "none"
         targets = self._select_sources(
             source_names, include_paid=include_paid, query_type=query_type,
             max_contact=max_contact,
@@ -698,7 +706,7 @@ class Orchestrator:
             dropped = [s["name"] for s in chosen
                        if contact_level(s.get("contact", DEFAULT_CONTACT)) > ceiling]
             if dropped:
-                log.info("passive-only: excluded %d target-touching source(s): %s",
+                log.info("contact ceiling: excluded %d target-touching source(s): %s",
                          len(dropped), ", ".join(sorted(dropped)))
             chosen = [s for s in chosen
                       if contact_level(s.get("contact", DEFAULT_CONTACT)) <= ceiling]

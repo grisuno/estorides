@@ -1,3 +1,25 @@
 # Changelog
 
-No changes recorded.
+## Unreleased
+
+### Changed (behaviour)
+- Web runs no longer launch sources that connect to the target
+  (`contact: active`: whatweb, wafw00f, dnsrecon, dnsenum, fierce,
+  metagoofil) unless **Active tools** is ticked. API clients send
+  `"active_consent": true`. CLI `run` is unchanged.
+- Pivots (web and CLI `discover`) run active sources only against the seed
+  and its subdomains, never against third parties found on the way.
+- CLI tools no longer inherit the whole environment. Name extra variables in
+  `ESTORIDES_TOOL_ENV` (comma-separated).
+- A source `key_env` must be one the shipped catalog uses or start with
+  `ESTORIDES_SRC_`.
+- Install recipes use `pipx` instead of `pip install` on cloned repos.
+
+### Fixed
+- Queries such as `--script=evil.example.com` reached the tool as options.
+- Saving a source with an unknown `contact` stored it as passive.
+- Public IPs (`8.8.8.8`) were refused by the web as LAN scans.
+- Tools: output was capped only after being loaded in memory, children
+  survived a timeout, and interactive tools hung until the timeout.
+- The usufy, mailfy, phonefy and searchfy recipes installed sherlock; they
+  now install `osrframework`.

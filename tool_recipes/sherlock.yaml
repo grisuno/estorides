@@ -1,8 +1,5 @@
 name: sherlock
-description: Kali/OSINT CLI tool installed via the 'sherlock' apt package.
+description: Kali/OSINT CLI tool installed via the apt package 'sherlock' or PyPI package 'sherlock-project'.
 os: any
 apt: sherlock
-git:
-  repo_url: https://github.com/sherlock-project/sherlock.git
-  install_path: sherlock
-  install_command: pip install -r requirements.txt
+pipx: sherlock-project

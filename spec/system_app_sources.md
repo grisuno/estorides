@@ -231,3 +231,22 @@ And the source result is returned once the tool finishes
 - P3 output-file reads are capped: 1000 random sizes → parsed text ≤ cap.
 - P4 unknown-parser fallback: random parser names + random text →
   `parse_tool_output` never raises, returns a list.
+
+## Hardening 2026-12-12 (query and output file)
+
+| Condition | Code | Behaviour |
+|---|---|---|
+| query starts with `-` | `OPTION_INJECTION` | No subprocess. The tool would read the query as a flag (`--script=evil.example.com`) |
+| `output_file` resolves outside `{outdir}` | parse fallback | File ignored, stdout parsed |
+
+Checked in `render_args` / `execute`, so pivoted values are covered as well
+as typed ones. `success` is now `error_code is None`: a tool stopped at the
+output cap is a truncated success, not a crash.
+
+### S10 [Security] a query that looks like a flag never reaches the tool
+Given the query `--script=evil.example.com`, When any system_app source
+executes, Then the result is `OPTION_INJECTION` and the runner is not called.
+
+### S11 [Security] output_file cannot leave the private outdir
+Given `output_file: "{outdir}/{query}"` and the query `../../etc/passwd`,
+When the tool finishes, Then that file is not read.

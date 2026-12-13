@@ -87,3 +87,12 @@ def test_s8_scope_echo_normalized():
     )
     assert v.permitted is True
     assert v.scope_cidr == "192.168.1.0/24"
+
+
+def test_s12_public_host_is_not_lan():
+    assert lan_web.is_lan_request({}, "8.8.8.8") is False
+    assert lan_web.is_lan_request({}, "2001:4860:4860::8888") is False
+
+
+def test_s13_public_range_stays_gated():
+    assert lan_web.is_lan_request({}, "8.8.8.0/24") is True

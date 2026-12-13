@@ -293,3 +293,18 @@ Then: it flows through `purifyHTML` = `window.DOMPurify.sanitize(html,
   into the single `el.innerHTML = clean` assignment; when the library is
   absent the sink falls back to inert `textContent`. Zero `parseFromString`
   and zero `doc.body.innerHTML` reads remain in first-party code.
+
+### S30 — unknown contact class fails closed on write (2026-12-12)
+Given: a source saved through the API with `contact: "passive"` (a typo)
+When: `write_source_file` serialises it
+Then: the file says `contact: active`, as the loader already did. It used to
+  be written as `none`, which slipped past passive-only runs.
+
+### S31 — `key_env` cannot name an arbitrary secret (2026-12-12)
+Given: a source with `key_env: ESTORIDES_CASE_KEY` or `AWS_SECRET_ACCESS_KEY`
+When: it is saved, or its key is resolved at run time
+Then: saving is refused and resolving returns no key. Allowed names are the
+  ones the shipped catalog uses (`config.SOURCE_KEY_ENVS`) plus the prefix
+  `ESTORIDES_SRC_` for operator-defined sources.
+Residual risk: whoever holds the web token can still point an allowed key at
+  another URL. Binding keys to hosts belongs to `source_schema`.

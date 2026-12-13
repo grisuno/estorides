@@ -555,16 +555,46 @@
                         button → <code>POST /api/tools/&lt;name&gt;/install</code>
                         → background thread → lazyaddon-style recipes in
                         <code>tool_recipes/*.yaml</code> (54 recipes, apt primary
-                        + git/pip fallback). Privilege elevation is graphical via
+                        + pipx/git fallback). Privilege elevation is graphical via
                         <code>run0</code> (polkit); <code>sudo</code> only as a
-                        fallback. Every subprocess is an argument list
-                        (<code>shell=False</code>) — zero injection.
+                        fallback; <code>pipx</code> packages install per user, and
+                        no <code>pip</code> ever runs as root. Every subprocess
+                        is an argument list (<code>shell=False</code>).
                     </p>
                     <p>
                         <a href="../spec/tool_install.md">spec</a> &middot;
                         <a href="../tests/test_tool_install.py">tests</a> &middot;
                         <a href="../estorides_core/tool_install.py">source</a> &middot;
                         <a href="../tool_recipes/">recipes</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- contact_gate + tool hardening -->
+            <div class="card mb-3 border-success">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><code>contact_gate</code>
+                        <span class="badge badge-success ml-2">closed 2026-12-12</span>
+                    </span>
+                    <span>
+                        <span class="badge badge-spec">spec</span>
+                        <span class="badge badge-security">consent + scope</span>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        Tools that connect to the target run from the web only
+                        with <b>Active tools</b> ticked, and only against the
+                        seed and its subdomains. Shipped with the
+                        <code>tool_runner</code> isolation: minimal environment,
+                        no stdin, capped output, no orphan processes.
+                    </p>
+                    <p>
+                        <a href="../spec/contact_gate.md">spec</a> &middot;
+                        <a href="../spec/tool_runner.md">tool_runner spec</a> &middot;
+                        <a href="../tests/test_contact_gate.py">tests</a> &middot;
+                        <a href="../tests/properties/test_contact_gate_properties.py">properties</a> &middot;
+                        <a href="../estorides_core/contact_gate.py">source</a>
                     </p>
                 </div>
             </div>
