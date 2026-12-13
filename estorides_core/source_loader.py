@@ -32,7 +32,7 @@ from .source_schema import (
     compact_source,
     repair_source,
 )
-from .tool_catalog import below_floor, find_tool, is_general_purpose
+from .tool_catalog import all_args, below_floor, find_tool, is_general_purpose
 from .user_catalog import YamlFolder, read_yaml_documents, yaml_paths
 
 log = logging.getLogger("estorides.sources")
@@ -109,7 +109,7 @@ def _tool_issues(source: dict[str, Any], *, web: bool = False) -> tuple[SourceIs
     if web and not spec.web_authorable:
         return (SourceIssue("tool.binary", f"{binary!r} cannot be used in sources made from the web",
                             "Write the YAML by hand in the user folder."),)
-    args = source["tool"]["args"]
+    args = all_args(source["tool"])
     refused = spec.refused_arg(args)
     if refused is not None:
         return (SourceIssue("tool.args", refused, "Change or remove that argument."),)
@@ -132,7 +132,7 @@ def _apply_policy(
     for issue in issues:
         if issue.field == "contact":
             spec = find_tool(source["tool"]["binary"])
-            floor = spec.contact_floor(source["tool"]["args"]) if spec else CONTACT_ACTIVE
+            floor = spec.contact_floor(all_args(source["tool"])) if spec else CONTACT_ACTIVE
             return {**source, "contact": floor}, issues
         if issue.field == "tool.args":
             return None, issues

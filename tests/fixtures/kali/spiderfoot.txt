@@ -1,0 +1,7 @@
+Source,Type,Data
+SpiderFoot UI,Internet Name,example.com,example.com
+sfp_dnsraw,Email Gateway (DNS MX Records),example.com,mail.example.com
+sfp_dnsraw,Name Server (DNS NS Records),example.com,ns1.example.com
+sfp_dnsresolve,IP Address,example.com,192.0.2.10
+sfp_dnsresolve,IPv6 Address,example.com,2001:db8::10
+sfp_certspotter,Internet Name,example.com,www.example.com

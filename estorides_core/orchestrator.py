@@ -52,7 +52,14 @@ from .config import (
     is_allowed_key_env,
 )
 from .declarative_parser import parser_for
-from .entity_extraction import Entity, detect_query_type, extract_from_json, extract_structured, merge
+from .entity_extraction import (
+    Entity,
+    coordinates,
+    detect_query_type,
+    extract_from_json,
+    extract_structured,
+    merge,
+)
 from .event_bus import get_bus
 from .knowledge_graph import KnowledgeGraph
 from .mitre_attack import all_techniques_for, map_observations
@@ -197,7 +204,7 @@ _QUERY_TYPE_EXPANSION: dict[str, frozenset[str]] = {
 
 # Types that `any` does not cover: no general source understands them, and a
 # private range is nobody else's business.
-_ONLY_WHEN_NAMED: frozenset[str] = frozenset({"cidr", "mac"})
+_ONLY_WHEN_NAMED: frozenset[str] = frozenset({"cidr", "coordinates", "mac"})
 
 
 def _expand_query_type(query_type: str) -> frozenset[str]:
@@ -912,7 +919,8 @@ class Orchestrator:
         pag_cfg = PaginationConfig.from_dict(source.get("pagination"))
 
         # ----- format base url/headers/params with query + api_key + common env vars -----
-        fmt: dict[str, str] = {"query": query, "api_key": api_key or ""}
+        lat, lon = coordinates(query) or ("", "")
+        fmt: dict[str, str] = {"query": query, "api_key": api_key or "", "lat": lat, "lon": lon}
         # Additional env vars available for template substitution in source YAMLs.
         # This supports sources that need multiple auth values (e.g. Twitch needs
         # both Client-ID and Bearer token in separate headers).

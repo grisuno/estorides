@@ -66,3 +66,19 @@ def test_system_app_failure_fires_on_done() -> None:
 
     fired = asyncio.run(go())
     assert fired and fired[0][0] == "sys1" and fired[0][1] is False
+
+
+def test_a_point_fills_lat_and_lon() -> None:
+    asked: list[Any] = []
+
+    class Client:
+        async def fetch(self, method: str, url: str, **kwargs: Any) -> tuple[Any, dict[str, Any]]:
+            asked.append((url, kwargs["params"]))
+            return {}, {}
+
+    source = {**_src("map"), "tool": {"url": "https://e.com/{lat}/{query}", "params": {"a": "{lat}", "o": "{lon}"}}}
+    orch = oc.Orchestrator.__new__(oc.Orchestrator)
+    for query in ("-34.60, +2.30", "example.com"):
+        asyncio.run(orch._run_http_source(Client(), source, query))  # type: ignore[arg-type]
+    assert asked == [("https://e.com/-34.60/-34.60, +2.30", {"a": "-34.60", "o": "2.30"}),
+                     ("https://e.com//example.com", {"a": "", "o": ""})]

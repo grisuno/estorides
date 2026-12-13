@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 import pytest
 import yaml
 
+from estorides_core.config import TOOL_TIMEOUT
 from estorides_core.source_loader import SourceRegistry
 from estorides_core.system_app_sources import (
     SystemAppResult,
@@ -494,3 +495,60 @@ class TestQueryHardening:
         assert "leaked" not in json.dumps(result.to_dict())
         assert "from stdout" in json.dumps(result.parsed)
 
+
+
+class TestReport:
+    """Tools that keep their results and print them in a second call."""
+
+    SOURCE: ClassVar[dict[str, Any]] = {
+        "name": "scan", "parser": "raw_text", "parse": {"format": "lines"},
+        "tool": {"binary": "amass", "args": ["enum", "-d", "{query}"], "report_args": ["subs", "-d", "{query}"]}}
+
+    @pytest.fixture(autouse=True)
+    def _installed(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setattr("estorides_core.system_app_sources.tool_available", lambda _: True)
+
+    @staticmethod
+    def run(*answers: Any, timeout: int | None = 400, source: Any = None) -> tuple[Any, list[Any]]:
+        calls: list[Any] = []
+        left = list(answers)
+
+        def runner(binary: str, args: list[str], *, timeout: int | None, **_: Any) -> Any:
+            calls.append((args, timeout))
+            return left.pop(0)
+
+        return execute(source or TestReport.SOURCE, "example.com", timeout=timeout, _runner=runner), calls
+
+    @staticmethod
+    def said(text: str, code: str | None = None) -> ToolResult:
+        return ToolResult("amass", 0, text, "", 0.1, [], 0.5, "", error_code=code)
+
+    def test_the_second_call_is_what_counts(self) -> None:
+        result, calls = self.run(self.said("progress"), self.said("a.example.com"))
+        assert result.parsed == ["a.example.com"] and result.success and not result.truncated
+        assert calls == [(["enum", "-d", "example.com"], 340), (["subs", "-d", "example.com"], 60)]
+
+    @pytest.mark.parametrize(("total", "parts"), [(40, [30, 10]), (None, [TOOL_TIMEOUT - 60, 60])])
+    def test_time_is_set_aside(self, total: int | None, parts: list[int]) -> None:
+        _, calls = self.run(self.said(""), self.said(""), timeout=total)
+        assert [seconds for _, seconds in calls] == parts
+
+    @pytest.mark.parametrize("partial", [True, False])
+    def test_out_of_time_still_reports(self, partial: bool) -> None:
+        first = self.said("50%", "TOOL_TIMEOUT") if partial else ToolErrorResult("amass", "TOOL_TIMEOUT", "", None, 1)
+        result, _ = self.run(first, self.said("a.example.com"))
+        assert result.parsed == ["a.example.com"] and result.success and result.truncated
+
+    @pytest.mark.parametrize("code", ["TOOL_STOPPED", "TOOL_CRASH"])
+    def test_stopped_or_failed_does_not_report(self, code: str) -> None:
+        result, calls = self.run(self.said("x", code))
+        assert result.error_code == code and len(calls) == 1
+
+    def test_a_failed_report_is_a_failure(self) -> None:
+        result, _ = self.run(self.said("", "TOOL_TIMEOUT"), ToolErrorResult("amass", "TOOL_TIMEOUT", "late", None, 1))
+        assert not result.success and result.error_message == "late"
+
+    def test_both_calls_are_checked(self) -> None:
+        bad = {**self.SOURCE, "tool": {**self.SOURCE["tool"], "report_args": ["subs", "-o", "/etc/x", "{query}"]}}
+        result, calls = self.run(source=bad)
+        assert result.error_code == "ARG_NOT_ALLOWED" and calls == []

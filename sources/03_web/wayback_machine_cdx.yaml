@@ -21,5 +21,6 @@ tool:
   params:
     url: '*.{query}/*'
     output: json
-    limit: 50
+    limit: 500
+    collapse: urlkey
     fl: timestamp,original,statuscode,mimetype,length

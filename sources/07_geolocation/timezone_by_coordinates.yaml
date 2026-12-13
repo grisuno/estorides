@@ -1,0 +1,26 @@
+name: timezone_by_coordinates
+enabled: true
+category: 07. Geolocation
+description: Time zone and local time of a point on the map
+os: any
+requires_key: false
+reliability: B
+source_type: secondary
+applies_to:
+  - coordinates
+tool:
+  method: GET
+  url: https://timeapi.io/api/timezone/coordinate
+  headers:
+    User-Agent: Estorides/1.0
+  params:
+    latitude: '{lat}'
+    longitude: '{lon}'
+parse:
+  format: json
+  fields:
+    timezone: timeZone
+    local_time: currentLocalTime
+    utc_offset_seconds: currentUtcOffset.seconds
+  require:
+    - timezone

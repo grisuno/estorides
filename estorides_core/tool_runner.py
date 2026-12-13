@@ -19,8 +19,10 @@ import shutil
 import signal
 import subprocess  # nosec B404 - argument lists only, see module docstring
 import time
+import uuid
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import IO, Any, cast
 
 from .config import TOOL_ENV_ALLOWLIST, TOOL_MAX_OUTPUT_BYTES, TOOL_TIMEOUT
@@ -147,6 +149,10 @@ def _parse_entities_generic(stdout: str, tool_name: str) -> list[dict[str, Any]]
 parse_entities_generic = _parse_entities_generic
 
 
+_ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+_RUN_MARKER = "ESTORIDES_TOOL_RUN"
+
+
 def _tool_env() -> dict[str, str]:
     """Environment for a tool: the allowlisted variables and nothing else."""
     return {k: v for k, v in os.environ.items() if k in TOOL_ENV_ALLOWLIST}
@@ -161,6 +167,30 @@ class _Captured:
     stderr: bytes
     truncated: bool
     cut_at_cap: bool
+
+
+def _last_words(stdout: str) -> str | None:
+    """Last line with text: where tools that never use stderr say what failed."""
+    lines = [line.strip() for line in _ANSI_RE.sub("", stdout[-4000:]).splitlines()]
+    return next((line[:300] for line in reversed(lines) if line), None)
+
+
+def _kill_strays(marker: str) -> None:
+    """Kill what the tool left running in other sessions, such as a daemon.
+
+    Every process it started inherits the marker in its environment. One the
+    person had running from before does not have it and is left alone."""
+    needle = f"{_RUN_MARKER}={marker}".encode()
+    for _ in range(3):  # one may start another while we look
+        found = False
+        for entry in Path("/proc").glob("[0-9]*"):
+            with contextlib.suppress(OSError):
+                if needle in (entry / "environ").read_bytes().split(b"\0"):
+                    found = True
+                    os.kill(int(entry.name), signal.SIGKILL)
+        if not found:
+            return
+        time.sleep(0.05)
 
 
 def _kill_group(proc: subprocess.Popen[bytes]) -> None:
@@ -233,6 +263,7 @@ def _capture(
 ) -> _Captured:
     """Run `cmd` in its own session. Raises OSError or TimeoutExpired."""
     deadline = time.monotonic() + timeout
+    marker = uuid.uuid4().hex
     with subprocess.Popen(  # noqa: S603  # nosec B603 - allowlisted argument list
         cmd,
         stdin=subprocess.DEVNULL,
@@ -240,7 +271,7 @@ def _capture(
         stderr=subprocess.PIPE,
         bufsize=0,
         cwd=cwd,
-        env=_tool_env(),
+        env={**_tool_env(), _RUN_MARKER: marker},
         start_new_session=True,
     ) as proc:
         try:
@@ -250,6 +281,7 @@ def _capture(
                 proc.wait(timeout=deadline - time.monotonic())
         finally:
             _kill_group(proc)
+            _kill_strays(marker)
         return _Captured(proc.wait(), out, err, truncated, cut)
 
 
@@ -359,5 +391,5 @@ def run_tool(
         raw_output_sha1=sha1,
         truncated=captured.truncated,
         error_code=cut[0] if cut else "TOOL_CRASH" if crashed else None,
-        error_message=cut[1] if cut else (stderr_str.strip() or None) if crashed else None,
+        error_message=cut[1] if cut else (stderr_str.strip() or _last_words(stdout_str)) if crashed else None,
     )

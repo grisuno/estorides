@@ -101,6 +101,17 @@ _QUERY_TYPE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
 ]
 
 
+_COORDINATES_RE: re.Pattern[str] = re.compile(r"([+-]?[0-9]{1,2}\.[0-9]{1,15})\s*,\s*([+-]?[0-9]{1,3}\.[0-9]{1,15})")
+
+
+def coordinates(text: str) -> tuple[str, str] | None:
+    """Latitude and longitude of a point such as `48.8584, 2.2945`."""
+    match = _COORDINATES_RE.fullmatch(text.strip())
+    if match is None or abs(float(match[1])) > 90 or abs(float(match[2])) > 180:
+        return None
+    return match[1].lstrip("+"), match[2].lstrip("+")
+
+
 def _is_network(text: str) -> bool:
     """True for an address with a prefix length, such as 192.168.1.0/24."""
     if "/" not in text:
@@ -124,6 +135,8 @@ def detect_query_type(query: str) -> str:
         return "username"
     if _MAC_RE.match(q):
         return "mac"
+    if coordinates(q):
+        return "coordinates"
     if _looks_like_phone(q):
         return "phone"
     for type_name, pat in _QUERY_TYPE_PATTERNS:

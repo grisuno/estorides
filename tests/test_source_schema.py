@@ -124,6 +124,11 @@ class TestProblems:
         (http(tool={"url": "https://{bucket}.example.com"}), "tool.url"),
         (http(tool={"url": "https://e.com", "params": {"q": "{qurey}"}}), "tool.params.q"),
         (http(tool={"url": "https://e.com", "method": "PATCH"}), "tool.method"),
+        (http(tool={"url": "https://e.com/{lat}"}), "applies_to"),
+        (http(tool={"url": "https://e.com", "params": {"x": "{lon}"}}, applies_to=["coordinates", "ipv4"]), "applies_to"),
+        (tool(report_args=["list"]), "tool.report_args"),
+        (tool(report_args=["{query}", "a;b"]), "tool.report_args"),
+        (tool(report_args=["{query}", "{x}"]), "tool.report_args"),
         (http(tool={"url": "https://e.com", "binary": "nmap"}), "tool"),
         (http(tool={}), "tool"),
         (http(tool=None), "tool"),
@@ -160,7 +165,7 @@ class TestProblems:
         (http(tool={"url": "https://e.com", "parms": {}}), "is not a known field",
          "Did you mean 'params'?"),
         (http(tool={"url": "https://e.com/{qurey}"}), "unknown placeholder '{qurey}'",
-         "Use one of: {api_key}, {google_api_key}, {query}, {twitch_access_token}, "
+         "Use one of: {api_key}, {google_api_key}, {lat}, {lon}, {query}, {twitch_access_token}, "
          "{twitch_client_id}, {twitter_bearer_token}"),
         (http(tool={"url": "https://e.com", "params": {"q": {}}}), "must be text or a number",
          "Write a single value, in quotes if it is text."),

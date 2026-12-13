@@ -1,0 +1,70 @@
+[0mDomain Name: EXAMPLE
+Domain Sid: (NULL SID)
+[33m
+[+] [0m[32mCan't determine if host is part of domain or part of a workgroup
+
+[0m
+[34m ====================================( [0m[32mOS information on 192.0.2.10[0m[34m )====================================
+
+[0m[33m
+[E] [0m[31mCan't get OS info with smbclient
+
+[0m[33m
+[+] [0m[32mGot OS info for 192.0.2.10 from srvinfo: 
+[0m	HOST1          Wk Sv PrQ Unx NT SNT Samba 4.25.1-Debian-4.25.1+dfsg-1
+	platform_id     :	500
+	os version      :	6.1
+	server type     :	0x809a03
+
+
+[34m ========================================( [0m[32mUsers on 192.0.2.10[0m[34m )========================================
+
+[0m
+
+[34m ==================================( [0m[32mShare Enumeration on 192.0.2.10[0m[34m )==================================
+
+[0m
+	Sharename       Type      Comment
+	---------       ----      -------
+	docs            Disk      
+	IPC$            IPC       IPC Service (Samba 4.25.1-Debian-4.25.1+dfsg-1)
+Reconnecting with SMB1 for workgroup listing.
+
+	Server               Comment
+	---------            -------
+
+	Workgroup            Master
+	---------            -------
+	EXAMPLE              
+[33m
+[+] [0m[32mAttempting to map shares on 192.0.2.10
+
+[0m//192.0.2.10/docs	[35mMapping: [0mOK[35m Listing: [0mOK[35m Writing: [0mN/A
+[33m
+[E] [0m[31mCan't understand response:
+
+[0mNT_STATUS_CONNECTION_REFUSED listing \*
+//192.0.2.10/IPC$	[35mMapping: [0mN/A[35m Listing: [0mN/A[35m Writing: [0mN/A
+
+[34m ========================================( [0m[32mGroups on 192.0.2.10[0m[34m )========================================
+
+[0m[33m
+[+] [0m[32mGetting builtin groups:
+
+[0m[33m
+[+] [0m[32m Getting builtin group memberships:
+
+[0m[33m
+[+] [0m[32m Getting local groups:
+
+[0m[33m
+[+] [0m[32m Getting local group memberships:
+
+[0m[33m
+[+] [0m[32m Getting domain groups:
+
+[0m[33m
+[+] [0m[32m Getting domain group memberships:
+
+[0menum4linux complete on Sun Dec 13 03:34:55 2026
+

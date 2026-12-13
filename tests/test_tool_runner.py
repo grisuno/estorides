@@ -331,6 +331,17 @@ class TestProcessIsolation:
         assert (res.exit_code, res.stdout, res.error_code) == (3, "data\n", "TOOL_CRASH")
         assert res.error_message == "broken"
 
+    @pytest.mark.parametrize(("command", "message"), [
+        (r"echo first; printf '\033[31m[E] no session\033[0m\n\033[0m\n'; exit 1", "[E] no session"),
+        ("exit 1", None),
+        ("printf '%0400d' 0; exit 1", "0" * 300),
+    ])
+    def test_failure_without_stderr_shows_the_last_line(
+        self, script: _Script, command: str, message: str | None,
+    ) -> None:
+        res = script.run(command)
+        assert isinstance(res, ToolResult) and res.error_message == message
+
     def test_undecodable_output_is_replaced(self, script: _Script) -> None:
         res = script.run(r"printf 'a\377b'; printf 'c\377d' >&2; exit 1")
         assert isinstance(res, ToolResult)
@@ -400,6 +411,19 @@ class TestProcessIsolation:
         assert isinstance(res, ToolResult)
         sid, pid = res.stdout.split()
         assert sid == pid
+
+    def test_a_daemon_it_leaves_behind_is_killed(self, script: _Script) -> None:
+        res = script.run("setsid sh -c 'echo $$; exec sleep 60 >/dev/null 2>&1' & sleep 0.3")
+        assert isinstance(res, ToolResult) and _gone(int(res.stdout))
+
+    def test_a_daemon_from_before_is_left_alone(self, script: _Script) -> None:
+        mine = subprocess.Popen(["/bin/sleep", "60"], start_new_session=True)
+        try:
+            script.run("echo ok")
+            assert _alive(mine.pid)
+        finally:
+            mine.kill()
+            mine.wait()
 
     def test_stdin_of_the_host_is_never_shared(self, script: _Script) -> None:
         # pytest already points fd 0 at /dev/null, so give it a real pipe.

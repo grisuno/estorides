@@ -76,7 +76,7 @@ touching the central orchestrator. The five plug-in surfaces are:
 
 | Capability                              | Original    | Estorides |
 | --------------------------------------- | ----------- | --------- |
-| Number of free OSINT sources            | ~20         | **176**   |
+| Number of free OSINT sources            | ~20         | **180**   |
 | Intelligence categories                 | 6           | **12**    |
 | HTTP fanout model                       | sequential  | **async** |
 | Retries + backoff + circuit breaker     | basic       | **yes**   |
@@ -107,7 +107,7 @@ touching the central orchestrator. The five plug-in surfaces are:
 | Run persistence                         | JSONL append | **SQLite cases** with FK observations/entities |
 | Cross-feed entity resolver              | none       | **Wikidata + OFAC + IP-API + NVD** via `intel_resolver` |
 | Fuzzy entity clustering                 | exact dedup | **`difflib` SequenceMatcher**, 0.85 threshold, aliases surfaced |
-| Extra OSINT endpoints (keyless)         | 176 YAML sources | **+7** (BGP, MAC, phone, GitHub, leaks, CISA KEV, malware C2) |
+| Extra OSINT endpoints (keyless)         | 180 YAML sources | **+7** (BGP, MAC, phone, GitHub, leaks, CISA KEV, malware C2) |
 | Read-only Cypher endpoint               | none       | **`/api/intel/graph?q=...`** with write-keyword guard |
 | Case history UI                         | none       | **Cases tab** + full-entity inspector |
 
@@ -273,7 +273,7 @@ specific model with `ESTORIDES_OLLAMA_MODEL` (e.g. `qwen3.8:27b`).
 ### 2. CLI
 
 ```bash
-# 176 sources, 21 categories
+# 180 sources, 21 categories
 python3 estorides_cli.py status
 
 # run a query (free sources only)
@@ -361,7 +361,7 @@ rest of the platform is unaffected:
 export VT_API_KEY=...   # https://www.virustotal.com/gui/my-apikey
 ```
 
-## 176 sources, 21 categories
+## 180 sources, 21 categories
 
 01. DNS Intelligence       (11) - Google DoH, Cloudflare DoH, HackerTarget,
                                  crt.sh, Cert Spotter, RDAP, DNS Dumpster, host search
@@ -374,13 +374,13 @@ export VT_API_KEY=...   # https://www.virustotal.com/gui/my-apikey
 04. Social Media           (18) - GitHub, Reddit, Mastodon, Keybase,
                                  HackerNews, Telegram, Pinterest, WordPress,
                                  Medium, DEV.to
-05. Threat Intelligence    (14) - ThreatFox, URLhaus, payloads, PhishTank,
+05. Threat Intelligence    (15) - ThreatFox, URLhaus, payloads, PhishTank,
                                  OpenPhish, OTX (+passive domain/IP, no key),
                                  MalwareBazaar, Feodo, SSLBL,
                                  Emerging Threats, blocklist.de, CISA KEV
 06. Breach Intelligence    (9)  - HIBP breaches, HIBP pastes, Phonebook email,
                                  Phonebook domain, DeHashed, IntelligenceX
-07. Geolocation            (3)  - Nominatim search, OpenWeather
+07. Geolocation            (5)  - Nominatim search and reverse, time zone, OpenWeather
                                  geocoding, Wikidata
 08. Knowledge              (12) - Wikipedia, summary, DuckDuckGo IA, OpenAlex,
                                  Crossref, arXiv, GitHub advisories, NVD CVE,
@@ -397,7 +397,7 @@ export VT_API_KEY=...   # https://www.virustotal.com/gui/my-apikey
 17. Code Exposure          (1)  - secrets in public code
 18. Supply Chain           (1)  - mail, DNS and CDN providers
 19. Passive DNS            (2)  - past addresses of a name
-20. System Tools (Kali)    (38) - local programs, run in a sandbox: nmap, httpx,
+20. System Tools (Kali)    (39) - local programs, run in a sandbox: nmap, httpx,
                                  nuclei, whatweb, wafw00f, sslscan, whois,
                                  subfinder, dnstwist, theHarvester, sherlock,
                                  searchsploit and more. `estorides tool list`.

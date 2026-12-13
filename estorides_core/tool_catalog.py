@@ -61,6 +61,11 @@ _OUTDIR = "{outdir}/"
 _READABLE = "/usr/share/"
 
 
+def all_args(tool: dict[str, Any]) -> list[str]:
+    """Every argument a source may pass to its program, in any call."""
+    return [arg for key in ("args", "report_args") for arg in tool.get(key) or [] if isinstance(arg, str)]
+
+
 def is_general_purpose(name: str) -> bool:
     """True for shells, interpreters, elevators and file tools, any version."""
     lowered = name.lower()

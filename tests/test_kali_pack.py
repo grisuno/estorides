@@ -40,7 +40,7 @@ def tools(registry: SourceRegistry) -> dict[str, dict[str, Any]]:
 
 
 class TestS1RealOutput:
-    """Files recorded from the real programs, against example.com and a local server."""
+    """What the real programs print, with names and addresses replaced."""
 
     CASES: dict[str, dict[str, Any]] = {
         "nmap_services": {"ipv4": "192.0.2.10", "mac": "00:11:22:33:44:55", "vendor": "Example Corp",
@@ -60,6 +60,14 @@ class TestS1RealOutput:
         "whois": {"field": "Domain Name", "value": "EXAMPLE.COM"},
         "searchsploit_cve": {"exploit_id": "51183", "cve": "CVE-2021-44228"},
         "subfinder": {},
+        "nuclei": {"template": "git-config", "severity": "medium", "ipv4": "127.0.0.1",
+                   "url": "http://127.0.0.1/.git/config"},
+        "enum4linux": {"workgroup": "EXAMPLE"},
+        "nbtscan": {"ipv4": "192.0.2.10", "host": "HOST1"},
+        "snmpwalk": {"oid": "iso.3.6.1.2.1.1.1.0", "kind": "STRING", "value": "Linux host1 6.1.0 x86_64"},
+        "onesixtyone": {"ipv4": "127.0.0.1", "community": "public", "system": "Linux host1 6.1.0 x86_64"},
+        "amass": {"domain": "www.example.com"},
+        "spiderfoot": {"mail_server": "mail.example.com"},
         "dnstwist": {"domain": "example.com", "trick": "*original"},
     }
 
@@ -68,7 +76,19 @@ class TestS1RealOutput:
         text = (FIXTURES / f"{name}.txt").read_text(encoding="utf-8")
         records = parser_for(tools[f"kali_{name}"])(text)
         assert self.CASES[name].items() <= records[0].items()
-        assert extract_from_json(records, name)
+        assert extract_from_json(records, name) or name == "enum4linux"  # only share names here
+
+    @pytest.mark.parametrize(("name", "field", "expected"), [
+        ("enum4linux", "share", ["docs", "IPC$"]),
+        ("amass", "domain", ["www.example.com", "mail.example.com"]),
+        ("snmpwalk", "value", ["Linux host1 6.1.0 x86_64", "iso.3.6.1.4.1.8072.3.2.10", "(2263) 0:00:22.63",
+                               "admin@example.com"]),
+        ("spiderfoot", "ipv4", ["192.0.2.10"]), ("spiderfoot", "ipv6", ["2001:db8::10"]),
+        ("spiderfoot", "domain", ["www.example.com"]), ("spiderfoot", "name_server", ["ns1.example.com"]),
+    ])
+    def test_every_record(self, tools: dict[str, dict[str, Any]], name: str, field: str, expected: list[str]) -> None:
+        records = parser_for(tools[f"kali_{name}"])((FIXTURES / f"{name}.txt").read_text(encoding="utf-8"))
+        assert [r[field] for r in records if r.get(field)] == expected
 
     def test_unresolved_lookalikes_are_left_out(self, tools: dict[str, dict[str, Any]]) -> None:
         records = parser_for(tools["kali_urlcrazy"])((FIXTURES / "urlcrazy.txt").read_text())
@@ -130,6 +150,7 @@ class TestS2S3Types:
             "kali_nmap_hosts", "kali_nmap_ports", "kali_nbtscan", "kali_onesixtyone"}
         assert "macvendors_lookup" in self._selected(registry, "mac")
         assert not any(n.startswith("kali_") for n in self._selected(registry, "mac"))
+        assert self._selected(registry, "coordinates") == {"nominatim_reverse", "timezone_by_coordinates"}
 
 
 class TestS4Proxy:

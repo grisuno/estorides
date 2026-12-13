@@ -74,6 +74,7 @@ class TestReadSample:
         assert trial.ok and trial.error is None and trial.output == XML
         assert trial.records == [{"ipv4": "203.0.113.7", "port": "80"}] and trial.record_count == 1
         assert {"type": "ipv4", "value": "203.0.113.7"} in trial.entities
+        assert trial.links == [{"from": "203.0.113.7", "relation": "exposes_port", "to": "80"}]
 
     @pytest.mark.parametrize("text", ['{"host": "a.example.com"}', '[{"host": "a.example.com"}]'])
     def test_web_json_is_read_as_json(self, reg: SourceRegistry, text: str) -> None:

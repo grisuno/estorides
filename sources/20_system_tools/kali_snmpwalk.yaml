@@ -27,4 +27,4 @@ tool:
   timeout: 60
 parse:
   format: regex
-  match: '^(?P<oid>\S+) = (?P<kind>\w+): (?P<value>.*\S)'
+  match: '^(?P<oid>\S+) = (?P<kind>\w+): "?(?P<value>.*?)"?\s*$'

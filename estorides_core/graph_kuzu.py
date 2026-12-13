@@ -109,6 +109,7 @@ _RELATION_TO_EDGE: dict[str, str] = {
     # the edge for the UI.
     "has_subdomain": "RELATED_TO",
     "exposes_port": "RELATED_TO",
+    "has_mac": "RELATED_TO",
     "classified_as": "RELATED_TO",
     "abuse_score": "RELATED_TO",
     "registered_with_email": "RELATED_TO",

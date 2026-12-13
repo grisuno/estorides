@@ -1,0 +1,34 @@
+name: kali_spiderfoot
+enabled: true
+on_request: true
+category: 20. System Tools (Kali)
+description: DNS, mail servers and related addresses of a domain, with SpiderFoot. Slow
+os: linux
+kind: system_app
+requires_key: false
+contact: none
+logs_queries: true
+reliability: B
+source_type: secondary
+entity_hints:
+  - domain
+  - ipv4
+applies_to:
+  - domain
+tool:
+  binary: spiderfoot
+  args:
+    - -s
+    - '{query}'
+    - -m
+    - sfp_dnsresolve,sfp_dnsraw,sfp_hackertarget,sfp_certspotter,sfp_crt
+    - -F
+    - INTERNET_NAME,IP_ADDRESS,IPV6_ADDRESS,PROVIDER_MAIL,PROVIDER_DNS,EMAILADDR
+    - -o
+    - csv
+    - -n
+    - -q
+  timeout: 900
+parse:
+  format: regex
+  match: ^sfp_\w+,(?:Internet Name,[^,]*,(?P<domain>[\w.-]+)|IP Address,[^,]*,(?P<ipv4>[\d.]+)|IPv6 Address,[^,]*,(?P<ipv6>[0-9A-Fa-f:]+)|Email Gateway[^,]*,[^,]*,(?P<mail_server>[\w.-]+)|Name Server[^,]*,[^,]*,(?P<name_server>[\w.-]+)|Email Address,[^,]*,(?P<email>[^,\s]+@[\w.-]+))$

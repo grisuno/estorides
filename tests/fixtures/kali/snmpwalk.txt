@@ -1,0 +1,4 @@
+iso.3.6.1.2.1.1.1.0 = STRING: "Linux host1 6.1.0 x86_64"
+iso.3.6.1.2.1.1.2.0 = OID: iso.3.6.1.4.1.8072.3.2.10
+iso.3.6.1.2.1.1.3.0 = Timeticks: (2263) 0:00:22.63
+iso.3.6.1.2.1.1.4.0 = STRING: "admin@example.com"

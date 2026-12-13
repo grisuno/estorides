@@ -16,6 +16,7 @@ from .contact_gate import ContactGrant
 from .declarative_parser import parser_for
 from .entity_extraction import detect_query_type, extract_from_json, extract_structured, merge
 from .orchestrator import accepts
+from .relationship_inference import record_links
 from .source_loader import Source
 from .system_app_sources import is_system_app
 from .tool_runner import ToolLimits
@@ -44,6 +45,7 @@ class Trial:
     records: list[Any] = field(default_factory=list)
     record_count: int = 0
     entities: list[dict[str, str]] = field(default_factory=list)
+    links: list[dict[str, str]] = field(default_factory=list)
     seconds: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
@@ -65,6 +67,8 @@ def _shown(parsed: Any, name: str) -> dict[str, Any]:
         "records": records[:_MAX_RECORDS],
         "record_count": len(records),
         "entities": [{"type": e.type, "value": e.value} for e in found[:_MAX_ENTITIES]],
+        "links": [{"from": link[1], "relation": link[2], "to": link[4]}
+                  for link in record_links(parsed)[:_MAX_ENTITIES]],
     }
 
 

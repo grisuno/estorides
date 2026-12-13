@@ -347,6 +347,9 @@
         area((draft.tool.args || []).join('\n'), 5, (text) => { draft.tool.args = listFrom(text); },
           '-sV\n--open\n{query}'),
         '{query} is replaced by the target, and {outdir} by a private folder.' + refused),
+      draft.tool.report_args ? field('tool.report_args', 'Second call, which prints the results',
+        area(draft.tool.report_args.join('\n'), 3, (text) => { draft.tool.report_args = listFrom(text); }),
+        'For programs that keep what they find in a database.') : el('span'),
       el('div', { className: 'sm-row' },
         field('tool.output_file', 'File to read, if it writes one', input(draft.tool, 'output_file',
           { placeholder: '{outdir}/result.xml' }), 'Empty: read what it prints.'),
@@ -573,6 +576,7 @@
       parts.push(el('h4', { textContent: trial.entities.length
         ? 'Will reach the graph' : 'Nothing in it is recognised as a domain, address, person…' }));
       if (trial.entities.length) parts.push(table(trial.entities));
+      if (trial.links.length) parts.push(el('h4', { textContent: 'Connections' }), table(trial.links));
     } else if (!trial.error) {
       parts.push(el('p', { className: 'sm-message', textContent:
         'It answered, but nothing was read. Compare the answer below with “How to read the answer”.' }));

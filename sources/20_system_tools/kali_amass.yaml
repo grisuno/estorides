@@ -1,7 +1,7 @@
 name: kali_amass
-enabled: false
+enabled: true
 category: 20. System Tools (Kali)
-description: "Off: amass 5 prints no results (they stay in its own database) and leaves an engine running. Use subfinder, sublist3r or theHarvester."
+description: Subdomains from public sources and DNS. Slow the first time
 os: linux
 kind: system_app
 requires_key: false
@@ -11,18 +11,24 @@ reliability: B
 source_type: primary
 entity_hints:
   - domain
-  - ipv4
-  - asn
 applies_to:
   - domain
 tool:
   binary: amass
   args:
-    - 'enum'
-    - '-passive'
-    - '-d'
+    - enum
+    - -nocolor
+    - -d
     - '{query}'
-  timeout: 300
+    - -timeout
+    - '2'
+  report_args:
+    - subs
+    - -nocolor
+    - -names
+    - -d
+    - '{query}'
+  timeout: 600
 parse:
-  format: lines
-  match: '[A-Za-z0-9-]+\.[a-z]{2,}'
+  format: regex
+  match: ^(?P<domain>[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+)$

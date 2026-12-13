@@ -32,19 +32,22 @@ import shutil
 import tempfile
 import time
 from collections.abc import Callable
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any
 
-from .config import TOOL_MAX_OUTPUT_BYTES
+from .config import TOOL_MAX_OUTPUT_BYTES, TOOL_TIMEOUT
 from .declarative_parser import parser_for
-from .tool_catalog import find_tool
+from .tool_catalog import all_args, find_tool
 from .tool_runner import ToolErrorResult, run_tool
 
 log = logging.getLogger("estorides.system_app_sources")
 
 KIND_SYSTEM_APP: str = "system_app"
 KIND_HTTP_API: str = "http_api"
+
+# Set aside, at most, for `report_args`.
+_REPORT_SECONDS = 60
 
 _PLACEHOLDER_RE = re.compile(r"\{([^{}]+)\}")
 
@@ -220,8 +223,7 @@ def execute(
     if spec is None:
         log.warning("system_app source %s: tool not in the catalog: %s", name, binary)
         return fail("TOOL_NOT_ALLOWED", f"tool not in the catalog: run `estorides tool trust {binary}`")
-    template = [a for a in tool.get("args") or [] if isinstance(a, str)]
-    refused = spec.refused_arg(template)
+    refused = spec.refused_arg(all_args(tool))
     if refused is not None:
         log.warning("system_app source %s: refused argument: %s", name, refused)
         return fail("ARG_NOT_ALLOWED", refused)
@@ -243,13 +245,27 @@ def execute(
     with tempfile.TemporaryDirectory(prefix="estorides_tool_") as outdir:
         try:
             args = render_args(list(tool.get("args") or []), query, outdir)
+            report_args = render_args(list(tool.get("report_args") or []), query, outdir)
         except OptionInjectionError as exc:
             log.warning("system_app source %s: rejected flag-like query %r", name, query)
             return fail("OPTION_INJECTION", str(exc))
-        result = _runner(
-            binary, args, target=query, timeout=timeout,
-            max_output_bytes=max_output_bytes, cwd=outdir,
-        )
+        def call(arguments: list[str], seconds: int | None) -> Any:
+            return _runner(binary, arguments, target=query, timeout=seconds,
+                           max_output_bytes=max_output_bytes, cwd=outdir)
+
+        if report_args:
+            # The results are in the tool's own database: ask for them even
+            # when the search ran out of time, with time set aside for it.
+            total = TOOL_TIMEOUT if timeout is None else timeout
+            reserved = min(_REPORT_SECONDS, total // 4)
+            result = call(args, total - reserved)
+            if result.error_code in (None, "TOOL_TIMEOUT"):
+                cut = result.error_code is not None
+                result = call(report_args, reserved)
+                if cut and not isinstance(result, ToolErrorResult):
+                    result = replace(result, truncated=True)
+        else:
+            result = call(args, timeout)
         if isinstance(result, ToolErrorResult):
             return SystemAppResult(
                 source_name=name,

@@ -169,6 +169,8 @@ def cmd_test(args: argparse.Namespace) -> int:
     print(f"\n{trial.record_count} records, {len(trial.entities)} entities, {trial.seconds} s")
     for entity in trial.entities:
         print(f"  {entity['type']:<14} {entity['value']}")
+    for link in trial.links:
+        print(f"  {link['from']} {link['relation']} {link['to']}")
     if trial.error:
         print(f"{trial.error}: {trial.message}", file=sys.stderr)
     elif not trial.record_count:

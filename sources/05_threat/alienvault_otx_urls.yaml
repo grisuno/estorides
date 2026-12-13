@@ -1,0 +1,32 @@
+name: alienvault_otx_urls
+enabled: true
+category: 05. Threat Intelligence
+description: Addresses seen under a domain, from AlienVault OTX
+os: any
+requires_key: true
+key_env: OTX_API_KEY
+reliability: B
+source_type: secondary
+entity_hints:
+  - url
+  - domain
+applies_to:
+  - domain
+tool:
+  method: GET
+  url: https://otx.alienvault.com/api/v1/indicators/domain/{query}/url_list
+  headers:
+    X-OTX-API-KEY: '{api_key}'
+    User-Agent: Estorides/1.0
+  params:
+    limit: 500
+parse:
+  format: json
+  each: url_list.*
+  fields:
+    url: url
+    domain: hostname
+    status: httpcode
+    date: date
+  require:
+    - url

@@ -1,0 +1,2 @@
+Scanning 1 hosts, 1 communities
+127.0.0.1 [public] Linux host1 6.1.0 x86_64

@@ -74,6 +74,10 @@ ToolErrorResult {
 
 ## Security guarantees
 
+- When a tool ends, everything it started is killed: its process group and any
+  daemon in another session, found by a marker in its environment. A daemon the
+  person had running from before is left alone.
+
 1. **No shell execution** — `subprocess.run()` is always called with `shell=False` and an argument list. No string ever undergoes shell expansion.
 2. **Tool allowlist** — only binaries in the tool catalog (configurable via `ESTORIDES_TOOL_ALLOWLIST` env var) can be executed. The allowlist is resolved via `shutil.which()` so only system-installed binaries are permitted.
 3. **Input validation** — every argument is checked against the shell metacharacter blocklist (`;`, `|`, `&&`, `||`, `` ` ``, `$()`, `\n`, `\r`). Any match raises `ToolInjectionError`.

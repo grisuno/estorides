@@ -26,10 +26,14 @@ and skip.
 from __future__ import annotations
 
 import logging
+import re
 from collections.abc import Callable
 from typing import Any, Protocol, runtime_checkable
 
 log = logging.getLogger("estorides.inferers")
+
+_CVE_RE = re.compile(r"CVE-\d{4}-\d{4,7}", re.IGNORECASE)
+_MAC_RE = re.compile(r"([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}")
 
 
 # ----------------------------------------------------------------- protocol
@@ -76,6 +80,46 @@ def register_inferer(source_name: str) -> Callable[[RelationshipInferer], Relati
     return deco
 
 
+Link = tuple[str, str, str, str, str]  # type, value, relation, type, value
+_MAX_LINKS = 500
+
+
+def _values(record: dict[str, Any], *keys: str) -> list[str]:
+    found = []
+    for key in keys:
+        value = record.get(key)
+        for item in value if isinstance(value, list) else [value]:
+            if isinstance(item, (str, int)) and not isinstance(item, bool) and str(item).strip():
+                found.append(str(item).strip())
+    return found
+
+
+def record_links(parsed: Any) -> list[Link]:
+    """What the named columns of a record say about its host: open ports,
+    flaws and hardware address. This is what a `parse:` source gets without
+    any code."""
+    links: dict[Link, None] = {}
+    for record in parsed if isinstance(parsed, list) else [parsed]:
+        if not isinstance(record, dict):
+            continue
+        hosts = [(kind, value) for kind in ("ipv4", "ipv6", "domain") for value in _values(record, kind)]
+        if not hosts:
+            continue
+        kind, host = hosts[0]
+        for port in _values(record, "port", "ports"):
+            if port.isascii() and port.isdigit() and 0 < int(port[:6]) < 65536:
+                links[(kind, host, "exposes_port", "port", str(int(port)))] = None
+        for cve in _values(record, "cve", "cves"):
+            if _CVE_RE.fullmatch(cve):
+                links[(kind, host, "has_cve", "cve", cve.upper())] = None
+        for mac in _values(record, "mac"):
+            if _MAC_RE.fullmatch(mac) and set(mac) - set("0:-"):
+                links[(kind, host, "has_mac", "mac", mac.lower())] = None
+        if len(links) >= _MAX_LINKS:
+            break
+    return list(links)[:_MAX_LINKS]
+
+
 def infer_relationship(
     observation: dict[str, Any],
     query: str,
@@ -90,7 +134,10 @@ def infer_relationship(
     src = observation.get("source", "")
     fn = INFERERS.get(src)
     if fn is None:
-        return False
+        links = record_links(observation.get("parsed"))
+        for link in links:
+            kg.add_relationship(*link, source=src)
+        return bool(links)
     try:
         fn(observation, query, kg)
     except Exception as e:
@@ -102,7 +149,6 @@ def infer_relationship(
 # ----------------------------------------------------------------- builtins
 @register_inferer("dns_google")
 @register_inferer("dns_cloudflare")
-@register_inferer("dns_lookup")
 def _infer_dns(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     records = parsed.get("records") or {}
@@ -111,7 +157,7 @@ def _infer_dns(observation: dict[str, Any], query: str, kg: Any) -> None:
                              "ipv4", ip, source=observation["source"])
 
 
-@register_inferer("crtsh_certificates")
+@register_inferer("crt_sh_certificates")
 def _infer_crtsh(observation: dict[str, Any], query: str, kg: Any) -> None:
     parsed = observation.get("parsed") or {}
     for sub in (parsed.get("subdomains") or [])[:30]:

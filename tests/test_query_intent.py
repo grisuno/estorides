@@ -1,7 +1,9 @@
 """M1 RED tests: query intent v2."""
 from __future__ import annotations
 
-from estorides_core.entity_extraction import detect_query_type, normalize_query
+import pytest
+
+from estorides_core.entity_extraction import coordinates, detect_query_type, normalize_query
 
 
 def test_phone() -> None:
@@ -43,3 +45,14 @@ def test_addresses_are_not_phones() -> None:
         assert detect_query_type(address) == "ipv4"
     for phone in ("600.123.456", "555.123.4567", "+34 600 123 456", "192.168.1"):
         assert detect_query_type(phone) == "phone"
+
+
+@pytest.mark.parametrize(("text", "point"), [
+    ("48.8584,2.2945", ("48.8584", "2.2945")), (" -34.6037, -58.3816 ", ("-34.6037", "-58.3816")),
+    ("+90.0,180.0", ("90.0", "180.0")),
+    ("90.1,0.0", None), ("0.0,180.1", None), ("48,2", None), ("48.8584", None), ("1.1,2.2,3.3", None),
+    ("٤٨.1,2.2", None), ("1.1,2.2&q=x", None),
+])
+def test_points_on_the_map(text: str, point: tuple[str, str] | None) -> None:
+    assert coordinates(text) == point
+    assert (detect_query_type(text) == "coordinates") is (point is not None)

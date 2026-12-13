@@ -483,7 +483,7 @@ def parse_wayback_cdx(payload: Any) -> list[dict[str, Any]]:
     if not isinstance(header, list) or not all(isinstance(h, str) for h in header):
         return []
     out = []
-    for row in payload[1:50]:
+    for row in payload[1:501]:
         if not isinstance(row, list):
             continue
         out.append(dict(zip(header, row, strict=False)))

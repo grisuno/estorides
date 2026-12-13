@@ -1,0 +1,29 @@
+name: nominatim_reverse
+enabled: true
+category: 07. Geolocation
+description: Address of a point on the map, from OpenStreetMap
+os: any
+requires_key: false
+reliability: B
+source_type: secondary
+applies_to:
+  - coordinates
+tool:
+  method: GET
+  url: https://nominatim.openstreetmap.org/reverse
+  headers:
+    User-Agent: Estorides/1.0 (open-source OSINT tool)
+  params:
+    lat: '{lat}'
+    lon: '{lon}'
+    format: jsonv2
+parse:
+  format: json
+  fields:
+    place: display_name
+    city: address.city
+    state: address.state
+    country: address.country
+    postcode: address.postcode
+  require:
+    - place

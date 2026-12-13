@@ -61,13 +61,13 @@ _MAX_ITEMS = 64
 # What a source may declare in `applies_to`: every type the engine detects,
 # the aliases that expand to them, and `any`.
 SELECTOR_TYPES: frozenset[str] = frozenset({
-    "any", "asn", "btc", "btc_address", "cidr", "cve", "domain", "email", "eth", "eth_address",
+    "any", "asn", "btc", "btc_address", "cidr", "coordinates", "cve", "domain", "email", "eth", "eth_address",
     "ghsa", "handle", "hash", "ip", "ipv4", "ipv6", "keyword", "mac", "md5", "phone",
     "phone_e164", "sha1", "sha256", "url", "user_agent", "username",
 })
 
 _PLACEHOLDER_RE = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
-_HTTP_PLACEHOLDERS = frozenset({"query", "api_key"}) | {e.lower() for e in TEMPLATE_ENVS}
+_HTTP_PLACEHOLDERS = frozenset({"query", "api_key", "lat", "lon"}) | {e.lower() for e in TEMPLATE_ENVS}
 _TOOL_PLACEHOLDERS = frozenset({"query", "outdir"})
 _OUTDIR_PREFIX = "{outdir}/"
 
@@ -199,6 +199,9 @@ class _SystemTool(EntryModel):
     binary: str = Field(description="Name of the program, without a path.")
     args: list[str] = Field(default_factory=list, max_length=_MAX_ITEMS, description="One item per argument; {query} is the target.")
     output_file: str | None = Field(default=None, description="File the tool writes, inside {outdir}.")
+    report_args: list[str] | None = Field(
+        default=None, max_length=_MAX_ITEMS,
+        description="Second call to the same program that prints the results, for tools that keep them in a database.")
     timeout: int = Field(default=DEFAULT_TOOL_TIMEOUT, ge=1, le=3600, description="Seconds.")
 
     @field_validator("binary")
@@ -208,7 +211,7 @@ class _SystemTool(EntryModel):
             raise _bad("must be a program name without a path", "Write for example: nmap")
         return value
 
-    @field_validator("args")
+    @field_validator("args", "report_args")
     @classmethod
     def _args(cls, value: list[str]) -> list[str]:
         for arg in value:
@@ -280,11 +283,23 @@ class _Source(EntryModel):
     source_type: Literal["primary", "secondary", "tertiary"] | None = Field(
         default=None, description="primary: the original record. secondary: collects them. tertiary: the rest.")
     entity_hints: _Names = Field(default_factory=list)
-    applies_to: _Names = Field(default_factory=lambda: ["any"], description="Target types this source accepts.")
+    applies_to: _Names = Field(
+        default_factory=lambda: ["any"], validate_default=True, description="Target types this source accepts.")
     pagination: _Pagination | None = None
 
     _name = field_validator("name")(check_name)
     _applies_to = field_validator("applies_to")(check_selectors)
+
+    @field_validator("applies_to")
+    @classmethod
+    def _points_only(cls, value: list[str], info: ValidationInfo) -> list[str]:
+        tool = info.data.get("tool")
+        if isinstance(tool, _HttpTool) and value != ["coordinates"]:
+            text = str(tool.model_dump())
+            if "{lat}" in text or "{lon}" in text:
+                raise _bad("must be only coordinates, because the address uses {lat} or {lon}",
+                           "Write applies_to: [coordinates]")
+        return value
 
     @field_validator("kind")
     @classmethod
@@ -421,6 +436,7 @@ _SAFE_VALUES: dict[tuple[str, ...], object] = {
     ("reliability",): None,
     ("source_type",): None,
     ("tool", "output_file"): None,
+    ("tool", "report_args"): None,
 }
 
 
