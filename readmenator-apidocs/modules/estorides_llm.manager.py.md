@@ -123,7 +123,7 @@ Return available ollama models and reachability status.
 `method` `generator` | [estorides_llm/manager.py:188](../../estorides_llm/manager.py#L188)
 
 ```python
-def stream_generate(self, prompt, context, model, temperature, request_timeout)
+def stream_generate(self, prompt: str, context: list[dict[str, Any]] | None, model: str, temperature: float, request_timeout: float) -> Iterator[dict[str, str]]
 ```
 
 Stream an ollama response as (kind, text) chunks.
@@ -137,11 +137,13 @@ the final answer below it. Yields dicts, never raises; a hard
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `prompt` |  |  |  |
-| `context` |  |  |  |
-| `model` |  |  |  |
-| `temperature` |  |  |  |
-| `request_timeout` |  |  |  |
+| `prompt` | `str` |  |  |
+| `context` | `list[dict[str, Any]] \| None` |  |  |
+| `model` | `str` |  |  |
+| `temperature` | `float` |  |  |
+| `request_timeout` | `float` |  |  |
+
+**Returns:** `Iterator[dict[str, str]]`
 
 *Calls:* [`format_context`](estorides_llm.intelligence_prompts.py.md#format_context)
 
@@ -149,21 +151,21 @@ the final answer below it. Yields dicts, never raises; a hard
 
 #### `OllamaBackend.__call__`
 
-`method` | [estorides_llm/manager.py:227](../../estorides_llm/manager.py#L227)
+`method` | [estorides_llm/manager.py:230](../../estorides_llm/manager.py#L230)
 
 ```python
-def __call__(self, prompt, context, max_tokens, temperature, request_timeout) -> tuple[str, str]
+def __call__(self, prompt: str, context: list[dict[str, Any]] | None, max_tokens: int, temperature: float, request_timeout: float) -> tuple[str, str]
 ```
 
 **Parameters**
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `prompt` |  |  |  |
-| `context` |  |  |  |
-| `max_tokens` |  |  |  |
-| `temperature` |  |  |  |
-| `request_timeout` |  |  |  |
+| `prompt` | `str` |  |  |
+| `context` | `list[dict[str, Any]] \| None` |  |  |
+| `max_tokens` | `int` |  |  |
+| `temperature` | `float` |  |  |
+| `request_timeout` | `float` |  |  |
 
 **Returns:** `tuple[str, str]`
 
@@ -179,7 +181,7 @@ def __call__(self, prompt, context, max_tokens, temperature, request_timeout) ->
 
 ### `OpenAIBackend`
 
-`class` | [estorides_llm/manager.py:302](../../estorides_llm/manager.py#L302)
+`class` | [estorides_llm/manager.py:312](../../estorides_llm/manager.py#L312)
 
 Decorators: `@register('openai')`
 
@@ -203,7 +205,7 @@ Bases: `_OpenAICompatibleBackend`
 
 ### `OpenRouterBackend`
 
-`class` | [estorides_llm/manager.py:309](../../estorides_llm/manager.py#L309)
+`class` | [estorides_llm/manager.py:319](../../estorides_llm/manager.py#L319)
 
 Decorators: `@register('openrouter')`
 
@@ -227,7 +229,7 @@ Bases: `_OpenAICompatibleBackend`
 
 ### `AnthropicBackend`
 
-`class` | [estorides_llm/manager.py:316](../../estorides_llm/manager.py#L316)
+`class` | [estorides_llm/manager.py:326](../../estorides_llm/manager.py#L326)
 
 Decorators: `@register('anthropic')`
 
@@ -251,21 +253,21 @@ class AnthropicBackend
 
 #### `AnthropicBackend.__call__`
 
-`method` | [estorides_llm/manager.py:319](../../estorides_llm/manager.py#L319)
+`method` | [estorides_llm/manager.py:329](../../estorides_llm/manager.py#L329)
 
 ```python
-def __call__(self, prompt, context, max_tokens, temperature, request_timeout) -> tuple[str, str]
+def __call__(self, prompt: str, context: list[dict[str, Any]] | None, max_tokens: int, temperature: float, request_timeout: float) -> tuple[str, str]
 ```
 
 **Parameters**
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `prompt` |  |  |  |
-| `context` |  |  |  |
-| `max_tokens` |  |  |  |
-| `temperature` |  |  |  |
-| `request_timeout` |  |  |  |
+| `prompt` | `str` |  |  |
+| `context` | `list[dict[str, Any]] \| None` |  |  |
+| `max_tokens` | `int` |  |  |
+| `temperature` | `float` |  |  |
+| `request_timeout` | `float` |  |  |
 
 **Returns:** `tuple[str, str]`
 
@@ -281,7 +283,7 @@ def __call__(self, prompt, context, max_tokens, temperature, request_timeout) ->
 
 ### `LLMManager`
 
-`class` | [estorides_llm/manager.py:356](../../estorides_llm/manager.py#L356)
+`class` | [estorides_llm/manager.py:369](../../estorides_llm/manager.py#L369)
 
 ```python
 class LLMManager
@@ -300,7 +302,7 @@ class LLMManager
 
 #### `LLMManager.__init__`
 
-`constructor` | [estorides_llm/manager.py:357](../../estorides_llm/manager.py#L357)
+`constructor` | [estorides_llm/manager.py:370](../../estorides_llm/manager.py#L370)
 
 ```python
 def __init__(self) -> None
@@ -312,7 +314,7 @@ def __init__(self) -> None
 
 #### `LLMManager.generate`
 
-`method` | [estorides_llm/manager.py:373](../../estorides_llm/manager.py#L373)
+`method` | [estorides_llm/manager.py:386](../../estorides_llm/manager.py#L386)
 
 ```python
 def generate(self, prompt: str, *, context: list[dict[str, Any]] | None = None, max_tokens: int = LLM_MAX_TOKENS, temperature: float = LLM_TEMPERATURE, request_timeout: float = LLM_REQUEST_TIMEOUT) -> dict[str, Any]
@@ -341,7 +343,7 @@ backend, model, content, error.
 
 #### `LLMManager.get_ollama_status`
 
-`method` | [estorides_llm/manager.py:414](../../estorides_llm/manager.py#L414)
+`method` | [estorides_llm/manager.py:427](../../estorides_llm/manager.py#L427)
 
 ```python
 def get_ollama_status(self) -> dict[str, Any]
@@ -355,7 +357,7 @@ Return ollama reachability and available models.
 
 #### `LLMManager.stream`
 
-`method` `generator` | [estorides_llm/manager.py:422](../../estorides_llm/manager.py#L422)
+`method` `generator` | [estorides_llm/manager.py:435](../../estorides_llm/manager.py#L435)
 
 ```python
 def stream(self, prompt: str, *, context: list[dict[str, Any]] | None = None, model: str | None = None, temperature: float = LLM_TEMPERATURE, request_timeout: float = LLM_REQUEST_TIMEOUT) -> Any
@@ -536,7 +538,7 @@ Populated by `@register` and module import.
 
 ### `DEFAULT_PRIORITY`
 
-`constant` | [estorides_llm/manager.py:353](../../estorides_llm/manager.py#L353)
+`constant` | [estorides_llm/manager.py:366](../../estorides_llm/manager.py#L366)
 
 ```python
 DEFAULT_PRIORITY: tuple[str, ...] = ('ollama', 'openrouter', 'anthropic', 'openai')

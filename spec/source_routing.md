@@ -29,6 +29,8 @@ aliases (`ip`, `hash`, `btc`) never matched their concrete YAML tags.
 | `phone`/`phone_e164` | `phone`, `phone_e164` |
 | `handle` | `username` |
 | `mac` | `mac` |
+| `plate` | `plate` (only sources naming `plate`, never `any`) |
+| `person`/`org` | itself (only sources naming it, never `any`) |
 | default | itself |
 
 ## Error table

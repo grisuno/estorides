@@ -1,4 +1,4 @@
-# Subsystem: tests (page 2 of 5)
+# Subsystem: tests (page 2 of 6)
 Previous: [KB_tests.md](KB_tests.md)
 
 ## tests/test_data_pack.py
@@ -38,20 +38,60 @@ Previous: [KB_tests.md](KB_tests.md)
   - `explode` (function, line 110) `def explode(raw)`
 - Depends on: `estorides_core/__init__.py`
 
+## tests/test_declarative_parser.py
+- Doc: BDD tests for estorides_core.declarative_parser (spec/declarative_parser.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `run` (function, line 26) `def run(payload)`
+  - `TestFormats` (class, line 30) `class TestFormats`
+  - `TestSafety` (class, line 125) `class TestSafety`
+  - `TestSpecProblems` (class, line 154) `class TestSpecProblems`
+  - `TestWiring` (class, line 178) `class TestWiring`
+  - `TestShippedTools` (class, line 202) `class TestShippedTools`
+  - `test_s1_nmap_xml` (method, line 31) `def test_s1_nmap_xml(self)`
+  - `test_xml_attributes_text_and_root` (method, line 38) `def test_xml_attributes_text_and_root(self)`
+  - `test_s2_lines` (method, line 44) `def test_s2_lines(self)`
+  - `test_regex_gives_every_match_of_a_line` (method, line 49) `def test_regex_gives_every_match_of_a_line(self)`
+  - `test_s3_json_object_by_key` (method, line 55) `def test_s3_json_object_by_key(self)`
+  - `test_json_paths` (method, line 69) `def test_json_paths(self, payload, each, expected)`
+  - `test_json_with_log_noise` (method, line 75) `def test_json_with_log_noise(self, text)`
+  - `test_json_starts_at_the_first_bracket` (method, line 81) `def test_json_starts_at_the_first_bracket(self, text, expected)`
+  - `test_paths_that_do_not_fit_one_record_do_not_lose_the_others` (method, line 84) `def test_paths_that_do_not_fit_one_record_do_not_lose_the_others(self)`
+  - `test_xml_conditions_and_attributes` (method, line 94) `def test_xml_conditions_and_attributes(self)`
+  - `test_a_line_is_kept_once` (method, line 102) `def test_a_line_is_kept_once(self)`
+  - `test_json_already_parsed_or_wrapped` (method, line 105) `def test_json_already_parsed_or_wrapped(self)`
+  - `test_jsonl` (method, line 110) `def test_jsonl(self)`
+  - `test_csv` (method, line 115) `def test_csv(self)`
+  - `test_empty_records_are_dropped` (method, line 120) `def test_empty_records_are_dropped(self)`
+  - `test_s4_unexpected_output` (method, line 128) `def test_s4_unexpected_output(self, fmt, payload)`
+  - `test_text_without_json_or_xml_gives_nothing` (method, line 131) `def test_text_without_json_or_xml_gives_nothing(self)`
+  - `test_s5_slow_pattern_ends` (method, line 134) `def test_s5_slow_pattern_ends(self, monkeypatch)`
+  - `test_s6_xml_entities` (method, line 142) `def test_s6_xml_entities(self)`
+  - `test_limits` (method, line 146) `def test_limits(self, monkeypatch)`
+  - `test_a_break_in_the_middle_keeps_what_was_read` (method, line 150) `def test_a_break_in_the_middle_keeps_what_was_read(self)`
+  - `test_explained_before_running` (method, line 170) `def test_explained_before_running(self, spec, field, words)`
+  - `test_block_wins_over_the_default_reader` (method, line 179) `def test_block_wins_over_the_default_reader(self)`
+  - `test_s8_ratings_come_from_the_yaml` (method, line 184) `def test_s8_ratings_come_from_the_yaml(self, tmp_path)`
+  - `test_undeclared_sources_keep_the_curated_rating` (method, line 194) `def test_undeclared_sources_keep_the_curated_rating(self)`
+  - `test_s7_realistic_output` (method, line 219) `def test_s7_realistic_output(self, name)`
+  - `test_every_tool_declares_its_rating` (method, line 226) `def test_every_tool_declares_its_rating(self)`
+- Depends on: `estorides_core/__init__.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/reliability_scoring.py`, `estorides_core/source_loader.py`
+
 ## tests/test_encrypted_export.py
 - Doc: Encrypted export: plaintext must be removed after encryption.
 - Layer: testing
 - Language: py
 - Symbols:
-  - `_FakeCompleted` (class, line 21) `class _FakeCompleted`
-  - `_kg_with_one_node` (function, line 27) `def _kg_with_one_node()`
-  - `_patch_age_ok` (function, line 33) `def _patch_age_ok()`
-  - `test_stix_encrypted_removes_plaintext` (function, line 43) `def test_stix_encrypted_removes_plaintext(tmp_path)`
-  - `test_misp_encrypted_removes_plaintext` (function, line 52) `def test_misp_encrypted_removes_plaintext(tmp_path)`
-  - `test_stix_encrypted_removes_plaintext_on_failure` (function, line 61) `def test_stix_encrypted_removes_plaintext_on_failure(tmp_path)`
-  - `__init__` (method, line 22) `def __init__(self, rc, stderr)`
-  - `_run` (function, line 35) `def _run(cmd, stdin, stdout, stderr, check)`
-  - `_run_fail` (function, line 66) `def _run_fail(cmd, stdin, stdout, stderr, check)`
+  - `_FakeCompleted` (class, line 19) `class _FakeCompleted`
+  - `_kg_with_one_node` (function, line 25) `def _kg_with_one_node()`
+  - `_patch_age_ok` (function, line 31) `def _patch_age_ok()`
+  - `test_stix_encrypted_removes_plaintext` (function, line 41) `def test_stix_encrypted_removes_plaintext(tmp_path)`
+  - `test_misp_encrypted_removes_plaintext` (function, line 50) `def test_misp_encrypted_removes_plaintext(tmp_path)`
+  - `test_stix_encrypted_removes_plaintext_on_failure` (function, line 59) `def test_stix_encrypted_removes_plaintext_on_failure(tmp_path)`
+  - `__init__` (method, line 20) `def __init__(self, rc, stderr)`
+  - `_run` (function, line 33) `def _run(cmd, stdin, stdout, stderr, check)`
+  - `_run_fail` (function, line 64) `def _run_fail(cmd, stdin, stdout, stderr, check)`
 - Depends on: `estorides_core/entity_extraction.py`, `estorides_core/knowledge_graph.py`, `estorides_export/encryption.py`
 
 ## tests/test_entity_extraction.py
@@ -61,6 +101,7 @@ Previous: [KB_tests.md](KB_tests.md)
 - Symbols:
   - `TestEE1TypesFilter` (class, line 12) `class TestEE1TypesFilter`
   - `TestEE2FuzzyCanonical` (class, line 28) `class TestEE2FuzzyCanonical`
+  - `test_file_names_are_not_domains` (function, line 51) `def test_file_names_are_not_domains()`
   - `test_none_means_all` (method, line 15) `def test_none_means_all(self)`
   - `test_empty_list_means_nothing` (method, line 20) `def test_empty_list_means_nothing(self)`
   - `test_subset_restricts` (method, line 23) `def test_subset_restricts(self)`
@@ -390,6 +431,48 @@ Previous: [KB_tests.md](KB_tests.md)
   - `test_replacement_does_not_evict` (function, line 76) `def test_replacement_does_not_evict()`
 - Depends on: `estorides_core/job_registry.py`
 
+## tests/test_kali_pack.py
+- Doc: BDD tests for the shipped Kali sources and the doctor (spec/kali_pack.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `registry` (function, line 31) `def registry()`
+  - `tools` (function, line 38) `def tools(registry)`
+  - `TestS1RealOutput` (class, line 42) `class TestS1RealOutput`
+  - `TestS2S3Types` (class, line 128) `class TestS2S3Types`
+  - `TestS4Proxy` (class, line 156) `class TestS4Proxy`
+  - `TestS5Doctor` (class, line 186) `class TestS5Doctor`
+  - `TestDoctorSurfaces` (class, line 236) `class TestDoctorSurfaces`
+  - `TestS6ShippedPack` (class, line 279) `class TestS6ShippedPack`
+  - `test_fields` (method, line 75) `def test_fields(self, tools, name)`
+  - `test_every_record` (method, line 89) `def test_every_record(self, tools, name, field, expected)`
+  - `test_unresolved_lookalikes_are_left_out` (method, line 93) `def test_unresolved_lookalikes_are_left_out(self, tools)`
+  - `test_documented_formats` (method, line 111) `def test_documented_formats(self, tools, name, line, expected)`
+  - `test_a_banner_is_not_a_finding` (method, line 117) `def test_a_banner_is_not_a_finding(self, tools)`
+  - `test_networks` (method, line 130) `def test_networks(self, text)`
+  - `test_lookalikes` (method, line 137) `def test_lookalikes(self, text, kind)`
+  - `test_mac_is_accepted` (method, line 140) `def test_mac_is_accepted(self)`
+  - `_selected` (method, line 143) `def _selected(self, registry, kind)`
+  - `test_only_sources_that_name_the_type` (method, line 148) `def test_only_sources_that_name_the_type(self, registry)`
+  - `_run` (method, line 157) `def _run(self, registry, names, monkeypatch, proxy)`
+  - `test_local_tools_stay_out` (method, line 174) `def test_local_tools_stay_out(self, registry, monkeypatch)`
+  - `test_only_tools_explains_why` (method, line 181) `def test_only_tools_explains_why(self, registry, monkeypatch)`
+  - `_run` (method, line 194) `def _run(self, binary, args, timeout)`
+  - `_report` (method, line 204) `def _report(self, monkeypatch)`
+  - `test_quick_report_runs_nothing` (method, line 214) `def test_quick_report_runs_nothing(self, monkeypatch)`
+  - `test_check_reads_version_and_options` (method, line 221) `def test_check_reads_version_and_options(self, monkeypatch)`
+  - `test_a_silent_tool_accuses_nobody` (method, line 229) `def test_a_silent_tool_accuses_nobody(self, monkeypatch)`
+  - `test_cli` (method, line 237) `def test_cli(self, monkeypatch, capsys)`
+  - `test_cli_install` (method, line 251) `def test_cli_install(self, monkeypatch, capsys)`
+  - `test_web_route_checks_only_on_request` (method, line 259) `def test_web_route_checks_only_on_request(self, monkeypatch)`
+  - `test_every_tool_has_a_recipe_and_its_floor` (method, line 280) `def test_every_tool_has_a_recipe_and_its_floor(self, tools)`
+  - `test_nobody_guesses_passwords` (method, line 289) `def test_nobody_guesses_passwords(self, tools)`
+  - `test_nuclei_is_polite` (method, line 293) `def test_nuclei_is_polite(self, tools)`
+  - `run` (function, line 120) `def run(binary)`
+  - `fake` (function, line 161) `def fake(self)`
+  - `fake` (function, line 266) `def fake(_sources)`
+- Depends on: `estorides_cli.py`, `estorides_cli_catalog.py`, `estorides_core/__init__.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/orchestrator.py`, `estorides_core/source_loader.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_catalog.py`, `estorides_core/tool_doctor.py`, `estorides_core/tool_install.py`, `estorides_core/tool_runner.py`, `estorides_core/validation.py`, `estorides_web.py`
+
 ## tests/test_keyless_sources.py
 - Doc: M3 RED tests: keyless BGPView + CISA KEV sources and total parsers.
 - Layer: testing
@@ -403,94 +486,6 @@ Previous: [KB_tests.md](KB_tests.md)
   - `test_parsers_total_on_hostile_input` (function, line 53) `def test_parsers_total_on_hostile_input()`
   - `test_parse_cisa_kev_extracts` (function, line 62) `def test_parse_cisa_kev_extracts()`
 - Depends on: `estorides_core/orchestrator.py`, `estorides_core/parsers.py`
-
-## tests/test_lan_bundle.py
-- Doc: BDD tests for lan_bundle (spec/lan_bundle.md).
-- Layer: testing
-- Language: py
-- Symbols:
-  - `_devs` (function, line 9) `def _devs()`
-  - `test_s1_bundle_graph_and_lazyown` (function, line 28) `def test_s1_bundle_graph_and_lazyown()`
-  - `test_s2_empty` (function, line 37) `def test_s2_empty()`
-  - `test_s3_stem_traversal_sanitized` (function, line 43) `def test_s3_stem_traversal_sanitized()`
-  - `test_s4_stix_shapes` (function, line 47) `def test_s4_stix_shapes()`
-  - `test_s5_write_atomic` (function, line 53) `def test_s5_write_atomic(tmp_path)`
-  - `test_s6_error_dir` (function, line 68) `def test_s6_error_dir(tmp_path)`
-  - `test_s7_scope_tagged` (function, line 75) `def test_s7_scope_tagged()`
-  - `test_s8_deterministic` (function, line 81) `def test_s8_deterministic()`
-- Depends on: `estorides_core/__init__.py`, `estorides_core/lan_inventory.py`
-
-## tests/test_lan_inventory.py
-- Doc: BDD tests for lan_inventory (spec/lan_inventory.md).
-- Layer: testing
-- Language: py
-- Symbols:
-  - `test_s1_arp_parses` (function, line 6) `def test_s1_arp_parses()`
-  - `test_s2_dhcp_parses_hostname` (function, line 13) `def test_s2_dhcp_parses_hostname()`
-  - `test_s3_merge_same_mac` (function, line 19) `def test_s3_merge_same_mac()`
-  - `test_s4_merge_no_mac_by_ip` (function, line 33) `def test_s4_merge_no_mac_by_ip()`
-  - `test_s5_garbage_empty` (function, line 46) `def test_s5_garbage_empty()`
-  - `test_s6_public_dropped` (function, line 51) `def test_s6_public_dropped()`
-  - `test_s7_mac_formats_equal` (function, line 58) `def test_s7_mac_formats_equal()`
-  - `test_s9_dead_entries_dropped` (function, line 64) `def test_s9_dead_entries_dropped()`
-  - `test_s10_nmap_xml` (function, line 99) `def test_s10_nmap_xml()`
-  - `test_s11_nmap_grepable` (function, line 107) `def test_s11_nmap_grepable()`
-  - `test_s12_dispatch_tags_source` (function, line 114) `def test_s12_dispatch_tags_source()`
-  - `test_s13_hostile_xml_rejected` (function, line 125) `def test_s13_hostile_xml_rejected()`
-  - `test_s10_cross_source_fold` (function, line 130) `def test_s10_cross_source_fold()`
-  - `test_s8_contact_map` (function, line 144) `def test_s8_contact_map()`
-- Depends on: `estorides_core/__init__.py`
-
-## tests/test_lan_policy.py
-- Doc: BDD tests for lan_policy (spec/lan_policy.md).
-- Layer: testing
-- Language: py
-- Symbols:
-  - `test_s1_passive_allowed_with_consent` (function, line 6) `def test_s1_passive_allowed_with_consent()`
-  - `test_s2_active_allowed_on_triple_gate` (function, line 16) `def test_s2_active_allowed_on_triple_gate(monkeypatch)`
-  - `test_s3_checkbox_without_env_ceiling_denies_active` (function, line 27) `def test_s3_checkbox_without_env_ceiling_denies_active(monkeypatch)`
-  - `test_s4_valid_private_scope_echoes` (function, line 37) `def test_s4_valid_private_scope_echoes()`
-  - `test_s5_no_consent_blocks_even_passive` (function, line 49) `def test_s5_no_consent_blocks_even_passive()`
-  - `test_s6_public_scope_blocked` (function, line 58) `def test_s6_public_scope_blocked()`
-  - `test_s7_truthy_string_consent_blocked` (function, line 70) `def test_s7_truthy_string_consent_blocked()`
-  - `test_s8_unknown_contact_denied_and_capped` (function, line 79) `def test_s8_unknown_contact_denied_and_capped()`
-- Depends on: `estorides_core/__init__.py`
-
-## tests/test_lan_runner.py
-- Doc: BDD tests for lan_runner (spec/lan_runner.md).
-- Layer: testing
-- Language: py
-- Symbols:
-  - `test_s1_passive_injected` (function, line 10) `def test_s1_passive_injected(tmp_path)`
-  - `test_s2_no_consent_refused` (function, line 22) `def test_s2_no_consent_refused(tmp_path)`
-  - `test_s3_bad_scope_refused` (function, line 32) `def test_s3_bad_scope_refused(tmp_path)`
-  - `test_s4_degrade_active` (function, line 41) `def test_s4_degrade_active(tmp_path, monkeypatch)`
-  - `test_s5_active_injected` (function, line 53) `def test_s5_active_injected(tmp_path, monkeypatch)`
-  - `_FakeToolResult` (class, line 63) `class _FakeToolResult`
-  - `test_s9_tool_order` (function, line 69) `def test_s9_tool_order()`
-  - `test_s6_empty_readers` (function, line 102) `def test_s6_empty_readers(tmp_path)`
-  - `test_s7_scope_auto` (function, line 112) `def test_s7_scope_auto(tmp_path)`
-  - `test_s8_no_scope_found` (function, line 121) `def test_s8_no_scope_found(tmp_path)`
-  - `__init__` (method, line 64) `def __init__(self, exit_code, stdout)`
-  - `ok_nmap` (function, line 74) `def ok_nmap(tool, args)`
-  - `fail_then_arp` (function, line 81) `def fail_then_arp(tool, args)`
-  - `both_fail` (function, line 93) `def both_fail(tool, args)`
-- Depends on: `estorides_core/__init__.py`, `estorides_core/tool_runner.py`
-
-## tests/test_lan_scope.py
-- Doc: BDD tests for lan_scope (spec/lan_scope.md).
-- Layer: testing
-- Language: py
-- Symbols:
-  - `test_s1_v4_parses_to_network` (function, line 6) `def test_s1_v4_parses_to_network()`
-  - `test_s2_v6_ula_accepted` (function, line 13) `def test_s2_v6_ula_accepted()`
-  - `test_s3_mixed_keeps_private_only` (function, line 18) `def test_s3_mixed_keeps_private_only()`
-  - `test_s4_garbage_returns_none` (function, line 29) `def test_s4_garbage_returns_none()`
-  - `test_s5_public_returns_none` (function, line 33) `def test_s5_public_returns_none()`
-  - `test_s6_wide_scope_rejected` (function, line 37) `def test_s6_wide_scope_rejected()`
-  - `test_s7_empty_default_none` (function, line 41) `def test_s7_empty_default_none()`
-  - `test_s8_reader_fail_soft` (function, line 45) `def test_s8_reader_fail_soft(monkeypatch)`
-- Depends on: `estorides_core/__init__.py`
 
 
 Next: [KB_tests_p3.md](KB_tests_p3.md)

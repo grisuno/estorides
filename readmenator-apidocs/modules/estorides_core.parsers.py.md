@@ -1,6 +1,6 @@
 # `estorides_core.parsers`
 
-> Source: [estorides_core/parsers.py:1](../../estorides_core/parsers.py#L1) | language `py` | coverage 44.8% | [API index](../index.md)
+> Source: [estorides_core/parsers.py:1](../../estorides_core/parsers.py#L1) | language `py` | coverage 45.6% | [API index](../index.md)
 
 estorides_core.parsers ====================== A small library of structured parsers.
 
@@ -12,7 +12,7 @@ via the [`PARSERS`](#parsers) registry. New parsers are added with
 
 ## Contents
 
-- **Functions:** [`parse_dns_json`](#parse_dns_json), [`parse_crtsh_json`](#parse_crtsh_json), [`parse_rdap`](#parse_rdap), [`parse_ipapi`](#parse_ipapi), [`parse_ipinfo`](#parse_ipinfo), [`parse_ipapi_co`](#parse_ipapi_co), [`parse_shodan_internetdb`](#parse_shodan_internetdb), [`parse_greynoise`](#parse_greynoise), [`parse_ipwhois`](#parse_ipwhois), [`parse_abuseipdb`](#parse_abuseipdb), [`parse_vt_ip`](#parse_vt_ip), [`parse_vt_domain`](#parse_vt_domain), [`parse_vt_file`](#parse_vt_file), [`parse_bgpview`](#parse_bgpview), [`parse_cisa_kev`](#parse_cisa_kev), [`parse_ripe_stat`](#parse_ripe_stat), [`parse_nominatim`](#parse_nominatim), [`parse_urlscan`](#parse_urlscan), [`parse_wayback_cdx`](#parse_wayback_cdx), [`parse_wayback_avail`](#parse_wayback_avail), [`parse_threatfox`](#parse_threatfox), [`parse_urlhaus`](#parse_urlhaus), [`parse_urlhaus_payloads`](#parse_urlhaus_payloads), [`parse_malwarebazaar`](#parse_malwarebazaar), [`parse_otx`](#parse_otx), [`parse_hibp_breach`](#parse_hibp_breach), [`parse_hibp_paste`](#parse_hibp_paste), [`parse_phonebook`](#parse_phonebook), [`parse_wikipedia`](#parse_wikipedia), [`parse_wikidata`](#parse_wikidata), [`parse_openalex`](#parse_openalex), [`parse_crossref`](#parse_crossref), [`parse_arxiv`](#parse_arxiv), [`parse_nvd_cve`](#parse_nvd_cve), [`parse_github_advisories`](#parse_github_advisories), [`parse_blockchain_btc`](#parse_blockchain_btc), [`parse_blockstream`](#parse_blockstream), [`parse_ethplorer`](#parse_ethplorer), [`parse_microlink`](#parse_microlink), [`parse_github_user`](#parse_github_user), [`parse_github_search`](#parse_github_search), [`parse_reddit`](#parse_reddit), [`parse_mastodon`](#parse_mastodon), [`parse_keybase`](#parse_keybase), [`parse_hackernews`](#parse_hackernews), [`parse_reddit_search`](#parse_reddit_search), [`parse_dev_to`](#parse_dev_to), [`parse_text_lines`](#parse_text_lines), [`parse_raw_text`](#parse_raw_text), [`parse_http_headers`](#parse_http_headers), [`parse_whois_text`](#parse_whois_text), [`parse_twitter_user`](#parse_twitter_user), [`parse_youtube_user`](#parse_youtube_user), [`parse_twitch_user`](#parse_twitch_user), [`parse_discord_discovery`](#parse_discord_discovery), [`parse_celestrak_tle`](#parse_celestrak_tle), [`parse_opensky_states`](#parse_opensky_states), [`parse_adsblol_aircraft`](#parse_adsblol_aircraft), [`parse_opensky_track`](#parse_opensky_track), [`parse_adsbdb`](#parse_adsbdb), [`parse_launch_library`](#parse_launch_library), [`parse_hexdb_aircraft`](#parse_hexdb_aircraft), [`parse_hexdb_route`](#parse_hexdb_route), [`get_parser`](#get_parser), [`register_parser`](#register_parser), [`list_parsers`](#list_parsers)
+- **Functions:** [`parse_dns_json`](#parse_dns_json), [`parse_crtsh_json`](#parse_crtsh_json), [`parse_rdap`](#parse_rdap), [`parse_ipapi`](#parse_ipapi), [`parse_ipinfo`](#parse_ipinfo), [`parse_ipapi_co`](#parse_ipapi_co), [`parse_shodan_internetdb`](#parse_shodan_internetdb), [`parse_greynoise`](#parse_greynoise), [`parse_ipwhois`](#parse_ipwhois), [`parse_abuseipdb`](#parse_abuseipdb), [`parse_vt_ip`](#parse_vt_ip), [`parse_vt_domain`](#parse_vt_domain), [`parse_vt_file`](#parse_vt_file), [`parse_bgpview`](#parse_bgpview), [`parse_cisa_kev`](#parse_cisa_kev), [`parse_ripe_stat`](#parse_ripe_stat), [`parse_nominatim`](#parse_nominatim), [`parse_urlscan`](#parse_urlscan), [`parse_wayback_cdx`](#parse_wayback_cdx), [`parse_wayback_avail`](#parse_wayback_avail), [`parse_threatfox`](#parse_threatfox), [`parse_urlhaus`](#parse_urlhaus), [`parse_urlhaus_payloads`](#parse_urlhaus_payloads), [`parse_malwarebazaar`](#parse_malwarebazaar), [`parse_otx`](#parse_otx), [`parse_hibp_breach`](#parse_hibp_breach), [`parse_hibp_paste`](#parse_hibp_paste), [`parse_phonebook`](#parse_phonebook), [`parse_wikipedia`](#parse_wikipedia), [`parse_wikidata`](#parse_wikidata), [`parse_openalex`](#parse_openalex), [`parse_crossref`](#parse_crossref), [`parse_arxiv`](#parse_arxiv), [`parse_nvd_cve`](#parse_nvd_cve), [`parse_github_advisories`](#parse_github_advisories), [`parse_blockchain_btc`](#parse_blockchain_btc), [`parse_blockstream`](#parse_blockstream), [`parse_ethplorer`](#parse_ethplorer), [`parse_microlink`](#parse_microlink), [`parse_github_user`](#parse_github_user), [`parse_github_search`](#parse_github_search), [`parse_reddit`](#parse_reddit), [`parse_mastodon`](#parse_mastodon), [`parse_keybase`](#parse_keybase), [`parse_hackernews`](#parse_hackernews), [`parse_reddit_search`](#parse_reddit_search), [`parse_dev_to`](#parse_dev_to), [`parse_text_lines`](#parse_text_lines), [`parse_raw_text`](#parse_raw_text), [`parse_http_headers`](#parse_http_headers), [`parse_whois_text`](#parse_whois_text), [`parse_twitter_user`](#parse_twitter_user), [`parse_youtube_user`](#parse_youtube_user), [`parse_twitch_user`](#parse_twitch_user), [`parse_discord_discovery`](#parse_discord_discovery), [`parse_celestrak_tle`](#parse_celestrak_tle), [`parse_opensky_states`](#parse_opensky_states), [`parse_adsblol_aircraft`](#parse_adsblol_aircraft), [`parse_opensky_track`](#parse_opensky_track), [`parse_adsbdb`](#parse_adsbdb), [`parse_launch_library`](#parse_launch_library), [`parse_hexdb_aircraft`](#parse_hexdb_aircraft), [`parse_hexdb_route`](#parse_hexdb_route), [`parse_vehicle`](#parse_vehicle), [`get_parser`](#get_parser), [`register_parser`](#register_parser), [`list_parsers`](#list_parsers)
 - **Constants:** [`PARSERS`](#parsers)
 
 ## Call Graph
@@ -1219,7 +1219,7 @@ member_count, etc. Or a dict with a 'results' or 'servers' key.
 
 ### `parse_celestrak_tle`
 
-`function` | [estorides_core/parsers.py:1168](../../estorides_core/parsers.py#L1168)
+`function` | [estorides_core/parsers.py:1169](../../estorides_core/parsers.py#L1169)
 
 ```python
 def parse_celestrak_tle(payload: Any) -> dict[str, Any]
@@ -1243,7 +1243,7 @@ CelesTrak GP three-line TLE catalog (text or ``{"raw_text": ...}``).
 
 ### `parse_opensky_states`
 
-`function` | [estorides_core/parsers.py:1176](../../estorides_core/parsers.py#L1176)
+`function` | [estorides_core/parsers.py:1177](../../estorides_core/parsers.py#L1177)
 
 ```python
 def parse_opensky_states(payload: Any) -> dict[str, Any]
@@ -1267,7 +1267,7 @@ OpenSky Network state vectors -> common aircraft records.
 
 ### `parse_adsblol_aircraft`
 
-`function` | [estorides_core/parsers.py:1184](../../estorides_core/parsers.py#L1184)
+`function` | [estorides_core/parsers.py:1185](../../estorides_core/parsers.py#L1185)
 
 ```python
 def parse_adsblol_aircraft(payload: Any) -> dict[str, Any]
@@ -1291,7 +1291,7 @@ adsb.lol v2 aircraft snapshot -> common aircraft records.
 
 ### `parse_opensky_track`
 
-`function` | [estorides_core/parsers.py:1192](../../estorides_core/parsers.py#L1192)
+`function` | [estorides_core/parsers.py:1193](../../estorides_core/parsers.py#L1193)
 
 ```python
 def parse_opensky_track(payload: Any) -> dict[str, Any]
@@ -1315,7 +1315,7 @@ OpenSky Network aircraft track with waypoints.
 
 ### `parse_adsbdb`
 
-`function` | [estorides_core/parsers.py:1199](../../estorides_core/parsers.py#L1199)
+`function` | [estorides_core/parsers.py:1200](../../estorides_core/parsers.py#L1200)
 
 ```python
 def parse_adsbdb(payload: Any) -> dict[str, Any]
@@ -1339,7 +1339,7 @@ adsbdb aircraft or callsign flight route.
 
 ### `parse_launch_library`
 
-`function` | [estorides_core/parsers.py:1206](../../estorides_core/parsers.py#L1206)
+`function` | [estorides_core/parsers.py:1207](../../estorides_core/parsers.py#L1207)
 
 ```python
 def parse_launch_library(payload: Any) -> dict[str, Any]
@@ -1363,7 +1363,7 @@ Launch Library 2 launches with pad coordinates when present.
 
 ### `parse_hexdb_aircraft`
 
-`function` | [estorides_core/parsers.py:1214](../../estorides_core/parsers.py#L1214)
+`function` | [estorides_core/parsers.py:1215](../../estorides_core/parsers.py#L1215)
 
 ```python
 def parse_hexdb_aircraft(payload: Any) -> dict[str, Any]
@@ -1387,7 +1387,7 @@ hexdb.io aircraft record by ICAO address (registration, type, owner).
 
 ### `parse_hexdb_route`
 
-`function` | [estorides_core/parsers.py:1222](../../estorides_core/parsers.py#L1222)
+`function` | [estorides_core/parsers.py:1223](../../estorides_core/parsers.py#L1223)
 
 ```python
 def parse_hexdb_route(payload: Any) -> dict[str, Any]
@@ -1407,11 +1407,37 @@ hexdb.io flight route by callsign (origin and destination).
 
 ---
 
+<a id="parse_vehicle"></a>
+
+### `parse_vehicle`
+
+`function` | [estorides_core/parsers.py:1230](../../estorides_core/parsers.py#L1230)
+
+```python
+def parse_vehicle(payload: Any) -> dict[str, Any]
+```
+
+Vehicle lookup response (Boostr `[`data`](estorides_core.pivot_engine.py.md#pivotevent-data)` / PatentesChile flat JSON).
+
+Returns a flat dict of scalar vehicle/owner fields plus any nested
+``owner``/``propietario`` block so structured extraction can read the
+owner name and contacts by key. Total: any input returns a dict.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `payload` | `Any` |  |  |
+
+**Returns:** `dict[str, Any]`
+
+---
+
 <a id="get_parser"></a>
 
 ### `get_parser`
 
-`function` | [estorides_core/parsers.py:1322](../../estorides_core/parsers.py#L1322)
+`function` | [estorides_core/parsers.py:1380](../../estorides_core/parsers.py#L1380)
 
 ```python
 def get_parser(name: str) -> ParserFunc
@@ -1431,7 +1457,7 @@ the run — it just produces a less-structured observation.
 
 **Returns:** `ParserFunc`
 
-*Called by:* [`parse_tool_output`](estorides_core.system_app_sources.py.md#parse_tool_output)
+*Called by:* [`parser_for`](estorides_core.declarative_parser.py.md#parser_for)
 
 ---
 
@@ -1439,7 +1465,7 @@ the run — it just produces a less-structured observation.
 
 ### `register_parser`
 
-`function` | [estorides_core/parsers.py:1335](../../estorides_core/parsers.py#L1335)
+`function` | [estorides_core/parsers.py:1394](../../estorides_core/parsers.py#L1394)
 
 ```python
 def register_parser(name: str, description: str = '') -> ParserFunc
@@ -1467,7 +1493,7 @@ a typo doesn't silently drop a parser.
 
 ### `list_parsers`
 
-`function` | [estorides_core/parsers.py:1351](../../estorides_core/parsers.py#L1351)
+`function` | [estorides_core/parsers.py:1410](../../estorides_core/parsers.py#L1410)
 
 ```python
 def list_parsers() -> list[tuple[str, str]]
@@ -1489,10 +1515,10 @@ into the registry.
 
 ### `PARSERS`
 
-`constant` | [estorides_core/parsers.py:1230](../../estorides_core/parsers.py#L1230)
+`constant` | [estorides_core/parsers.py:1287](../../estorides_core/parsers.py#L1287)
 
 ```python
-PARSERS
+PARSERS: dict[str, ParserSpec]
 ```
 
 ---

@@ -202,6 +202,7 @@ only_mutate = [
     "estorides_core/tool_catalog.py",
     "estorides_core/user_catalog.py",
     "estorides_core/source_schema.py",
+    "estorides_core/plate.py",
 ]
 pytest_add_cli_args_test_selection = [
     "tests/test_observation_models.py",
@@ -219,4 +220,6 @@ pytest_add_cli_args_test_selection = [
     "tests/test_tool_catalog.py",
     "tests/test_user_catalog.py",
     "tests/test_source_schema.py",
+    "tests/test_plate_osint.py",
+    "tests/properties/test_plate_osint_properties.py",
 ]

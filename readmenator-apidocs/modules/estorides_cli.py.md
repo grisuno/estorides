@@ -1,6 +1,6 @@
 # `estorides_cli`
 
-> Source: [estorides_cli.py:1](../../estorides_cli.py#L1) | language `py` | coverage 36.0% | [API index](../index.md)
+> Source: [estorides_cli.py:1](../../estorides_cli.py#L1) | language `py` | coverage 40.7% | [API index](../index.md)
 
 estorides CLI.
 
@@ -15,7 +15,7 @@ Usage:
 
 ## Contents
 
-- **Functions:** [`cmd_discover`](#cmd_discover), [`cmd_run`](#cmd_run), [`cmd_scope`](#cmd_scope), [`cmd_graph_export`](#cmd_graph_export), [`cmd_export_stix`](#cmd_export_stix), [`cmd_export_misp`](#cmd_export_misp), [`cmd_report`](#cmd_report), [`cmd_diff`](#cmd_diff), [`cmd_status`](#cmd_status), [`cmd_fusion`](#cmd_fusion), [`cmd_watch_add`](#cmd_watch_add), [`cmd_watch_list`](#cmd_watch_list), [`cmd_watch_remove`](#cmd_watch_remove), [`cmd_watch_enable`](#cmd_watch_enable), [`cmd_watch_disable`](#cmd_watch_disable), [`cmd_watch_history`](#cmd_watch_history), [`cmd_alerts_test`](#cmd_alerts_test), [`cmd_alerts_channels`](#cmd_alerts_channels), [`cmd_scheduler_start`](#cmd_scheduler_start), [`cmd_scheduler_stop`](#cmd_scheduler_stop), [`cmd_scheduler_status`](#cmd_scheduler_status), [`cmd_serve`](#cmd_serve), [`build_parser`](#build_parser), [`main`](#main)
+- **Functions:** [`cmd_discover`](#cmd_discover), [`cmd_pivot`](#cmd_pivot), [`ev_pivoted`](#ev_pivoted), [`cmd_run`](#cmd_run), [`cmd_scope`](#cmd_scope), [`cmd_graph_export`](#cmd_graph_export), [`cmd_export_stix`](#cmd_export_stix), [`cmd_export_misp`](#cmd_export_misp), [`cmd_report`](#cmd_report), [`cmd_diff`](#cmd_diff), [`cmd_status`](#cmd_status), [`cmd_fusion`](#cmd_fusion), [`cmd_watch_add`](#cmd_watch_add), [`cmd_watch_list`](#cmd_watch_list), [`cmd_watch_remove`](#cmd_watch_remove), [`cmd_watch_enable`](#cmd_watch_enable), [`cmd_watch_disable`](#cmd_watch_disable), [`cmd_watch_history`](#cmd_watch_history), [`cmd_alerts_test`](#cmd_alerts_test), [`cmd_alerts_channels`](#cmd_alerts_channels), [`cmd_scheduler_start`](#cmd_scheduler_start), [`cmd_scheduler_stop`](#cmd_scheduler_stop), [`cmd_scheduler_status`](#cmd_scheduler_status), [`cmd_serve`](#cmd_serve), [`build_parser`](#build_parser), [`main`](#main)
 - **Constants:** [`TOR_DEFAULT_PROXY`](#tor_default_proxy)
 
 ## Call Graph
@@ -24,15 +24,22 @@ Solid arrows stay in this module, dashed arrows leave it.
 
 ```mermaid
 flowchart LR
+    n_estorides_cli_py__cmd_pivot(["cmd_pivot"])
+    n_estorides_cli_py__ev_pivoted(["ev_pivoted"])
     n_estorides_cli_py__build_parser(["build_parser"])
     n_estorides_cli_py__cmd_discover(["cmd_discover"])
     n_estorides_cli_py__cmd_run(["cmd_run"])
     n_estorides_cli_py__main(["main"])
+    n_estorides_core_contact_gate_py__grant_for_seed["contact_gate.grant_for_seed"]
     n_estorides_core_discoverer_py__start_discover["discoverer.start_discover"]
     n_estorides_core_entity_extraction_py__detect_query_type["entity_extraction.detect_query_type"]
     n_estorides_core_orchestrator_py__Orchestrator___init__["orchestrator.Orchestrator.__init__"]
-    n_estorides_core_orchestrator_py__Orchestrator_run["orchestrator.Orchestrator.run"]
+    n_estorides_core_pivot_engine_py__PivotEngine___init__["pivot_engine.PivotEngine.__init__"]
+    n_estorides_core_pivot_engine_py__PivotEngine_run["pivot_engine.PivotEngine.run"]
     n_estorides_core_validation_py__validate_query["validation.validate_query"]
+    n_estorides_cli_catalog_py__run_profile["estorides_cli_catalog.run_profile"]
+    n_estorides_core_orchestrator_py__Orchestrator_run["orchestrator.Orchestrator.run"]
+    n_estorides_core_tool_runner_py__ToolLimits["tool_runner.ToolLimits"]
     n_estorides_cli_py__cmd_scope(["cmd_scope"])
     n_estorides_core_scope_py__build_report["scope.build_report"]
     n_estorides_core_scope_py__load_assets["scope.load_assets"]
@@ -41,26 +48,23 @@ flowchart LR
     n_estorides_cli_py__cmd_graph_export(["cmd_graph_export"])
     n_estorides_core_knowledge_graph_py__KnowledgeGraph___init__["knowledge_graph.KnowledgeGraph.__init__"]
     n_estorides_core_knowledge_graph_py__KnowledgeGraph_export_graphml["knowledge_graph.KnowledgeGraph.export_graphml"]
-    n_estorides_core_knowledge_graph_py__KnowledgeGraph_export_json["knowledge_graph.KnowledgeGraph.export_json"]
-    n_estorides_core_knowledge_graph_py__KnowledgeGraph_export_lazyown["knowledge_graph.KnowledgeGraph.export_lazyown"]
-    n_estorides_cli_py__cmd_export_stix(["cmd_export_stix"])
-    n_estorides_cli_py__cmd_export_misp(["cmd_export_misp"])
-    n_estorides_cli_py__cmd_report(["cmd_report"])
-    n_estorides_export_report_py__render_markdown_report["report.render_markdown_report"]
-    n_estorides_cli_py__cmd_status(["cmd_status"])
-    n_estorides_cli_py__cmd_fusion(["cmd_fusion"])
-    n_estorides_core_fusion_store_py__open_store["fusion_store.open_store"]
-    n_estorides_cli_py__cmd_watch_add(["cmd_watch_add"])
-    n_estorides_core_monitoring_py__WatchTarget["monitoring.WatchTarget"]
-    n_estorides_cli_py__cmd_serve(["cmd_serve"])
-    n_estorides_web_py__create_app["estorides_web.create_app"]
+    n_estorides_cli_py__cmd_pivot --> n_estorides_cli_py__ev_pivoted
     n_estorides_cli_py__build_parser --> n_estorides_cli_py__cmd_discover
+    n_estorides_cli_py__build_parser --> n_estorides_cli_py__cmd_pivot
     n_estorides_cli_py__build_parser --> n_estorides_cli_py__cmd_run
     n_estorides_cli_py__main --> n_estorides_cli_py__build_parser
+    n_estorides_cli_py__cmd_discover -.-> n_estorides_core_contact_gate_py__grant_for_seed
     n_estorides_cli_py__cmd_discover -.-> n_estorides_core_discoverer_py__start_discover
     n_estorides_cli_py__cmd_discover -.-> n_estorides_core_entity_extraction_py__detect_query_type
+    n_estorides_cli_py__cmd_pivot -.-> n_estorides_core_contact_gate_py__grant_for_seed
+    n_estorides_cli_py__cmd_pivot -.-> n_estorides_core_orchestrator_py__Orchestrator___init__
+    n_estorides_cli_py__cmd_pivot -.-> n_estorides_core_pivot_engine_py__PivotEngine___init__
+    n_estorides_cli_py__cmd_pivot -.-> n_estorides_core_pivot_engine_py__PivotEngine_run
+    n_estorides_cli_py__cmd_pivot -.-> n_estorides_core_validation_py__validate_query
+    n_estorides_cli_py__cmd_run -.-> n_estorides_cli_catalog_py__run_profile
     n_estorides_cli_py__cmd_run -.-> n_estorides_core_orchestrator_py__Orchestrator___init__
     n_estorides_cli_py__cmd_run -.-> n_estorides_core_orchestrator_py__Orchestrator_run
+    n_estorides_cli_py__cmd_run -.-> n_estorides_core_tool_runner_py__ToolLimits
     n_estorides_cli_py__cmd_run -.-> n_estorides_core_validation_py__validate_query
     n_estorides_cli_py__cmd_scope -.-> n_estorides_core_scope_py__build_report
     n_estorides_cli_py__cmd_scope -.-> n_estorides_core_scope_py__load_assets
@@ -68,16 +72,6 @@ flowchart LR
     n_estorides_cli_py__cmd_scope -.-> n_estorides_core_scope_py__write_flat_lists
     n_estorides_cli_py__cmd_graph_export -.-> n_estorides_core_knowledge_graph_py__KnowledgeGraph___init__
     n_estorides_cli_py__cmd_graph_export -.-> n_estorides_core_knowledge_graph_py__KnowledgeGraph_export_graphml
-    n_estorides_cli_py__cmd_graph_export -.-> n_estorides_core_knowledge_graph_py__KnowledgeGraph_export_json
-    n_estorides_cli_py__cmd_graph_export -.-> n_estorides_core_knowledge_graph_py__KnowledgeGraph_export_lazyown
-    n_estorides_cli_py__cmd_export_stix -.-> n_estorides_core_knowledge_graph_py__KnowledgeGraph___init__
-    n_estorides_cli_py__cmd_export_misp -.-> n_estorides_core_knowledge_graph_py__KnowledgeGraph___init__
-    n_estorides_cli_py__cmd_report -.-> n_estorides_export_report_py__render_markdown_report
-    n_estorides_cli_py__cmd_status -.-> n_estorides_core_orchestrator_py__Orchestrator___init__
-    n_estorides_cli_py__cmd_fusion -.-> n_estorides_core_fusion_store_py__open_store
-    n_estorides_cli_py__cmd_watch_add -.-> n_estorides_core_entity_extraction_py__detect_query_type
-    n_estorides_cli_py__cmd_watch_add -.-> n_estorides_core_monitoring_py__WatchTarget
-    n_estorides_cli_py__cmd_serve -.-> n_estorides_web_py__create_app
 ```
 
 ## Functions
@@ -86,7 +80,7 @@ flowchart LR
 
 ### `cmd_discover`
 
-`function` `async` | [estorides_cli.py:93](../../estorides_cli.py#L93)
+`function` `async` | [estorides_cli.py:102](../../estorides_cli.py#L102)
 
 ```python
 async def cmd_discover(args: argparse.Namespace) -> int
@@ -107,9 +101,60 @@ Streams progress to stdout. The final case is dumped to
 
 **Returns:** `int`
 
-*Calls:* [`start_discover`](estorides_core.discoverer.py.md#start_discover), [`detect_query_type`](estorides_core.entity_extraction.py.md#detect_query_type)
+*Calls:* [`grant_for_seed`](estorides_core.contact_gate.py.md#grant_for_seed), [`start_discover`](estorides_core.discoverer.py.md#start_discover), [`detect_query_type`](estorides_core.entity_extraction.py.md#detect_query_type)
 
 *Called by:* [`build_parser`](#build_parser)
+
+---
+
+<a id="cmd_pivot"></a>
+
+### `cmd_pivot`
+
+`function` `async` | [estorides_cli.py:234](../../estorides_cli.py#L234)
+
+```python
+async def cmd_pivot(args: argparse.Namespace) -> int
+```
+
+Autonomous recursive OSINT loop (plate -> person -> phone/email/web).
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `args` | `argparse.Namespace` |  |  |
+
+**Returns:** `int`
+
+*Calls:* [`ev_pivoted`](#ev_pivoted), [`grant_for_seed`](estorides_core.contact_gate.py.md#grant_for_seed), [`Orchestrator.__init__`](estorides_core.orchestrator.py.md#orchestrator-__init__), [`PivotEngine.__init__`](estorides_core.pivot_engine.py.md#pivotengine-__init__), [`PivotEngine.run`](estorides_core.pivot_engine.py.md#pivotengine-run), [`validate_query`](estorides_core.validation.py.md#validate_query)
+
+*Called by:* [`build_parser`](#build_parser)
+
+---
+
+<a id="ev_pivoted"></a>
+
+### `ev_pivoted`
+
+`function` | [estorides_cli.py:295](../../estorides_cli.py#L295)
+
+```python
+def ev_pivoted(events: list[dict[str, Any]], entity: dict[str, Any]) -> bool
+```
+
+True when `entity` was also expanded as a pivot lead.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `events` | `list[dict[str, Any]]` |  |  |
+| `entity` | `dict[str, Any]` |  |  |
+
+**Returns:** `bool`
+
+*Called by:* [`cmd_pivot`](#cmd_pivot)
 
 ---
 
@@ -117,7 +162,7 @@ Streams progress to stdout. The final case is dumped to
 
 ### `cmd_run`
 
-`function` `async` | [estorides_cli.py:205](../../estorides_cli.py#L205)
+`function` `async` | [estorides_cli.py:306](../../estorides_cli.py#L306)
 
 ```python
 async def cmd_run(args: argparse.Namespace) -> int
@@ -131,7 +176,7 @@ async def cmd_run(args: argparse.Namespace) -> int
 
 **Returns:** `int`
 
-*Calls:* [`Orchestrator.__init__`](estorides_core.orchestrator.py.md#orchestrator-__init__), [`Orchestrator.run`](estorides_core.orchestrator.py.md#orchestrator-run), [`validate_query`](estorides_core.validation.py.md#validate_query)
+*Calls:* [`run_profile`](estorides_cli_catalog.py.md#run_profile), [`Orchestrator.__init__`](estorides_core.orchestrator.py.md#orchestrator-__init__), [`Orchestrator.run`](estorides_core.orchestrator.py.md#orchestrator-run), [`ToolLimits`](estorides_core.tool_runner.py.md#toollimits), [`validate_query`](estorides_core.validation.py.md#validate_query)
 
 *Called by:* [`build_parser`](#build_parser)
 
@@ -141,7 +186,7 @@ async def cmd_run(args: argparse.Namespace) -> int
 
 ### `cmd_scope`
 
-`function` | [estorides_cli.py:282](../../estorides_cli.py#L282)
+`function` | [estorides_cli.py:388](../../estorides_cli.py#L388)
 
 ```python
 def cmd_scope(args: argparse.Namespace) -> int
@@ -170,7 +215,7 @@ surfaced explicitly so they are never targeted by accident.
 
 ### `cmd_graph_export`
 
-`function` | [estorides_cli.py:328](../../estorides_cli.py#L328)
+`function` | [estorides_cli.py:434](../../estorides_cli.py#L434)
 
 ```python
 def cmd_graph_export(args: argparse.Namespace) -> int
@@ -184,7 +229,7 @@ def cmd_graph_export(args: argparse.Namespace) -> int
 
 **Returns:** `int`
 
-*Calls:* [`KnowledgeGraph.__init__`](estorides_core.knowledge_graph.py.md#knowledgegraph-__init__), [`KnowledgeGraph.export_graphml`](estorides_core.knowledge_graph.py.md#knowledgegraph-export_graphml), [`KnowledgeGraph.export_json`](estorides_core.knowledge_graph.py.md#knowledgegraph-export_json), [`KnowledgeGraph.export_lazyown`](estorides_core.knowledge_graph.py.md#knowledgegraph-export_lazyown)
+*Calls:* [`KnowledgeGraph.__init__`](estorides_core.knowledge_graph.py.md#knowledgegraph-__init__), [`KnowledgeGraph.export_graphml`](estorides_core.knowledge_graph.py.md#knowledgegraph-export_graphml), [`KnowledgeGraph.export_json`](estorides_core.knowledge_graph.py.md#knowledgegraph-export_json), [`KnowledgeGraph.export_lazyown`](estorides_core.knowledge_graph.py.md#knowledgegraph-export_lazyown), [`KnowledgeGraph.load`](estorides_core.knowledge_graph.py.md#knowledgegraph-load)
 
 ---
 
@@ -192,7 +237,7 @@ def cmd_graph_export(args: argparse.Namespace) -> int
 
 ### `cmd_export_stix`
 
-`function` | [estorides_cli.py:357](../../estorides_cli.py#L357)
+`function` | [estorides_cli.py:462](../../estorides_cli.py#L462)
 
 ```python
 def cmd_export_stix(args: argparse.Namespace) -> int
@@ -206,7 +251,7 @@ def cmd_export_stix(args: argparse.Namespace) -> int
 
 **Returns:** `int`
 
-*Calls:* [`KnowledgeGraph.__init__`](estorides_core.knowledge_graph.py.md#knowledgegraph-__init__)
+*Calls:* [`KnowledgeGraph.__init__`](estorides_core.knowledge_graph.py.md#knowledgegraph-__init__), [`KnowledgeGraph.load`](estorides_core.knowledge_graph.py.md#knowledgegraph-load)
 
 ---
 
@@ -214,7 +259,7 @@ def cmd_export_stix(args: argparse.Namespace) -> int
 
 ### `cmd_export_misp`
 
-`function` | [estorides_cli.py:367](../../estorides_cli.py#L367)
+`function` | [estorides_cli.py:471](../../estorides_cli.py#L471)
 
 ```python
 def cmd_export_misp(args: argparse.Namespace) -> int
@@ -228,7 +273,7 @@ def cmd_export_misp(args: argparse.Namespace) -> int
 
 **Returns:** `int`
 
-*Calls:* [`KnowledgeGraph.__init__`](estorides_core.knowledge_graph.py.md#knowledgegraph-__init__)
+*Calls:* [`KnowledgeGraph.__init__`](estorides_core.knowledge_graph.py.md#knowledgegraph-__init__), [`KnowledgeGraph.load`](estorides_core.knowledge_graph.py.md#knowledgegraph-load)
 
 ---
 
@@ -236,7 +281,7 @@ def cmd_export_misp(args: argparse.Namespace) -> int
 
 ### `cmd_report`
 
-`function` | [estorides_cli.py:377](../../estorides_cli.py#L377)
+`function` | [estorides_cli.py:480](../../estorides_cli.py#L480)
 
 ```python
 def cmd_report(args: argparse.Namespace) -> int
@@ -264,7 +309,7 @@ the report also includes a "what's new" section vs the other case.
 
 ### `cmd_diff`
 
-`function` | [estorides_cli.py:418](../../estorides_cli.py#L418)
+`function` | [estorides_cli.py:521](../../estorides_cli.py#L521)
 
 ```python
 def cmd_diff(args: argparse.Namespace) -> int
@@ -288,7 +333,7 @@ CLI twin of /api/cases/diff.
 
 ### `cmd_status`
 
-`function` | [estorides_cli.py:446](../../estorides_cli.py#L446)
+`function` | [estorides_cli.py:549](../../estorides_cli.py#L549)
 
 ```python
 def cmd_status(_: argparse.Namespace) -> int
@@ -310,7 +355,7 @@ def cmd_status(_: argparse.Namespace) -> int
 
 ### `cmd_fusion`
 
-`function` | [estorides_cli.py:453](../../estorides_cli.py#L453)
+`function` | [estorides_cli.py:556](../../estorides_cli.py#L556)
 
 ```python
 def cmd_fusion(args: argparse.Namespace) -> int
@@ -340,7 +385,7 @@ Subactions:
 
 ### `cmd_watch_add`
 
-`function` | [estorides_cli.py:496](../../estorides_cli.py#L496)
+`function` | [estorides_cli.py:599](../../estorides_cli.py#L599)
 
 ```python
 def cmd_watch_add(args: argparse.Namespace) -> int
@@ -364,7 +409,7 @@ Add a new recurring watch target.
 
 ### `cmd_watch_list`
 
-`function` | [estorides_cli.py:560](../../estorides_cli.py#L560)
+`function` | [estorides_cli.py:663](../../estorides_cli.py#L663)
 
 ```python
 def cmd_watch_list(args: argparse.Namespace) -> int
@@ -386,7 +431,7 @@ List all watch targets.
 
 ### `cmd_watch_remove`
 
-`function` | [estorides_cli.py:580](../../estorides_cli.py#L580)
+`function` | [estorides_cli.py:683](../../estorides_cli.py#L683)
 
 ```python
 def cmd_watch_remove(args: argparse.Namespace) -> int
@@ -408,7 +453,7 @@ Delete a watch target.
 
 ### `cmd_watch_enable`
 
-`function` | [estorides_cli.py:592](../../estorides_cli.py#L592)
+`function` | [estorides_cli.py:695](../../estorides_cli.py#L695)
 
 ```python
 def cmd_watch_enable(args: argparse.Namespace) -> int
@@ -428,7 +473,7 @@ def cmd_watch_enable(args: argparse.Namespace) -> int
 
 ### `cmd_watch_disable`
 
-`function` | [estorides_cli.py:605](../../estorides_cli.py#L605)
+`function` | [estorides_cli.py:708](../../estorides_cli.py#L708)
 
 ```python
 def cmd_watch_disable(args: argparse.Namespace) -> int
@@ -448,7 +493,7 @@ def cmd_watch_disable(args: argparse.Namespace) -> int
 
 ### `cmd_watch_history`
 
-`function` | [estorides_cli.py:617](../../estorides_cli.py#L617)
+`function` | [estorides_cli.py:720](../../estorides_cli.py#L720)
 
 ```python
 def cmd_watch_history(args: argparse.Namespace) -> int
@@ -468,7 +513,7 @@ def cmd_watch_history(args: argparse.Namespace) -> int
 
 ### `cmd_alerts_test`
 
-`function` | [estorides_cli.py:638](../../estorides_cli.py#L638)
+`function` | [estorides_cli.py:741](../../estorides_cli.py#L741)
 
 ```python
 def cmd_alerts_test(args: argparse.Namespace) -> int
@@ -488,7 +533,7 @@ def cmd_alerts_test(args: argparse.Namespace) -> int
 
 ### `cmd_alerts_channels`
 
-`function` | [estorides_cli.py:650](../../estorides_cli.py#L650)
+`function` | [estorides_cli.py:753](../../estorides_cli.py#L753)
 
 ```python
 def cmd_alerts_channels(args: argparse.Namespace) -> int
@@ -508,7 +553,7 @@ def cmd_alerts_channels(args: argparse.Namespace) -> int
 
 ### `cmd_scheduler_start`
 
-`function` | [estorides_cli.py:662](../../estorides_cli.py#L662)
+`function` | [estorides_cli.py:765](../../estorides_cli.py#L765)
 
 ```python
 def cmd_scheduler_start(args: argparse.Namespace) -> int
@@ -528,7 +573,7 @@ def cmd_scheduler_start(args: argparse.Namespace) -> int
 
 ### `cmd_scheduler_stop`
 
-`function` | [estorides_cli.py:672](../../estorides_cli.py#L672)
+`function` | [estorides_cli.py:775](../../estorides_cli.py#L775)
 
 ```python
 def cmd_scheduler_stop(args: argparse.Namespace) -> int
@@ -548,7 +593,7 @@ def cmd_scheduler_stop(args: argparse.Namespace) -> int
 
 ### `cmd_scheduler_status`
 
-`function` | [estorides_cli.py:682](../../estorides_cli.py#L682)
+`function` | [estorides_cli.py:785](../../estorides_cli.py#L785)
 
 ```python
 def cmd_scheduler_status(args: argparse.Namespace) -> int
@@ -568,7 +613,7 @@ def cmd_scheduler_status(args: argparse.Namespace) -> int
 
 ### `cmd_serve`
 
-`function` | [estorides_cli.py:690](../../estorides_cli.py#L690)
+`function` | [estorides_cli.py:793](../../estorides_cli.py#L793)
 
 ```python
 def cmd_serve(args: argparse.Namespace) -> int
@@ -590,7 +635,7 @@ def cmd_serve(args: argparse.Namespace) -> int
 
 ### `build_parser`
 
-`function` | [estorides_cli.py:707](../../estorides_cli.py#L707)
+`function` | [estorides_cli.py:810](../../estorides_cli.py#L810)
 
 ```python
 def build_parser() -> argparse.ArgumentParser
@@ -598,7 +643,7 @@ def build_parser() -> argparse.ArgumentParser
 
 **Returns:** `argparse.ArgumentParser`
 
-*Calls:* [`cmd_discover`](#cmd_discover), [`cmd_run`](#cmd_run)
+*Calls:* [`cmd_discover`](#cmd_discover), [`cmd_pivot`](#cmd_pivot), [`cmd_run`](#cmd_run)
 
 *Called by:* [`main`](#main)
 
@@ -608,7 +653,7 @@ def build_parser() -> argparse.ArgumentParser
 
 ### `main`
 
-`function` | [estorides_cli.py:863](../../estorides_cli.py#L863)
+`function` | [estorides_cli.py:990](../../estorides_cli.py#L990)
 
 ```python
 def main(argv: list[str] | None = None) -> int
@@ -632,7 +677,7 @@ def main(argv: list[str] | None = None) -> int
 
 ### `TOR_DEFAULT_PROXY`
 
-`constant` | [estorides_cli.py:36](../../estorides_cli.py#L36)
+`constant` | [estorides_cli.py:41](../../estorides_cli.py#L41)
 
 ```python
 TOR_DEFAULT_PROXY = 'socks5://127.0.0.1:9050'

@@ -1,8 +1,279 @@
-# Symbols (page 6 of 8)
+# Symbols (page 6 of 9)
 Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `test_fetch_bytes_enforces_the_size_cap` | function | `tests/test_data_pack.py:184` | `def test_fetch_bytes_enforces_the_size_cap(monkeypatch)` |
+| `test_fetch_bytes_joins_chunks` | function | `tests/test_data_pack.py:195` | `def test_fetch_bytes_joins_chunks(monkeypatch)` |
+| `test_foreign_cache_shape_is_ignored` | method | `tests/test_data_pack.py:74` | `def test_foreign_cache_shape_is_ignored(self, tmp_path)` |
+| `test_fresh_cache_skips_network` | method | `tests/test_data_pack.py:36` | `def test_fresh_cache_skips_network(self, tmp_path, monkeypatch)` |
+| `test_matching_pin_is_accepted` | method | `tests/test_data_pack.py:126` | `def test_matching_pin_is_accepted(self, tmp_path, monkeypatch)` |
+| `test_mismatch_fails_closed` | method | `tests/test_data_pack.py:136` | `def test_mismatch_fails_closed(self, tmp_path, monkeypatch)` |
+| `test_mismatch_keeps_the_last_known_good` | method | `tests/test_data_pack.py:145` | `def test_mismatch_keeps_the_last_known_good(self, tmp_path, monkeypatch)` |
+| `test_network_failure_serves_stale` | method | `tests/test_data_pack.py:82` | `def test_network_failure_serves_stale(self, tmp_path, monkeypatch)` |
+| `test_network_failure_without_cache_is_none` | method | `tests/test_data_pack.py:94` | `def test_network_failure_without_cache_is_none(self, tmp_path, monkeypatch)` |
+| `test_parser_failure_serves_stale` | method | `tests/test_data_pack.py:104` | `def test_parser_failure_serves_stale(self, tmp_path, monkeypatch)` |
+| `test_parser_returning_none_keeps_stale` | method | `tests/test_data_pack.py:116` | `def test_parser_returning_none_keeps_stale(self, tmp_path, monkeypatch)` |
+| `test_pinned_cache_refetches_when_digest_changed` | method | `tests/test_data_pack.py:155` | `def test_pinned_cache_refetches_when_digest_changed(self, tmp_path, monkeypatch)` |
+| `test_stale_cache_is_refetched` | method | `tests/test_data_pack.py:48` | `def test_stale_cache_is_refetched(self, tmp_path, monkeypatch)` |
+| `test_unusable_pin_is_ignored` | method | `tests/test_data_pack.py:166` | `def test_unusable_pin_is_ignored(self, value)` |
+| `test_use_cache_false_forces_refetch` | method | `tests/test_data_pack.py:57` | `def test_use_cache_false_forces_refetch(self, tmp_path, monkeypatch)` |
+| `TestFormats` | class | `tests/test_declarative_parser.py:30` | `class TestFormats` |
+| `TestSafety` | class | `tests/test_declarative_parser.py:125` | `class TestSafety` |
+| `TestShippedTools` | class | `tests/test_declarative_parser.py:202` | `class TestShippedTools` |
+| `TestSpecProblems` | class | `tests/test_declarative_parser.py:154` | `class TestSpecProblems` |
+| `TestWiring` | class | `tests/test_declarative_parser.py:178` | `class TestWiring` |
+| `run` | function | `tests/test_declarative_parser.py:26` | `def run(payload)` |
+| `test_a_break_in_the_middle_keeps_what_was_read` | method | `tests/test_declarative_parser.py:150` | `def test_a_break_in_the_middle_keeps_what_was_read(self)` |
+| `test_a_line_is_kept_once` | method | `tests/test_declarative_parser.py:102` | `def test_a_line_is_kept_once(self)` |
+| `test_block_wins_over_the_default_reader` | method | `tests/test_declarative_parser.py:179` | `def test_block_wins_over_the_default_reader(self)` |
+| `test_csv` | method | `tests/test_declarative_parser.py:115` | `def test_csv(self)` |
+| `test_empty_records_are_dropped` | method | `tests/test_declarative_parser.py:120` | `def test_empty_records_are_dropped(self)` |
+| `test_every_tool_declares_its_rating` | method | `tests/test_declarative_parser.py:226` | `def test_every_tool_declares_its_rating(self)` |
+| `test_explained_before_running` | method | `tests/test_declarative_parser.py:170` | `def test_explained_before_running(self, spec, field, words)` |
+| `test_json_already_parsed_or_wrapped` | method | `tests/test_declarative_parser.py:105` | `def test_json_already_parsed_or_wrapped(self)` |
+| `test_json_paths` | method | `tests/test_declarative_parser.py:69` | `def test_json_paths(self, payload, each, expected)` |
+| `test_json_starts_at_the_first_bracket` | method | `tests/test_declarative_parser.py:81` | `def test_json_starts_at_the_first_bracket(self, text, expected)` |
+| `test_json_with_log_noise` | method | `tests/test_declarative_parser.py:75` | `def test_json_with_log_noise(self, text)` |
+| `test_jsonl` | method | `tests/test_declarative_parser.py:110` | `def test_jsonl(self)` |
+| `test_limits` | method | `tests/test_declarative_parser.py:146` | `def test_limits(self, monkeypatch)` |
+| `test_paths_that_do_not_fit_one_record_do_not_lose_the_others` | method | `tests/test_declarative_parser.py:84` | `def test_paths_that_do_not_fit_one_record_do_not_lose_the_others(self)` |
+| `test_regex_gives_every_match_of_a_line` | method | `tests/test_declarative_parser.py:49` | `def test_regex_gives_every_match_of_a_line(self)` |
+| `test_s1_nmap_xml` | method | `tests/test_declarative_parser.py:31` | `def test_s1_nmap_xml(self)` |
+| `test_s2_lines` | method | `tests/test_declarative_parser.py:44` | `def test_s2_lines(self)` |
+| `test_s3_json_object_by_key` | method | `tests/test_declarative_parser.py:55` | `def test_s3_json_object_by_key(self)` |
+| `test_s4_unexpected_output` | method | `tests/test_declarative_parser.py:128` | `def test_s4_unexpected_output(self, fmt, payload)` |
+| `test_s5_slow_pattern_ends` | method | `tests/test_declarative_parser.py:134` | `def test_s5_slow_pattern_ends(self, monkeypatch)` |
+| `test_s6_xml_entities` | method | `tests/test_declarative_parser.py:142` | `def test_s6_xml_entities(self)` |
+| `test_s7_realistic_output` | method | `tests/test_declarative_parser.py:219` | `def test_s7_realistic_output(self, name)` |
+| `test_s8_ratings_come_from_the_yaml` | method | `tests/test_declarative_parser.py:184` | `def test_s8_ratings_come_from_the_yaml(self, tmp_path)` |
+| `test_text_without_json_or_xml_gives_nothing` | method | `tests/test_declarative_parser.py:131` | `def test_text_without_json_or_xml_gives_nothing(self)` |
+| `test_undeclared_sources_keep_the_curated_rating` | method | `tests/test_declarative_parser.py:194` | `def test_undeclared_sources_keep_the_curated_rating(self)` |
+| `test_xml_attributes_text_and_root` | method | `tests/test_declarative_parser.py:38` | `def test_xml_attributes_text_and_root(self)` |
+| `test_xml_conditions_and_attributes` | method | `tests/test_declarative_parser.py:94` | `def test_xml_conditions_and_attributes(self)` |
+| `_FakeCompleted` | class | `tests/test_encrypted_export.py:19` | `class _FakeCompleted` |
+| `__init__` | method | `tests/test_encrypted_export.py:20` | `def __init__(self, rc, stderr)` |
+| `_kg_with_one_node` | function | `tests/test_encrypted_export.py:25` | `def _kg_with_one_node()` |
+| `_patch_age_ok` | function | `tests/test_encrypted_export.py:31` | `def _patch_age_ok()` |
+| `_run` | function | `tests/test_encrypted_export.py:33` | `def _run(cmd, stdin, stdout, stderr, check)` |
+| `_run_fail` | function | `tests/test_encrypted_export.py:64` | `def _run_fail(cmd, stdin, stdout, stderr, check)` |
+| `test_misp_encrypted_removes_plaintext` | function | `tests/test_encrypted_export.py:50` | `def test_misp_encrypted_removes_plaintext(tmp_path)` |
+| `test_stix_encrypted_removes_plaintext` | function | `tests/test_encrypted_export.py:41` | `def test_stix_encrypted_removes_plaintext(tmp_path)` |
+| `test_stix_encrypted_removes_plaintext_on_failure` | function | `tests/test_encrypted_export.py:59` | `def test_stix_encrypted_removes_plaintext_on_failure(tmp_path)` |
+| `TestEE1TypesFilter` | class | `tests/test_entity_extraction.py:12` | `class TestEE1TypesFilter` |
+| `TestEE2FuzzyCanonical` | class | `tests/test_entity_extraction.py:28` | `class TestEE2FuzzyCanonical` |
+| `test_empty_list_means_nothing` | method | `tests/test_entity_extraction.py:20` | `def test_empty_list_means_nothing(self)` |
+| `test_file_names_are_not_domains` | function | `tests/test_entity_extraction.py:51` | `def test_file_names_are_not_domains()` |
+| `test_merge_unions_sources` | method | `tests/test_entity_extraction.py:41` | `def test_merge_unions_sources(self)` |
+| `test_most_observed_spelling_wins` | method | `tests/test_entity_extraction.py:29` | `def test_most_observed_spelling_wins(self)` |
+| `test_none_means_all` | method | `tests/test_entity_extraction.py:15` | `def test_none_means_all(self)` |
+| `test_subset_restricts` | method | `tests/test_entity_extraction.py:23` | `def test_subset_restricts(self)` |
+| `TestCanonicalEntityRoundtrip` | class | `tests/test_entity_resolution.py:347` | `class TestCanonicalEntityRoundtrip` |
+| `TestCanonicalId` | class | `tests/test_entity_resolution.py:133` | `class TestCanonicalId` |
+| `TestCanonicalIdDeterministic` | class | `tests/test_entity_resolution.py:394` | `class TestCanonicalIdDeterministic` |
+| `TestCrossRunStability` | class | `tests/test_entity_resolution.py:448` | `class TestCrossRunStability` |
+| `TestCrossScriptPersonFusion` | class | `tests/test_entity_resolution.py:155` | `class TestCrossScriptPersonFusion` |
+| `TestDeterministicTypeNoFuzzyMatch` | class | `tests/test_entity_resolution.py:246` | `class TestDeterministicTypeNoFuzzyMatch` |
+| `TestDifferentInputDifferentId` | class | `tests/test_entity_resolution.py:406` | `class TestDifferentInputDifferentId` |
+| `TestDistinctPersonsStaySeparate` | class | `tests/test_entity_resolution.py:326` | `class TestDistinctPersonsStaySeparate` |
+| `TestDomainCaseVariantMerge` | class | `tests/test_entity_resolution.py:194` | `class TestDomainCaseVariantMerge` |
+| `TestEdgeCases` | class | `tests/test_entity_resolution.py:418` | `class TestEdgeCases` |
+| `TestEmptyInput` | class | `tests/test_entity_resolution.py:382` | `class TestEmptyInput` |
+| `TestIdenticalIpsMerge` | class | `tests/test_entity_resolution.py:272` | `class TestIdenticalIpsMerge` |
+| `TestJaroWinkler` | class | `tests/test_entity_resolution.py:68` | `class TestJaroWinkler` |
+| `TestLookAlikeDomainsSurfaceAsLink` | class | `tests/test_entity_resolution.py:221` | `class TestLookAlikeDomainsSurfaceAsLink` |
+| `TestNearIpsNeverFuse` | class | `tests/test_entity_resolution.py:289` | `class TestNearIpsNeverFuse` |
+| `TestNormalization` | class | `tests/test_entity_resolution.py:89` | `class TestNormalization` |
+| `TestOrgSuffixFolding` | class | `tests/test_entity_resolution.py:309` | `class TestOrgSuffixFolding` |
+| `TestTransliteration` | class | `tests/test_entity_resolution.py:42` | `class TestTransliteration` |
+| `_by_value` | function | `tests/test_entity_resolution.py:32` | `def _by_value(result, value)` |
+| `_ent` | function | `tests/test_entity_resolution.py:28` | `def _ent(etype, value, source, confidence)` |
+| `test_asn_normalised` | method | `tests/test_entity_resolution.py:126` | `def test_asn_normalised(self)` |
+| `test_blank_value_does_not_crash` | method | `tests/test_entity_resolution.py:421` | `def test_blank_value_does_not_crash(self)` |
+| `test_classic_jaro_winkler_bound` | method | `tests/test_entity_resolution.py:77` | `def test_classic_jaro_winkler_bound(self)` |
+| `test_confidence_boosted_by_multiple_sources` | method | `tests/test_entity_resolution.py:434` | `def test_confidence_boosted_by_multiple_sources(self)` |
+| `test_consonant_skeleton_arabic_matches_latin` | method | `tests/test_entity_resolution.py:54` | `def test_consonant_skeleton_arabic_matches_latin(self)` |
+| `test_consonant_skeleton_gemination` | method | `tests/test_entity_resolution.py:57` | `def test_consonant_skeleton_gemination(self)` |
+| `test_cross_run_id_stability` | method | `tests/test_entity_resolution.py:451` | `def test_cross_run_id_stability(self)` |
+| `test_cross_script_flagged_in_attributes` | method | `tests/test_entity_resolution.py:180` | `def test_cross_script_flagged_in_attributes(self)` |
+| `test_cve_uppered` | method | `tests/test_entity_resolution.py:107` | `def test_cve_uppered(self)` |
+| `test_cyrillic_to_latin` | method | `tests/test_entity_resolution.py:45` | `def test_cyrillic_to_latin(self)` |
+| `test_deterministic` | method | `tests/test_entity_resolution.py:136` | `def test_deterministic(self)` |
+| `test_deterministic_near_miss_never_matches` | method | `tests/test_entity_resolution.py:249` | `def test_deterministic_near_miss_never_matches(self)` |
+| `test_diacritic_fold` | method | `tests/test_entity_resolution.py:51` | `def test_diacritic_fold(self)` |
+| `test_different_normalised_different_id` | method | `tests/test_entity_resolution.py:409` | `def test_different_normalised_different_id(self)` |
+| `test_different_values_different_ids` | method | `tests/test_entity_resolution.py:141` | `def test_different_values_different_ids(self)` |
+| `test_dissimilar_strings_score_low` | method | `tests/test_entity_resolution.py:81` | `def test_dissimilar_strings_score_low(self)` |
+| `test_distinct_names_have_distinct_skeletons` | method | `tests/test_entity_resolution.py:60` | `def test_distinct_names_have_distinct_skeletons(self)` |
+| `test_distinct_persons_not_absorbed` | method | `tests/test_entity_resolution.py:329` | `def test_distinct_persons_not_absorbed(self)` |
+| `test_domain_case_variants_merge` | method | `tests/test_entity_resolution.py:197` | `def test_domain_case_variants_merge(self)` |
+| `test_domain_merge_is_exact` | method | `tests/test_entity_resolution.py:207` | `def test_domain_merge_is_exact(self)` |
+| `test_domain_strips_scheme_www_path` | method | `tests/test_entity_resolution.py:110` | `def test_domain_strips_scheme_www_path(self)` |
+| `test_email_lowered` | method | `tests/test_entity_resolution.py:129` | `def test_email_lowered(self)` |
+| `test_empty_input_returns_empty` | method | `tests/test_entity_resolution.py:385` | `def test_empty_input_returns_empty(self)` |
+| `test_empty_pair_scores_zero` | method | `tests/test_entity_resolution.py:74` | `def test_empty_pair_scores_zero(self)` |
+| `test_fused_identity_carries_all_sources` | method | `tests/test_entity_resolution.py:169` | `def test_fused_identity_carries_all_sources(self)` |
+| `test_greek_accented_to_latin` | method | `tests/test_entity_resolution.py:48` | `def test_greek_accented_to_latin(self)` |
+| `test_hash_lowered` | method | `tests/test_entity_resolution.py:101` | `def test_hash_lowered(self)` |
+| `test_id_format` | method | `tests/test_entity_resolution.py:146` | `def test_id_format(self)` |
+| `test_identical_ips_merge` | method | `tests/test_entity_resolution.py:275` | `def test_identical_ips_merge(self)` |
+| `test_identical_strings_score_one` | method | `tests/test_entity_resolution.py:71` | `def test_identical_strings_score_one(self)` |
+| `test_ipv4_normalised` | method | `tests/test_entity_resolution.py:92` | `def test_ipv4_normalised(self)` |
+| `test_ipv6_compressed` | method | `tests/test_entity_resolution.py:95` | `def test_ipv6_compressed(self)` |
+| `test_look_alike_domains_produce_same_as_link` | method | `tests/test_entity_resolution.py:233` | `def test_look_alike_domains_produce_same_as_link(self)` |
+| `test_look_alike_domains_stay_separate` | method | `tests/test_entity_resolution.py:224` | `def test_look_alike_domains_stay_separate(self)` |
+| `test_near_ips_stay_separate` | method | `tests/test_entity_resolution.py:292` | `def test_near_ips_stay_separate(self)` |
+| `test_non_latin_detector` | method | `tests/test_entity_resolution.py:63` | `def test_non_latin_detector(self)` |
+| `test_org_suffix_stripped` | method | `tests/test_entity_resolution.py:121` | `def test_org_suffix_stripped(self)` |
+| `test_org_suffix_variants_merge` | method | `tests/test_entity_resolution.py:312` | `def test_org_suffix_variants_merge(self)` |
+| `test_person_order_independent` | method | `tests/test_entity_resolution.py:116` | `def test_person_order_independent(self)` |
+| `test_resolution_result_has_one_entity` | method | `tests/test_entity_resolution.py:373` | `def test_resolution_result_has_one_entity(self)` |
+| `test_same_normalised_same_id` | method | `tests/test_entity_resolution.py:397` | `def test_same_normalised_same_id(self)` |
+| `test_score_pair_deterministic_mismatch` | method | `tests/test_entity_resolution.py:259` | `def test_score_pair_deterministic_mismatch(self)` |
+| `test_scores_stay_in_unit_interval` | method | `tests/test_entity_resolution.py:84` | `def test_scores_stay_in_unit_interval(self)` |
+| `test_single_entity_produces_one_canonical` | method | `tests/test_entity_resolution.py:429` | `def test_single_entity_produces_one_canonical(self)` |
+| `test_three_spellings_fuse` | method | `tests/test_entity_resolution.py:158` | `def test_three_spellings_fuse(self)` |
+| `test_to_dict_serialises` | method | `tests/test_entity_resolution.py:350` | `def test_to_dict_serialises(self)` |
+| `test_to_entity_projects_legacy` | method | `tests/test_entity_resolution.py:361` | `def test_to_entity_projects_legacy(self)` |
+| `test_whitespace_only_handled` | method | `tests/test_entity_resolution.py:425` | `def test_whitespace_only_handled(self)` |
+| `TestEnvBool` | class | `tests/test_envutil.py:28` | `class TestEnvBool` |
+| `TestEnvCsv` | class | `tests/test_envutil.py:40` | `class TestEnvCsv` |
+| `TestEnvFloat` | class | `tests/test_envutil.py:20` | `class TestEnvFloat` |
+| `TestEnvInt` | class | `tests/test_envutil.py:7` | `class TestEnvInt` |
+| `test_absent` | method | `tests/test_envutil.py:16` | `def test_absent(self)` |
+| `test_default` | method | `tests/test_envutil.py:45` | `def test_default(self)` |
+| `test_malformed` | method | `tests/test_envutil.py:12` | `def test_malformed(self, monkeypatch)` |
+| `test_parse` | method | `tests/test_envutil.py:8` | `def test_parse(self, monkeypatch)` |
+| `test_parse_and_malformed` | method | `tests/test_envutil.py:21` | `def test_parse_and_malformed(self, monkeypatch)` |
+| `test_strip_and_filter` | method | `tests/test_envutil.py:41` | `def test_strip_and_filter(self, monkeypatch)` |
+| `test_tokens` | method | `tests/test_envutil.py:29` | `def test_tokens(self, monkeypatch)` |
+| `test_unknown_uses_default` | method | `tests/test_envutil.py:35` | `def test_unknown_uses_default(self, monkeypatch)` |
+| `bad` | function | `tests/test_event_bus.py:22` | `def bad(p)` |
+| `test_invalid_inputs_raise` | function | `tests/test_event_bus.py:45` | `def test_invalid_inputs_raise()` |
+| `test_payload_isolation_between_handlers` | function | `tests/test_event_bus.py:34` | `def test_payload_isolation_between_handlers()` |
+| `test_raising_handler_does_not_block_others` | function | `tests/test_event_bus.py:19` | `def test_raising_handler_does_not_block_others()` |
+| `test_singleton_and_unsubscribe` | function | `tests/test_event_bus.py:57` | `def test_singleton_and_unsubscribe()` |
+| `test_subscribe_publish_order_and_count` | function | `tests/test_event_bus.py:7` | `def test_subscribe_publish_order_and_count()` |
+| `TestBoundaryConditions` | class | `tests/test_fusion_analytics.py:281` | `class TestBoundaryConditions` |
+| `TestCorroboratedProperties` | class | `tests/test_fusion_analytics.py:176` | `class TestCorroboratedProperties` |
+| `TestEntitySearch` | class | `tests/test_fusion_analytics.py:195` | `class TestEntitySearch` |
+| `TestEntitySummary` | class | `tests/test_fusion_analytics.py:87` | `class TestEntitySummary` |
+| `TestEntityTimeline` | class | `tests/test_fusion_analytics.py:64` | `class TestEntityTimeline` |
+| `TestEntityTimelineNonexistent` | class | `tests/test_fusion_analytics.py:109` | `class TestEntityTimelineNonexistent` |
+| `TestMultiSourceConsensus` | class | `tests/test_fusion_analytics.py:155` | `class TestMultiSourceConsensus` |
+| `TestSourceCorroborationMatrix` | class | `tests/test_fusion_analytics.py:250` | `class TestSourceCorroborationMatrix` |
+| `TestSourceStats` | class | `tests/test_fusion_analytics.py:118` | `class TestSourceStats` |
+| `TestTopChanged` | class | `tests/test_fusion_analytics.py:230` | `class TestTopChanged` |
+| `TestWithNoneStore` | class | `tests/test_fusion_analytics.py:268` | `class TestWithNoneStore` |
+| `_populate_evilcorp` | function | `tests/test_fusion_analytics.py:42` | `def _populate_evilcorp(store)` |
+| `_register_source` | function | `tests/test_fusion_analytics.py:57` | `def _register_source(store, name)` |
+| `store_and_analytics` | function | `tests/test_fusion_analytics.py:27` | `def store_and_analytics(tmp_path)` |
+| `test_all_methods_return_empty` | method | `tests/test_fusion_analytics.py:269` | `def test_all_methods_return_empty(self)` |
+| `test_consensus_picks_majority_value` | method | `tests/test_fusion_analytics.py:156` | `def test_consensus_picks_majority_value(self, store_and_analytics)` |
+| `test_empty_window_returns_empty` | method | `tests/test_fusion_analytics.py:241` | `def test_empty_window_returns_empty(self, store_and_analytics)` |
+| `test_filters_by_min_sources` | method | `tests/test_fusion_analytics.py:177` | `def test_filters_by_min_sources(self, store_and_analytics)` |
+| `test_min_sources_one_returns_all` | method | `tests/test_fusion_analytics.py:185` | `def test_min_sources_one_returns_all(self, store_and_analytics)` |
+| `test_min_sources_zero_treated_as_one` | method | `tests/test_fusion_analytics.py:282` | `def test_min_sources_zero_treated_as_one(self, store_and_analytics)` |
+| `test_negative_days_treated_as_one` | method | `tests/test_fusion_analytics.py:288` | `def test_negative_days_treated_as_one(self, store_and_analytics)` |
+| `test_nonexistent_eid_returns_none` | method | `tests/test_fusion_analytics.py:79` | `def test_nonexistent_eid_returns_none(self, store_and_analytics)` |
+| `test_nonexistent_eid_returns_none` | method | `tests/test_fusion_analytics.py:101` | `def test_nonexistent_eid_returns_none(self, store_and_analytics)` |
+| `test_nonexistent_key_returns_empty` | method | `tests/test_fusion_analytics.py:165` | `def test_nonexistent_key_returns_empty(self, store_and_analytics)` |
+| `test_nonexistent_source_returns_none` | method | `tests/test_fusion_analytics.py:135` | `def test_nonexistent_source_returns_none(self, store_and_analytics)` |
+| `test_returns_full_timeline` | method | `tests/test_fusion_analytics.py:65` | `def test_returns_full_timeline(self, store_and_analytics)` |
+| `test_returns_none` | method | `tests/test_fusion_analytics.py:110` | `def test_returns_none(self, store_and_analytics)` |
+| `test_returns_pairs_with_shared_counts` | method | `tests/test_fusion_analytics.py:251` | `def test_returns_pairs_with_shared_counts(self, store_and_analytics)` |
+| `test_returns_recently_active_entities` | method | `tests/test_fusion_analytics.py:231` | `def test_returns_recently_active_entities(self, store_and_analytics)` |
+| `test_returns_source_metrics` | method | `tests/test_fusion_analytics.py:119` | `def test_returns_source_metrics(self, store_and_analytics)` |
+| `test_returns_summary_stats` | method | `tests/test_fusion_analytics.py:88` | `def test_returns_summary_stats(self, store_and_analytics)` |
+| `test_search_by_term` | method | `tests/test_fusion_analytics.py:196` | `def test_search_by_term(self, store_and_analytics)` |
+| `test_search_filter_by_type` | method | `tests/test_fusion_analytics.py:213` | `def test_search_filter_by_type(self, store_and_analytics)` |
+| `test_search_no_results` | method | `tests/test_fusion_analytics.py:208` | `def test_search_no_results(self, store_and_analytics)` |
+| `test_search_with_confidence_and_source_filters` | method | `tests/test_fusion_analytics.py:219` | `def test_search_with_confidence_and_source_filters(self, store_and_analytics)` |
+| `test_success_rate_correct` | method | `tests/test_fusion_analytics.py:139` | `def test_success_rate_correct(self, store_and_analytics)` |
+| `_force` | function | `tests/test_graph_bundle.py:26` | `def _force()` |
+| `test_s10_beta_clamp_and_skip_order` | function | `tests/test_graph_bundle.py:651` | `def test_s10_beta_clamp_and_skip_order()` |
+| `test_s10_bspline_short_branch_exact` | function | `tests/test_graph_bundle.py:636` | `def test_s10_bspline_short_branch_exact()` |
+| `test_s10_community_colors_survive_bad_id` | function | `tests/test_graph_bundle.py:599` | `def test_s10_community_colors_survive_bad_id()` |
+| `test_s10_empty_label_falls_back_to_id_and_findings` | function | `tests/test_graph_bundle.py:539` | `def test_s10_empty_label_falls_back_to_id_and_findings()` |
+| `test_s10_empty_layouts_full_and_absolute_leaves` | function | `tests/test_graph_bundle.py:668` | `def test_s10_empty_layouts_full_and_absolute_leaves()` |
+| `test_s10_env_divergence_changes_layout` | function | `tests/test_graph_bundle.py:623` | `def test_s10_env_divergence_changes_layout(monkeypatch)` |
+| `test_s10_full_literal_output` | function | `tests/test_graph_bundle.py:507` | `def test_s10_full_literal_output()` |
+| `test_s10_odd_community_ids` | function | `tests/test_graph_bundle.py:553` | `def test_s10_odd_community_ids()` |
+| `test_s10_scaffold_between_entities_dropped` | function | `tests/test_graph_bundle.py:580` | `def test_s10_scaffold_between_entities_dropped()` |
+| `test_s10_three_group_caps_and_tie_and_axis` | function | `tests/test_graph_bundle.py:692` | `def test_s10_three_group_caps_and_tie_and_axis()` |
+| `test_s1_two_communities_circle_and_sphere` | function | `tests/test_graph_bundle.py:62` | `def test_s1_two_communities_circle_and_sphere()` |
+| `test_s2_empty_and_unassigned` | function | `tests/test_graph_bundle.py:83` | `def test_s2_empty_and_unassigned()` |
+| `test_s3_scaffolding_dropped_and_bad_node_raises` | function | `tests/test_graph_bundle.py:104` | `def test_s3_scaffolding_dropped_and_bad_node_raises()` |
+| `test_s4_hostile_labels_truncated_and_bytes_raise` | function | `tests/test_graph_bundle.py:124` | `def test_s4_hostile_labels_truncated_and_bytes_raise()` |
+| `test_s5_deterministic_and_settings_match_readmenator` | function | `tests/test_graph_bundle.py:149` | `def test_s5_deterministic_and_settings_match_readmenator()` |
+| `test_s7_circle_curves_endpoints_and_beta` | function | `tests/test_graph_bundle.py:169` | `def test_s7_circle_curves_endpoints_and_beta()` |
+| `test_s7_helpers_unit` | function | `tests/test_graph_bundle.py:228` | `def test_s7_helpers_unit()` |
+| `test_s7_sphere_caps_hubs_and_fibonacci` | function | `tests/test_graph_bundle.py:205` | `def test_s7_sphere_caps_hubs_and_fibonacci()` |
+| `test_s8_exact_payload_shape` | function | `tests/test_graph_bundle.py:288` | `def test_s8_exact_payload_shape()` |
+| `test_s8_lenient_fields_and_ignored_nodes` | function | `tests/test_graph_bundle.py:308` | `def test_s8_lenient_fields_and_ignored_nodes()` |
+| `test_s8_settings_full_defaults_and_env` | function | `tests/test_graph_bundle.py:253` | `def test_s8_settings_full_defaults_and_env(monkeypatch)` |
+| `test_s9_all_env_vars_propagate` | function | `tests/test_graph_bundle.py:474` | `def test_s9_all_env_vars_propagate(monkeypatch)` |
+| `test_s9_bare_entity_defaults_and_idless` | function | `tests/test_graph_bundle.py:374` | `def test_s9_bare_entity_defaults_and_idless()` |
+| `test_s9_default_layout_checksum_and_length` | function | `tests/test_graph_bundle.py:457` | `def test_s9_default_layout_checksum_and_length()` |
+| `test_s9_family_fallback_color_and_order` | function | `tests/test_graph_bundle.py:397` | `def test_s9_family_fallback_color_and_order()` |
+| `test_s9_fibonacci_exact` | function | `tests/test_graph_bundle.py:427` | `def test_s9_fibonacci_exact()` |
+| `test_s9_sphere_caps_exact_and_defaults` | function | `tests/test_graph_bundle.py:443` | `def test_s9_sphere_caps_exact_and_defaults()` |
+| `test_s9_typeerror_messages_asserted` | function | `tests/test_graph_bundle.py:351` | `def test_s9_typeerror_messages_asserted()` |
+| `test_s9_unit_edge_norms` | function | `tests/test_graph_bundle.py:418` | `def test_s9_unit_edge_norms()` |
+| `test_s6_frontend_assets_exist_and_are_csp_clean` | function | `tests/test_graph_bundle_assets.py:19` | `def test_s6_frontend_assets_exist_and_are_csp_clean()` |
+| `_clusters` | function | `tests/test_graph_force3d.py:45` | `def _clusters()` |
+| `_edges` | function | `tests/test_graph_force3d.py:36` | `def _edges()` |
+| `_nodes` | function | `tests/test_graph_force3d.py:22` | `def _nodes()` |
+| `test_s1_build_force_payload_shape` | function | `tests/test_graph_force3d.py:53` | `def test_s1_build_force_payload_shape()` |
+| `test_s2_empty_graph_no_raise` | function | `tests/test_graph_force3d.py:79` | `def test_s2_empty_graph_no_raise()` |
+| `test_s3_truncation_deterministic_bridge_first` | function | `tests/test_graph_force3d.py:90` | `def test_s3_truncation_deterministic_bridge_first()` |
+| `test_s4_non_json_safe_raises_typeerror` | function | `tests/test_graph_force3d.py:112` | `def test_s4_non_json_safe_raises_typeerror()` |
+| `test_s5_ai_context_budget_and_no_markdown_injection` | function | `tests/test_graph_force3d.py:130` | `def test_s5_ai_context_budget_and_no_markdown_injection()` |
+| `test_s6_family_color_deterministic_and_settings_match_readmenator` | function | `tests/test_graph_force3d.py:149` | `def test_s6_family_color_deterministic_and_settings_match_readmenator()` |
+| `_clusters` | function | `tests/test_graph_rag_search.py:36` | `def _clusters()` |
+| `_edges` | function | `tests/test_graph_rag_search.py:29` | `def _edges()` |
+| `_nodes` | function | `tests/test_graph_rag_search.py:18` | `def _nodes()` |
+| `_searcher` | function | `tests/test_graph_rag_search.py:43` | `def _searcher()` |
+| `test_s1_local_match_leads` | function | `tests/test_graph_rag_search.py:48` | `def test_s1_local_match_leads()` |
+| `test_s2_global_hints_map_reduce` | function | `tests/test_graph_rag_search.py:61` | `def test_s2_global_hints_map_reduce()` |
+| `test_s3_empty_graph_no_raise` | function | `tests/test_graph_rag_search.py:71` | `def test_s3_empty_graph_no_raise()` |
+| `test_s4_hostile_fails_closed_and_bounded` | function | `tests/test_graph_rag_search.py:83` | `def test_s4_hostile_fails_closed_and_bounded()` |
+| `test_s5_pagerank_sums_to_one_and_deterministic` | function | `tests/test_graph_rag_search.py:108` | `def test_s5_pagerank_sums_to_one_and_deterministic()` |
+| `test_s6_context_block_from_digraph` | function | `tests/test_graph_rag_search.py:124` | `def test_s6_context_block_from_digraph()` |
+| `test_s7_web_helper_uses_graph_path_fail_soft` | function | `tests/test_graph_rag_search.py:142` | `def test_s7_web_helper_uses_graph_path_fail_soft(tmp_path, monkeypatch)` |
+| `TestCaseDiff` | class | `tests/test_hardening.py:72` | `class TestCaseDiff` |
+| `TestConsoleScript` | class | `tests/test_hardening.py:137` | `class TestConsoleScript` |
+| `TestCors` | class | `tests/test_hardening.py:48` | `class TestCors` |
+| `TestDebugKillswitch` | class | `tests/test_hardening.py:64` | `class TestDebugKillswitch` |
+| `TestReport` | class | `tests/test_hardening.py:107` | `class TestReport` |
+| `TestSecurityHeaders` | class | `tests/test_hardening.py:35` | `class TestSecurityHeaders` |
+| `_secured_app` | function | `tests/test_hardening.py:23` | `def _secured_app(cfg)` |
+| `status` | function | `tests/test_hardening.py:29` | `def status()` |
+| `test_allowlist` | method | `tests/test_hardening.py:54` | `def test_allowlist(self)` |
+| `test_debug_raises` | method | `tests/test_hardening.py:65` | `def test_debug_raises(self)` |
+| `test_default_off` | method | `tests/test_hardening.py:49` | `def test_default_off(self)` |
+| `test_diff_counts` | method | `tests/test_hardening.py:73` | `def test_diff_counts(self, tmp_path)` |
+| `test_headers_and_body_cap` | method | `tests/test_hardening.py:36` | `def test_headers_and_body_cap(self)` |
+| `test_help` | method | `tests/test_hardening.py:138` | `def test_help(self)` |
+| `test_renders_sections` | method | `tests/test_hardening.py:108` | `def test_renders_sections(self)` |
+| `test_set_notes` | method | `tests/test_hardening.py:97` | `def test_set_notes(self, tmp_path)` |
+| `test_with_diff` | method | `tests/test_hardening.py:122` | `def test_with_diff(self)` |
+| `TestBoundedSmoke` | class | `tests/test_hypothesis_engine.py:351` | `class TestBoundedSmoke` |
+| `TestDeterminism` | class | `tests/test_hypothesis_engine.py:309` | `class TestDeterminism` |
+| `TestEmptyInputProducesEmptyOutput` | class | `tests/test_hypothesis_engine.py:113` | `class TestEmptyInputProducesEmptyOutput` |
+| `TestHappyPathDomainBelongsToActor` | class | `tests/test_hypothesis_engine.py:39` | `class TestHappyPathDomainBelongsToActor` |
+| `TestHostileObservationPayloadIsHandled` | class | `tests/test_hypothesis_engine.py:280` | `class TestHostileObservationPayloadIsHandled` |
+| `TestMalformedObservationsAreSkipped` | class | `tests/test_hypothesis_engine.py:138` | `class TestMalformedObservationsAreSkipped` |
+| `TestMaxHypothesesBounds` | class | `tests/test_hypothesis_engine.py:230` | `class TestMaxHypothesesBounds` |
+| `TestMinScoreFiltersHypotheses` | class | `tests/test_hypothesis_engine.py:199` | `class TestMinScoreFiltersHypotheses` |
+| `TestProgrammerErrorRaisesValueOrTypeError` | class | `tests/test_hypothesis_engine.py:253` | `class TestProgrammerErrorRaisesValueOrTypeError` |
+| `TestUnknownSourceFallsBackToReliabilityC` | class | `tests/test_hypothesis_engine.py:176` | `class TestUnknownSourceFallsBackToReliabilityC` |
+| `_obs` | function | `tests/test_hypothesis_engine.py:23` | `def _obs(source, parsed, raw)` |
+| `generate_hypothences_safe` | function | `tests/test_hypothesis_engine.py:127` | `def generate_hypothences_safe(observations, entities)` |
+| `test_emits_domain_belongsto_actor_hypothesis` | method | `tests/test_hypothesis_engine.py:42` | `def test_emits_domain_belongsto_actor_hypothesis(self)` |
+| `test_empty_entities_only` | method | `tests/test_hypothesis_engine.py:122` | `def test_empty_entities_only(self)` |
+| `test_empty_observations_empty_entities` | method | `tests/test_hypothesis_engine.py:116` | `def test_empty_observations_empty_entities(self)` |
+| `test_empty_observations_only` | method | `tests/test_hypothesis_engine.py:119` | `def test_empty_observations_only(self)` |
 | `test_entities_must_be_sequence` | method | `tests/test_hypothesis_engine.py:260` | `def test_entities_must_be_sequence(self)` |
 | `test_entity_ref_is_frozen` | method | `tests/test_hypothesis_engine.py:382` | `def test_entity_ref_is_frozen(self)` |
 | `test_evidence_dataclass_is_frozen` | method | `tests/test_hypothesis_engine.py:370` | `def test_evidence_dataclass_is_frozen(self)` |
@@ -37,6 +308,41 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 | `test_replacement_does_not_evict` | function | `tests/test_job_registry.py:76` | `def test_replacement_does_not_evict()` |
 | `test_size_cap_evicts_oldest` | function | `tests/test_job_registry.py:17` | `def test_size_cap_evicts_oldest()` |
 | `test_ttl_eviction` | function | `tests/test_job_registry.py:39` | `def test_ttl_eviction()` |
+| `TestDoctorSurfaces` | class | `tests/test_kali_pack.py:236` | `class TestDoctorSurfaces` |
+| `TestS1RealOutput` | class | `tests/test_kali_pack.py:42` | `class TestS1RealOutput` |
+| `TestS2S3Types` | class | `tests/test_kali_pack.py:128` | `class TestS2S3Types` |
+| `TestS4Proxy` | class | `tests/test_kali_pack.py:156` | `class TestS4Proxy` |
+| `TestS5Doctor` | class | `tests/test_kali_pack.py:186` | `class TestS5Doctor` |
+| `TestS6ShippedPack` | class | `tests/test_kali_pack.py:279` | `class TestS6ShippedPack` |
+| `_report` | method | `tests/test_kali_pack.py:204` | `def _report(self, monkeypatch)` |
+| `_run` | method | `tests/test_kali_pack.py:157` | `def _run(self, registry, names, monkeypatch, proxy)` |
+| `_run` | method | `tests/test_kali_pack.py:194` | `def _run(self, binary, args, timeout)` |
+| `_selected` | method | `tests/test_kali_pack.py:143` | `def _selected(self, registry, kind)` |
+| `fake` | function | `tests/test_kali_pack.py:161` | `def fake(self)` |
+| `fake` | function | `tests/test_kali_pack.py:266` | `def fake(_sources)` |
+| `registry` | function | `tests/test_kali_pack.py:31` | `def registry()` |
+| `run` | function | `tests/test_kali_pack.py:120` | `def run(binary)` |
+| `test_a_banner_is_not_a_finding` | method | `tests/test_kali_pack.py:117` | `def test_a_banner_is_not_a_finding(self, tools)` |
+| `test_a_silent_tool_accuses_nobody` | method | `tests/test_kali_pack.py:229` | `def test_a_silent_tool_accuses_nobody(self, monkeypatch)` |
+| `test_check_reads_version_and_options` | method | `tests/test_kali_pack.py:221` | `def test_check_reads_version_and_options(self, monkeypatch)` |
+| `test_cli` | method | `tests/test_kali_pack.py:237` | `def test_cli(self, monkeypatch, capsys)` |
+| `test_cli_install` | method | `tests/test_kali_pack.py:251` | `def test_cli_install(self, monkeypatch, capsys)` |
+| `test_documented_formats` | method | `tests/test_kali_pack.py:111` | `def test_documented_formats(self, tools, name, line, expected)` |
+| `test_every_record` | method | `tests/test_kali_pack.py:89` | `def test_every_record(self, tools, name, field, expected)` |
+| `test_every_tool_has_a_recipe_and_its_floor` | method | `tests/test_kali_pack.py:280` | `def test_every_tool_has_a_recipe_and_its_floor(self, tools)` |
+| `test_fields` | method | `tests/test_kali_pack.py:75` | `def test_fields(self, tools, name)` |
+| `test_local_tools_stay_out` | method | `tests/test_kali_pack.py:174` | `def test_local_tools_stay_out(self, registry, monkeypatch)` |
+| `test_lookalikes` | method | `tests/test_kali_pack.py:137` | `def test_lookalikes(self, text, kind)` |
+| `test_mac_is_accepted` | method | `tests/test_kali_pack.py:140` | `def test_mac_is_accepted(self)` |
+| `test_networks` | method | `tests/test_kali_pack.py:130` | `def test_networks(self, text)` |
+| `test_nobody_guesses_passwords` | method | `tests/test_kali_pack.py:289` | `def test_nobody_guesses_passwords(self, tools)` |
+| `test_nuclei_is_polite` | method | `tests/test_kali_pack.py:293` | `def test_nuclei_is_polite(self, tools)` |
+| `test_only_sources_that_name_the_type` | method | `tests/test_kali_pack.py:148` | `def test_only_sources_that_name_the_type(self, registry)` |
+| `test_only_tools_explains_why` | method | `tests/test_kali_pack.py:181` | `def test_only_tools_explains_why(self, registry, monkeypatch)` |
+| `test_quick_report_runs_nothing` | method | `tests/test_kali_pack.py:214` | `def test_quick_report_runs_nothing(self, monkeypatch)` |
+| `test_unresolved_lookalikes_are_left_out` | method | `tests/test_kali_pack.py:93` | `def test_unresolved_lookalikes_are_left_out(self, tools)` |
+| `test_web_route_checks_only_on_request` | method | `tests/test_kali_pack.py:259` | `def test_web_route_checks_only_on_request(self, monkeypatch)` |
+| `tools` | function | `tests/test_kali_pack.py:38` | `def tools(registry)` |
 | `_registry` | function | `tests/test_keyless_sources.py:9` | `def _registry()` |
 | `test_bgpview_asn_source` | function | `tests/test_keyless_sources.py:25` | `def test_bgpview_asn_source()` |
 | `test_bgpview_ip_source` | function | `tests/test_keyless_sources.py:17` | `def test_bgpview_ip_source()` |
@@ -99,6 +405,8 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 | `test_s8_reader_fail_soft` | function | `tests/test_lan_scope.py:45` | `def test_s8_reader_fail_soft(monkeypatch)` |
 | `test_s10_scope_payload` | function | `tests/test_lan_web.py:66` | `def test_s10_scope_payload()` |
 | `test_s11_active_intent_permitted` | function | `tests/test_lan_web.py:74` | `def test_s11_active_intent_permitted(monkeypatch)` |
+| `test_s12_public_host_is_not_lan` | function | `tests/test_lan_web.py:92` | `def test_s12_public_host_is_not_lan()` |
+| `test_s13_public_range_stays_gated` | function | `tests/test_lan_web.py:97` | `def test_s13_public_range_stays_gated()` |
 | `test_s1_passive_permitted` | function | `tests/test_lan_web.py:6` | `def test_s1_passive_permitted()` |
 | `test_s2_active_permitted` | function | `tests/test_lan_web.py:12` | `def test_s2_active_permitted(monkeypatch)` |
 | `test_s3_checkbox_without_ceiling_degrades` | function | `tests/test_lan_web.py:21` | `def test_s3_checkbox_without_ceiling_degrades(monkeypatch)` |
@@ -186,315 +494,7 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 | `test_metrics_counters_and_render` | function | `tests/test_ops_observability.py:26` | `def test_metrics_counters_and_render()` |
 | `test_metrics_label_sanitised_no_newline` | function | `tests/test_ops_observability.py:44` | `def test_metrics_label_sanitised_no_newline()` |
 | `test_metrics_thread_safe` | function | `tests/test_ops_observability.py:74` | `def test_metrics_thread_safe()` |
+| `test_readyz_counts_the_loaded_sources` | function | `tests/test_ops_observability.py:93` | `def test_readyz_counts_the_loaded_sources(monkeypatch)` |
 | `test_readyz_ready_and_not_ready` | function | `tests/test_ops_observability.py:17` | `def test_readyz_ready_and_not_ready()` |
-| `TestBrokerTagging` | class | `tests/test_opsec_contact.py:53` | `class TestBrokerTagging` |
-| `TestContactLevel` | class | `tests/test_opsec_contact.py:25` | `class TestContactLevel` |
-| `TestRegistryContact` | class | `tests/test_opsec_contact.py:36` | `class TestRegistryContact` |
-| `TestSelectorCeiling` | class | `tests/test_opsec_contact.py:61` | `class TestSelectorCeiling` |
-| `_registry` | function | `tests/test_opsec_contact.py:19` | `def _registry()` |
-| `test_all_sources_carry_known_class` | method | `tests/test_opsec_contact.py:40` | `def test_all_sources_carry_known_class(self)` |
-| `test_default_is_passive` | method | `tests/test_opsec_contact.py:32` | `def test_default_is_passive(self)` |
-| `test_hackertarget_probes_are_broker` | method | `tests/test_opsec_contact.py:54` | `def test_hackertarget_probes_are_broker(self)` |
-| `test_ordering` | method | `tests/test_opsec_contact.py:26` | `def test_ordering(self)` |
-| `test_passive_filter_excludes_broker_active` | method | `tests/test_opsec_contact.py:45` | `def test_passive_filter_excludes_broker_active(self)` |
-| `test_selector_drops_broker_even_when_named` | method | `tests/test_opsec_contact.py:62` | `def test_selector_drops_broker_even_when_named(self)` |
-| `test_selector_keeps_broker_without_ceiling` | method | `tests/test_opsec_contact.py:72` | `def test_selector_keeps_broker_without_ceiling(self)` |
-| `test_sources_load` | method | `tests/test_opsec_contact.py:37` | `def test_sources_load(self)` |
-| `test_unknown_is_active` | method | `tests/test_opsec_contact.py:29` | `def test_unknown_is_active(self)` |
-| `_norm` | function | `tests/test_orchestrator_fanout.py:28` | `def _norm(items, sources)` |
-| `_src` | function | `tests/test_orchestrator_fanout.py:10` | `def _src(name, binary)` |
-| `go` | function | `tests/test_orchestrator_fanout.py:68` | `def go()` |
-| `test_bad_shape_becomes_error_observation` | function | `tests/test_orchestrator_fanout.py:41` | `def test_bad_shape_becomes_error_observation()` |
-| `test_exception_becomes_error_observation` | function | `tests/test_orchestrator_fanout.py:33` | `def test_exception_becomes_error_observation()` |
-| `test_execute_source_forwards_on_done_to_system_app` | function | `tests/test_orchestrator_fanout.py:56` | `def test_execute_source_forwards_on_done_to_system_app()` |
-| `test_mixed_http_and_system_app_keep_own_source` | function | `tests/test_orchestrator_fanout.py:47` | `def test_mixed_http_and_system_app_keep_own_source()` |
-| `test_no_duplicated_method_defs` | function | `tests/test_orchestrator_fanout.py:19` | `def test_no_duplicated_method_defs()` |
-| `test_system_app_failure_fires_on_done` | function | `tests/test_orchestrator_fanout.py:67` | `def test_system_app_failure_fires_on_done()` |
-| `TestCursorStrategy` | class | `tests/test_pagination.py:78` | `class TestCursorStrategy` |
-| `TestFromDict` | class | `tests/test_pagination.py:205` | `class TestFromDict` |
-| `TestMaxPages` | class | `tests/test_pagination.py:180` | `class TestMaxPages` |
-| `TestNoPagination` | class | `tests/test_pagination.py:128` | `class TestNoPagination` |
-| `TestOffsetStrategy` | class | `tests/test_pagination.py:48` | `class TestOffsetStrategy` |
-| `TestPageStrategy` | class | `tests/test_pagination.py:21` | `class TestPageStrategy` |
-| `TestPartialPage` | class | `tests/test_pagination.py:151` | `class TestPartialPage` |
-| `test_all_fields_mapped` | method | `tests/test_pagination.py:208` | `def test_all_fields_mapped(self)` |
-| `test_build_params_empty_for_cursor` | method | `tests/test_pagination.py:111` | `def test_build_params_empty_for_cursor(self)` |
-| `test_cursor_custom_param` | method | `tests/test_pagination.py:116` | `def test_cursor_custom_param(self)` |
-| `test_custom_max_pages` | method | `tests/test_pagination.py:187` | `def test_custom_max_pages(self)` |
-| `test_custom_param_names` | method | `tests/test_pagination.py:66` | `def test_custom_param_names(self)` |
-| `test_default_config_disabled` | method | `tests/test_pagination.py:131` | `def test_default_config_disabled(self)` |
-| `test_default_max_pages` | method | `tests/test_pagination.py:183` | `def test_default_max_pages(self)` |
-| `test_default_param_name` | method | `tests/test_pagination.py:34` | `def test_default_param_name(self)` |
-| `test_disabled_strategy_returns_none` | method | `tests/test_pagination.py:107` | `def test_disabled_strategy_returns_none(self)` |
-| `test_empty_cursor_returns_none` | method | `tests/test_pagination.py:95` | `def test_empty_cursor_returns_none(self)` |
-| `test_empty_dict_disabled` | method | `tests/test_pagination.py:135` | `def test_empty_dict_disabled(self)` |
-| `test_empty_string_strategy_disabled` | method | `tests/test_pagination.py:236` | `def test_empty_string_strategy_disabled(self)` |
-| `test_enabled_when_strategy_set` | method | `tests/test_pagination.py:143` | `def test_enabled_when_strategy_set(self)` |
-| `test_extracts_cursor_from_nested_path` | method | `tests/test_pagination.py:86` | `def test_extracts_cursor_from_nested_path(self)` |
-| `test_extracts_cursor_from_simple_path` | method | `tests/test_pagination.py:81` | `def test_extracts_cursor_from_simple_path(self)` |
-| `test_first_page_is_one` | method | `tests/test_pagination.py:24` | `def test_first_page_is_one(self)` |
-| `test_first_page_offset_zero` | method | `tests/test_pagination.py:51` | `def test_first_page_offset_zero(self)` |
-| `test_full_page_not_detected_as_partial` | method | `tests/test_pagination.py:159` | `def test_full_page_not_detected_as_partial(self)` |
-| `test_list_response_counted_directly` | method | `tests/test_pagination.py:164` | `def test_list_response_counted_directly(self)` |
-| `test_missing_path_returns_none` | method | `tests/test_pagination.py:91` | `def test_missing_path_returns_none(self)` |
-| `test_no_pagination_returns_empty` | method | `tests/test_pagination.py:39` | `def test_no_pagination_returns_empty(self)` |
-| `test_non_dict_response_returns_none` | method | `tests/test_pagination.py:103` | `def test_non_dict_response_returns_none(self)` |
-| `test_none_disabled` | method | `tests/test_pagination.py:139` | `def test_none_disabled(self)` |
-| `test_null_cursor_returns_none` | method | `tests/test_pagination.py:99` | `def test_null_cursor_returns_none(self)` |
-| `test_partial_dict_uses_defaults` | method | `tests/test_pagination.py:230` | `def test_partial_dict_uses_defaults(self)` |
-| `test_partial_page_detected` | method | `tests/test_pagination.py:154` | `def test_partial_page_detected(self)` |
-| `test_second_page_increments` | method | `tests/test_pagination.py:29` | `def test_second_page_increments(self)` |
-| `test_second_page_offset_25` | method | `tests/test_pagination.py:56` | `def test_second_page_offset_25(self)` |
-| `test_third_page_offset_50` | method | `tests/test_pagination.py:61` | `def test_third_page_offset_50(self)` |
-| `test_using_custom_response_list_path` | method | `tests/test_pagination.py:168` | `def test_using_custom_response_list_path(self)` |
-| `test_zero_page_size_means_no_check` | method | `tests/test_pagination.py:193` | `def test_zero_page_size_means_no_check(self)` |
-| `TestP1Totality` | class | `tests/test_parsers.py:19` | `class TestP1Totality` |
-| `TestP2NoRegression` | class | `tests/test_parsers.py:50` | `class TestP2NoRegression` |
-| `test_ethplorer_valid` | method | `tests/test_parsers.py:72` | `def test_ethplorer_valid(self)` |
-| `test_keybase_missing_them` | method | `tests/test_parsers.py:43` | `def test_keybase_missing_them(self)` |
-| `test_keybase_valid` | method | `tests/test_parsers.py:58` | `def test_keybase_valid(self)` |
-| `test_otx_null_entry_skipped` | method | `tests/test_parsers.py:39` | `def test_otx_null_entry_skipped(self)` |
-| `test_otx_valid` | method | `tests/test_parsers.py:51` | `def test_otx_valid(self)` |
-| `test_parser_is_total` | method | `tests/test_parsers.py:35` | `def test_parser_is_total(self, parser_name, payload)` |
-| `test_wayback_non_list_header` | method | `tests/test_parsers.py:46` | `def test_wayback_non_list_header(self)` |
-| `TestCtLogSubdomains` | class | `tests/test_pdns_monitor.py:18` | `class TestCtLogSubdomains` |
-| `TestIPHistory` | class | `tests/test_pdns_monitor.py:32` | `class TestIPHistory` |
-| `TestMonitorPollInterval` | class | `tests/test_pdns_monitor.py:111` | `class TestMonitorPollInterval` |
-| `TestNewCertificates` | class | `tests/test_pdns_monitor.py:55` | `class TestNewCertificates` |
-| `TestNoAxfr` | class | `tests/test_pdns_monitor.py:76` | `class TestNoAxfr` |
-| `TestNoData` | class | `tests/test_pdns_monitor.py:47` | `class TestNoData` |
-| `TestSubdomainStatusClassification` | class | `tests/test_pdns_monitor.py:102` | `class TestSubdomainStatusClassification` |
-| `TestWildcardCert` | class | `tests/test_pdns_monitor.py:85` | `class TestWildcardCert` |
-| `test_active_status_when_resolves` | method | `tests/test_pdns_monitor.py:103` | `def test_active_status_when_resolves(self)` |
-| `test_empty_when_no_history` | method | `tests/test_pdns_monitor.py:48` | `def test_empty_when_no_history(self)` |
-| `test_inactive_when_no_resolution` | method | `tests/test_pdns_monitor.py:106` | `def test_inactive_when_no_resolution(self)` |
-| `test_minimum_poll_interval` | method | `tests/test_pdns_monitor.py:112` | `def test_minimum_poll_interval(self)` |
-| `test_new_cert_with_san` | method | `tests/test_pdns_monitor.py:56` | `def test_new_cert_with_san(self)` |
-| `test_no_zone_transfer_attempted` | method | `tests/test_pdns_monitor.py:77` | `def test_no_zone_transfer_attempted(self)` |
-| `test_returns_subdomains_from_ct` | method | `tests/test_pdns_monitor.py:19` | `def test_returns_subdomains_from_ct(self)` |
-| `test_tracks_ip_changes` | method | `tests/test_pdns_monitor.py:33` | `def test_tracks_ip_changes(self)` |
-| `test_wildcard_cert_detected` | method | `tests/test_pdns_monitor.py:86` | `def test_wildcard_cert_detected(self)` |
-| `TestBreachPasswordContext` | class | `tests/test_people_intel.py:57` | `class TestBreachPasswordContext` |
-| `TestCrossBreachCorrelation` | class | `tests/test_people_intel.py:108` | `class TestCrossBreachCorrelation` |
-| `TestEmailPatternInference` | class | `tests/test_people_intel.py:81` | `class TestEmailPatternInference` |
-| `TestHappyPathEmployeeDiscovery` | class | `tests/test_people_intel.py:28` | `class TestHappyPathEmployeeDiscovery` |
-| `TestInvalidDomain` | class | `tests/test_people_intel.py:50` | `class TestInvalidDomain` |
-| `TestNoEmployees` | class | `tests/test_people_intel.py:42` | `class TestNoEmployees` |
-| `TestNoRawPasswords` | class | `tests/test_people_intel.py:128` | `class TestNoRawPasswords` |
-| `TestSingleEmailAmbiguous` | class | `tests/test_people_intel.py:101` | `class TestSingleEmailAmbiguous` |
-| `_make_emp` | function | `tests/test_people_intel.py:18` | `def _make_emp(name, role, email)` |
-| `test_breach_with_password_is_critical` | method | `tests/test_people_intel.py:58` | `def test_breach_with_password_is_critical(self)` |
-| `test_empty_when_no_employees` | method | `tests/test_people_intel.py:43` | `def test_empty_when_no_employees(self)` |
-| `test_infers_first_dot_last_pattern` | method | `tests/test_people_intel.py:82` | `def test_infers_first_dot_last_pattern(self)` |
-| `test_infers_firstinitial_last_pattern` | method | `tests/test_people_intel.py:91` | `def test_infers_firstinitial_last_pattern(self)` |
-| `test_multiple_breaches_increase_risk` | method | `tests/test_people_intel.py:109` | `def test_multiple_breaches_increase_risk(self)` |
-| `test_passwords_not_in_serialised_output` | method | `tests/test_people_intel.py:129` | `def test_passwords_not_in_serialised_output(self)` |
-| `test_rejects_invalid_domain` | method | `tests/test_people_intel.py:51` | `def test_rejects_invalid_domain(self)` |
-| `test_returns_employees_from_domain` | method | `tests/test_people_intel.py:29` | `def test_returns_employees_from_domain(self)` |
-| `test_single_email_low_confidence` | method | `tests/test_people_intel.py:102` | `def test_single_email_low_confidence(self)` |
-| `TestCorroborationLiftsScore` | class | `tests/test_probabilistic_fusion.py:110` | `class TestCorroborationLiftsScore` |
-| `TestFirstSightingWeighted` | class | `tests/test_probabilistic_fusion.py:170` | `class TestFirstSightingWeighted` |
-| `TestFusionStoreRegression` | class | `tests/test_probabilistic_fusion.py:217` | `class TestFusionStoreRegression` |
-| `TestMergeMonotonic` | class | `tests/test_probabilistic_fusion.py:142` | `class TestMergeMonotonic` |
-| `TestPrimarySourceRaisesLowConf` | class | `tests/test_probabilistic_fusion.py:48` | `class TestPrimarySourceRaisesLowConf` |
-| `TestRelationshipBayesian` | class | `tests/test_probabilistic_fusion.py:192` | `class TestRelationshipBayesian` |
-| `TestTertiaryCannotOverride` | class | `tests/test_probabilistic_fusion.py:77` | `class TestTertiaryCannotOverride` |
-| `_entity` | function | `tests/test_probabilistic_fusion.py:30` | `def _entity(etype, value, source, confidence)` |
-| `_fs` | function | `tests/test_probabilistic_fusion.py:17` | `def _fs()` |
-| `_teardown` | function | `tests/test_probabilistic_fusion.py:23` | `def _teardown(store, tmp)` |
-| `test_add_observation_and_stats` | method | `tests/test_probabilistic_fusion.py:275` | `def test_add_observation_and_stats(self)` |
-| `test_corroborated_properties` | method | `tests/test_probabilistic_fusion.py:320` | `def test_corroborated_properties(self)` |
-| `test_empty_type_returns_empty` | method | `tests/test_probabilistic_fusion.py:259` | `def test_empty_type_returns_empty(self)` |
-| `test_empty_value_returns_empty` | method | `tests/test_probabilistic_fusion.py:267` | `def test_empty_value_returns_empty(self)` |
-| `test_entity_id_deterministic` | method | `tests/test_probabilistic_fusion.py:220` | `def test_entity_id_deterministic(self)` |
-| `test_entity_source_count_tracks` | method | `tests/test_probabilistic_fusion.py:229` | `def test_entity_source_count_tracks(self)` |
-| `test_get_entity_nonexistent` | method | `tests/test_probabilistic_fusion.py:333` | `def test_get_entity_nonexistent(self)` |
-| `test_lower_confidence_never_decreases` | method | `tests/test_probabilistic_fusion.py:145` | `def test_lower_confidence_never_decreases(self)` |
-| `test_observation_count_advances` | method | `tests/test_probabilistic_fusion.py:243` | `def test_observation_count_advances(self)` |
-| `test_open_store_closes_gracefully` | method | `tests/test_probabilistic_fusion.py:340` | `def test_open_store_closes_gracefully(self)` |
-| `test_primary_source_raises_score` | method | `tests/test_probabilistic_fusion.py:51` | `def test_primary_source_raises_score(self)` |
-| `test_register_sources` | method | `tests/test_probabilistic_fusion.py:290` | `def test_register_sources(self)` |
-| `test_relationship_untrusted_cannot_override` | method | `tests/test_probabilistic_fusion.py:195` | `def test_relationship_untrusted_cannot_override(self)` |
-| `test_search_entities` | method | `tests/test_probabilistic_fusion.py:305` | `def test_search_entities(self)` |
-| `test_two_sources_are_better_than_one` | method | `tests/test_probabilistic_fusion.py:113` | `def test_two_sources_are_better_than_one(self)` |
-| `test_untrusted_first_sighting_discounted` | method | `tests/test_probabilistic_fusion.py:173` | `def test_untrusted_first_sighting_discounted(self)` |
-| `test_untrusted_source_cannot_override` | method | `tests/test_probabilistic_fusion.py:80` | `def test_untrusted_source_cannot_override(self)` |
-| `test_at_handle` | function | `tests/test_query_intent.py:17` | `def test_at_handle()` |
-| `test_backward_compat` | function | `tests/test_query_intent.py:31` | `def test_backward_compat()` |
-| `test_btc_uppercase_bech32` | function | `tests/test_query_intent.py:27` | `def test_btc_uppercase_bech32()` |
-| `test_mac` | function | `tests/test_query_intent.py:12` | `def test_mac()` |
-| `test_phone` | function | `tests/test_query_intent.py:7` | `def test_phone()` |
-| `test_url_normalises_to_host` | function | `tests/test_query_intent.py:22` | `def test_url_normalises_to_host()` |
-| `TestFusionResultDataclass` | class | `tests/test_recon_fusion.py:252` | `class TestFusionResultDataclass` |
-| `TestIntegrationMultiEntity` | class | `tests/test_recon_fusion.py:227` | `class TestIntegrationMultiEntity` |
-| `TestRelevanceTierEnum` | class | `tests/test_recon_fusion.py:267` | `class TestRelevanceTierEnum` |
-| `TestS10EntityWithoutType` | class | `tests/test_recon_fusion.py:183` | `class TestS10EntityWithoutType` |
-| `TestS11Dedup` | class | `tests/test_recon_fusion.py:195` | `class TestS11Dedup` |
-| `TestS12Ordering` | class | `tests/test_recon_fusion.py:212` | `class TestS12Ordering` |
-| `TestS1CriticalCorroborated` | class | `tests/test_recon_fusion.py:46` | `class TestS1CriticalCorroborated` |
-| `TestS2TwoReliableSources` | class | `tests/test_recon_fusion.py:65` | `class TestS2TwoReliableSources` |
-| `TestS3SingleHighReliability` | class | `tests/test_recon_fusion.py:82` | `class TestS3SingleHighReliability` |
-| `TestS4SingleLowReliability` | class | `tests/test_recon_fusion.py:102` | `class TestS4SingleLowReliability` |
-| `TestS5EmptyInput` | class | `tests/test_recon_fusion.py:117` | `class TestS5EmptyInput` |
-| `TestS6DirectMatchBoost` | class | `tests/test_recon_fusion.py:130` | `class TestS6DirectMatchBoost` |
-| `TestS7EmptyQuery` | class | `tests/test_recon_fusion.py:147` | `class TestS7EmptyQuery` |
-| `TestS8BadConfig` | class | `tests/test_recon_fusion.py:157` | `class TestS8BadConfig` |
-| `TestS9NoneObservations` | class | `tests/test_recon_fusion.py:173` | `class TestS9NoneObservations` |
-| `_entity` | function | `tests/test_recon_fusion.py:31` | `def _entity(etype, value, confidence, sources)` |
-| `_observation` | function | `tests/test_recon_fusion.py:14` | `def _observation(source, category, parser, status, parsed)` |
-| `test_bad_thresholds_raise` | method | `tests/test_recon_fusion.py:160` | `def test_bad_thresholds_raise(self)` |
-| `test_critical_with_5_sources` | method | `tests/test_recon_fusion.py:49` | `def test_critical_with_5_sources(self)` |
-| `test_direct_match_boosts_score` | method | `tests/test_recon_fusion.py:133` | `def test_direct_match_boosts_score(self)` |
-| `test_empty_observations_and_entities` | method | `tests/test_recon_fusion.py:120` | `def test_empty_observations_and_entities(self)` |
-| `test_empty_query_raises` | method | `tests/test_recon_fusion.py:150` | `def test_empty_query_raises(self)` |
-| `test_entity_without_type_ignored` | method | `tests/test_recon_fusion.py:186` | `def test_entity_without_type_ignored(self)` |
-| `test_enum_members` | method | `tests/test_recon_fusion.py:270` | `def test_enum_members(self)` |
-| `test_enum_order_list` | method | `tests/test_recon_fusion.py:277` | `def test_enum_order_list(self)` |
-| `test_fusion_result_serialisable` | method | `tests/test_recon_fusion.py:255` | `def test_fusion_result_serialisable(self)` |
-| `test_identical_observations_deduped` | method | `tests/test_recon_fusion.py:198` | `def test_identical_observations_deduped(self)` |
-| `test_mixed_entities_across_tiers` | method | `tests/test_recon_fusion.py:230` | `def test_mixed_entities_across_tiers(self)` |
-| `test_none_observations_safe` | method | `tests/test_recon_fusion.py:176` | `def test_none_observations_safe(self)` |
-| `test_single_a_source_is_medium` | method | `tests/test_recon_fusion.py:85` | `def test_single_a_source_is_medium(self)` |
-| `test_single_f_source_is_noise` | method | `tests/test_recon_fusion.py:105` | `def test_single_f_source_is_noise(self)` |
-| `test_tier_ordered_by_score` | method | `tests/test_recon_fusion.py:215` | `def test_tier_ordered_by_score(self)` |
-| `test_two_reliable_sources_critical` | method | `tests/test_recon_fusion.py:68` | `def test_two_reliable_sources_critical(self)` |
-| `TestCredentialsRedacted` | class | `tests/test_recon_report.py:106` | `class TestCredentialsRedacted` |
-| `TestExecutiveSummaryFindings` | class | `tests/test_recon_report.py:42` | `class TestExecutiveSummaryFindings` |
-| `TestFullReport` | class | `tests/test_recon_report.py:28` | `class TestFullReport` |
-| `TestMinimalReport` | class | `tests/test_recon_report.py:57` | `class TestMinimalReport` |
-| `TestRecommendationsOrdered` | class | `tests/test_recon_report.py:98` | `class TestRecommendationsOrdered` |
-| `TestSingleFindingReport` | class | `tests/test_recon_report.py:133` | `class TestSingleFindingReport` |
-| `TestSubdomainTree` | class | `tests/test_recon_report.py:119` | `class TestSubdomainTree` |
-| `TestTlpClassification` | class | `tests/test_recon_report.py:72` | `class TestTlpClassification` |
-| `_make_meta` | function | `tests/test_recon_report.py:18` | `def _make_meta()` |
-| `test_ascii_tree_generated` | method | `tests/test_recon_report.py:120` | `def test_ascii_tree_generated(self)` |
-| `test_aws_key_redacted` | method | `tests/test_recon_report.py:107` | `def test_aws_key_redacted(self)` |
-| `test_classification_propagates_to_exec_summary` | method | `tests/test_recon_report.py:81` | `def test_classification_propagates_to_exec_summary(self)` |
-| `test_contains_all_sections` | method | `tests/test_recon_report.py:29` | `def test_contains_all_sections(self)` |
-| `test_critical_first` | method | `tests/test_recon_report.py:99` | `def test_critical_first(self)` |
-| `test_mentions_critical_findings` | method | `tests/test_recon_report.py:43` | `def test_mentions_critical_findings(self)` |
-| `test_minimal_report_with_no_findings` | method | `tests/test_recon_report.py:58` | `def test_minimal_report_with_no_findings(self)` |
-| `test_password_redacted` | method | `tests/test_recon_report.py:112` | `def test_password_redacted(self)` |
-| `test_single_finding_prominent` | method | `tests/test_recon_report.py:134` | `def test_single_finding_prominent(self)` |
-| `test_tlp_amber_in_header` | method | `tests/test_recon_report.py:73` | `def test_tlp_amber_in_header(self)` |
-| `TestBoundedSmoke` | class | `tests/test_reliability_scoring.py:455` | `class TestBoundedSmoke` |
-| `TestDeterminism` | class | `tests/test_reliability_scoring.py:414` | `class TestDeterminism` |
-| `TestHappyPathHighReliabilityCorroboratedFresh` | class | `tests/test_reliability_scoring.py:47` | `class TestHappyPathHighReliabilityCorroboratedFresh` |
-| `TestHostileSourceNameIsHandledSafely` | class | `tests/test_reliability_scoring.py:272` | `class TestHostileSourceNameIsHandledSafely` |
-| `TestInvalidInputRaisesValueError` | class | `tests/test_reliability_scoring.py:227` | `class TestInvalidInputRaisesValueError` |
-| `TestMergeReliableBeatsLessReliable` | class | `tests/test_reliability_scoring.py:301` | `class TestMergeReliableBeatsLessReliable` |
-| `TestMergeUnreliableCannotRaise` | class | `tests/test_reliability_scoring.py:368` | `class TestMergeUnreliableCannotRaise` |
-| `TestReliabilityWeightHelpers` | class | `tests/test_reliability_scoring.py:694` | `class TestReliabilityWeightHelpers` |
-| `TestSourceHierarchyInMerge` | class | `tests/test_reliability_scoring.py:630` | `class TestSourceHierarchyInMerge` |
-| `TestSourceHierarchyPrimaryBeatsSecondaryBeatsTertiary` | class | `tests/test_reliability_scoring.py:485` | `class TestSourceHierarchyPrimaryBeatsSecondaryBeatsTertiary` |
-| `TestSourceHierarchyPrimaryCBeatsTertiaryA` | class | `tests/test_reliability_scoring.py:552` | `class TestSourceHierarchyPrimaryCBeatsTertiaryA` |
-| `TestSourceTypeFromName` | class | `tests/test_reliability_scoring.py:596` | `class TestSourceTypeFromName` |
-| `TestSourceTypeWeightsBounded` | class | `tests/test_reliability_scoring.py:664` | `class TestSourceTypeWeightsBounded` |
-| `TestUnknownSourceFallsBackToDefault` | class | `tests/test_reliability_scoring.py:111` | `class TestUnknownSourceFallsBackToDefault` |
-| `TestVeryOldObservationDecaysToZero` | class | `tests/test_reliability_scoring.py:190` | `class TestVeryOldObservationDecaysToZero` |
-| `TestZeroCorroborationYieldsZeroScore` | class | `tests/test_reliability_scoring.py:171` | `class TestZeroCorroborationYieldsZeroScore` |
-| `test_base_confidence_out_of_range_raises` | method | `tests/test_reliability_scoring.py:245` | `def test_base_confidence_out_of_range_raises(self, bad)` |
-| `test_compute_confidence_is_pure` | method | `tests/test_reliability_scoring.py:417` | `def test_compute_confidence_is_pure(self)` |
-| `test_corroboration_weight_matches_log10` | method | `tests/test_reliability_scoring.py:88` | `def test_corroboration_weight_matches_log10(self)` |
-| `test_credibility_weight_for_probably_true` | method | `tests/test_reliability_scoring.py:97` | `def test_credibility_weight_for_probably_true(self)` |
-| `test_credibility_weights_match_nato_admiralty` | method | `tests/test_reliability_scoring.py:467` | `def test_credibility_weights_match_nato_admiralty(self)` |
-| `test_default_credibility_is_cannot_be_judged` | method | `tests/test_reliability_scoring.py:478` | `def test_default_credibility_is_cannot_be_judged(self)` |
-| `test_default_half_life_is_thirty_days` | method | `tests/test_reliability_scoring.py:475` | `def test_default_half_life_is_thirty_days(self)` |
-| `test_empty_falls_back` | method | `tests/test_reliability_scoring.py:617` | `def test_empty_falls_back(self)` |
-| `test_f_source_against_strong_existing_keeps_existing` | method | `tests/test_reliability_scoring.py:371` | `def test_f_source_against_strong_existing_keeps_existing(self)` |
-| `test_freshness_is_monotonically_decreasing` | method | `tests/test_reliability_scoring.py:206` | `def test_freshness_is_monotonically_decreasing(self)` |
-| `test_freshness_weight_is_one_when_age_zero` | method | `tests/test_reliability_scoring.py:78` | `def test_freshness_weight_is_one_when_age_zero(self)` |
-| `test_half_life_negative_raises` | method | `tests/test_reliability_scoring.py:260` | `def test_half_life_negative_raises(self)` |
-| `test_half_life_zero_raises` | method | `tests/test_reliability_scoring.py:252` | `def test_half_life_zero_raises(self)` |
-| `test_hostile_input_does_not_raise` | method | `tests/test_reliability_scoring.py:620` | `def test_hostile_input_does_not_raise(self)` |
-| `test_hostile_name_does_not_raise` | method | `tests/test_reliability_scoring.py:290` | `def test_hostile_name_does_not_raise(self, hostile)` |
-| `test_invalid_override_falls_back` | method | `tests/test_reliability_scoring.py:711` | `def test_invalid_override_falls_back(self)` |
-| `test_known_source_letter` | method | `tests/test_reliability_scoring.py:698` | `def test_known_source_letter(self)` |
-| `test_leakcheck_is_tertiary` | method | `tests/test_reliability_scoring.py:602` | `def test_leakcheck_is_tertiary(self)` |
-| `test_letter_helper` | method | `tests/test_reliability_scoring.py:716` | `def test_letter_helper(self)` |
-| `test_merge_confidence_is_pure` | method | `tests/test_reliability_scoring.py:430` | `def test_merge_confidence_is_pure(self)` |
-| `test_merge_existing_out_of_range_raises` | method | `tests/test_reliability_scoring.py:386` | `def test_merge_existing_out_of_range_raises(self)` |
-| `test_merge_keeps_existing_when_new_is_weaker` | method | `tests/test_reliability_scoring.py:337` | `def test_merge_keeps_existing_when_new_is_weaker(self)` |
-| `test_merge_new_observation_out_of_range_raises` | method | `tests/test_reliability_scoring.py:398` | `def test_merge_new_observation_out_of_range_raises(self)` |
-| `test_merge_result_is_always_bounded` | method | `tests/test_reliability_scoring.py:352` | `def test_merge_result_is_always_bounded(self)` |
-| `test_merge_takes_max_of_existing_and_new` | method | `tests/test_reliability_scoring.py:321` | `def test_merge_takes_max_of_existing_and_new(self)` |
-| `test_negative_corroboration_count_raises` | method | `tests/test_reliability_scoring.py:230` | `def test_negative_corroboration_count_raises(self)` |
-| `test_negative_observation_age_raises` | method | `tests/test_reliability_scoring.py:237` | `def test_negative_observation_age_raises(self)` |
-| `test_new_a_source_raises_score` | method | `tests/test_reliability_scoring.py:304` | `def test_new_a_source_raises_score(self)` |
-| `test_new_primary_raises_score` | method | `tests/test_reliability_scoring.py:633` | `def test_new_primary_raises_score(self)` |
-| `test_new_tertiary_does_not_raise_weak_existing` | method | `tests/test_reliability_scoring.py:646` | `def test_new_tertiary_does_not_raise_weak_existing(self)` |
-| `test_none_falls_back` | method | `tests/test_reliability_scoring.py:614` | `def test_none_falls_back(self)` |
-| `test_one_year_old_with_low_corroboration_decays` | method | `tests/test_reliability_scoring.py:193` | `def test_one_year_old_with_low_corroboration_decays(self)` |
-| `test_override_wins` | method | `tests/test_reliability_scoring.py:708` | `def test_override_wins(self)` |
-| `test_primary_always_gives_one` | method | `tests/test_reliability_scoring.py:672` | `def test_primary_always_gives_one(self)` |
-| `test_primary_c_beats_tertiary_a` | method | `tests/test_reliability_scoring.py:555` | `def test_primary_c_beats_tertiary_a(self)` |
-| `test_primary_c_weight` | method | `tests/test_reliability_scoring.py:582` | `def test_primary_c_weight(self)` |
-| `test_primary_tertiary_score_order` | method | `tests/test_reliability_scoring.py:488` | `def test_primary_tertiary_score_order(self)` |
-| `test_primary_weight_is_one` | method | `tests/test_reliability_scoring.py:521` | `def test_primary_weight_is_one(self)` |
-| `test_rdap_is_primary` | method | `tests/test_reliability_scoring.py:599` | `def test_rdap_is_primary(self)` |
-| `test_reliability_weight_is_one` | method | `tests/test_reliability_scoring.py:69` | `def test_reliability_weight_is_one(self)` |
-| `test_reliability_weights_match_nato_admiralty` | method | `tests/test_reliability_scoring.py:458` | `def test_reliability_weights_match_nato_admiralty(self)` |
-| `test_score_in_high_band` | method | `tests/test_reliability_scoring.py:50` | `def test_score_in_high_band(self)` |
-| `test_secondary_weight_is_085` | method | `tests/test_reliability_scoring.py:530` | `def test_secondary_weight_is_085(self)` |
-| `test_shodan_is_secondary` | method | `tests/test_reliability_scoring.py:608` | `def test_shodan_is_secondary(self)` |
-| `test_source_type_weights_are_exact` | method | `tests/test_reliability_scoring.py:667` | `def test_source_type_weights_are_exact(self)` |
-| `test_tertiary_always_gives_060` | method | `tests/test_reliability_scoring.py:681` | `def test_tertiary_always_gives_060(self)` |
-| `test_tertiary_weight_is_060` | method | `tests/test_reliability_scoring.py:539` | `def test_tertiary_weight_is_060(self)` |
-| `test_unknown_falls_back_to_default` | method | `tests/test_reliability_scoring.py:611` | `def test_unknown_falls_back_to_default(self)` |
-| `test_unknown_source_falls_back_to_default` | method | `tests/test_reliability_scoring.py:703` | `def test_unknown_source_falls_back_to_default(self)` |
-| `test_unknown_source_produces_weak_score_with_one_corroboration` | method | `tests/test_reliability_scoring.py:128` | `def test_unknown_source_produces_weak_score_with_one_corroboration(self)` |
-| `test_unknown_source_returns_default` | method | `tests/test_reliability_scoring.py:122` | `def test_unknown_source_returns_default(self, name)` |
-| `test_unknown_source_with_many_corroborators_reaches_high_band` | method | `tests/test_reliability_scoring.py:148` | `def test_unknown_source_with_many_corroborators_reaches_high_band(self)` |
-| `test_wikidata_is_secondary` | method | `tests/test_reliability_scoring.py:605` | `def test_wikidata_is_secondary(self)` |
-| `test_zero_corroboration_collapses_score` | method | `tests/test_reliability_scoring.py:174` | `def test_zero_corroboration_collapses_score(self)` |
-| `test_client_defaults_to_central_policy` | function | `tests/test_retry_policy.py:14` | `def test_client_defaults_to_central_policy()` |
-| `test_delays_geometric_and_capped` | function | `tests/test_retry_policy.py:5` | `def test_delays_geometric_and_capped()` |
-| `TestBuildReport` | class | `tests/test_scope.py:79` | `class TestBuildReport` |
-| `TestClassify` | class | `tests/test_scope.py:48` | `class TestClassify` |
-| `TestNormaliseAsset` | class | `tests/test_scope.py:32` | `class TestNormaliseAsset` |
-| `TestParseRules` | class | `tests/test_scope.py:43` | `class TestParseRules` |
-| `test_cidr_and_single_ip` | method | `tests/test_scope.py:59` | `def test_cidr_and_single_ip(self)` |
-| `test_dedup_hosts_ips_and_buckets` | method | `tests/test_scope.py:80` | `def test_dedup_hosts_ips_and_buckets(self)` |
-| `test_empty_asset_unknown` | method | `tests/test_scope.py:74` | `def test_empty_asset_unknown(self)` |
-| `test_foreign_host_unknown` | method | `tests/test_scope.py:70` | `def test_foreign_host_unknown(self)` |
-| `test_ipv6_brackets_stripped` | method | `tests/test_scope.py:39` | `def test_ipv6_brackets_stripped(self)` |
-| `test_out_of_scope_precedence` | method | `tests/test_scope.py:65` | `def test_out_of_scope_precedence(self)` |
-| `test_regex_rule` | method | `tests/test_scope.py:54` | `def test_regex_rule(self)` |
-| `test_skips_blanks_and_comments` | method | `tests/test_scope.py:44` | `def test_skips_blanks_and_comments(self)` |
-| `test_strip_scheme_path_port` | method | `tests/test_scope.py:33` | `def test_strip_scheme_path_port(self)` |
-| `test_strip_trailing_dot` | method | `tests/test_scope.py:36` | `def test_strip_trailing_dot(self)` |
-| `test_wildcard_matches_subdomain_and_apex` | method | `tests/test_scope.py:49` | `def test_wildcard_matches_subdomain_and_apex(self)` |
-| `_render_index` | function | `tests/test_search_telemetry.py:36` | `def _render_index()` |
-| `_valid_kwargs` | function | `tests/test_search_telemetry.py:163` | `def _valid_kwargs()` |
-| `test_default_telemetry_is_a_shared_instance` | function | `tests/test_search_telemetry.py:247` | `def test_default_telemetry_is_a_shared_instance()` |
-| `test_s10_brand_collision_rejected` | function | `tests/test_search_telemetry.py:212` | `def test_s10_brand_collision_rejected()` |
-| `test_s10_duplicate_phase_rejected` | function | `tests/test_search_telemetry.py:192` | `def test_s10_duplicate_phase_rejected()` |
-| `test_s10_emoji_in_catalog_rejected` | function | `tests/test_search_telemetry.py:205` | `def test_s10_emoji_in_catalog_rejected()` |
-| `test_s10_empty_brand_rejected` | function | `tests/test_search_telemetry.py:178` | `def test_s10_empty_brand_rejected()` |
-| `test_s10_missing_sentinel_phase_rejected` | function | `tests/test_search_telemetry.py:219` | `def test_s10_missing_sentinel_phase_rejected()` |
-| `test_s10_no_tips_rejected` | function | `tests/test_search_telemetry.py:185` | `def test_s10_no_tips_rejected()` |
-| `test_s11_template_renders_from_catalog` | function | `tests/test_search_telemetry.py:233` | `def test_s11_template_renders_from_catalog()` |
-| `test_s1_determinate_progress_midsearch` | function | `tests/test_search_telemetry.py:52` | `def test_s1_determinate_progress_midsearch()` |
-| `test_s2_indeterminate_progress` | function | `tests/test_search_telemetry.py:67` | `def test_s2_indeterminate_progress()` |
-| `test_s3_completion_stops_spinner` | function | `tests/test_search_telemetry.py:79` | `def test_s3_completion_stops_spinner()` |
-| `test_s4_out_of_range_is_clamped` | function | `tests/test_search_telemetry.py:90` | `def test_s4_out_of_range_is_clamped()` |
-| `test_s5_unknown_phase_rejected` | function | `tests/test_search_telemetry.py:103` | `def test_s5_unknown_phase_rejected()` |
-| `test_s6_catalog_is_brand_and_emoji_clean` | function | `tests/test_search_telemetry.py:114` | `def test_s6_catalog_is_brand_and_emoji_clean()` |
-| `test_s7_rendered_template_has_no_third_party_brand` | function | `tests/test_search_telemetry.py:132` | `def test_s7_rendered_template_has_no_third_party_brand()` |
-| `test_s8_rendered_chrome_has_no_emoji` | function | `tests/test_search_telemetry.py:141` | `def test_s8_rendered_chrome_has_no_emoji()` |
-| `test_s9_brand_predicate_boundaries` | function | `tests/test_search_telemetry.py:153` | `def test_s9_brand_predicate_boundaries()` |
-| `TestAlerterNoRedirect` | class | `tests/test_security_remediation.py:538` | `class TestAlerterNoRedirect` |
-| `TestAlerterSsrf` | class | `tests/test_security_remediation.py:498` | `class TestAlerterSsrf` |
-| `TestCiWorkflowPermissions` | class | `tests/test_security_remediation.py:306` | `class TestCiWorkflowPermissions` |
-| `TestHttpsRedirectSafety` | class | `tests/test_security_remediation.py:260` | `class TestHttpsRedirectSafety` |
-| `TestInfoExposureEncryption` | class | `tests/test_security_remediation.py:75` | `class TestInfoExposureEncryption` |
-| `TestInfoExposureSourceOps` | class | `tests/test_security_remediation.py:176` | `class TestInfoExposureSourceOps` |
-| `TestJavaScriptDomSafety` | class | `tests/test_security_remediation.py:431` | `class TestJavaScriptDomSafety` |
-| `TestOsirisExceptionSafety` | class | `tests/test_security_remediation.py:336` | `class TestOsirisExceptionSafety` |
-| `TestSsrfLogSanitisation` | class | `tests/test_security_remediation.py:25` | `class TestSsrfLogSanitisation` |
-| `TestTooltipSinkHardening` | class | `tests/test_security_remediation.py:592` | `class TestTooltipSinkHardening` |
-| `TestWebSecurityRedirect` | class | `tests/test_security_remediation.py:399` | `class TestWebSecurityRedirect` |
-| `_Fake302` | class | `tests/test_security_remediation.py:555` | `class _Fake302` |
-| `_FakeOpener` | class | `tests/test_security_remediation.py:564` | `class _FakeOpener` |
 
 Next: [SYMBOLS_p7.md](SYMBOLS_p7.md)

@@ -1,6 +1,6 @@
 # `estorides_core.entity_resolution`
 
-> Source: [estorides_core/entity_resolution.py:1](../../estorides_core/entity_resolution.py#L1) | language `py` | coverage 78.9% | [API index](../index.md)
+> Source: [estorides_core/entity_resolution.py:1](../../estorides_core/entity_resolution.py#L1) | language `py` | coverage 72.7% | [API index](../index.md)
 
 estorides_core.entity_resolution ================================ Canonical identity layer.
 
@@ -36,6 +36,7 @@ The engine is stdlib-only. The optional cross-run identity store lives in
 ## Contents
 
 - **Classes:** [`MatchScore`](#matchscore), [`CanonicalEntity`](#canonicalentity), [`SameAsLink`](#sameaslink), [`ResolutionResult`](#resolutionresult), [`EntityResolver`](#entityresolver)
+- **Protocols:** [`IdentityStore`](#identitystore)
 - **Functions:** [`jaro`](#jaro), [`jaro_winkler`](#jaro_winkler), [`normalize_value`](#normalize_value), [`canonical_id`](#canonical_id), [`blocking_keys`](#blocking_keys), [`score_pair`](#score_pair), [`resolve_entities`](#resolve_entities)
 - **Constants:** [`DETERMINISTIC_TYPES`](#deterministic_types), [`FUZZY_TYPES`](#fuzzy_types), [`MERGE_ELIGIBLE_TYPES`](#merge_eligible_types)
 
@@ -53,13 +54,13 @@ classDiagram
     CanonicalEntity : str value
     CanonicalEntity : str normalized
     CanonicalEntity : float confidence
-    CanonicalEntity : List[str] sources
-    CanonicalEntity : List[str] aliases
-    CanonicalEntity : List[str] scripts
+    CanonicalEntity : list[str] sources
+    CanonicalEntity : list[str] aliases
+    CanonicalEntity : list[str] scripts
     CanonicalEntity : int member_count
     CanonicalEntity : str match_method
     CanonicalEntity : float match_score
-    CanonicalEntity : Dict[str, object] attributes
+    CanonicalEntity : dict[str, object] attributes
     CanonicalEntity : to_dict()
     CanonicalEntity : to_entity()
     class SameAsLink
@@ -69,9 +70,13 @@ classDiagram
     SameAsLink : str method
     SameAsLink : to_dict()
     class ResolutionResult
-    ResolutionResult : List[CanonicalEntity] entities
-    ResolutionResult : List[SameAsLink] same_as
+    ResolutionResult : list[CanonicalEntity] entities
+    ResolutionResult : list[SameAsLink] same_as
     ResolutionResult : to_dict()
+    class IdentityStore
+    <<protocol>> IdentityStore
+    IdentityStore : lookup()
+    IdentityStore : upsert()
     class EntityResolver
     EntityResolver : __init__()
     EntityResolver : resolve()
@@ -92,6 +97,7 @@ flowchart LR
     n_estorides_core_entity_resolution_py__resolve_entities(["resolve_entities"])
     n_estorides_core_entity_resolution_py__EntityResolver___init__(["EntityResolver.__init__"])
     n_estorides_core_entity_resolution_py__normalize_value(["normalize_value"])
+    n_estorides_core_plate_py__parse_plate["plate.parse_plate"]
     n_estorides_core_transliteration_py__to_latin["transliteration.to_latin"]
     n_estorides_core_entity_resolution_py__canonical_id(["canonical_id"])
     n_estorides_core_ids_py__stable_id["ids.stable_id"]
@@ -105,6 +111,7 @@ flowchart LR
     n_estorides_core_entity_resolution_py__EntityResolver_resolve --> n_estorides_core_entity_resolution_py__ResolutionResult
     n_estorides_core_entity_resolution_py__resolve_entities --> n_estorides_core_entity_resolution_py__EntityResolver___init__
     n_estorides_core_entity_resolution_py__resolve_entities --> n_estorides_core_entity_resolution_py__EntityResolver_resolve
+    n_estorides_core_entity_resolution_py__normalize_value -.-> n_estorides_core_plate_py__parse_plate
     n_estorides_core_entity_resolution_py__normalize_value -.-> n_estorides_core_transliteration_py__to_latin
     n_estorides_core_entity_resolution_py__canonical_id -.-> n_estorides_core_ids_py__stable_id
     n_estorides_core_entity_resolution_py__blocking_keys -.-> n_estorides_core_transliteration_py__consonant_skeleton
@@ -118,7 +125,7 @@ flowchart LR
 
 ### `MatchScore`
 
-`class` `dataclass` | [estorides_core/entity_resolution.py:295](../../estorides_core/entity_resolution.py#L295)
+`class` `dataclass` | [estorides_core/entity_resolution.py:302](../../estorides_core/entity_resolution.py#L302)
 
 Decorators: `@dataclass`
 
@@ -141,7 +148,7 @@ The result of comparing two entity values of the same type.
 
 ### `CanonicalEntity`
 
-`class` `dataclass` | [estorides_core/entity_resolution.py:341](../../estorides_core/entity_resolution.py#L341)
+`class` `dataclass` | [estorides_core/entity_resolution.py:348](../../estorides_core/entity_resolution.py#L348)
 
 Decorators: `@dataclass`
 
@@ -160,13 +167,13 @@ A resolved identity fused from one or more observed entities.
 | [`value`](#canonicalentity-value) | `str` |  |  |
 | [`normalized`](#canonicalentity-normalized) | `str` |  |  |
 | [`confidence`](#canonicalentity-confidence) | `float` | `1.0` |  |
-| [`sources`](#canonicalentity-sources) | `List[str]` | `field(default_factory=list)` |  |
-| [`aliases`](#canonicalentity-aliases) | `List[str]` | `field(default_factory=list)` |  |
-| [`scripts`](#canonicalentity-scripts) | `List[str]` | `field(default_factory=list)` |  |
+| [`sources`](#canonicalentity-sources) | `list[str]` | `field(default_factory=list)` |  |
+| [`aliases`](#canonicalentity-aliases) | `list[str]` | `field(default_factory=list)` |  |
+| [`scripts`](#canonicalentity-scripts) | `list[str]` | `field(default_factory=list)` |  |
 | [`member_count`](#canonicalentity-member_count) | `int` | `1` |  |
 | [`match_method`](#canonicalentity-match_method) | `str` | `'exact'` |  |
 | [`match_score`](#canonicalentity-match_score) | `float` | `1.0` |  |
-| [`attributes`](#canonicalentity-attributes) | `Dict[str, object]` | `field(default_factory=dict)` |  |
+| [`attributes`](#canonicalentity-attributes) | `dict[str, object]` | `field(default_factory=dict)` |  |
 
 **Members**
 
@@ -179,19 +186,19 @@ A resolved identity fused from one or more observed entities.
 
 #### `CanonicalEntity.to_dict`
 
-`method` | [estorides_core/entity_resolution.py:357](../../estorides_core/entity_resolution.py#L357)
+`method` | [estorides_core/entity_resolution.py:364](../../estorides_core/entity_resolution.py#L364)
 
 ```python
-def to_dict(self) -> Dict[str, object]
+def to_dict(self) -> dict[str, object]
 ```
 
-**Returns:** `Dict[str, object]`
+**Returns:** `dict[str, object]`
 
 <a id="canonicalentity-to_entity"></a>
 
 #### `CanonicalEntity.to_entity`
 
-`method` | [estorides_core/entity_resolution.py:373](../../estorides_core/entity_resolution.py#L373)
+`method` | [estorides_core/entity_resolution.py:380](../../estorides_core/entity_resolution.py#L380)
 
 ```python
 def to_entity(self) -> Entity
@@ -213,7 +220,7 @@ carrying the new identity metadata in `[`attributes`](#canonicalentity-attribute
 
 ### `SameAsLink`
 
-`class` `dataclass` | [estorides_core/entity_resolution.py:401](../../estorides_core/entity_resolution.py#L401)
+`class` `dataclass` | [estorides_core/entity_resolution.py:408](../../estorides_core/entity_resolution.py#L408)
 
 Decorators: `@dataclass`
 
@@ -242,13 +249,13 @@ A suggested-but-unmerged identity link between two canonical ids.
 
 #### `SameAsLink.to_dict`
 
-`method` | [estorides_core/entity_resolution.py:409](../../estorides_core/entity_resolution.py#L409)
+`method` | [estorides_core/entity_resolution.py:416](../../estorides_core/entity_resolution.py#L416)
 
 ```python
-def to_dict(self) -> Dict[str, object]
+def to_dict(self) -> dict[str, object]
 ```
 
-**Returns:** `Dict[str, object]`
+**Returns:** `dict[str, object]`
 
 ---
 
@@ -256,7 +263,7 @@ def to_dict(self) -> Dict[str, object]
 
 ### `ResolutionResult`
 
-`class` `dataclass` | [estorides_core/entity_resolution.py:419](../../estorides_core/entity_resolution.py#L419)
+`class` `dataclass` | [estorides_core/entity_resolution.py:426](../../estorides_core/entity_resolution.py#L426)
 
 Decorators: `@dataclass`
 
@@ -270,8 +277,8 @@ Output of a resolve() call: fused entities plus candidate links.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| [`entities`](#resolutionresult-entities) | `List[CanonicalEntity]` |  |  |
-| [`same_as`](#resolutionresult-same_as) | `List[SameAsLink]` | `field(default_factory=list)` |  |
+| [`entities`](#resolutionresult-entities) | `list[CanonicalEntity]` |  |  |
+| [`same_as`](#resolutionresult-same_as) | `list[SameAsLink]` | `field(default_factory=list)` |  |
 
 **Members**
 
@@ -283,13 +290,13 @@ Output of a resolve() call: fused entities plus candidate links.
 
 #### `ResolutionResult.to_dict`
 
-`method` | [estorides_core/entity_resolution.py:425](../../estorides_core/entity_resolution.py#L425)
+`method` | [estorides_core/entity_resolution.py:432](../../estorides_core/entity_resolution.py#L432)
 
 ```python
-def to_dict(self) -> Dict[str, object]
+def to_dict(self) -> dict[str, object]
 ```
 
-**Returns:** `Dict[str, object]`
+**Returns:** `dict[str, object]`
 
 ---
 
@@ -297,7 +304,7 @@ def to_dict(self) -> Dict[str, object]
 
 ### `EntityResolver`
 
-`class` | [estorides_core/entity_resolution.py:454](../../estorides_core/entity_resolution.py#L454)
+`class` | [estorides_core/entity_resolution.py:479](../../estorides_core/entity_resolution.py#L479)
 
 ```python
 class EntityResolver
@@ -327,10 +334,10 @@ stable across runs. A single [`resolve`](#entityresolver-resolve) call:
 
 #### `EntityResolver.__init__`
 
-`constructor` | [estorides_core/entity_resolution.py:469](../../estorides_core/entity_resolution.py#L469)
+`constructor` | [estorides_core/entity_resolution.py:494](../../estorides_core/entity_resolution.py#L494)
 
 ```python
-def __init__(self, *, merge_threshold: float = ER_MERGE_THRESHOLD, link_threshold: float = ER_LINK_THRESHOLD, max_bucket: int = ER_MAX_BUCKET, store: Optional[object] = None) -> None
+def __init__(self, *, merge_threshold: float = ER_MERGE_THRESHOLD, link_threshold: float = ER_LINK_THRESHOLD, max_bucket: int = ER_MAX_BUCKET, store: IdentityStore | None = None) -> None
 ```
 
 **Parameters**
@@ -340,7 +347,7 @@ def __init__(self, *, merge_threshold: float = ER_MERGE_THRESHOLD, link_threshol
 | `merge_threshold` | `float` | `ER_MERGE_THRESHOLD` |  |
 | `link_threshold` | `float` | `ER_LINK_THRESHOLD` |  |
 | `max_bucket` | `int` | `ER_MAX_BUCKET` |  |
-| `store` | `Optional[object]` | `None` |  |
+| `store` | `IdentityStore \| None` | `None` |  |
 
 *Called by:* [`resolve_entities`](#resolve_entities)
 
@@ -348,10 +355,10 @@ def __init__(self, *, merge_threshold: float = ER_MERGE_THRESHOLD, link_threshol
 
 #### `EntityResolver.resolve`
 
-`method` | [estorides_core/entity_resolution.py:482](../../estorides_core/entity_resolution.py#L482)
+`method` | [estorides_core/entity_resolution.py:507](../../estorides_core/entity_resolution.py#L507)
 
 ```python
-def resolve(self, entities: List[Entity]) -> ResolutionResult
+def resolve(self, entities: list[Entity]) -> ResolutionResult
 ```
 
 Resolve ``entities`` into canonical identities and links.
@@ -360,7 +367,7 @@ Resolve ``entities`` into canonical identities and links.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `entities` | `List[Entity]` |  |  |
+| `entities` | `list[Entity]` |  |  |
 
 **Returns:** `ResolutionResult`
 
@@ -370,13 +377,74 @@ Resolve ``entities`` into canonical identities and links.
 
 ---
 
+## Protocols
+
+<a id="identitystore"></a>
+
+### `IdentityStore`
+
+`protocol` | [estorides_core/entity_resolution.py:471](../../estorides_core/entity_resolution.py#L471)
+
+```python
+class IdentityStore(Protocol)
+```
+
+Bases: `Protocol`
+
+Where canonical ids live between runs.
+
+**Members**
+
+| Member | Kind | Summary |
+|---|---|---|
+| [`lookup`](#identitystore-lookup) | method |  |
+| [`upsert`](#identitystore-upsert) | method |  |
+
+<a id="identitystore-lookup"></a>
+
+#### `IdentityStore.lookup`
+
+`method` | [estorides_core/entity_resolution.py:474](../../estorides_core/entity_resolution.py#L474)
+
+```python
+def lookup(self, etype: str, normalized: str, aliases: list[str]) -> str | None
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `etype` | `str` |  |  |
+| `normalized` | `str` |  |  |
+| `aliases` | `list[str]` |  |  |
+
+**Returns:** `str | None`
+
+<a id="identitystore-upsert"></a>
+
+#### `IdentityStore.upsert`
+
+`method` | [estorides_core/entity_resolution.py:476](../../estorides_core/entity_resolution.py#L476)
+
+```python
+def upsert(self, entity: CanonicalEntity) -> None
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `entity` | `CanonicalEntity` |  |  |
+
+---
+
 ## Functions
 
 <a id="jaro"></a>
 
 ### `jaro`
 
-`function` | [estorides_core/entity_resolution.py:83](../../estorides_core/entity_resolution.py#L83)
+`function` | [estorides_core/entity_resolution.py:86](../../estorides_core/entity_resolution.py#L86)
 
 ```python
 def jaro(s1: str, s2: str) -> float
@@ -401,7 +469,7 @@ Return the Jaro similarity of two strings in ``[0, 1]``.
 
 ### `jaro_winkler`
 
-`function` | [estorides_core/entity_resolution.py:126](../../estorides_core/entity_resolution.py#L126)
+`function` | [estorides_core/entity_resolution.py:129](../../estorides_core/entity_resolution.py#L129)
 
 ```python
 def jaro_winkler(s1: str, s2: str, prefix_weight: float = 0.1) -> float
@@ -434,7 +502,7 @@ variants. ``prefix_weight`` is capped at 0.25 to keep the result in
 
 ### `normalize_value`
 
-`function` | [estorides_core/entity_resolution.py:206](../../estorides_core/entity_resolution.py#L206)
+`function` | [estorides_core/entity_resolution.py:209](../../estorides_core/entity_resolution.py#L209)
 
 ```python
 def normalize_value(etype: str, value: str) -> str
@@ -456,7 +524,7 @@ objects of a deterministic type.
 
 **Returns:** `str`
 
-*Calls:* [`to_latin`](estorides_core.transliteration.py.md#to_latin)
+*Calls:* [`parse_plate`](estorides_core.plate.py.md#parse_plate), [`to_latin`](estorides_core.transliteration.py.md#to_latin)
 
 *Called by:* [`EntityStore.lookup`](estorides_core.entity_store.py.md#entitystore-lookup), [`EntityStore.upsert`](estorides_core.entity_store.py.md#entitystore-upsert), [`FusionStore.fuse_entity`](estorides_core.fusion_store.py.md#fusionstore-fuse_entity), [`entity_id`](estorides_core.fusion_store.py.md#entity_id)
 
@@ -466,7 +534,7 @@ objects of a deterministic type.
 
 ### `canonical_id`
 
-`function` | [estorides_core/entity_resolution.py:246](../../estorides_core/entity_resolution.py#L246)
+`function` | [estorides_core/entity_resolution.py:253](../../estorides_core/entity_resolution.py#L253)
 
 ```python
 def canonical_id(etype: str, normalized: str) -> str
@@ -496,10 +564,10 @@ id so a never-before-seen surface form still resolves to the same node.
 
 ### `blocking_keys`
 
-`function` | [estorides_core/entity_resolution.py:257](../../estorides_core/entity_resolution.py#L257)
+`function` | [estorides_core/entity_resolution.py:264](../../estorides_core/entity_resolution.py#L264)
 
 ```python
-def blocking_keys(etype: str, normalized: str, value: str) -> List[str]
+def blocking_keys(etype: str, normalized: str, value: str) -> list[str]
 ```
 
 Return the blocking keys that bucket an entity for comparison.
@@ -517,7 +585,7 @@ in-bucket pairwise scan stays cheap.
 | `normalized` | `str` |  |  |
 | `value` | `str` |  |  |
 
-**Returns:** `List[str]`
+**Returns:** `list[str]`
 
 *Calls:* [`consonant_skeleton`](estorides_core.transliteration.py.md#consonant_skeleton)
 
@@ -527,7 +595,7 @@ in-bucket pairwise scan stays cheap.
 
 ### `score_pair`
 
-`function` | [estorides_core/entity_resolution.py:302](../../estorides_core/entity_resolution.py#L302)
+`function` | [estorides_core/entity_resolution.py:309](../../estorides_core/entity_resolution.py#L309)
 
 ```python
 def score_pair(etype: str, a_value: str, b_value: str, a_norm: str, b_norm: str) -> MatchScore
@@ -561,10 +629,10 @@ transliterated vowels differ.
 
 ### `resolve_entities`
 
-`function` | [estorides_core/entity_resolution.py:727](../../estorides_core/entity_resolution.py#L727)
+`function` | [estorides_core/entity_resolution.py:754](../../estorides_core/entity_resolution.py#L754)
 
 ```python
-def resolve_entities(entities: List[Entity], *, store: Optional[object] = None) -> ResolutionResult
+def resolve_entities(entities: list[Entity], *, store: IdentityStore | None = None) -> ResolutionResult
 ```
 
 Module-level convenience wrapper around [`EntityResolver`](#entityresolver).
@@ -573,8 +641,8 @@ Module-level convenience wrapper around [`EntityResolver`](#entityresolver).
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `entities` | `List[Entity]` |  |  |
-| `store` | `Optional[object]` | `None` |  |
+| `entities` | `list[Entity]` |  |  |
+| `store` | `IdentityStore \| None` | `None` |  |
 
 **Returns:** `ResolutionResult`
 
@@ -588,10 +656,10 @@ Module-level convenience wrapper around [`EntityResolver`](#entityresolver).
 
 ### `DETERMINISTIC_TYPES`
 
-`constant` | [estorides_core/entity_resolution.py:49](../../estorides_core/entity_resolution.py#L49)
+`constant` | [estorides_core/entity_resolution.py:52](../../estorides_core/entity_resolution.py#L52)
 
 ```python
-DETERMINISTIC_TYPES: frozenset
+DETERMINISTIC_TYPES: frozenset[str]
 ```
 
 ---
@@ -600,10 +668,10 @@ DETERMINISTIC_TYPES: frozenset
 
 ### `FUZZY_TYPES`
 
-`constant` | [estorides_core/entity_resolution.py:55](../../estorides_core/entity_resolution.py#L55)
+`constant` | [estorides_core/entity_resolution.py:58](../../estorides_core/entity_resolution.py#L58)
 
 ```python
-FUZZY_TYPES: frozenset
+FUZZY_TYPES: frozenset[str]
 ```
 
 ---
@@ -612,10 +680,10 @@ FUZZY_TYPES: frozenset
 
 ### `MERGE_ELIGIBLE_TYPES`
 
-`constant` | [estorides_core/entity_resolution.py:64](../../estorides_core/entity_resolution.py#L64)
+`constant` | [estorides_core/entity_resolution.py:67](../../estorides_core/entity_resolution.py#L67)
 
 ```python
-MERGE_ELIGIBLE_TYPES: frozenset = frozenset({'person', 'org', 'organization', 'username', 'keyword'})
+MERGE_ELIGIBLE_TYPES: frozenset[str] = frozenset({'person', 'org', 'organization', 'username', 'keyword'})
 ```
 
 ---

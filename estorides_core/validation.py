@@ -33,6 +33,7 @@ import unicodedata
 from dataclasses import dataclass
 
 from .entity_extraction import detect_query_type
+from .plate import parse_plate
 
 # Match ASCII control chars except tab (\x09), LF (\x0a), CR (\x0d).
 _CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
@@ -47,7 +48,7 @@ _BIDI_OVERRIDE_RE = re.compile(r"[\u202a-\u202e\u2066-\u2069]")
 _ALLOWED_TYPES: frozenset[str] = frozenset((
     "ipv4", "ipv6", "url", "email", "btc_address", "eth_address",
     "md5", "sha1", "sha256", "cve", "asn", "domain", "username",
-    "phone", "cidr", "coordinates", "mac", "keyword",  # 'keyword' is for free-form text searches
+    "phone", "cidr", "coordinates", "mac", "plate", "keyword",  # 'keyword' is for free-form text searches
 ))
 
 
@@ -122,6 +123,10 @@ def validate_query(raw: str, *, max_length: int = 512) -> Query:
     qtype = detect_query_type(normalised)
     if qtype == "empty":
         raise QueryValidationError("empty", "query resolved to empty type")
+    if qtype == "plate":
+        info = parse_plate(normalised)
+        if info is not None:
+            normalised = info.normalized
     if qtype not in _ALLOWED_TYPES:
         # 'empty' is filtered above, so anything that isn't in the
         # allow-list is either a free-form name we couldn't classify

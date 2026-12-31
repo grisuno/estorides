@@ -1,0 +1,27 @@
+name: patenteschile_vehicle
+enabled: true
+category: 22. Vehicles
+description: "Patentes Chile — Registro Civil vehicle lookup by plate (type, make, model, year; no owner)"
+os: any
+requires_key: true
+key_env: ESTORIDES_SRC_PATENTESCHILE_KEY
+contact: none
+logs_queries: false
+reliability: B
+source_type: secondary
+parser: vehicle
+entity_hints:
+  - plate
+  - vehicle
+  - make
+  - model
+  - year
+applies_to:
+  - plate
+tool:
+  method: GET
+  url: https://patenteschile.cl/api/v1/vehiculo/{query}
+  headers:
+    Authorization: Bearer {api_key}
+    Accept: application/json
+  params: {}

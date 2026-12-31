@@ -6,6 +6,7 @@ import time
 from typing import Any
 
 from .ids import stable_id
+from .plate import parse_plate
 
 log = logging.getLogger("estorides.target_mgmt")
 
@@ -17,7 +18,7 @@ MAX_LABEL_LENGTH = 256
 VALID_TYPES = frozenset({
     "domain", "ipv4", "ipv6", "email", "username", "cve",
     "btc_address", "eth_address", "asn", "md5", "sha1", "sha256",
-    "url", "phone", "person", "company",
+    "url", "phone", "person", "company", "plate",
 })
 
 _IPV4_RE = re.compile(
@@ -71,6 +72,8 @@ def auto_detect_type(value: str) -> str:
     for etype, pattern in _AUTO_DETECT_PATTERNS:
         if pattern.search(value):
             return etype
+    if parse_plate(value) is not None:
+        return "plate"
     return "username"
 
 
@@ -108,6 +111,10 @@ def validate_value(etype: str, value: str) -> list[str]:
         return errors
     if len(value) > MAX_VALUE_LENGTH:
         errors.append(f"value exceeds {MAX_VALUE_LENGTH} characters")
+        return errors
+    if etype == "plate":
+        if parse_plate(value) is None:
+            errors.append(f"invalid plate value: '{value}'")
         return errors
     validator = _type_validator(etype)
     if validator is not None and not validator.match(value):

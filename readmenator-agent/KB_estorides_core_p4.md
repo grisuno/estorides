@@ -1,6 +1,146 @@
 # Subsystem: estorides_core (page 4 of 4)
 Previous: [KB_estorides_core_p3.md](KB_estorides_core_p3.md)
 
+## estorides_core/socmint.py
+- Doc: estorides_core.socmint
+- Layer: utility
+- Language: py
+- Symbols:
+  - `PlatformInfo` (class, line 32) `class PlatformInfo`
+  - `ProfileMatch` (class, line 81) `class ProfileMatch`
+  - `SocialMediaProfile` (class, line 105) `class SocialMediaProfile`
+  - `_extract_profile_urls` (function, line 164) `def _extract_profile_urls(text)`
+  - `_confidence_for_platform_matches` (function, line 185) `def _confidence_for_platform_matches(platform_count, has_verified, has_keybase)`
+  - `SocialMediaInferer` (class, line 203) `class SocialMediaInferer`
+  - `to_dict` (method, line 92) `def to_dict(self)`
+  - `to_dict` (method, line 119) `def to_dict(self)`
+  - `__init__` (method, line 214) `def __init__(self)`
+  - `resolve` (method, line 218) `def resolve(self, username, platforms)`
+  - `discover_from_text` (method, line 311) `def discover_from_text(self, text)`
+  - `platform_list` (method, line 344) `def platform_list(self)`
+- Imported by: `estorides_web.py`, `tests/test_socmint.py`
+
+## estorides_core/source_health_monitoring.py
+- Doc: estorides_core.source_health_monitoring
+- Layer: utility
+- Language: py
+- Symbols:
+  - `SourceHealthStatus` (class, line 31) `class SourceHealthStatus(str, Enum)`
+  - `SourceHealthConfig` (class, line 42) `class SourceHealthConfig`
+  - `SourceHealthInput` (class, line 98) `class SourceHealthInput`
+  - `SourceHealthResult` (class, line 134) `class SourceHealthResult`
+  - `DashboardSummary` (class, line 160) `class DashboardSummary`
+  - `HealthDashboard` (class, line 173) `class HealthDashboard`
+  - `_clamp01` (function, line 202) `def _clamp01(value)`
+  - `_classify` (function, line 210) `def _classify(success_rate, avg_latency_ms, freshness_hours, fetch_count, config)`
+  - `compute_health` (function, line 235) `def compute_health(inp, config)`
+  - `build_dashboard` (function, line 295) `def build_dashboard(records, config)`
+  - `__post_init__` (method, line 58) `def __post_init__(self)`
+  - `__post_init__` (method, line 112) `def __post_init__(self)`
+  - `to_dict` (method, line 146) `def to_dict(self)`
+  - `to_dict` (method, line 184) `def to_dict(self)`
+- Imported by: `tests/properties/test_source_health_monitoring_properties.py`, `tests/test_source_health_monitoring.py`
+
+## estorides_core/source_loader.py
+- Doc: estorides_core.source_loader
+- Layer: utility
+- Language: py
+- Symbols:
+  - `Source` (class, line 41) `class Source`
+  - `dump_yaml` (function, line 57) `def dump_yaml(source)`
+  - `_Layer` (class, line 62) `class _Layer(NamedTuple)`
+  - `_secrets_used` (function, line 67) `def _secrets_used(source)`
+  - `_endpoint` (function, line 77) `def _endpoint(source)`
+  - `_secret_issues` (function, line 83) `def _secret_issues(source, shipped)`
+  - `_refuse` (function, line 95) `def _refuse(problem, fix)`
+  - `_tool_issues` (function, line 99) `def _tool_issues(source)`
+  - `_apply_policy` (function, line 123) `def _apply_policy(source, shipped)`
+  - `SourceRegistry` (class, line 145) `class SourceRegistry`
+  - `__init__` (method, line 47) `def __init__(self, data)`
+  - `__getattr__` (method, line 50) `def __getattr__(self, key)`
+  - `__init__` (method, line 151) `def __init__(self, sources_dir, user_dir)`
+  - `load` (method, line 162) `def load(self)`
+  - `_read_layer` (method, line 177) `def _read_layer(self, base, origin, shipped)`
+  - `get` (method, line 214) `def get(self, name)`
+  - `all` (method, line 217) `def all(self)`
+  - `catalog` (method, line 220) `def catalog(self)`
+  - `by_category` (method, line 225) `def by_category(self, category)`
+  - `categories` (method, line 228) `def categories(self)`
+  - `names` (method, line 231) `def names(self)`
+  - `filter` (method, line 234) `def filter(self)`
+  - `origin` (method, line 255) `def origin(self, name)`
+  - `check` (method, line 264) `def check(self, data)`
+  - `save` (method, line 273) `def save(self, data)`
+  - `set_enabled` (method, line 293) `def set_enabled(self, name, enabled)`
+  - `remove` (method, line 298) `def remove(self, name)`
+  - `summary` (method, line 309) `def summary(self)`
+  - `report` (function, line 180) `def report(path, name, loaded, issues)`
+- Depends on: `estorides_core/config.py`, `estorides_core/reliability_scoring.py`, `estorides_core/source_schema.py`, `estorides_core/tool_catalog.py`, `estorides_core/user_catalog.py`
+- Imported by: `estorides_cli_catalog.py`, `estorides_cli_sources.py`, `estorides_core/orchestrator.py`, `estorides_core/profiles.py`, `estorides_core/source_trial.py`, `estorides_web_sources.py`, `tests/properties/test_source_trial_properties.py`, `tests/test_aerospace.py`, `tests/test_declarative_parser.py`, `tests/test_kali_pack.py`, `tests/test_monitoring.py`, `tests/test_opsec_contact.py`, `tests/test_plate_osint.py`, `tests/test_profiles.py`, `tests/test_relationship_inference.py`, `tests/test_security_remediation.py`, `tests/test_socmint.py`, `tests/test_source_loader.py`, `tests/test_source_schema.py`, `tests/test_source_trial.py`, `tests/test_system_app_sources.py`, `tests/test_tool_catalog.py`, `tests/test_user_catalog.py`, `tests/test_user_guide.py`
+
+## estorides_core/source_schema.py
+- Doc: estorides_core.source_schema
+- Layer: utility
+- Language: py
+- Symbols:
+  - `SourceIssue` (class, line 80) `class SourceIssue`
+  - `SourceCheck` (class, line 91) `class SourceCheck(NamedTuple)`
+  - `SourceInvalid` (class, line 98) `class SourceInvalid(ValueError)`
+  - `_bad` (function, line 107) `def _bad(problem, fix)`
+  - `_did_you_mean` (function, line 111) `def _did_you_mean(value, options)`
+  - `_one_of` (function, line 119) `def _one_of(options)`
+  - `_split_commas` (function, line 130) `def _split_commas(value)`
+  - `_check_placeholders` (function, line 134) `def _check_placeholders(text, allowed)`
+  - `_http_value` (function, line 141) `def _http_value(value)`
+  - `check_name` (function, line 154) `def check_name(value)`
+  - `check_selectors` (function, line 162) `def check_selectors(value)`
+  - `EntryModel` (class, line 172) `class EntryModel(BaseModel)`
+  - `_HttpTool` (class, line 178) `class _HttpTool(EntryModel)`
+  - `_SystemTool` (class, line 198) `class _SystemTool(EntryModel)`
+  - `_Pagination` (class, line 235) `class _Pagination(EntryModel)`
+  - `_tool_tag` (function, line 247) `def _tool_tag(value)`
+  - `_Source` (class, line 259) `class _Source(EntryModel)`
+  - `_path` (function, line 357) `def _path(error)`
+  - `_label` (function, line 368) `def _label(path)`
+  - `_explain` (function, line 372) `def _explain(error, root)`
+  - `_drop_blank` (function, line 386) `def _drop_blank(raw)`
+  - `_validate` (function, line 394) `def _validate(raw)`
+  - `_issues` (function, line 407) `def _issues(errors, root)`
+  - `explain` (function, line 416) `def explain(exc, model)`
+  - `check_source` (function, line 422) `def check_source(raw)`
+  - `repair_source` (function, line 443) `def repair_source(raw)`
+  - `compact_source` (function, line 472) `def compact_source(source)`
+  - `source_json_schema` (function, line 481) `def source_json_schema()`
+  - `to_dict` (method, line 87) `def to_dict(self)`
+  - `__init__` (method, line 101) `def __init__(self, issues)`
+  - `check` (function, line 122) `def check(value)`
+  - `_url` (method, line 187) `def _url(cls, value)`
+  - `_binary` (method, line 209) `def _binary(cls, value)`
+  - `_args` (method, line 216) `def _args(cls, value)`
+  - `_output_file` (method, line 228) `def _output_file(cls, value)`
+  - `_points_only` (method, line 295) `def _points_only(cls, value, info)`
+  - `_kind` (method, line 306) `def _kind(cls, value, info)`
+  - `_key_env` (method, line 317) `def _key_env(cls, value, info)`
+  - `_one_reader` (method, line 329) `def _one_reader(cls, value, info)`
+- Depends on: `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/parsers.py`, `estorides_core/tool_runner.py`
+- Imported by: `estorides_cli_sources.py`, `estorides_core/profiles.py`, `estorides_core/source_loader.py`, `estorides_core/user_catalog.py`, `estorides_web_sources.py`, `tests/properties/test_source_schema_properties.py`, `tests/properties/test_source_trial_properties.py`, `tests/properties/test_user_catalog_properties.py`, `tests/test_plate_osint.py`, `tests/test_source_schema.py`, `tests/test_source_trial.py`, `tests/test_tool_catalog.py`, `tests/test_user_catalog.py`
+
+## estorides_core/source_trial.py
+- Doc: estorides_core.source_trial
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_Fetcher` (class, line 32) `class _Fetcher(Protocol)`
+  - `Trial` (class, line 38) `class Trial`
+  - `_text` (function, line 55) `def _text(raw)`
+  - `_shown` (function, line 63) `def _shown(parsed, name)`
+  - `read_sample` (function, line 75) `def read_sample(source, text)`
+  - `try_source` (function, line 90) `def try_source(fetcher, source, query, grant)`
+  - `fetch_one` (method, line 33) `def fetch_one(self, source, query, limits)`
+  - `to_dict` (method, line 51) `def to_dict(self)`
+- Depends on: `estorides_core/config.py`, `estorides_core/contact_gate.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/orchestrator.py`, `estorides_core/relationship_inference.py`, `estorides_core/source_loader.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_runner.py`
+- Imported by: `estorides_cli_sources.py`, `estorides_web_sources.py`, `tests/properties/test_source_trial_properties.py`, `tests/test_source_trial.py`
+
 ## estorides_core/sqlite_store.py
 - Doc: estorides_core.sqlite_store
 - Layer: data_access
@@ -59,40 +199,21 @@ Previous: [KB_estorides_core_p3.md](KB_estorides_core_p3.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `SystemAppResult` (class, line 57) `class SystemAppResult`
-  - `is_system_app` (function, line 81) `def is_system_app(source)`
-  - `tool_available` (function, line 91) `def tool_available(binary)`
-  - `render_args` (function, line 96) `def render_args(args, query, outdir)`
-  - `_read_capped` (function, line 121) `def _read_capped(path, cap)`
-  - `_loads_lenient` (function, line 131) `def _loads_lenient(text)`
-  - `_line_filter_parser` (function, line 150) `def _line_filter_parser()`
-  - `parse_amass_json` (function, line 193) `def parse_amass_json(payload)`
-  - `parse_maigret_json` (function, line 225) `def parse_maigret_json(payload)`
-  - `parse_phoneinfoga_json` (function, line 247) `def parse_phoneinfoga_json(payload)`
-  - `parse_sherlock_text` (function, line 260) `def parse_sherlock_text(payload)`
-  - `parse_holehe_text` (function, line 265) `def parse_holehe_text(payload)`
-  - `parse_wafw00f_text` (function, line 270) `def parse_wafw00f_text(payload)`
-  - `parse_sublist3r_lines` (function, line 275) `def parse_sublist3r_lines(payload)`
-  - `parse_dnsrecon_text` (function, line 280) `def parse_dnsrecon_text(payload)`
-  - `parse_dnsenum_text` (function, line 285) `def parse_dnsenum_text(payload)`
-  - `parse_fierce_text` (function, line 292) `def parse_fierce_text(payload)`
-  - `parse_dmitry_text` (function, line 297) `def parse_dmitry_text(payload)`
-  - `parse_urlcrazy_text` (function, line 302) `def parse_urlcrazy_text(payload)`
-  - `parse_metagoofil_text` (function, line 307) `def parse_metagoofil_text(payload)`
-  - `parse_whatweb_text` (function, line 312) `def parse_whatweb_text(payload)`
-  - `parse_theharvester_text` (function, line 317) `def parse_theharvester_text(payload)`
-  - `parse_usufy_text` (function, line 322) `def parse_usufy_text(payload)`
-  - `parse_mailfy_text` (function, line 327) `def parse_mailfy_text(payload)`
-  - `parse_phonefy_text` (function, line 332) `def parse_phonefy_text(payload)`
-  - `parse_searchfy_text` (function, line 337) `def parse_searchfy_text(payload)`
-  - `parse_tool_output` (function, line 365) `def parse_tool_output(source_name, parser_name, data)`
-  - `execute` (function, line 396) `def execute(source, query)`
-  - `to_dict` (method, line 76) `def to_dict(self)`
-  - `parser` (function, line 165) `def parser(payload)`
-  - `fail` (function, line 418) `def fail(code, message)`
-  - `repl` (function, line 109) `def repl(m)`
-- Depends on: `estorides_core/config.py`, `estorides_core/parsers.py`, `estorides_core/tool_runner.py`
-- Imported by: `estorides_core/orchestrator.py`, `tests/properties/test_system_app_sources_properties.py`, `tests/test_system_app_sources.py`
+  - `OptionInjectionError` (class, line 55) `class OptionInjectionError(ValueError)`
+  - `SystemAppResult` (class, line 61) `class SystemAppResult`
+  - `is_system_app` (function, line 87) `def is_system_app(source)`
+  - `tool_available` (function, line 97) `def tool_available(binary)`
+  - `render_args` (function, line 102) `def render_args(args, query, outdir)`
+  - `_output_path` (function, line 132) `def _output_path(template, query, outdir)`
+  - `_read_capped` (function, line 140) `def _read_capped(path, cap)`
+  - `parse_tool_output` (function, line 151) `def parse_tool_output(source_name, parser, data)`
+  - `execute` (function, line 181) `def execute(source, query)`
+  - `to_dict` (method, line 82) `def to_dict(self)`
+  - `fail` (function, line 203) `def fail(code, message)`
+  - `repl` (function, line 120) `def repl(m)`
+  - `call` (function, line 252) `def call(arguments, seconds)`
+- Depends on: `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/tool_catalog.py`, `estorides_core/tool_runner.py`
+- Imported by: `estorides_core/orchestrator.py`, `estorides_core/source_trial.py`, `tests/properties/test_system_app_sources_properties.py`, `tests/test_kali_pack.py`, `tests/test_source_trial.py`, `tests/test_system_app_sources.py`
 
 ## estorides_core/tech_fingerprint.py
 - Layer: utility
@@ -106,62 +227,122 @@ Previous: [KB_estorides_core_p3.md](KB_estorides_core_p3.md)
   - `_add` (function, line 129) `def _add(name, category, version, source, confidence)`
 - Imported by: `estorides_core/recon_pipeline.py`, `tests/test_tech_fingerprint.py`
 
+## estorides_core/tool_catalog.py
+- Doc: estorides_core.tool_catalog
+- Layer: utility
+- Language: py
+- Symbols:
+  - `all_args` (function, line 64) `def all_args(tool)`
+  - `is_general_purpose` (function, line 69) `def is_general_purpose(name)`
+  - `_uses` (function, line 75) `def _uses(arg, option)`
+  - `_reaches_outside` (function, line 90) `def _reaches_outside(arg)`
+  - `ToolSpec` (class, line 98) `class ToolSpec(BaseModel)`
+  - `read_tools` (function, line 144) `def read_tools(folder)`
+  - `_state` (function, line 159) `def _state(folder)`
+  - `_tools` (function, line 170) `def _tools(shipped, user, only, _state)`
+  - `tools` (function, line 178) `def tools()`
+  - `find_tool` (function, line 184) `def find_tool(binary)`
+  - `below_floor` (function, line 189) `def below_floor(contact, floor)`
+  - `_binary_is_the_name` (method, line 114) `def _binary_is_the_name(cls, data)`
+  - `_is_acceptable` (method, line 118) `def _is_acceptable(self)`
+  - `contact_floor` (method, line 125) `def contact_floor(self, args)`
+  - `refused_arg` (method, line 131) `def refused_arg(self, args)`
+- Depends on: `estorides_core/config.py`
+- Imported by: `estorides_cli_catalog.py`, `estorides_cli_sources.py`, `estorides_core/source_loader.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_doctor.py`, `estorides_core/tool_install.py`, `estorides_core/tool_runner.py`, `estorides_core/tool_trust.py`, `estorides_web_tools.py`, `tests/properties/test_tool_catalog_properties.py`, `tests/test_kali_pack.py`, `tests/test_system_app_sources.py`, `tests/test_tool_catalog.py`
+
+## estorides_core/tool_doctor.py
+- Doc: estorides_core.tool_doctor
+- Layer: utility
+- Language: py
+- Symbols:
+  - `ToolStatus` (class, line 34) `class ToolStatus`
+  - `_output` (function, line 46) `def _output(binary, args, run)`
+  - `_version` (function, line 51) `def _version(text)`
+  - `_subcommand` (function, line 63) `def _subcommand(args)`
+  - `tool_help` (function, line 68) `def tool_help(binary)`
+  - `_unknown_options` (function, line 73) `def _unknown_options(args, known)`
+  - `_check` (function, line 85) `def _check(status, spec, args, run)`
+  - `doctor` (function, line 100) `def doctor(sources)`
+- Depends on: `estorides_core/tool_catalog.py`, `estorides_core/tool_install.py`, `estorides_core/tool_runner.py`
+- Imported by: `estorides_cli_catalog.py`, `estorides_web_tools.py`, `tests/test_kali_pack.py`
+
 ## estorides_core/tool_install.py
 - Doc: estorides_core.tool_install
 - Layer: utility
 - Language: py
 - Symbols:
-  - `InstallRecipe` (class, line 81) `class InstallRecipe`
-  - `InstallResult` (class, line 103) `class InstallResult`
-  - `_elevate` (function, line 117) `def _elevate(cmd)`
-  - `_run` (function, line 132) `def _run(cmd)`
-  - `_check_shell_command` (function, line 148) `def _check_shell_command(command)`
-  - `_needs_elevation` (function, line 154) `def _needs_elevation(command)`
-  - `is_valid_recipe_name` (function, line 169) `def is_valid_recipe_name(name)`
-  - `is_valid_binary` (function, line 174) `def is_valid_binary(name)`
-  - `_recipe_table` (function, line 179) `def _recipe_table()`
-  - `_recipe_path` (function, line 193) `def _recipe_path(name)`
-  - `load_recipe` (function, line 210) `def load_recipe(name)`
-  - `recipe_available` (function, line 254) `def recipe_available(name)`
-  - `tool_available` (function, line 259) `def tool_available(binary)`
-  - `list_recipes` (function, line 270) `def list_recipes()`
-  - `ToolStatus` (class, line 278) `class ToolStatus`
-  - `_system_app_binaries` (function, line 297) `def _system_app_binaries(sources_dir)`
-  - `doctor` (function, line 321) `def doctor(sources_dir)`
-  - `_install_apt` (function, line 358) `def _install_apt(recipe)`
-  - `_tools_root` (function, line 371) `def _tools_root()`
-  - `_install_git` (function, line 375) `def _install_git(recipe)`
-  - `install_tool` (function, line 414) `def install_tool(tool_name)`
-  - `_verify` (function, line 506) `def _verify(binary)`
-  - `main` (function, line 516) `def main(argv)`
-  - `has_apt` (method, line 95) `def has_apt(self)`
-  - `has_git` (method, line 98) `def has_git(self)`
-  - `to_dict` (method, line 113) `def to_dict(self)`
-  - `to_dict` (method, line 287) `def to_dict(self)`
-- Depends on: `estorides_core/config.py`, `estorides_core/tool_runner.py`
-- Imported by: `estorides_web_tools.py`, `tests/test_central_config.py`, `tests/test_tool_doctor.py`, `tests/test_tool_install.py`
+  - `InstallRecipe` (class, line 93) `class InstallRecipe`
+  - `InstallResult` (class, line 119) `class InstallResult`
+  - `_elevate` (function, line 133) `def _elevate(cmd)`
+  - `_run` (function, line 148) `def _run(cmd)`
+  - `_check_shell_command` (function, line 164) `def _check_shell_command(command)`
+  - `_needs_elevation` (function, line 172) `def _needs_elevation(command)`
+  - `is_valid_recipe_name` (function, line 187) `def is_valid_recipe_name(name)`
+  - `is_valid_binary` (function, line 192) `def is_valid_binary(name)`
+  - `_recipe_table` (function, line 197) `def _recipe_table()`
+  - `_recipe_path` (function, line 213) `def _recipe_path(name)`
+  - `_first_invalid_field` (function, line 229) `def _first_invalid_field(recipe)`
+  - `load_recipe` (function, line 241) `def load_recipe(name)`
+  - `recipe_available` (function, line 291) `def recipe_available(name)`
+  - `tool_available` (function, line 296) `def tool_available(binary)`
+  - `list_recipes` (function, line 307) `def list_recipes()`
+  - `_install_apt` (function, line 313) `def _install_apt(recipe)`
+  - `_install_pipx` (function, line 326) `def _install_pipx(recipe)`
+  - `_tools_root` (function, line 335) `def _tools_root()`
+  - `_install_git` (function, line 339) `def _install_git(recipe)`
+  - `install_tool` (function, line 378) `def install_tool(tool_name)`
+  - `_verify` (function, line 472) `def _verify(binary)`
+  - `main` (function, line 482) `def main(argv)`
+  - `has_apt` (method, line 108) `def has_apt(self)`
+  - `has_pipx` (method, line 111) `def has_pipx(self)`
+  - `has_git` (method, line 114) `def has_git(self)`
+  - `to_dict` (method, line 129) `def to_dict(self)`
+- Depends on: `estorides_core/config.py`, `estorides_core/tool_catalog.py`, `estorides_core/tool_runner.py`
+- Imported by: `estorides_cli_catalog.py`, `estorides_core/tool_doctor.py`, `estorides_web_tools.py`, `tests/test_central_config.py`, `tests/test_kali_pack.py`, `tests/test_tool_install.py`
 
 ## estorides_core/tool_runner.py
+- Doc: estorides_core.tool_runner
 - Layer: utility
 - Language: py
 - Symbols:
-  - `ToolError` (class, line 17) `class ToolError(Exception)`
-  - `ToolNotAllowedError` (class, line 21) `class ToolNotAllowedError(ToolError)`
-  - `ToolInjectionError` (class, line 25) `class ToolInjectionError(ToolError)`
-  - `ToolNotFoundError` (class, line 29) `class ToolNotFoundError(ToolError)`
-  - `ToolTimeoutError` (class, line 33) `class ToolTimeoutError(ToolError)`
-  - `ToolResult` (class, line 38) `class ToolResult`
-  - `ToolErrorResult` (class, line 86) `class ToolErrorResult`
-  - `_check_injection` (function, line 97) `def _check_injection(args)`
-  - `_resolve_binary` (function, line 107) `def _resolve_binary(tool_name)`
-  - `_check_allowlist` (function, line 114) `def _check_allowlist(tool_name)`
-  - `_parse_entities_generic` (function, line 121) `def _parse_entities_generic(stdout, tool_name)`
-  - `run_tool` (function, line 156) `def run_tool(tool_name, args, target, timeout, max_output_bytes, cwd)`
-  - `to_dict` (method, line 51) `def to_dict(self)`
-  - `from_failure` (method, line 59) `def from_failure(cls, tool_name, error_code, error_message, duration_s, exit_code, stdout, stderr, parsed_entities)`
-  - `to_dict` (method, line 93) `def to_dict(self)`
-- Depends on: `estorides_core/config.py`, `estorides_core/entity_extraction.py`
-- Imported by: `estorides_core/active_recon.py`, `estorides_core/lan_runner.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_install.py`, `tests/properties/test_system_app_sources_properties.py`, `tests/properties/test_tool_runner_properties.py`, `tests/test_active_recon.py`, `tests/test_lan_runner.py`, `tests/test_system_app_sources.py`, `tests/test_tool_runner.py`
+  - `ToolError` (class, line 43) `class ToolError(Exception)`
+  - `ToolNotAllowedError` (class, line 47) `class ToolNotAllowedError(ToolError)`
+  - `ToolInjectionError` (class, line 51) `class ToolInjectionError(ToolError)`
+  - `ToolNotFoundError` (class, line 55) `class ToolNotFoundError(ToolError)`
+  - `ToolTimeoutError` (class, line 59) `class ToolTimeoutError(ToolError)`
+  - `ToolResult` (class, line 64) `class ToolResult`
+  - `ToolErrorResult` (class, line 82) `class ToolErrorResult`
+  - `_check_injection` (function, line 93) `def _check_injection(args)`
+  - `_resolve_binary` (function, line 103) `def _resolve_binary(tool_name)`
+  - `_check_allowlist` (function, line 110) `def _check_allowlist(tool_name)`
+  - `_parse_entities_generic` (function, line 117) `def _parse_entities_generic(stdout, tool_name)`
+  - `_tool_env` (function, line 156) `def _tool_env()`
+  - `_Captured` (class, line 162) `class _Captured`
+  - `_last_words` (function, line 172) `def _last_words(stdout)`
+  - `_kill_strays` (function, line 178) `def _kill_strays(marker)`
+  - `_kill_group` (function, line 196) `def _kill_group(proc)`
+  - `_never` (function, line 202) `def _never()`
+  - `ToolLimits` (class, line 207) `class ToolLimits`
+  - `ToolStopped` (class, line 216) `class ToolStopped(TimeoutExpired)`
+  - `_read_streams` (function, line 220) `def _read_streams(proc, cap, deadline, should_stop)`
+  - `_capture` (function, line 261) `def _capture(cmd)`
+  - `run_tool` (function, line 288) `def run_tool(tool_name, args, target, timeout, max_output_bytes, cwd, should_stop)`
+  - `to_dict` (method, line 77) `def to_dict(self)`
+  - `to_dict` (method, line 89) `def to_dict(self)`
+  - `fail` (function, line 300) `def fail(code, message)`
+- Depends on: `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/tool_catalog.py`
+- Imported by: `estorides_cli.py`, `estorides_core/lan_runner.py`, `estorides_core/orchestrator.py`, `estorides_core/pivot_engine.py`, `estorides_core/source_schema.py`, `estorides_core/source_trial.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_doctor.py`, `estorides_core/tool_install.py`, `tests/properties/test_system_app_sources_properties.py`, `tests/properties/test_tool_runner_properties.py`, `tests/test_kali_pack.py`, `tests/test_lan_runner.py`, `tests/test_profiles.py`, `tests/test_source_trial.py`, `tests/test_system_app_sources.py`, `tests/test_tool_runner.py`
+
+## estorides_core/tool_trust.py
+- Doc: estorides_core.tool_trust
+- Layer: utility
+- Language: py
+- Symbols:
+  - `TrustRefused` (class, line 24) `class TrustRefused(ValueError)`
+  - `_modifiable_by_others` (function, line 28) `def _modifiable_by_others(path)`
+  - `trust` (function, line 40) `def trust(binary)`
+- Depends on: `estorides_core/config.py`, `estorides_core/tool_catalog.py`, `estorides_core/user_catalog.py`
+- Imported by: `estorides_cli_catalog.py`, `tests/test_tool_catalog.py`
 
 ## estorides_core/transforms.py
 - Doc: estorides_core.transforms
@@ -200,11 +381,29 @@ Previous: [KB_estorides_core_p3.md](KB_estorides_core_p3.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_strip_diacritics` (function, line 76) `def _strip_diacritics(text)`
-  - `to_latin` (function, line 87) `def to_latin(text)`
-  - `consonant_skeleton` (function, line 112) `def consonant_skeleton(text)`
-  - `is_non_latin` (function, line 139) `def is_non_latin(text)`
+  - `_strip_diacritics` (function, line 75) `def _strip_diacritics(text)`
+  - `to_latin` (function, line 86) `def to_latin(text)`
+  - `consonant_skeleton` (function, line 111) `def consonant_skeleton(text)`
+  - `is_non_latin` (function, line 138) `def is_non_latin(text)`
 - Imported by: `estorides_core/entity_resolution.py`, `tests/test_entity_resolution.py`
+
+## estorides_core/user_catalog.py
+- Doc: estorides_core.user_catalog
+- Layer: utility
+- Language: py
+- Symbols:
+  - `yaml_paths` (function, line 30) `def yaml_paths(folder)`
+  - `parse_yaml_documents` (function, line 35) `def parse_yaml_documents(text)`
+  - `read_yaml_documents` (function, line 50) `def read_yaml_documents(path)`
+  - `_write` (function, line 60) `def _write(path, docs)`
+  - `YamlFolder` (class, line 74) `class YamlFolder`
+  - `_is` (function, line 115) `def _is(doc, name)`
+  - `__init__` (method, line 77) `def __init__(self, path)`
+  - `put` (method, line 80) `def put(self, name, data)`
+  - `remove` (method, line 92) `def remove(self, name)`
+  - `_drop` (method, line 96) `def _drop(self, name, keep)`
+- Depends on: `estorides_core/source_schema.py`
+- Imported by: `estorides_cli_sources.py`, `estorides_core/profiles.py`, `estorides_core/source_loader.py`, `estorides_core/tool_trust.py`, `estorides_web_sources.py`, `tests/properties/test_user_catalog_properties.py`, `tests/test_user_catalog.py`
 
 ## estorides_core/validation.py
 - Doc: estorides_core.validation
@@ -217,8 +416,8 @@ Previous: [KB_estorides_core_p3.md](KB_estorides_core_p3.md)
   - `validate_query` (function, line 85) `def validate_query(raw)`
   - `__init__` (method, line 57) `def __init__(self, reason, message)`
   - `__str__` (method, line 69) `def __str__(self)`
-- Depends on: `estorides_core/entity_extraction.py`
-- Imported by: `estorides_cli.py`, `estorides_web.py`, `tests/test_tool_runner.py`
+- Depends on: `estorides_core/entity_extraction.py`, `estorides_core/plate.py`
+- Imported by: `estorides_cli.py`, `estorides_cli_sources.py`, `estorides_web.py`, `estorides_web_sources.py`, `tests/test_kali_pack.py`, `tests/test_plate_osint.py`, `tests/test_tool_runner.py`
 
 ## estorides_core/vuln_correlation.py
 - Layer: utility
@@ -247,22 +446,22 @@ Previous: [KB_estorides_core_p3.md](KB_estorides_core_p3.md)
   - `_env_str` (function, line 137) `def _env_str(name, default)`
   - `load_security_config` (function, line 144) `def load_security_config()`
   - `install_security` (function, line 169) `def install_security(app, cfg)`
-  - `_extract_bearer_token` (function, line 286) `def _extract_bearer_token()`
-  - `make_auth_gate` (function, line 321) `def make_auth_gate()`
-  - `AuthGate` (class, line 341) `class AuthGate`
-  - `require_auth` (function, line 388) `def require_auth(view)`
-  - `install_auth_gate` (function, line 421) `def install_auth_gate(app, gate)`
-  - `_current_gate` (function, line 440) `def _current_gate()`
-  - `auto_generated_token` (function, line 444) `def auto_generated_token()`
+  - `_extract_bearer_token` (function, line 287) `def _extract_bearer_token()`
+  - `make_auth_gate` (function, line 322) `def make_auth_gate()`
+  - `AuthGate` (class, line 342) `class AuthGate`
+  - `require_auth` (function, line 389) `def require_auth(view)`
+  - `install_auth_gate` (function, line 422) `def install_auth_gate(app, gate)`
+  - `_current_gate` (function, line 441) `def _current_gate()`
+  - `auto_generated_token` (function, line 445) `def auto_generated_token()`
   - `is_cors_enabled` (method, line 128) `def is_cors_enabled(self)`
   - `is_origin_allowed` (method, line 132) `def is_origin_allowed(self)`
   - `_security_headers` (function, line 217) `def _security_headers(resp)`
   - `_cors_preflight` (function, line 250) `def _cors_preflight()`
-  - `enabled` (method, line 351) `def enabled(self)`
-  - `check` (method, line 354) `def check(self)`
-  - `auth_meta_for_index` (method, line 362) `def auth_meta_for_index(self)`
-  - `issue_session_cookie_kwargs` (method, line 371) `def issue_session_cookie_kwargs(self)`
-  - `wrapper` (function, line 402) `def wrapper()`
+  - `enabled` (method, line 352) `def enabled(self)`
+  - `check` (method, line 355) `def check(self)`
+  - `auth_meta_for_index` (method, line 363) `def auth_meta_for_index(self)`
+  - `issue_session_cookie_kwargs` (method, line 372) `def issue_session_cookie_kwargs(self)`
+  - `wrapper` (function, line 403) `def wrapper()`
   - `_redirect_to_https` (function, line 203) `def _redirect_to_https()`
-- Imported by: `estorides_web.py`, `estorides_web_tools.py`, `tests/properties/test_csp_safe_styles_properties.py`, `tests/test_auth_gate.py`, `tests/test_csp_safe_styles.py`, `tests/test_hardening.py`, `tests/test_map_basemap.py`, `tests/test_security_remediation.py`, `tests/test_web_helpers.py`
+- Imported by: `estorides_web.py`, `estorides_web_sources.py`, `estorides_web_tools.py`, `tests/properties/test_csp_safe_styles_properties.py`, `tests/test_auth_gate.py`, `tests/test_csp_safe_styles.py`, `tests/test_hardening.py`, `tests/test_map_basemap.py`, `tests/test_security_remediation.py`, `tests/test_web_helpers.py`
 

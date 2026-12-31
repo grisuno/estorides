@@ -51,7 +51,7 @@ log = logging.getLogger("estorides.entity_resolution")
 # different object, so they are merged only on normalised equality.
 DETERMINISTIC_TYPES: frozenset[str] = frozenset({
     "ipv4", "ipv6", "ip", "md5", "sha1", "sha256", "sha512", "hash",
-    "cve", "asn", "btc_address", "eth_address", "mac",
+    "cve", "asn", "btc_address", "eth_address", "mac", "plate",
 })
 
 # Types eligible for probabilistic (name/string-similarity) matching.
@@ -243,6 +243,10 @@ def normalize_value(etype: str, value: str) -> str:
         return _normalize_name(v, strip_suffixes=False)
     if etype in ("org", "organization"):
         return _normalize_name(v, strip_suffixes=True)
+    if etype == "plate":
+        from .plate import parse_plate
+        info = parse_plate(v)
+        return info.normalized if info is not None else re.sub(r"[^A-Za-z0-9]", "", v).upper()
     return to_latin(v) or v.lower()
 
 

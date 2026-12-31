@@ -1,0 +1,27 @@
+name: patenteschile_consulta
+enabled: true
+category: 22. Vehicles
+description: "Patentes Chile free query — historical vehicle base by plate (keyless, no owner)"
+os: any
+requires_key: false
+contact: none
+logs_queries: false
+reliability: B
+source_type: secondary
+parser: vehicle
+entity_hints:
+  - plate
+  - vehicle
+  - make
+  - model
+  - year
+applies_to:
+  - plate
+tool:
+  method: GET
+  url: https://patenteschile.cl/api/consulta
+  headers:
+    Accept: application/json
+    User-Agent: Estorides/1.0
+  params:
+    patente: '{query}'

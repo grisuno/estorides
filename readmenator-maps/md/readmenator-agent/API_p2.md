@@ -1,23 +1,56 @@
-# API (page 2 of 3)
+# API (page 2 of 4)
 Previous: [API.md](API.md)
+
+## estorides_core/monitoring.py
+Depends on: `estorides_core/config.py`, `estorides_core/sqlite_store.py`
+Imported by: `estorides_cli.py`, `estorides_web.py`, `tests/test_cli_watch.py`, `tests/test_monitoring.py`
+- `WatchTarget.to_dict` (method) `estorides_core/monitoring.py:111` `def to_dict(self)`
+- `WatchTarget.from_dict` (method) `estorides_core/monitoring.py:127` `def from_dict(cls, d)`
+- `WatchTarget.from_row` (method) `estorides_core/monitoring.py:143` `def from_row(cls, row)`
+- `wait` (function) `estorides_core/monitoring.py:164` `def wait()`
+- `WatchStore.create_watch` (method) `estorides_core/monitoring.py:182` `def create_watch(self, watch)` -- Persist a new watch target.
+- `WatchStore.get_watch` (method) `estorides_core/monitoring.py:197` `def get_watch(self, watch_id)`
+- `WatchStore.update_watch` (method) `estorides_core/monitoring.py:206` `def update_watch(self, watch)`
+- `WatchStore.delete_watch` (method) `estorides_core/monitoring.py:219` `def delete_watch(self, watch_id)`
+- `WatchStore.list_watches` (method) `estorides_core/monitoring.py:223` `def list_watches(self, enabled_only)`
+- `WatchStore.due_watches` (method) `estorides_core/monitoring.py:233` `def due_watches(self, now)` -- Return enabled watches whose next_run_at <= now.
+- `WatchStore.record_run_start` (method) `estorides_core/monitoring.py:246` `def record_run_start(self, watch_id)` -- Record a watch run start, return history entry id.
+- `WatchStore.record_run_complete` (method) `estorides_core/monitoring.py:255` `def record_run_complete(self, history_id, status, entity_count, obs_count, error, alert_sent)`
+- `WatchStore.history` (method) `estorides_core/monitoring.py:268` `def history(self, watch_id, limit)`
+- `WatchStore.stats` (method) `estorides_core/monitoring.py:285` `def stats(self)`
+- `WatchScheduler.__init__` (method) `estorides_core/monitoring.py:306` `def __init__(self, store, runner, alerter)`
+- `WatchScheduler.running` (method) `estorides_core/monitoring.py:319` `def running(self)`
+- `WatchScheduler.has_runner` (method) `estorides_core/monitoring.py:323` `def has_runner(self)` -- True once an executor has been wired via set_runner().
+- `WatchScheduler.start` (method) `estorides_core/monitoring.py:327` `def start(self)`
+- `WatchScheduler.stop` (method) `estorides_core/monitoring.py:338` `def stop(self)`
+- `WatchScheduler.set_runner` (method) `estorides_core/monitoring.py:344` `def set_runner(self, runner)` -- Set the orchestrator runner function (sync or async).
+- `WatchScheduler.set_alerter` (method) `estorides_core/monitoring.py:348` `def set_alerter(self, alerter)` -- Set the alert dispatcher.
+
+## estorides_core/observation_models.py
+Depends on: `estorides_core/config.py`
+Imported by: `tests/properties/test_observation_models_properties.py`, `tests/test_observation_models.py`
+- `ObservationMeta.to_legacy_dict` (method) `estorides_core/observation_models.py:95` `def to_legacy_dict(self)`
+- `Observation.to_legacy_dict` (method) `estorides_core/observation_models.py:128` `def to_legacy_dict(self)`
+- `ObservedEntity.to_legacy_dict` (method) `estorides_core/observation_models.py:163` `def to_legacy_dict(self)`
+- `RunResult.to_legacy_dict` (method) `estorides_core/observation_models.py:183` `def to_legacy_dict(self)`
 
 ## estorides_core/ontology.py
 Depends on: `estorides_core/config.py`, `estorides_core/ssrf_guard.py`
 Imported by: `estorides_core/intel_resolver.py`, `estorides_core/orchestrator.py`
-- `SanctionEntry.to_dict` (method) `estorides_core/ontology.py:79` `def to_dict(self)`
-- `SanctionsIndex.__init__` (method) `estorides_core/ontology.py:115` `def __init__(self)`
-- `SanctionsIndex.is_ready` (method) `estorides_core/ontology.py:131` `def is_ready(self)`
-- `SanctionsIndex.entries` (method) `estorides_core/ontology.py:134` `def entries(self)` -- Return the current snapshot, loading if necessary.
-- `SanctionsIndex.lookup` (method) `estorides_core/ontology.py:141` `def lookup(self, name)` -- Find sanction entries whose name or alias matches `name`.
-- `SanctionsIndex.lookup_crypto` (method) `estorides_core/ontology.py:151` `def lookup_crypto(self, address)` -- Cross-check a BTC/ETH address against the SDN list.
-- `SanctionsIndex.size` (method) `estorides_core/ontology.py:168` `def size(self)`
-- `WikidataCache.__init__` (method) `estorides_core/ontology.py:276` `def __init__(self)`
-- `WikidataCache.get` (method) `estorides_core/ontology.py:282` `def get(self, kind, value)`
-- `WikidataCache.put` (method) `estorides_core/ontology.py:296` `def put(self, kind, value, payload)`
-- `WikidataCache.stats` (method) `estorides_core/ontology.py:304` `def stats(self)`
-- `WikidataCache.clear` (method) `estorides_core/ontology.py:308` `def clear(self)`
-- `OntologyEngine.__init__` (method) `estorides_core/ontology.py:317` `def __init__(self)`
-- `OntologyEngine.check_observation` (method) `estorides_core/ontology.py:321` `def check_observation(self, observation)` -- Run a single observation through the ontology.
+- `SanctionEntry.to_dict` (method) `estorides_core/ontology.py:77` `def to_dict(self)`
+- `SanctionsIndex.__init__` (method) `estorides_core/ontology.py:113` `def __init__(self)`
+- `SanctionsIndex.is_ready` (method) `estorides_core/ontology.py:129` `def is_ready(self)`
+- `SanctionsIndex.entries` (method) `estorides_core/ontology.py:132` `def entries(self)` -- Return the current snapshot, loading if necessary.
+- `SanctionsIndex.lookup` (method) `estorides_core/ontology.py:138` `def lookup(self, name)` -- Find sanction entries whose name or alias matches `name`.
+- `SanctionsIndex.lookup_crypto` (method) `estorides_core/ontology.py:146` `def lookup_crypto(self, address)` -- Cross-check a BTC/ETH address against the SDN list.
+- `SanctionsIndex.size` (method) `estorides_core/ontology.py:163` `def size(self)`
+- `WikidataCache.__init__` (method) `estorides_core/ontology.py:271` `def __init__(self)`
+- `WikidataCache.get` (method) `estorides_core/ontology.py:277` `def get(self, kind, value)`
+- `WikidataCache.put` (method) `estorides_core/ontology.py:291` `def put(self, kind, value, payload)`
+- `WikidataCache.stats` (method) `estorides_core/ontology.py:299` `def stats(self)`
+- `WikidataCache.clear` (method) `estorides_core/ontology.py:303` `def clear(self)`
+- `OntologyEngine.__init__` (method) `estorides_core/ontology.py:312` `def __init__(self)`
+- `OntologyEngine.check_observation` (method) `estorides_core/ontology.py:316` `def check_observation(self, observation)` -- Run a single observation through the ontology.
 
 ## estorides_core/openapi.py
 Imported by: `estorides_web.py`
@@ -36,22 +69,25 @@ Imported by: `estorides_web.py`, `tests/test_ops_observability.py`
 - `project_root` (function) `estorides_core/ops_observability.py:130` `def project_root()` -- Expose project root without hardcoding absolute paths in callers.
 
 ## estorides_core/orchestrator.py
-Depends on: `estorides_core/async_client.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/event_bus.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_kuzu.py`, `estorides_core/intel_resolver.py`, `estorides_core/knowledge_graph.py`, `estorides_core/mitre_attack.py`, `estorides_core/ontology.py`, `estorides_core/pagination.py`, `estorides_core/parsers.py`, `estorides_core/recon_fusion.py`, `estorides_core/relationship_inference.py`, `estorides_core/source_loader.py`, `estorides_core/system_app_sources.py`, `estorides_llm/__init__.py`
-Imported by: `estorides_cli.py`, `estorides_core/discoverer.py`, `estorides_web.py`, `tests/test_central_config.py`, `tests/test_keyless_sources.py`, `tests/test_opsec_contact.py`, `tests/test_source_routing.py`, `tests/test_system_app_sources.py`
-- `pending_system_app_tasks` (function) `estorides_core/orchestrator.py:56` `def pending_system_app_tasks()` -- Number of slow CLI-tool runs still in flight (for the stream gate).
-- `repl` (function) `estorides_core/orchestrator.py:122` `def repl(m)`
-- `Orchestrator.__init__` (method) `estorides_core/orchestrator.py:169` `def __init__(self, registry, llm, kg)`
-- `Orchestrator.run` (method) `estorides_core/orchestrator.py:190` `def run(self, query)` -- Run a full intelligence cycle.
+Depends on: `estorides_core/async_client.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/event_bus.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_kuzu.py`, `estorides_core/intel_resolver.py`, `estorides_core/knowledge_graph.py`, `estorides_core/mitre_attack.py`, `estorides_core/ontology.py`, `estorides_core/pagination.py`, `estorides_core/plate.py`, `estorides_core/plate_web.py`, `estorides_core/recon_fusion.py`, `estorides_core/relationship_inference.py`, `estorides_core/source_loader.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_runner.py`, `estorides_llm/__init__.py`
+Imported by: `estorides_cli.py`, `estorides_cli_catalog.py`, `estorides_cli_sources.py`, `estorides_core/discoverer.py`, `estorides_core/source_trial.py`, `estorides_web.py`, `tests/test_central_config.py`, `tests/test_contact_gate.py`, `tests/test_kali_pack.py`, `tests/test_keyless_sources.py`, `tests/test_opsec_contact.py`, `tests/test_plate_osint.py`, `tests/test_profiles.py`, `tests/test_security_remediation.py`, `tests/test_source_routing.py`, `tests/test_source_schema.py`, `tests/test_system_app_sources.py`
+- `pending_system_app_tasks` (function) `estorides_core/orchestrator.py:83` `def pending_system_app_tasks()` -- Number of slow CLI-tool runs still in flight (for the stream gate).
+- `repl` (function) `estorides_core/orchestrator.py:173` `def repl(m)`
+- `accepts` (function) `estorides_core/orchestrator.py:223` `def accepts(source, query_type)` -- True when a source takes this kind of target, aliases included.
+- `Orchestrator.__init__` (method) `estorides_core/orchestrator.py:250` `def __init__(self, registry, llm, kg)`
+- `Orchestrator.run` (method) `estorides_core/orchestrator.py:271` `def run(self, query)` -- Run a full intelligence cycle.
+- `Orchestrator.fetch_one` (method) `estorides_core/orchestrator.py:887` `def fetch_one(self, source, query, limits)` -- Run a single source, not necessarily saved: (parsed, raw, meta).
+- `work` (function) `estorides_core/orchestrator.py:946` `def work()`
 
 ## estorides_core/osiris_sources.py
 Depends on: `estorides_core/config.py`, `estorides_core/ssrf_guard.py`
-- `fetch_bgp` (function) `estorides_core/osiris_sources.py:119` `def fetch_bgp(query)` -- Look up an IP or AS number against bgpview.io (free, no key).
-- `fetch_mac` (function) `estorides_core/osiris_sources.py:185` `def fetch_mac(mac)` -- Look up a MAC address against macvendors.co (free, no key).
-- `fetch_phone` (function) `estorides_core/osiris_sources.py:233` `def fetch_phone(number)` -- Best-effort phone geolocation.
-- `fetch_github_user` (function) `estorides_core/osiris_sources.py:302` `def fetch_github_user(username)` -- Look up a GitHub user (keyless, rate-limited).
-- `fetch_leaks` (function) `estorides_core/osiris_sources.py:356` `def fetch_leaks(email)` -- Breach analytics for `email` via xposedornot (free, no key).
-- `fetch_cisa_kev` (function) `estorides_core/osiris_sources.py:400` `def fetch_cisa_kev(limit, days)` -- Recently-added CVEs from the CISA KEV feed (authoritative).
-- `fetch_malware_c2` (function) `estorides_core/osiris_sources.py:452` `def fetch_malware_c2(limit)` -- Active botnet C2 (Feodo) + recent malware URLs (URLhaus).
+- `fetch_bgp` (function) `estorides_core/osiris_sources.py:117` `def fetch_bgp(query)` -- Look up an IP or AS number against bgpview.io (free, no key).
+- `fetch_mac` (function) `estorides_core/osiris_sources.py:183` `def fetch_mac(mac)` -- Look up a MAC address against macvendors.co (free, no key).
+- `fetch_phone` (function) `estorides_core/osiris_sources.py:231` `def fetch_phone(number)` -- Best-effort phone geolocation.
+- `fetch_github_user` (function) `estorides_core/osiris_sources.py:300` `def fetch_github_user(username)` -- Look up a GitHub user (keyless, rate-limited).
+- `fetch_leaks` (function) `estorides_core/osiris_sources.py:354` `def fetch_leaks(email)` -- Breach analytics for `email` via xposedornot (free, no key).
+- `fetch_cisa_kev` (function) `estorides_core/osiris_sources.py:398` `def fetch_cisa_kev(limit, days)` -- Recently-added CVEs from the CISA KEV feed (authoritative).
+- `fetch_malware_c2` (function) `estorides_core/osiris_sources.py:450` `def fetch_malware_c2(limit)` -- Active botnet C2 (Feodo) + recent malware URLs (URLhaus).
 
 ## estorides_core/pagination.py
 Imported by: `estorides_core/orchestrator.py`, `tests/test_pagination.py`
@@ -64,7 +100,7 @@ Imported by: `estorides_core/orchestrator.py`, `tests/test_pagination.py`
 
 ## estorides_core/parsers.py
 Depends on: `estorides_core/aerospace.py`, `estorides_core/aviation.py`
-Imported by: `estorides_core/orchestrator.py`, `estorides_core/system_app_sources.py`, `tests/properties/test_parsers_properties.py`, `tests/properties/test_system_app_sources_properties.py`, `tests/test_aerospace.py`, `tests/test_keyless_sources.py`, `tests/test_socmint.py`
+Imported by: `estorides_core/declarative_parser.py`, `estorides_core/source_schema.py`, `estorides_web_sources.py`, `tests/properties/test_parsers_properties.py`, `tests/test_aerospace.py`, `tests/test_keyless_sources.py`, `tests/test_plate_osint.py`, `tests/test_socmint.py`
 - `parse_dns_json` (function) `estorides_core/parsers.py:62` `def parse_dns_json(payload)` -- Google/Cloudflare DNS-over-HTTPS response.
 - `parse_crtsh_json` (function) `estorides_core/parsers.py:78` `def parse_crtsh_json(payload)` -- CT log response.
 - `parse_rdap` (function) `estorides_core/parsers.py:96` `def parse_rdap(payload)` -- RDAP (RFC 7483) domain object.
@@ -120,18 +156,20 @@ Imported by: `estorides_core/orchestrator.py`, `estorides_core/system_app_source
 - `parse_youtube_user` (function) `estorides_core/parsers.py:1062` `def parse_youtube_user(payload)` -- YouTube Data API v3 channel by handle.
 - `parse_twitch_user` (function) `estorides_core/parsers.py:1099` `def parse_twitch_user(payload)` -- Twitch Helix API user by login.
 - `parse_discord_discovery` (function) `estorides_core/parsers.py:1132` `def parse_discord_discovery(payload)` -- Discord server discovery via discords.com API.
-- `parse_celestrak_tle` (function) `estorides_core/parsers.py:1168` `def parse_celestrak_tle(payload)` -- CelesTrak GP three-line TLE catalog (text or ``{"raw_text": ...}``).
-- `parse_opensky_states` (function) `estorides_core/parsers.py:1176` `def parse_opensky_states(payload)` -- OpenSky Network state vectors -> common aircraft records.
-- `parse_adsblol_aircraft` (function) `estorides_core/parsers.py:1184` `def parse_adsblol_aircraft(payload)` -- adsb.lol v2 aircraft snapshot -> common aircraft records.
-- `parse_opensky_track` (function) `estorides_core/parsers.py:1192` `def parse_opensky_track(payload)` -- OpenSky Network aircraft track with waypoints.
-- `parse_adsbdb` (function) `estorides_core/parsers.py:1199` `def parse_adsbdb(payload)` -- adsbdb aircraft or callsign flight route.
-- `parse_launch_library` (function) `estorides_core/parsers.py:1206` `def parse_launch_library(payload)` -- Launch Library 2 launches with pad coordinates when present.
-- `parse_hexdb_aircraft` (function) `estorides_core/parsers.py:1214` `def parse_hexdb_aircraft(payload)` -- hexdb.io aircraft record by ICAO address (registration, type, owner).
-- `parse_hexdb_route` (function) `estorides_core/parsers.py:1222` `def parse_hexdb_route(payload)` -- hexdb.io flight route by callsign (origin and destination).
-- `get_parser` (function) `estorides_core/parsers.py:1322` `def get_parser(name)` -- Return the parser function for `name`, or a passthrough lambda.
-- `register_parser` (function) `estorides_core/parsers.py:1335` `def register_parser(name, description)` -- Decorator: register `func` as a parser under `name`.
-- `deco` (function) `estorides_core/parsers.py:1343` `def deco(func)`
-- `list_parsers` (function) `estorides_core/parsers.py:1351` `def list_parsers()` -- Return (name, description) tuples for every registered parser.
+- `parse_celestrak_tle` (function) `estorides_core/parsers.py:1169` `def parse_celestrak_tle(payload)` -- CelesTrak GP three-line TLE catalog (text or ``{"raw_text": ...}``).
+- `parse_opensky_states` (function) `estorides_core/parsers.py:1177` `def parse_opensky_states(payload)` -- OpenSky Network state vectors -> common aircraft records.
+- `parse_adsblol_aircraft` (function) `estorides_core/parsers.py:1185` `def parse_adsblol_aircraft(payload)` -- adsb.lol v2 aircraft snapshot -> common aircraft records.
+- `parse_opensky_track` (function) `estorides_core/parsers.py:1193` `def parse_opensky_track(payload)` -- OpenSky Network aircraft track with waypoints.
+- `parse_adsbdb` (function) `estorides_core/parsers.py:1200` `def parse_adsbdb(payload)` -- adsbdb aircraft or callsign flight route.
+- `parse_launch_library` (function) `estorides_core/parsers.py:1207` `def parse_launch_library(payload)` -- Launch Library 2 launches with pad coordinates when present.
+- `parse_hexdb_aircraft` (function) `estorides_core/parsers.py:1215` `def parse_hexdb_aircraft(payload)` -- hexdb.io aircraft record by ICAO address (registration, type, owner).
+- `parse_hexdb_route` (function) `estorides_core/parsers.py:1223` `def parse_hexdb_route(payload)` -- hexdb.io flight route by callsign (origin and destination).
+- `parse_vehicle` (function) `estorides_core/parsers.py:1230` `def parse_vehicle(payload)` -- Vehicle lookup response (Boostr ``data`` / PatentesChile flat JSON).
+- `copy_scalars` (function) `estorides_core/parsers.py:1251` `def copy_scalars(node)`
+- `get_parser` (function) `estorides_core/parsers.py:1380` `def get_parser(name)` -- Return the parser function for `name`, or a passthrough lambda.
+- `register_parser` (function) `estorides_core/parsers.py:1394` `def register_parser(name, description)` -- Decorator: register `func` as a parser under `name`.
+- `deco` (function) `estorides_core/parsers.py:1402` `def deco(func)`
+- `list_parsers` (function) `estorides_core/parsers.py:1410` `def list_parsers()` -- Return (name, description) tuples for every registered parser.
 
 ## estorides_core/pdns_monitor.py
 Imported by: `estorides_core/recon_pipeline.py`, `tests/test_pdns_monitor.py`
@@ -154,18 +192,40 @@ Imported by: `estorides_core/recon_pipeline.py`, `tests/test_people_intel.py`
 - `analyse_employees` (function) `estorides_core/people_intel.py:176` `def analyse_employees(employees, domain)`
 
 ## estorides_core/pivot_engine.py
-Depends on: `estorides_core/config.py`
-Imported by: `estorides_core/discoverer.py`, `estorides_web.py`, `tests/test_structured_extraction.py`
-- `EventSink.emit` (method) `estorides_core/pivot_engine.py:62` `def emit(self, event)` -- Publish one event.
-- `ListEventSink.__init__` (method) `estorides_core/pivot_engine.py:70` `def __init__(self)`
-- `ListEventSink.emit` (method) `estorides_core/pivot_engine.py:73` `def emit(self, event)`
-- `BufferedEventSink.__init__` (method) `estorides_core/pivot_engine.py:87` `def __init__(self, capacity)`
-- `BufferedEventSink.emit` (method) `estorides_core/pivot_engine.py:94` `def emit(self, event)`
-- `EntityRunner.run` (method) `estorides_core/pivot_engine.py:120` `def run(self, query)`
-- `PivotBudget.time_left` (method) `estorides_core/pivot_engine.py:155` `def time_left(self)` -- Seconds remaining before the global wall-clock deadline.
-- `PivotBudget.exhausted` (method) `estorides_core/pivot_engine.py:159` `def exhausted(self)` -- Reason the run must stop, or None while budget remains.
-- `PivotEngine.__init__` (method) `estorides_core/pivot_engine.py:198` `def __init__(self, runner, sink)`
-- `PivotEngine.run` (method) `estorides_core/pivot_engine.py:264` `def run(self, seed_type, seed_value)` -- Execute the cross-search from `(seed_type, seed_value)`.
+Depends on: `estorides_core/config.py`, `estorides_core/contact_gate.py`, `estorides_core/tool_runner.py`
+Imported by: `estorides_cli.py`, `estorides_cli_catalog.py`, `estorides_core/discoverer.py`, `estorides_web.py`, `tests/test_contact_gate.py`, `tests/test_plate_osint.py`, `tests/test_profiles.py`, `tests/test_structured_extraction.py`
+- `EventSink.emit` (method) `estorides_core/pivot_engine.py:64` `def emit(self, event)` -- Publish one event.
+- `ListEventSink.__init__` (method) `estorides_core/pivot_engine.py:72` `def __init__(self)`
+- `ListEventSink.emit` (method) `estorides_core/pivot_engine.py:75` `def emit(self, event)`
+- `BufferedEventSink.__init__` (method) `estorides_core/pivot_engine.py:89` `def __init__(self, capacity)`
+- `BufferedEventSink.emit` (method) `estorides_core/pivot_engine.py:96` `def emit(self, event)`
+- `EntityRunner.run` (method) `estorides_core/pivot_engine.py:122` `def run(self, query)`
+- `PivotBudget.time_left` (method) `estorides_core/pivot_engine.py:161` `def time_left(self)` -- Seconds remaining before the global wall-clock deadline.
+- `PivotBudget.exhausted` (method) `estorides_core/pivot_engine.py:165` `def exhausted(self)` -- Reason the run must stop, or None while budget remains.
+- `PivotEngine.__init__` (method) `estorides_core/pivot_engine.py:204` `def __init__(self, runner, sink)` -- `max_contact` lowers what `grant` allows, never raises it.
+- `PivotEngine.run` (method) `estorides_core/pivot_engine.py:280` `def run(self, seed_type, seed_value)` -- Execute the cross-search from `(seed_type, seed_value)`.
+
+## estorides_core/plate.py
+Imported by: `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/orchestrator.py`, `estorides_core/plate_web.py`, `estorides_core/validation.py`, `tests/properties/test_plate_osint_properties.py`, `tests/test_plate_osint.py`
+- `parse_plate` (function) `estorides_core/plate.py:156` `def parse_plate(text)` -- Recognise a plate, explicit country prefix allowed, else auto-detect.
+- `detect_plate` (function) `estorides_core/plate.py:197` `def detect_plate(text)` -- Alias kept explicit for callers that read like the detector.
+- `normalize_plate` (function) `estorides_core/plate.py:202` `def normalize_plate(text)` -- Canonical compact plate, or empty string when it is not a plate.
+
+## estorides_core/plate_web.py
+Depends on: `estorides_core/plate.py`
+Imported by: `estorides_core/orchestrator.py`, `tests/test_plate_osint.py`
+- `publication_key` (function) `estorides_core/plate_web.py:41` `def publication_key(plate)` -- Official publication key for a Chilean plate (motorcycle padding).
+- `publication_url` (function) `estorides_core/plate_web.py:53` `def publication_url(plate)`
+- `parse_publication` (function) `estorides_core/plate_web.py:72` `def parse_publication(data, plate, key)` -- Filter one plate out of a ``/p/<prefix>.json`` payload.
+- `fetch_publication` (function) `estorides_core/plate_web.py:94` `def fetch_publication(client, plate)` -- Fetch and filter the public publication JSON for a Chilean plate.
+
+## estorides_core/profiles.py
+Depends on: `estorides_core/config.py`, `estorides_core/source_loader.py`, `estorides_core/source_schema.py`, `estorides_core/user_catalog.py`
+Imported by: `estorides_cli_catalog.py`, `estorides_web.py`, `tests/test_profiles.py`, `tests/test_user_guide.py`
+- `Profile.accepts` (method) `estorides_core/profiles.py:58` `def accepts(self, query_type)`
+- `load_profiles` (function) `estorides_core/profiles.py:100` `def load_profiles(registry, shipped, user)` -- Every usable profile; a broken file never hides the others.
+- `choose` (function) `estorides_core/profiles.py:123` `def choose(name, query_type, registry)` -- The profile for this target, or ProfileUnusable with the reason.
+- `engine_options` (function) `estorides_core/profiles.py:135` `def engine_options(profile)` -- Arguments for `PivotEngine` that carry out the profile.
 
 ## estorides_core/recon_fusion.py
 Depends on: `estorides_core/config.py`, `estorides_core/ids.py`, `estorides_core/reliability_scoring.py`
@@ -178,26 +238,28 @@ Imported by: `estorides_core/orchestrator.py`, `tests/properties/test_recon_fusi
 
 ## estorides_core/recon_pipeline.py
 Depends on: `estorides_core/cloud_asset_discovery.py`, `estorides_core/code_exposure.py`, `estorides_core/pdns_monitor.py`, `estorides_core/people_intel.py`, `estorides_core/supply_chain.py`, `estorides_core/tech_fingerprint.py`, `estorides_core/vuln_correlation.py`
-- `run_passive_recon` (function) `estorides_core/recon_pipeline.py:22` `def run_passive_recon(query, headers, html, cookies, employees, code_findings, third_parties, pdns_subdomains...`
+- `run_passive_recon` (function) `estorides_core/recon_pipeline.py:21` `def run_passive_recon(query, headers, html, cookies, employees, code_findings, third_parties, pdns_subdomains...`
 
 ## estorides_core/relationship_inference.py
-Imported by: `estorides_core/orchestrator.py`
-- `RelationshipInferer.__call__` (method) `estorides_core/relationship_inference.py:51` `def __call__(self, observation, query, kg)`
-- `register_inferer` (function) `estorides_core/relationship_inference.py:63` `def register_inferer(source_name)` -- Decorator: register `func` as the inferer for `source_name`.
-- `deco` (function) `estorides_core/relationship_inference.py:70` `def deco(func)`
-- `infer_relationship` (function) `estorides_core/relationship_inference.py:78` `def infer_relationship(observation, query, kg)` -- Dispatch an observation to its inferer (if any).
+Imported by: `estorides_core/orchestrator.py`, `estorides_core/source_trial.py`, `tests/test_relationship_inference.py`
+- `RelationshipInferer.__call__` (method) `estorides_core/relationship_inference.py:56` `def __call__(self, observation, query, kg)`
+- `register_inferer` (function) `estorides_core/relationship_inference.py:68` `def register_inferer(source_name)` -- Decorator: register `func` as the inferer for `source_name`.
+- `deco` (function) `estorides_core/relationship_inference.py:75` `def deco(func)`
+- `record_links` (function) `estorides_core/relationship_inference.py:97` `def record_links(parsed)` -- What the named columns of a record say about its host: open ports, flaws and hardware address.
+- `infer_relationship` (function) `estorides_core/relationship_inference.py:123` `def infer_relationship(observation, query, kg)` -- Dispatch an observation to its inferer (if any).
 
 ## estorides_core/reliability_scoring.py
-Imported by: `estorides_core/change_detection.py`, `estorides_core/fusion_store.py`, `estorides_core/hypothesis_engine.py`, `estorides_core/recon_fusion.py`, `tests/properties/test_reliability_scoring_properties.py`, `tests/test_change_detection.py`, `tests/test_hypothesis_engine.py`, `tests/test_reliability_scoring.py`
-- `compute_confidence` (function) `estorides_core/reliability_scoring.py:312` `def compute_confidence(inp)` -- Compute the audit-trailed confidence score for one observation.
-- `merge_confidence` (function) `estorides_core/reliability_scoring.py:350` `def merge_confidence(existing, new_observation)` -- Merge a new observation's confidence into an existing entity score.
-- `reliability_from_name` (function) `estorides_core/reliability_scoring.py:400` `def reliability_from_name(source_name)` -- Look up the reliability for a source by name; never raises.
-- `source_type_from_name` (function) `estorides_core/reliability_scoring.py:415` `def source_type_from_name(source_name)` -- Look up the source type hierarchy for a source by name; never raises.
-- `reliability_weight` (function) `estorides_core/reliability_scoring.py:430` `def reliability_weight(source_name, overrides)` -- Numeric reliability weight for a source name; never raises.
-- `reliability_weight_for_letter` (function) `estorides_core/reliability_scoring.py:452` `def reliability_weight_for_letter(letter)` -- Numeric weight for a reliability letter (A-F); never raises.
+Imported by: `estorides_core/change_detection.py`, `estorides_core/fusion_store.py`, `estorides_core/hypothesis_engine.py`, `estorides_core/recon_fusion.py`, `estorides_core/source_loader.py`, `tests/properties/test_reliability_scoring_properties.py`, `tests/test_change_detection.py`, `tests/test_declarative_parser.py`, `tests/test_hypothesis_engine.py`, `tests/test_reliability_scoring.py`
+- `declare_source` (function) `estorides_core/reliability_scoring.py:203` `def declare_source(name, reliability, source_type)` -- Record the ratings a source YAML declares.
+- `compute_confidence` (function) `estorides_core/reliability_scoring.py:282` `def compute_confidence(inp)` -- Compute the audit-trailed confidence score for one observation.
+- `merge_confidence` (function) `estorides_core/reliability_scoring.py:320` `def merge_confidence(existing, new_observation)` -- Merge a new observation's confidence into an existing entity score.
+- `reliability_from_name` (function) `estorides_core/reliability_scoring.py:370` `def reliability_from_name(source_name)` -- Look up the reliability for a source by name; never raises.
+- `source_type_from_name` (function) `estorides_core/reliability_scoring.py:385` `def source_type_from_name(source_name)` -- Look up the source type hierarchy for a source by name; never raises.
+- `reliability_weight` (function) `estorides_core/reliability_scoring.py:400` `def reliability_weight(source_name, overrides)` -- Numeric reliability weight for a source name; never raises.
+- `reliability_weight_for_letter` (function) `estorides_core/reliability_scoring.py:422` `def reliability_weight_for_letter(letter)` -- Numeric weight for a reliability letter (A-F); never raises.
 
 ## estorides_core/scope.py
-Imported by: `estorides_cli.py`, `static/js/estorides.js`, `tests/test_scope.py`
+Imported by: `estorides_cli.py`, `estorides_core/contact_gate.py`, `static/js/estorides.js`, `tests/test_scope.py`
 - `normalise_asset` (function) `estorides_core/scope.py:52` `def normalise_asset(raw)` -- Reduce a raw asset string to a comparable host or IP literal.
 - `is_ip` (function) `estorides_core/scope.py:79` `def is_ip(asset)` -- True when `asset` parses as a bare IPv4 or IPv6 address.
 - `ScopeRule.matches` (method) `estorides_core/scope.py:93` `def matches(self, asset)` -- True when `asset` (already normalised) is covered by this rule.
@@ -256,20 +318,48 @@ Imported by: `tests/properties/test_source_health_monitoring_properties.py`, `te
 - `build_dashboard` (function) `estorides_core/source_health_monitoring.py:295` `def build_dashboard(records, config)` -- Build a health dashboard from per-source health inputs.
 
 ## estorides_core/source_loader.py
-Depends on: `estorides_core/config.py`
-Imported by: `estorides_core/orchestrator.py`, `tests/test_aerospace.py`, `tests/test_monitoring.py`, `tests/test_opsec_contact.py`, `tests/test_socmint.py`, `tests/test_source_loader.py`, `tests/test_system_app_sources.py`
-- `Source.__init__` (method) `estorides_core/source_loader.py:28` `def __init__(self, data)`
-- `SourceRegistry.__init__` (method) `estorides_core/source_loader.py:41` `def __init__(self, sources_dir)`
-- `SourceRegistry.load` (method) `estorides_core/source_loader.py:47` `def load(self)`
-- `SourceRegistry.get` (method) `estorides_core/source_loader.py:200` `def get(self, name)`
-- `SourceRegistry.all` (method) `estorides_core/source_loader.py:203` `def all(self)`
-- `SourceRegistry.by_category` (method) `estorides_core/source_loader.py:206` `def by_category(self, category)`
-- `SourceRegistry.categories` (method) `estorides_core/source_loader.py:209` `def categories(self)`
-- `SourceRegistry.names` (method) `estorides_core/source_loader.py:212` `def names(self)`
-- `SourceRegistry.filter` (method) `estorides_core/source_loader.py:215` `def filter(self)` -- Return sources matching the given predicates.
-- `SourceRegistry.write_source_file` (method) `estorides_core/source_loader.py:272` `def write_source_file(self, data)` -- Write a source dict to the correct YAML file, overwriting if exists.
-- `SourceRegistry.delete_source_file` (method) `estorides_core/source_loader.py:342` `def delete_source_file(self, name)` -- Delete a source file by name.
-- `SourceRegistry.summary` (method) `estorides_core/source_loader.py:351` `def summary(self)` -- Compact summary used by /api/status.
+Depends on: `estorides_core/config.py`, `estorides_core/reliability_scoring.py`, `estorides_core/source_schema.py`, `estorides_core/tool_catalog.py`, `estorides_core/user_catalog.py`
+Imported by: `estorides_cli_catalog.py`, `estorides_cli_sources.py`, `estorides_core/orchestrator.py`, `estorides_core/profiles.py`, `estorides_core/source_trial.py`, `estorides_web_sources.py`, `tests/properties/test_source_trial_properties.py`, `tests/test_aerospace.py`, `tests/test_declarative_parser.py`, `tests/test_kali_pack.py`, `tests/test_monitoring.py`, `tests/test_opsec_contact.py`, `tests/test_plate_osint.py`, `tests/test_profiles.py`, `tests/test_relationship_inference.py`, `tests/test_security_remediation.py`, `tests/test_socmint.py`, `tests/test_source_loader.py`, `tests/test_source_schema.py`, `tests/test_source_trial.py`, `tests/test_system_app_sources.py`, `tests/test_tool_catalog.py`, `tests/test_user_catalog.py`, `tests/test_user_guide.py`
+- `Source.__init__` (method) `estorides_core/source_loader.py:47` `def __init__(self, data)`
+- `dump_yaml` (function) `estorides_core/source_loader.py:57` `def dump_yaml(source)` -- Serialise a normalised source the way a person would write it.
+- `SourceRegistry.__init__` (method) `estorides_core/source_loader.py:151` `def __init__(self, sources_dir, user_dir)`
+- `SourceRegistry.load` (method) `estorides_core/source_loader.py:162` `def load(self)` -- Read both layers, then swap them in: a run never sees half a catalog.
+- `report` (function) `estorides_core/source_loader.py:180` `def report(path, name, loaded, issues)`
+- `SourceRegistry.get` (method) `estorides_core/source_loader.py:214` `def get(self, name)`
+- `SourceRegistry.all` (method) `estorides_core/source_loader.py:217` `def all(self)`
+- `SourceRegistry.catalog` (method) `estorides_core/source_loader.py:220` `def catalog(self)` -- Every usable source, disabled ones included, sorted by name.
+- `SourceRegistry.by_category` (method) `estorides_core/source_loader.py:225` `def by_category(self, category)`
+- `SourceRegistry.categories` (method) `estorides_core/source_loader.py:228` `def categories(self)`
+- `SourceRegistry.names` (method) `estorides_core/source_loader.py:231` `def names(self)`
+- `SourceRegistry.filter` (method) `estorides_core/source_loader.py:234` `def filter(self)` -- Return sources matching the given predicates.
+- `SourceRegistry.origin` (method) `estorides_core/source_loader.py:255` `def origin(self, name)` -- `shipped`, `user`, or `modified` (a user copy of a shipped one).
+- `SourceRegistry.check` (method) `estorides_core/source_loader.py:264` `def check(self, data)` -- Everything a save would refuse about `data` itself.
+- `SourceRegistry.save` (method) `estorides_core/source_loader.py:273` `def save(self, data)` -- Validate and store a source, then reload.
+- `SourceRegistry.set_enabled` (method) `estorides_core/source_loader.py:293` `def set_enabled(self, name, enabled)` -- Turn a source on or off; a shipped one gets a user copy.
+- `SourceRegistry.remove` (method) `estorides_core/source_loader.py:298` `def remove(self, name)` -- Delete a user source, or drop its changes when it is a shipped one.
+- `SourceRegistry.summary` (method) `estorides_core/source_loader.py:309` `def summary(self)` -- Compact summary used by /api/status.
+
+## estorides_core/source_schema.py
+Depends on: `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/parsers.py`, `estorides_core/tool_runner.py`
+Imported by: `estorides_cli_sources.py`, `estorides_core/profiles.py`, `estorides_core/source_loader.py`, `estorides_core/user_catalog.py`, `estorides_web_sources.py`, `tests/properties/test_source_schema_properties.py`, `tests/properties/test_source_trial_properties.py`, `tests/properties/test_user_catalog_properties.py`, `tests/test_plate_osint.py`, `tests/test_source_schema.py`, `tests/test_source_trial.py`, `tests/test_tool_catalog.py`, `tests/test_user_catalog.py`
+- `SourceIssue.to_dict` (method) `estorides_core/source_schema.py:87` `def to_dict(self)`
+- `SourceInvalid.__init__` (method) `estorides_core/source_schema.py:101` `def __init__(self, issues)`
+- `check` (function) `estorides_core/source_schema.py:122` `def check(value)`
+- `check_name` (function) `estorides_core/source_schema.py:154` `def check_name(value)` -- Names double as file names, for sources and profiles.
+- `check_selectors` (function) `estorides_core/source_schema.py:162` `def check_selectors(value)` -- Target types of an ``applies_to`` list.
+- `explain` (function) `estorides_core/source_schema.py:416` `def explain(exc, model)` -- The issues of any other file kind validated with an `EntryModel`.
+- `check_source` (function) `estorides_core/source_schema.py:422` `def check_source(raw)` -- Validate strictly.
+- `repair_source` (function) `estorides_core/source_schema.py:443` `def repair_source(raw)` -- Like `check_source`, but known harmless mistakes get a safe value.
+- `compact_source` (function) `estorides_core/source_schema.py:472` `def compact_source(source)` -- The YAML a person would write: no field that just repeats a default.
+- `source_json_schema` (function) `estorides_core/source_schema.py:481` `def source_json_schema()` -- JSON Schema, for autocompletion in editors.
+
+## estorides_core/source_trial.py
+Depends on: `estorides_core/config.py`, `estorides_core/contact_gate.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/orchestrator.py`, `estorides_core/relationship_inference.py`, `estorides_core/source_loader.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_runner.py`
+Imported by: `estorides_cli_sources.py`, `estorides_web_sources.py`, `tests/properties/test_source_trial_properties.py`, `tests/test_source_trial.py`
+- `_Fetcher.fetch_one` (method) `estorides_core/source_trial.py:33` `def fetch_one(self, source, query, limits)`
+- `Trial.to_dict` (method) `estorides_core/source_trial.py:51` `def to_dict(self)`
+- `read_sample` (function) `estorides_core/source_trial.py:75` `def read_sample(source, text)` -- Read pasted output the way the source would.
+- `try_source` (function) `estorides_core/source_trial.py:90` `def try_source(fetcher, source, query, grant)` -- Run the source against a target the person is allowed to contact.
 
 ## estorides_core/sqlite_store.py
 Imported by: `estorides_core/cases.py`, `estorides_core/entity_store.py`, `estorides_core/fusion_store.py`, `estorides_core/monitoring.py`, `tests/test_sqlite_store.py`
@@ -295,36 +385,17 @@ Imported by: `estorides_core/recon_pipeline.py`, `tests/test_supply_chain.py`
 - `detect_shared_infrastructure` (function) `estorides_core/supply_chain.py:140` `def detect_shared_infrastructure(asn)`
 
 ## estorides_core/system_app_sources.py
-Depends on: `estorides_core/config.py`, `estorides_core/parsers.py`, `estorides_core/tool_runner.py`
-Imported by: `estorides_core/orchestrator.py`, `tests/properties/test_system_app_sources_properties.py`, `tests/test_system_app_sources.py`
-- `SystemAppResult.to_dict` (method) `estorides_core/system_app_sources.py:76` `def to_dict(self)`
-- `is_system_app` (function) `estorides_core/system_app_sources.py:81` `def is_system_app(source)` -- True when a source dict is a system_app (or has a binary tool).
-- `tool_available` (function) `estorides_core/system_app_sources.py:91` `def tool_available(binary)` -- Resolve a binary on the filesystem (shutil.which).
-- `render_args` (function) `estorides_core/system_app_sources.py:96` `def render_args(args, query, outdir)` -- Substitute ``{query}``/``{outdir}`` placeholders in an args template.
-- `repl` (function) `estorides_core/system_app_sources.py:109` `def repl(m)`
-- `parser` (function) `estorides_core/system_app_sources.py:165` `def parser(payload)`
-- `parse_amass_json` (function) `estorides_core/system_app_sources.py:193` `def parse_amass_json(payload)` -- amass ``-json`` output: one JSON object per line (DNS + infra).
-- `parse_maigret_json` (function) `estorides_core/system_app_sources.py:225` `def parse_maigret_json(payload)` -- maigret ``--json simple``: one object keyed by site name.
-- `parse_phoneinfoga_json` (function) `estorides_core/system_app_sources.py:247` `def parse_phoneinfoga_json(payload)` -- phoneinfoga v2 ``scan``: a single JSON object (possibly after logs).
-- `parse_sherlock_text` (function) `estorides_core/system_app_sources.py:260` `def parse_sherlock_text(payload)`
-- `parse_holehe_text` (function) `estorides_core/system_app_sources.py:265` `def parse_holehe_text(payload)`
-- `parse_wafw00f_text` (function) `estorides_core/system_app_sources.py:270` `def parse_wafw00f_text(payload)`
-- `parse_sublist3r_lines` (function) `estorides_core/system_app_sources.py:275` `def parse_sublist3r_lines(payload)`
-- `parse_dnsrecon_text` (function) `estorides_core/system_app_sources.py:280` `def parse_dnsrecon_text(payload)`
-- `parse_dnsenum_text` (function) `estorides_core/system_app_sources.py:285` `def parse_dnsenum_text(payload)`
-- `parse_fierce_text` (function) `estorides_core/system_app_sources.py:292` `def parse_fierce_text(payload)`
-- `parse_dmitry_text` (function) `estorides_core/system_app_sources.py:297` `def parse_dmitry_text(payload)`
-- `parse_urlcrazy_text` (function) `estorides_core/system_app_sources.py:302` `def parse_urlcrazy_text(payload)`
-- `parse_metagoofil_text` (function) `estorides_core/system_app_sources.py:307` `def parse_metagoofil_text(payload)`
-- `parse_whatweb_text` (function) `estorides_core/system_app_sources.py:312` `def parse_whatweb_text(payload)`
-- `parse_theharvester_text` (function) `estorides_core/system_app_sources.py:317` `def parse_theharvester_text(payload)`
-- `parse_usufy_text` (function) `estorides_core/system_app_sources.py:322` `def parse_usufy_text(payload)`
-- `parse_mailfy_text` (function) `estorides_core/system_app_sources.py:327` `def parse_mailfy_text(payload)`
-- `parse_phonefy_text` (function) `estorides_core/system_app_sources.py:332` `def parse_phonefy_text(payload)`
-- `parse_searchfy_text` (function) `estorides_core/system_app_sources.py:337` `def parse_searchfy_text(payload)`
-- `parse_tool_output` (function) `estorides_core/system_app_sources.py:365` `def parse_tool_output(source_name, parser_name, data)` -- Parse tool output with the declared parser; never raises.
-- `execute` (function) `estorides_core/system_app_sources.py:396` `def execute(source, query)` -- Execute one system_app source through the tool_runner sandbox.
-- `fail` (function) `estorides_core/system_app_sources.py:418` `def fail(code, message)`
+Depends on: `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/tool_catalog.py`, `estorides_core/tool_runner.py`
+Imported by: `estorides_core/orchestrator.py`, `estorides_core/source_trial.py`, `tests/properties/test_system_app_sources_properties.py`, `tests/test_kali_pack.py`, `tests/test_source_trial.py`, `tests/test_system_app_sources.py`
+- `SystemAppResult.to_dict` (method) `estorides_core/system_app_sources.py:82` `def to_dict(self)`
+- `is_system_app` (function) `estorides_core/system_app_sources.py:87` `def is_system_app(source)` -- True when a source dict is a system_app (or has a binary tool).
+- `tool_available` (function) `estorides_core/system_app_sources.py:97` `def tool_available(binary)` -- Resolve a binary on the filesystem (shutil.which).
+- `render_args` (function) `estorides_core/system_app_sources.py:102` `def render_args(args, query, outdir)` -- Substitute ``{query}``/``{outdir}`` placeholders in an args template.
+- `repl` (function) `estorides_core/system_app_sources.py:120` `def repl(m)`
+- `parse_tool_output` (function) `estorides_core/system_app_sources.py:151` `def parse_tool_output(source_name, parser, data)` -- Parse tool output with the declared parser; never raises.
+- `execute` (function) `estorides_core/system_app_sources.py:181` `def execute(source, query)` -- Execute one system_app source through the tool_runner sandbox.
+- `fail` (function) `estorides_core/system_app_sources.py:203` `def fail(code, message)`
+- `call` (function) `estorides_core/system_app_sources.py:252` `def call(arguments, seconds)`
 
 ## estorides_core/tech_fingerprint.py
 Imported by: `estorides_core/recon_pipeline.py`, `tests/test_tech_fingerprint.py`
@@ -332,30 +403,52 @@ Imported by: `estorides_core/recon_pipeline.py`, `tests/test_tech_fingerprint.py
 - `TechFingerprintResult.to_dict` (method) `estorides_core/tech_fingerprint.py:107` `def to_dict(self)`
 - `fingerprint` (function) `estorides_core/tech_fingerprint.py:115` `def fingerprint(headers, html, cookies, status)`
 
+## estorides_core/tool_catalog.py
+Depends on: `estorides_core/config.py`
+Imported by: `estorides_cli_catalog.py`, `estorides_cli_sources.py`, `estorides_core/source_loader.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_doctor.py`, `estorides_core/tool_install.py`, `estorides_core/tool_runner.py`, `estorides_core/tool_trust.py`, `estorides_web_tools.py`, `tests/properties/test_tool_catalog_properties.py`, `tests/test_kali_pack.py`, `tests/test_system_app_sources.py`, `tests/test_tool_catalog.py`
+- `all_args` (function) `estorides_core/tool_catalog.py:64` `def all_args(tool)` -- Every argument a source may pass to its program, in any call.
+- `is_general_purpose` (function) `estorides_core/tool_catalog.py:69` `def is_general_purpose(name)` -- True for shells, interpreters, elevators and file tools, any version.
+- `ToolSpec.contact_floor` (method) `estorides_core/tool_catalog.py:125` `def contact_floor(self, args)` -- The least exposing class that tells the truth for these arguments.
+- `ToolSpec.refused_arg` (method) `estorides_core/tool_catalog.py:131` `def refused_arg(self, args)` -- Why this argument template is refused, or None when it is fine.
+- `read_tools` (function) `estorides_core/tool_catalog.py:144` `def read_tools(folder)` -- Every valid tool file of a folder, by binary.
+- `tools` (function) `estorides_core/tool_catalog.py:178` `def tools()` -- Every allowed program by binary name; files are re-read when they change.
+- `find_tool` (function) `estorides_core/tool_catalog.py:184` `def find_tool(binary)` -- The limits of a program, or None when it is not allowed.
+- `below_floor` (function) `estorides_core/tool_catalog.py:189` `def below_floor(contact, floor)` -- True when a source claims to be less exposing than its tool is.
+
+## estorides_core/tool_doctor.py
+Depends on: `estorides_core/tool_catalog.py`, `estorides_core/tool_install.py`, `estorides_core/tool_runner.py`
+Imported by: `estorides_cli_catalog.py`, `estorides_web_tools.py`, `tests/test_kali_pack.py`
+- `tool_help` (function) `estorides_core/tool_doctor.py:68` `def tool_help(binary)` -- The program's own help; some answer to `--help`, some only to `-h`.
+- `doctor` (function) `estorides_core/tool_doctor.py:100` `def doctor(sources)` -- Report on every program of the catalog or used by a source.
+
 ## estorides_core/tool_install.py
-Depends on: `estorides_core/config.py`, `estorides_core/tool_runner.py`
-Imported by: `estorides_web_tools.py`, `tests/test_central_config.py`, `tests/test_tool_doctor.py`, `tests/test_tool_install.py`
-- `InstallRecipe.has_apt` (method) `estorides_core/tool_install.py:95` `def has_apt(self)`
-- `InstallRecipe.has_git` (method) `estorides_core/tool_install.py:98` `def has_git(self)`
-- `InstallResult.to_dict` (method) `estorides_core/tool_install.py:113` `def to_dict(self)`
-- `is_valid_recipe_name` (function) `estorides_core/tool_install.py:169` `def is_valid_recipe_name(name)` -- True when ``name`` is a safe recipe/tool identifier (no separators).
-- `is_valid_binary` (function) `estorides_core/tool_install.py:174` `def is_valid_binary(name)` -- True when ``name`` is a plausible bare binary name (no path).
-- `load_recipe` (function) `estorides_core/tool_install.py:210` `def load_recipe(name)` -- Load a tool recipe from ``tool_recipes/<name>.yaml`` (or ``None``).
-- `recipe_available` (function) `estorides_core/tool_install.py:254` `def recipe_available(name)` -- True when a recipe exists for ``name`` (the UI gates the button on this).
-- `tool_available` (function) `estorides_core/tool_install.py:259` `def tool_available(binary)` -- True when the binary resolves on PATH (mirrors system_app_sources).
-- `list_recipes` (function) `estorides_core/tool_install.py:270` `def list_recipes()` -- Names of all tool recipe files in ``tool_recipes/`` (sorted).
-- `ToolStatus.to_dict` (method) `estorides_core/tool_install.py:287` `def to_dict(self)`
-- `doctor` (function) `estorides_core/tool_install.py:321` `def doctor(sources_dir)` -- Read-only readiness report over system_app binaries + recipes.
-- `install_tool` (function) `estorides_core/tool_install.py:414` `def install_tool(tool_name)` -- Install a missing tool from its recipe (if any).
-- `main` (function) `estorides_core/tool_install.py:516` `def main(argv)` -- Minimal CLI: ``python -m estorides_core.tool_install <tool> [--force]``.
+Depends on: `estorides_core/config.py`, `estorides_core/tool_catalog.py`, `estorides_core/tool_runner.py`
+Imported by: `estorides_cli_catalog.py`, `estorides_core/tool_doctor.py`, `estorides_web_tools.py`, `tests/test_central_config.py`, `tests/test_kali_pack.py`, `tests/test_tool_install.py`
+- `InstallRecipe.has_apt` (method) `estorides_core/tool_install.py:108` `def has_apt(self)`
+- `InstallRecipe.has_pipx` (method) `estorides_core/tool_install.py:111` `def has_pipx(self)`
+- `InstallRecipe.has_git` (method) `estorides_core/tool_install.py:114` `def has_git(self)`
+- `InstallResult.to_dict` (method) `estorides_core/tool_install.py:129` `def to_dict(self)`
+- `is_valid_recipe_name` (function) `estorides_core/tool_install.py:187` `def is_valid_recipe_name(name)` -- True when ``name`` is a safe recipe/tool identifier (no separators).
+- `is_valid_binary` (function) `estorides_core/tool_install.py:192` `def is_valid_binary(name)` -- True when ``name`` is a plausible bare binary name (no path).
+- `load_recipe` (function) `estorides_core/tool_install.py:241` `def load_recipe(name)` -- Load a tool recipe from ``tool_recipes/<name>.yaml`` (or ``None``).
+- `recipe_available` (function) `estorides_core/tool_install.py:291` `def recipe_available(name)` -- True when a recipe exists for ``name`` (the UI gates the button on this).
+- `tool_available` (function) `estorides_core/tool_install.py:296` `def tool_available(binary)` -- True when the binary resolves on PATH (mirrors system_app_sources).
+- `list_recipes` (function) `estorides_core/tool_install.py:307` `def list_recipes()` -- Names of all tool recipe files, the operator's included (sorted).
+- `install_tool` (function) `estorides_core/tool_install.py:378` `def install_tool(tool_name)` -- Install a missing tool from its recipe (if any).
+- `main` (function) `estorides_core/tool_install.py:482` `def main(argv)` -- Minimal CLI: ``python -m estorides_core.tool_install <tool> [--force]``.
 
 ## estorides_core/tool_runner.py
-Depends on: `estorides_core/config.py`, `estorides_core/entity_extraction.py`
-Imported by: `estorides_core/active_recon.py`, `estorides_core/lan_runner.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_install.py`, `tests/properties/test_system_app_sources_properties.py`, `tests/properties/test_tool_runner_properties.py`, `tests/test_active_recon.py`, `tests/test_lan_runner.py`, `tests/test_system_app_sources.py`, `tests/test_tool_runner.py`
-- `ToolResult.to_dict` (method) `estorides_core/tool_runner.py:51` `def to_dict(self)`
-- `ToolResult.from_failure` (method) `estorides_core/tool_runner.py:59` `def from_failure(cls, tool_name, error_code, error_message, duration_s, exit_code, stdout, stderr, parsed_entities)`
-- `ToolErrorResult.to_dict` (method) `estorides_core/tool_runner.py:93` `def to_dict(self)`
-- `run_tool` (function) `estorides_core/tool_runner.py:156` `def run_tool(tool_name, args, target, timeout, max_output_bytes, cwd)`
+Depends on: `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/tool_catalog.py`
+Imported by: `estorides_cli.py`, `estorides_core/lan_runner.py`, `estorides_core/orchestrator.py`, `estorides_core/pivot_engine.py`, `estorides_core/source_schema.py`, `estorides_core/source_trial.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_doctor.py`, `estorides_core/tool_install.py`, `tests/properties/test_system_app_sources_properties.py`, `tests/properties/test_tool_runner_properties.py`, `tests/test_kali_pack.py`, `tests/test_lan_runner.py`, `tests/test_profiles.py`, `tests/test_source_trial.py`, `tests/test_system_app_sources.py`, `tests/test_tool_runner.py`
+- `ToolResult.to_dict` (method) `estorides_core/tool_runner.py:77` `def to_dict(self)`
+- `ToolErrorResult.to_dict` (method) `estorides_core/tool_runner.py:89` `def to_dict(self)`
+- `run_tool` (function) `estorides_core/tool_runner.py:288` `def run_tool(tool_name, args, target, timeout, max_output_bytes, cwd, should_stop)` -- Run an allowlisted tool.
+- `fail` (function) `estorides_core/tool_runner.py:300` `def fail(code, message)`
+
+## estorides_core/tool_trust.py
+Depends on: `estorides_core/config.py`, `estorides_core/tool_catalog.py`, `estorides_core/user_catalog.py`
+Imported by: `estorides_cli_catalog.py`, `tests/test_tool_catalog.py`
+- `trust` (function) `estorides_core/tool_trust.py:40` `def trust(binary)` -- Allow sources to run `binary`.
 
 ## estorides_core/transforms.py
 Depends on: `estorides_core/config.py`, `estorides_core/intel_resolver.py`
@@ -373,13 +466,23 @@ Imported by: `estorides_web.py`, `tests/test_transforms.py`
 
 ## estorides_core/transliteration.py
 Imported by: `estorides_core/entity_resolution.py`, `tests/test_entity_resolution.py`
-- `to_latin` (function) `estorides_core/transliteration.py:87` `def to_latin(text)` -- Return a lowercased, diacritic-free Latin transliteration.
-- `consonant_skeleton` (function) `estorides_core/transliteration.py:112` `def consonant_skeleton(text)` -- Return the Latin transliteration with vowels and spaces removed.
-- `is_non_latin` (function) `estorides_core/transliteration.py:139` `def is_non_latin(text)` -- True if any character is outside the Basic Latin / Latin-1 range.
+- `to_latin` (function) `estorides_core/transliteration.py:86` `def to_latin(text)` -- Return a lowercased, diacritic-free Latin transliteration.
+- `consonant_skeleton` (function) `estorides_core/transliteration.py:111` `def consonant_skeleton(text)` -- Return the Latin transliteration with vowels and spaces removed.
+- `is_non_latin` (function) `estorides_core/transliteration.py:138` `def is_non_latin(text)` -- True if any character is outside the Basic Latin / Latin-1 range.
+
+## estorides_core/user_catalog.py
+Depends on: `estorides_core/source_schema.py`
+Imported by: `estorides_cli_sources.py`, `estorides_core/profiles.py`, `estorides_core/source_loader.py`, `estorides_core/tool_trust.py`, `estorides_web_sources.py`, `tests/properties/test_user_catalog_properties.py`, `tests/test_user_catalog.py`
+- `yaml_paths` (function) `estorides_core/user_catalog.py:30` `def yaml_paths(folder)` -- Every YAML below `folder`, in a stable order.
+- `parse_yaml_documents` (function) `estorides_core/user_catalog.py:35` `def parse_yaml_documents(text)` -- Every document, with lists flattened; SourceInvalid when it is not YAML.
+- `read_yaml_documents` (function) `estorides_core/user_catalog.py:50` `def read_yaml_documents(path)` -- `parse_yaml_documents` over a file.
+- `YamlFolder.__init__` (method) `estorides_core/user_catalog.py:77` `def __init__(self, path)`
+- `YamlFolder.put` (method) `estorides_core/user_catalog.py:80` `def put(self, name, data)` -- Write `data` as ``<name>.yaml``, wherever the entry was before.
+- `YamlFolder.remove` (method) `estorides_core/user_catalog.py:92` `def remove(self, name)` -- Remove the entry; other entries of the same file survive.
 
 ## estorides_core/validation.py
-Depends on: `estorides_core/entity_extraction.py`
-Imported by: `estorides_cli.py`, `estorides_web.py`, `tests/test_tool_runner.py`
+Depends on: `estorides_core/entity_extraction.py`, `estorides_core/plate.py`
+Imported by: `estorides_cli.py`, `estorides_cli_sources.py`, `estorides_web.py`, `estorides_web_sources.py`, `tests/test_kali_pack.py`, `tests/test_plate_osint.py`, `tests/test_tool_runner.py`
 - `QueryValidationError.__init__` (method) `estorides_core/validation.py:57` `def __init__(self, reason, message)`
 - `validate_query` (function) `estorides_core/validation.py:85` `def validate_query(raw)` -- Validate and normalise a user query string.
 
@@ -391,77 +494,6 @@ Imported by: `estorides_core/recon_pipeline.py`, `tests/test_vuln_correlation.py
 - `lookup_cve_for_tech` (function) `estorides_core/vuln_correlation.py:169` `def lookup_cve_for_tech(tech_name, version)`
 - `correlate_technologies` (function) `estorides_core/vuln_correlation.py:202` `def correlate_technologies(technologies)`
 - `compute_attack_readiness` (function) `estorides_core/vuln_correlation.py:228` `def compute_attack_readiness(vulnerabilities)`
-
-## estorides_core/web_security.py
-Imported by: `estorides_web.py`, `estorides_web_tools.py`, `tests/properties/test_csp_safe_styles_properties.py`, `tests/test_auth_gate.py`, `tests/test_csp_safe_styles.py`, `tests/test_hardening.py`, `tests/test_map_basemap.py`, `tests/test_security_remediation.py`, `tests/test_web_helpers.py`
-- `build_https_url` (function) `estorides_core/web_security.py:58` `def build_https_url(public_host, path, query_string)` -- Build a safe HTTPS redirect target from a trusted host and client path.
-- `WebSecurityConfig.is_cors_enabled` (method) `estorides_core/web_security.py:128` `def is_cors_enabled(self)`
-- `WebSecurityConfig.is_origin_allowed` (method) `estorides_core/web_security.py:132` `def is_origin_allowed(self)` -- CORS is opt-in; this is the runtime check used by the after_request hook.
-- `load_security_config` (function) `estorides_core/web_security.py:144` `def load_security_config()` -- Resolve the security policy from env vars.
-- `install_security` (function) `estorides_core/web_security.py:169` `def install_security(app, cfg)` -- Wire security middleware into a Flask app.
-- `make_auth_gate` (function) `estorides_core/web_security.py:321` `def make_auth_gate()` -- Build the auth gate from the current environment.
-- `AuthGate.enabled` (method) `estorides_core/web_security.py:351` `def enabled(self)`
-- `AuthGate.check` (method) `estorides_core/web_security.py:354` `def check(self)`
-- `AuthGate.auth_meta_for_index` (method) `estorides_core/web_security.py:362` `def auth_meta_for_index(self)` -- Token to embed in `index.html` so the UI can auto-authenticate.
-- `AuthGate.issue_session_cookie_kwargs` (method) `estorides_core/web_security.py:371` `def issue_session_cookie_kwargs(self)` -- Arguments for `set_cookie` to install the session cookie.
-- `require_auth` (function) `estorides_core/web_security.py:388` `def require_auth(view)` -- Decorator: enforce the bearer-token gate on a view.
-- `wrapper` (function) `estorides_core/web_security.py:402` `def wrapper()`
-- `install_auth_gate` (function) `estorides_core/web_security.py:421` `def install_auth_gate(app, gate)` -- Attach the gate to a Flask app and a module-level slot.
-- `auto_generated_token` (function) `estorides_core/web_security.py:444` `def auto_generated_token()` -- Return the auto-generated token (None if user set ESTORIDES_AUTH_TOKEN manually).
-
-## estorides_export/encryption.py
-Depends on: `estorides_core/knowledge_graph.py`, `estorides_export/__init__.py`
-Imported by: `estorides_export/__init__.py`, `estorides_web.py`, `tests/test_encrypted_export.py`
-- `encrypt_file` (function) `estorides_export/encryption.py:51` `def encrypt_file(plaintext_path, recipient_pubkey)` -- Encrypt `plaintext_path` to `<plaintext_path>.age` for the recipient.
-- `export_stix_encrypted` (function) `estorides_export/encryption.py:100` `def export_stix_encrypted(kg, recipient_pubkey, path)` -- Build the STIX bundle, write to disk, encrypt to <path>.age.
-- `export_misp_encrypted` (function) `estorides_export/encryption.py:128` `def export_misp_encrypted(kg, recipient_pubkey, path)`
-
-## estorides_export/misp.py
-Depends on: `estorides_core/config.py`, `estorides_core/knowledge_graph.py`
-Imported by: `estorides_export/__init__.py`
-- `event_from_graph` (function) `estorides_export/misp.py:36` `def event_from_graph(kg)`
-- `export` (function) `estorides_export/misp.py:79` `def export(kg, path)`
-
-## estorides_export/recon_report.py
-Imported by: `estorides_export/__init__.py`, `tests/test_recon_report.py`
-- `ReportMetadata.to_dict` (method) `estorides_export/recon_report.py:35` `def to_dict(self)`
-- `ReportSection.to_dict` (method) `estorides_export/recon_report.py:46` `def to_dict(self)`
-- `ReportResult.to_dict` (method) `estorides_export/recon_report.py:57` `def to_dict(self)`
-- `redact_sensitive` (function) `estorides_export/recon_report.py:61` `def redact_sensitive(text)`
-- `build_subdomain_tree` (function) `estorides_export/recon_report.py:67` `def build_subdomain_tree(subdomains)`
-- `build_executive_summary` (function) `estorides_export/recon_report.py:92` `def build_executive_summary(critical_findings, total_targets, domain, classification)`
-- `generate_report` (function) `estorides_export/recon_report.py:115` `def generate_report(query, target_scoring, metadata)`
-
-## estorides_export/report.py
-Imported by: `estorides_cli.py`, `estorides_export/__init__.py`, `static/js/estorides.js`, `tests/test_hardening.py`
-- `render_markdown_report` (function) `estorides_export/report.py:196` `def render_markdown_report(case, entities, sources_queried, sources_succeeded, diff)` -- Build a Markdown report for `case`.
-
-## estorides_export/stix.py
-Depends on: `estorides_core/config.py`, `estorides_core/knowledge_graph.py`
-Imported by: `estorides_export/__init__.py`
-- `bundle_from_graph` (function) `estorides_export/stix.py:55` `def bundle_from_graph(kg)`
-- `export` (function) `estorides_export/stix.py:145` `def export(kg, path)`
-
-## estorides_llm/intelligence_prompts.py
-Imported by: `estorides_llm/manager.py`
-- `format_context` (function) `estorides_llm/intelligence_prompts.py:97` `def format_context(sources)` -- Render a list of observation dicts into a context block for the LLM.
-
-## estorides_llm/manager.py
-Depends on: `estorides_core/config.py`, `estorides_llm/intelligence_prompts.py`
-Imported by: `estorides_llm/__init__.py`
-- `LLMBackend.__call__` (method) `estorides_llm/manager.py:69` `def __call__(self, prompt, context, max_tokens, temperature, request_timeout)` -- Return (content, model_id).
-- `LLMBackend.stream_generate` (method) `estorides_llm/manager.py:80` `def stream_generate(self, prompt, context, model, temperature, request_timeout)` -- Optional: stream (kind, text) chunks.
-- `register` (function) `estorides_llm/manager.py:97` `def register(name)` -- Decorator: register a backend under `name`.
-- `deco` (function) `estorides_llm/manager.py:105` `def deco(backend_or_cls)`
-- `OllamaBackend.get_status` (method) `estorides_llm/manager.py:124` `def get_status()` -- Return available ollama models and reachability status.
-- `OllamaBackend.stream_generate` (method) `estorides_llm/manager.py:188` `def stream_generate(self, prompt, context, model, temperature, request_timeout)` -- Stream an ollama response as (kind, text) chunks.
-- `OllamaBackend.__call__` (method) `estorides_llm/manager.py:227` `def __call__(self, prompt, context, max_tokens, temperature, request_timeout)`
-- `_OpenAICompatibleBackend.__call__` (method) `estorides_llm/manager.py:274` `def __call__(self, prompt, context, max_tokens, temperature, request_timeout)`
-- `AnthropicBackend.__call__` (method) `estorides_llm/manager.py:319` `def __call__(self, prompt, context, max_tokens, temperature, request_timeout)`
-- `LLMManager.__init__` (method) `estorides_llm/manager.py:357` `def __init__(self)`
-- `LLMManager.generate` (method) `estorides_llm/manager.py:373` `def generate(self, prompt)` -- Try each backend in priority order; return the first that succeeds.
-- `LLMManager.get_ollama_status` (method) `estorides_llm/manager.py:414` `def get_ollama_status(self)` -- Return ollama reachability and available models.
-- `LLMManager.stream` (method) `estorides_llm/manager.py:422` `def stream(self, prompt)` -- Stream an analysis from a specific ollama model.
 
 
 Next: [API_p3.md](API_p3.md)

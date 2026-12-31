@@ -109,7 +109,7 @@ flowchart LR
 
 ### `ConfidenceInput`
 
-`class` `dataclass` | [estorides_core/reliability_scoring.py:243](../../estorides_core/reliability_scoring.py#L243)
+`class` `dataclass` | [estorides_core/reliability_scoring.py:213](../../estorides_core/reliability_scoring.py#L213)
 
 Decorators: `@dataclass(frozen=True)`
 
@@ -136,7 +136,7 @@ Validated input to [`compute_confidence`](#compute_confidence).
 
 ### `ConfidenceResult`
 
-`class` `dataclass` | [estorides_core/reliability_scoring.py:263](../../estorides_core/reliability_scoring.py#L263)
+`class` `dataclass` | [estorides_core/reliability_scoring.py:233](../../estorides_core/reliability_scoring.py#L233)
 
 Decorators: `@dataclass(frozen=True)`
 
@@ -254,7 +254,7 @@ contributes more weight because it is institutionally closer to the truth.
 
 ### `compute_confidence`
 
-`function` | [estorides_core/reliability_scoring.py:312](../../estorides_core/reliability_scoring.py#L312)
+`function` | [estorides_core/reliability_scoring.py:282](../../estorides_core/reliability_scoring.py#L282)
 
 ```python
 def compute_confidence(inp: ConfidenceInput, *, half_life_days: float = DEFAULT_HALF_LIFE_DAYS) -> ConfidenceResult
@@ -291,7 +291,7 @@ bit-by-bit. Bounded to [0, 1]. The formula is:
 
 ### `merge_confidence`
 
-`function` | [estorides_core/reliability_scoring.py:350](../../estorides_core/reliability_scoring.py#L350)
+`function` | [estorides_core/reliability_scoring.py:320](../../estorides_core/reliability_scoring.py#L320)
 
 ```python
 def merge_confidence(existing: float, new_observation: float, *, new_reliability: SourceReliability, new_credibility: Credibility, new_source_type: SourceType = DEFAULT_SOURCE_TYPE, corroboration_count: int, observation_age_seconds: float, half_life_days: float = DEFAULT_HALF_LIFE_DAYS) -> ConfidenceResult
@@ -334,7 +334,7 @@ observation so the audit trail is intact.
 
 ### `reliability_from_name`
 
-`function` | [estorides_core/reliability_scoring.py:400](../../estorides_core/reliability_scoring.py#L400)
+`function` | [estorides_core/reliability_scoring.py:370](../../estorides_core/reliability_scoring.py#L370)
 
 ```python
 def reliability_from_name(source_name: str | None) -> SourceReliability
@@ -362,7 +362,7 @@ fall back to [`DEFAULT_RELIABILITY`](#default_reliability).
 
 ### `source_type_from_name`
 
-`function` | [estorides_core/reliability_scoring.py:415](../../estorides_core/reliability_scoring.py#L415)
+`function` | [estorides_core/reliability_scoring.py:385](../../estorides_core/reliability_scoring.py#L385)
 
 ```python
 def source_type_from_name(source_name: str | None) -> SourceType
@@ -390,7 +390,7 @@ Unknown names fall back to [`DEFAULT_SOURCE_TYPE`](#default_source_type) (TERTIA
 
 ### `reliability_weight`
 
-`function` | [estorides_core/reliability_scoring.py:430](../../estorides_core/reliability_scoring.py#L430)
+`function` | [estorides_core/reliability_scoring.py:400](../../estorides_core/reliability_scoring.py#L400)
 
 ```python
 def reliability_weight(source_name: str | None, overrides: Mapping[str, str] | None = None) -> float
@@ -422,7 +422,7 @@ to [`RELIABILITY_WEIGHT`](#reliability_weight) for [`DEFAULT_RELIABILITY`](#defa
 
 ### `reliability_weight_for_letter`
 
-`function` | [estorides_core/reliability_scoring.py:452](../../estorides_core/reliability_scoring.py#L452)
+`function` | [estorides_core/reliability_scoring.py:422](../../estorides_core/reliability_scoring.py#L422)
 
 ```python
 def reliability_weight_for_letter(letter: str | None) -> float
@@ -544,7 +544,7 @@ SOURCE_RELIABILITY_MAP: dict[str, SourceReliability]
 
 ### `SOURCE_TYPE_MAP`
 
-`constant` | [estorides_core/reliability_scoring.py:171](../../estorides_core/reliability_scoring.py#L171)
+`constant` | [estorides_core/reliability_scoring.py:151](../../estorides_core/reliability_scoring.py#L151)
 
 ```python
 SOURCE_TYPE_MAP: dict[str, SourceType]

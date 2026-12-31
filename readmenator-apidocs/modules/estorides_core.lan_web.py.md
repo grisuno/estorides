@@ -115,13 +115,15 @@ Never raises.
 
 **Returns:** `bool`
 
+*Called by:* [`api_sources_test`](estorides_web_sources.py.md#api_sources_test)
+
 ---
 
 <a id="scope_payload"></a>
 
 ### `scope_payload`
 
-`function` | [estorides_core/lan_web.py:80](../../estorides_core/lan_web.py#L80)
+`function` | [estorides_core/lan_web.py:81](../../estorides_core/lan_web.py#L81)
 
 ```python
 def scope_payload(interfaces: Any) -> dict[str, Any]
@@ -145,7 +147,7 @@ Never raises.
 
 ### `guard`
 
-`function` | [estorides_core/lan_web.py:92](../../estorides_core/lan_web.py#L92)
+`function` | [estorides_core/lan_web.py:93](../../estorides_core/lan_web.py#L93)
 
 ```python
 def guard(body: Any) -> LanWebVerdict
@@ -164,5 +166,7 @@ Never raises.
 **Returns:** `LanWebVerdict`
 
 *Calls:* [`LanPolicyRequest`](estorides_core.lan_policy.py.md#lanpolicyrequest), [`evaluate`](estorides_core.lan_policy.py.md#evaluate), [`LanWebVerdict`](#lanwebverdict)
+
+*Called by:* [`api_sources_test`](estorides_web_sources.py.md#api_sources_test)
 
 ---

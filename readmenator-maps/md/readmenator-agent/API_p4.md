@@ -1,0 +1,185 @@
+# API (page 4 of 4)
+Previous: [API_p3.md](API_p3.md)
+
+## static/js/graph_force.js
+- `short` (function) `static/js/graph_force.js:21`
+- `esc` (function) `static/js/graph_force.js:25`
+- `reducedMotion` (function) `static/js/graph_force.js:52`
+- `toast` (function) `static/js/graph_force.js:57`
+- `fail` (function) `static/js/graph_force.js:65`
+- `settings` (function) `static/js/graph_force.js:72`
+- `adaptLocal` (function) `static/js/graph_force.js:79` -- --- adapt /api/graph nodes to RAW force-graph shape (fallback when the server did not send data.force; mirrors...
+- `ordered` (function) `static/js/graph_force.js:96`
+- `cid` (function) `static/js/graph_force.js:104`
+- `fam` (function) `static/js/graph_force.js:105`
+- `currentRaw` (function) `static/js/graph_force.js:137`
+- `rebuildRaw` (function) `static/js/graph_force.js:153`
+- `src` (function) `static/js/graph_force.js:162`
+- `indexRaw` (function) `static/js/graph_force.js:179`
+- `s` (function) `static/js/graph_force.js:189`
+- `t` (function) `static/js/graph_force.js:190`
+- `entities` (function) `static/js/graph_force.js:205`
+- `lkey` (function) `static/js/graph_force.js:218`
+- `colorOf` (function) `static/js/graph_force.js:219`
+- `dimmed` (function) `static/js/graph_force.js:220`
+- `hiddenKind` (function) `static/js/graph_force.js:221`
+- `visiblePayload` (function) `static/js/graph_force.js:226`
+- `links` (function) `static/js/graph_force.js:233`
+- `s` (function) `static/js/graph_force.js:234`
+- `t` (function) `static/js/graph_force.js:235`
+- `s` (function) `static/js/graph_force.js:246`
+- `t` (function) `static/js/graph_force.js:247`
+- `s` (function) `static/js/graph_force.js:253`
+- `t` (function) `static/js/graph_force.js:254`
+- `s` (function) `static/js/graph_force.js:259`
+- `t` (function) `static/js/graph_force.js:260`
+- `computeHighlight` (function) `static/js/graph_force.js:275`
+- `tip` (function) `static/js/graph_force.js:298`
+- `refreshFamList` (function) `static/js/graph_force.js:315`
+- `famAnchor` (function) `static/js/graph_force.js:320`
+- `a` (function) `static/js/graph_force.js:327`
+- `famOf` (function) `static/js/graph_force.js:330`
+- `clusterForce` (function) `static/js/graph_force.js:335`
+- `force` (function) `static/js/graph_force.js:337`
+- `ringOf` (function) `static/js/graph_force.js:352`
+- `radialForce` (function) `static/js/graph_force.js:360`
+- `force` (function) `static/js/graph_force.js:362`
+- `collideForce` (function) `static/js/graph_force.js:377`
+- `force` (function) `static/js/graph_force.js:379`
+- `m` (function) `static/js/graph_force.js:392`
+- `radius` (function) `static/js/graph_force.js:402`
+- `linkStrengthFn` (function) `static/js/graph_force.js:406`
+- `setEngineButtons` (function) `static/js/graph_force.js:422` -- var base = st.linkStrength; var src = l.source.id || l.source, tgt = l.target.id || l.target; if (l.type ===...
+- `show3DChrome` (function) `static/js/graph_force.js:435` -- Exclusive render: exactly one engine owns the pixels.
+- `mount3D` (function) `static/js/graph_force.js:458`
+- `setTimeout` (method) `static/js/graph_force.js:526`
+- `startOverlayLoop` (function) `static/js/graph_force.js:546`
+- `overlayTick` (function) `static/js/graph_force.js:551`
+- `convexHullPts` (function) `static/js/graph_force.js:561`
+- `cross` (function) `static/js/graph_force.js:564`
+- `inflateHull` (function) `static/js/graph_force.js:580`
+- `traceSmooth` (function) `static/js/graph_force.js:592`
+- `mid` (function) `static/js/graph_force.js:600`
+- `rr` (function) `static/js/graph_force.js:610`
+- `glyphPath` (function) `static/js/graph_force.js:619`
+- `tierColorOf` (function) `static/js/graph_force.js:647`
+- `drawGlyph3D` (function) `static/js/graph_force.js:651`
+- `drawLabel3D` (function) `static/js/graph_force.js:703`
+- `paintOverlay3D` (function) `static/js/graph_force.js:724`
+- `col` (function) `static/js/graph_force.js:788`
+- `topN` (function) `static/js/graph_force.js:816`
+- `stageLocal` (function) `static/js/graph_force.js:839`
+- `hitNode3D` (function) `static/js/graph_force.js:845`
+- `segDist` (function) `static/js/graph_force.js:854`
+- `hitEdge3D` (function) `static/js/graph_force.js:861`
+- `hoverAt3D` (function) `static/js/graph_force.js:876`
+- `bindStagePointer` (function) `static/js/graph_force.js:887`
+- `requestAnimationFrame` (method) `static/js/graph_force.js:931`
+- `refresh3D` (function) `static/js/graph_force.js:939`
+- `reload3D` (function) `static/js/graph_force.js:945`
+- `resize3D` (function) `static/js/graph_force.js:950`
+- `applyLayout3D` (function) `static/js/graph_force.js:961`
+- `onSelect3D` (function) `static/js/graph_force.js:982` -- Click selects and inspects only.
+- `expandSelected` (function) `static/js/graph_force.js:999`
+- `focusSelected` (function) `static/js/graph_force.js:1009`
+- `copyDeepLink` (function) `static/js/graph_force.js:1020`
+- `done` (function) `static/js/graph_force.js:1022`
+- `reheat` (function) `static/js/graph_force.js:1030`
+- `toggleBridges` (function) `static/js/graph_force.js:1038`
+- `snapshot3D` (function) `static/js/graph_force.js:1048` -- PNG export composites the WebGL link field with the glyph overlay, so the snapshot matches the screen (native node...
+- `toggleOrbit` (function) `static/js/graph_force.js:1074`
+- `onEdge3D` (function) `static/js/graph_force.js:1088` -- Edge inspection in 3D: bridge edges open the cross-reference tooltip, plain edges report their relation.
+- `clearSelection` (function) `static/js/graph_force.js:1112`
+- `focusFamily` (function) `static/js/graph_force.js:1125`
+- `s` (function) `static/js/graph_force.js:1138`
+- `t` (function) `static/js/graph_force.js:1139`
+- `markFamilies` (function) `static/js/graph_force.js:1150`
+- `hud` (function) `static/js/graph_force.js:1156`
+- `stat` (function) `static/js/graph_force.js:1160`
+- `renderLegend` (function) `static/js/graph_force.js:1187` -- (S.bridgesOnly ? ' · bridges' : ''); box.appendChild(m); if (S.hl.length) box.appendChild(stat(S.hl.length...
+- `applyFilters` (function) `static/js/graph_force.js:1241`
+- `nodes` (function) `static/js/graph_force.js:1249`
+- `edges` (function) `static/js/graph_force.js:1256`
+- `s` (function) `static/js/graph_force.js:1257`
+- `t` (function) `static/js/graph_force.js:1258`
+- `fn` (function) `static/js/graph_force.js:1267`
+- `runSearch` (function) `static/js/graph_force.js:1276`
+- `pickHit` (function) `static/js/graph_force.js:1342`
+- `to3D` (function) `static/js/graph_force.js:1353` -- } box.classList.add('open'); } function pickHit(i) { var x = hits[i]; if (!x) return; var box = $('gf-results'); if...
+- `to2D` (function) `static/js/graph_force.js:1362`
+- `readHash` (function) `static/js/graph_force.js:1371`
+- `writeHash` (function) `static/js/graph_force.js:1386`
+- `syncIsolateBtn` (function) `static/js/graph_force.js:1393`
+- `wireToolbar` (function) `static/js/graph_force.js:1398`
+- `toggle` (function) `static/js/graph_force.js:1423`
+- `toggle` (method) `static/js/graph_force.js:1434`
+- `setTimeout` (method) `static/js/graph_force.js:1478`
+- `setTimeout` (method) `static/js/graph_force.js:1502`
+- `tag` (function) `static/js/graph_force.js:1511`
+- `setInterval` (method) `static/js/graph_force.js:1553`
+
+## static/js/source_manager.js
+Depends on: `install.sh`
+- `el` (function) `static/js/source_manager.js:44` -- user: 'Made by you.', }; let sources = []; let tools = []; let draft = null; let opened = null;   // name on disk...
+- `api` (function) `static/js/source_manager.js:55`
+- `say` (function) `static/js/source_manager.js:69`
+- `sentence` (function) `static/js/source_manager.js:76`
+- `isLocal` (function) `static/js/source_manager.js:77`
+- `prune` (function) `static/js/source_manager.js:79`
+- `toLines` (function) `static/js/source_manager.js:89` -- const sentence = (issue) => issue.problem + '. ' + issue.fix; const isLocal = () => 'binary' in draft.tool; function...
+- `readValue` (function) `static/js/source_manager.js:95`
+- `fromLines` (function) `static/js/source_manager.js:99`
+- `key` (function) `static/js/source_manager.js:103`
+- `listFrom` (function) `static/js/source_manager.js:109`
+- `loadList` (function) `static/js/source_manager.js:112` -- } function fromLines(text, raw) { const out = {}; for (const line of text.split('\n')) { const cut =...
+- `drawList` (function) `static/js/source_manager.js:127`
+- `leave` (function) `static/js/source_manager.js:156` -- list.append(el('button', { type: 'button', title: source.description, className: 'sm-item' + (source.name === opened...
+- `open` (function) `static/js/source_manager.js:158`
+- `strip` (function) `static/js/source_manager.js:165`
+- `create` (function) `static/js/source_manager.js:171`
+- `start` (function) `static/js/source_manager.js:182`
+- `drawHead` (function) `static/js/source_manager.js:198`
+- `changed` (function) `static/js/source_manager.js:207`
+- `check` (function) `static/js/source_manager.js:216` -- $('sm-toggle').textContent = draft.enabled === false ? 'Turn on' : 'Turn off'; $('sm-remove').textContent = origin...
+- `outgoing` (function) `static/js/source_manager.js:236`
+- `drawIssues` (function) `static/js/source_manager.js:249`
+- `field` (function) `static/js/source_manager.js:270` -- for (const issue of quiet ? [] : issues) { const field = form.querySelector('[data-field="' +...
+- `input` (function) `static/js/source_manager.js:274`
+- `area` (function) `static/js/source_manager.js:280`
+- `choose` (function) `static/js/source_manager.js:284`
+- `section` (function) `static/js/source_manager.js:290`
+- `drawForm` (function) `static/js/source_manager.js:292`
+- `basics` (function) `static/js/source_manager.js:298`
+- `program` (function) `static/js/source_manager.js:319`
+- `website` (function) `static/js/source_manager.js:365`
+- `block` (function) `static/js/source_manager.js:366`
+- `target` (function) `static/js/source_manager.js:391`
+- `reading` (function) `static/js/source_manager.js:415`
+- `trust` (function) `static/js/source_manager.js:457`
+- `put` (function) `static/js/source_manager.js:458`
+- `guarded` (function) `static/js/source_manager.js:467` -- } return section('How to read the answer', ...parts); } function trust() { const put = (key) => (value) => { if...
+- `reopen` (function) `static/js/source_manager.js:476`
+- `url` (function) `static/js/source_manager.js:484`
+- `save` (function) `static/js/source_manager.js:486`
+- `toggle` (function) `static/js/source_manager.js:494`
+- `remove` (function) `static/js/source_manager.js:503`
+- `exportYaml` (function) `static/js/source_manager.js:514`
+- `importYaml` (function) `static/js/source_manager.js:524`
+- `waiting` (function) `static/js/source_manager.js:536`
+- `test` (function) `static/js/source_manager.js:540`
+- `preview` (function) `static/js/source_manager.js:561`
+- `drawTrial` (function) `static/js/source_manager.js:567`
+- `table` (function) `static/js/source_manager.js:590`
+- `cell` (function) `static/js/source_manager.js:593`
+- `showHelp` (function) `static/js/source_manager.js:602`
+- `install` (function) `static/js/source_manager.js:612`
+- `loadTools` (function) `static/js/source_manager.js:630`
+
+## tools/split_sources.py
+- `main` (function) `tools/split_sources.py:19` `def main()`
+
+## tools/sync_docs.py
+Depends on: `estorides_web.py`
+- `collect` (function) `tools/sync_docs.py:20` `def collect()` -- Collect specs, core modules and web routes from the tree.
+- `main` (function) `tools/sync_docs.py:36` `def main(argv)` -- Write the manifest or check it for drift.
+

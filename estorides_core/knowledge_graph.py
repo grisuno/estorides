@@ -38,7 +38,8 @@ NODE_KIND: dict[str, str] = {
     "ipv4": "ip", "ipv6": "ip", "asn": "infrastructure",
     "domain": "domain", "url": "url",
     "email": "person", "btc_address": "crypto", "eth_address": "crypto",
-    "phone_e164": "person",
+    "phone_e164": "person", "phone": "person",
+    "person": "person", "org": "org", "plate": "vehicle",
     "md5": "hash", "sha1": "hash", "sha256": "hash", "bitcoin_tx": "crypto",
     "cve": "vulnerability", "ghsa": "vulnerability",
     "mac": "device", "user_agent": "user_agent",
@@ -211,6 +212,8 @@ class KnowledgeGraph:
         "domain": "domain",
         "cve": "finding", "ghsa": "finding",
         "url": "url", "email": "email", "asn": "asn", "mac": "mac",
+        "plate": "vehicle", "person": "person", "org": "org",
+        "phone": "phone", "phone_e164": "phone",
     }
 
     def export_lazyown(self) -> dict[str, Any]:
@@ -409,7 +412,8 @@ class KnowledgeGraph:
             "domain": "#5B8FF9", "ipv4": "#F6BD16", "ipv6": "#F6BD16",
             "email": "#9270CA", "url": "#5AD8A6", "cve": "#FF6B6B",
             "btc_address": "#F99F80", "eth_address": "#F99F80",
-            "asn": "#FF99C3", "phone_e164": "#9FB40F",
+            "asn": "#FF99C3", "phone_e164": "#9FB40F", "phone": "#9FB40F",
+            "plate": "#F6BD16", "person": "#9270CA", "org": "#5AD8A6",
             "md5": "#C25B5B", "sha1": "#C25B5B", "sha256": "#C25B5B",
             "ghsa": "#FF6B6B", "mac": "#269A99",
         }

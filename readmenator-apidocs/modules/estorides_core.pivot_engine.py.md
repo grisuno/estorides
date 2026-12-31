@@ -1,6 +1,6 @@
 # `estorides_core.pivot_engine`
 
-> Source: [estorides_core/pivot_engine.py:1](../../estorides_core/pivot_engine.py#L1) | language `py` | coverage 70.0% | [API index](../index.md)
+> Source: [estorides_core/pivot_engine.py:1](../../estorides_core/pivot_engine.py#L1) | language `py` | coverage 75.0% | [API index](../index.md)
 
 estorides_core.pivot_engine =========================== Recursive, asynchronous cross-search engine — the Palantir-style core.
 
@@ -40,7 +40,7 @@ classDiagram
     direction LR
     class PivotEvent
     PivotEvent : str type
-    PivotEvent : Dict[str, Any] data
+    PivotEvent : dict[str, Any] data
     class EventSink
     <<protocol>> EventSink
     EventSink : emit()
@@ -74,8 +74,8 @@ classDiagram
     PivotResult : str status
     PivotResult : int steps_done
     PivotResult : int entities_seen
-    PivotResult : Optional[str] stop_reason
-    PivotResult : Optional[str] error
+    PivotResult : str  None stop_reason
+    PivotResult : str  None error
     class PivotEngine
     PivotEngine : __init__()
     PivotEngine : run()
@@ -99,6 +99,7 @@ flowchart LR
     n_estorides_core_config_py__PivotConfig_clamp_entities["config.PivotConfig.clamp_entities"]
     n_estorides_core_config_py__PivotConfig_clamp_parallel["config.PivotConfig.clamp_parallel"]
     n_estorides_core_config_py__PivotConfig_clamp_steps["config.PivotConfig.clamp_steps"]
+    n_estorides_core_contact_gate_py__ContactGrant["contact_gate.ContactGrant"]
     n_estorides_core_pivot_engine_py__PivotBudget_exhausted --> n_estorides_core_pivot_engine_py__PivotBudget_time_left
     n_estorides_core_pivot_engine_py__PivotEngine_run --> n_estorides_core_pivot_engine_py__PivotBudget
     n_estorides_core_pivot_engine_py__PivotEngine_run --> n_estorides_core_pivot_engine_py__PivotBudget_exhausted
@@ -109,6 +110,7 @@ flowchart LR
     n_estorides_core_pivot_engine_py__PivotEngine___init__ -.-> n_estorides_core_config_py__PivotConfig_clamp_entities
     n_estorides_core_pivot_engine_py__PivotEngine___init__ -.-> n_estorides_core_config_py__PivotConfig_clamp_parallel
     n_estorides_core_pivot_engine_py__PivotEngine___init__ -.-> n_estorides_core_config_py__PivotConfig_clamp_steps
+    n_estorides_core_pivot_engine_py__PivotEngine___init__ -.-> n_estorides_core_contact_gate_py__ContactGrant
 ```
 
 ## Classes
@@ -117,7 +119,7 @@ flowchart LR
 
 ### `PivotEvent`
 
-`class` `dataclass` | [estorides_core/pivot_engine.py:47](../../estorides_core/pivot_engine.py#L47)
+`class` `dataclass` | [estorides_core/pivot_engine.py:49](../../estorides_core/pivot_engine.py#L49)
 
 Decorators: `@dataclass(frozen=True)`
 
@@ -135,7 +137,7 @@ payload. Sinks translate these to their own wire format.
 | Name | Type | Default | Description |
 |---|---|---|---|
 | [`type`](#pivotevent-type) | `str` |  |  |
-| [`data`](#pivotevent-data) | `Dict[str, Any]` |  |  |
+| [`data`](#pivotevent-data) | `dict[str, Any]` |  |  |
 
 ---
 
@@ -143,7 +145,7 @@ payload. Sinks translate these to their own wire format.
 
 ### `ListEventSink`
 
-`class` | [estorides_core/pivot_engine.py:67](../../estorides_core/pivot_engine.py#L67)
+`class` | [estorides_core/pivot_engine.py:69](../../estorides_core/pivot_engine.py#L69)
 
 ```python
 class ListEventSink
@@ -164,7 +166,7 @@ Useful for tests and synchronous embedding.
 
 #### `ListEventSink.__init__`
 
-`constructor` | [estorides_core/pivot_engine.py:70](../../estorides_core/pivot_engine.py#L70)
+`constructor` | [estorides_core/pivot_engine.py:72](../../estorides_core/pivot_engine.py#L72)
 
 ```python
 def __init__(self) -> None
@@ -174,7 +176,7 @@ def __init__(self) -> None
 
 #### `ListEventSink.emit`
 
-`method` | [estorides_core/pivot_engine.py:73](../../estorides_core/pivot_engine.py#L73)
+`method` | [estorides_core/pivot_engine.py:75](../../estorides_core/pivot_engine.py#L75)
 
 ```python
 def emit(self, event: PivotEvent) -> None
@@ -192,7 +194,7 @@ def emit(self, event: PivotEvent) -> None
 
 ### `BufferedEventSink`
 
-`class` | [estorides_core/pivot_engine.py:77](../../estorides_core/pivot_engine.py#L77)
+`class` | [estorides_core/pivot_engine.py:79](../../estorides_core/pivot_engine.py#L79)
 
 ```python
 class BufferedEventSink
@@ -217,7 +219,7 @@ flips `done` so a poller knows when to stop without parsing payloads.
 
 #### `BufferedEventSink.__init__`
 
-`constructor` | [estorides_core/pivot_engine.py:87](../../estorides_core/pivot_engine.py#L87)
+`constructor` | [estorides_core/pivot_engine.py:89](../../estorides_core/pivot_engine.py#L89)
 
 ```python
 def __init__(self, capacity: int) -> None
@@ -233,7 +235,7 @@ def __init__(self, capacity: int) -> None
 
 #### `BufferedEventSink.emit`
 
-`method` | [estorides_core/pivot_engine.py:94](../../estorides_core/pivot_engine.py#L94)
+`method` | [estorides_core/pivot_engine.py:96](../../estorides_core/pivot_engine.py#L96)
 
 ```python
 def emit(self, event: PivotEvent) -> None
@@ -251,7 +253,7 @@ def emit(self, event: PivotEvent) -> None
 
 ### `PivotBudget`
 
-`class` `dataclass` | [estorides_core/pivot_engine.py:139](../../estorides_core/pivot_engine.py#L139)
+`class` `dataclass` | [estorides_core/pivot_engine.py:145](../../estorides_core/pivot_engine.py#L145)
 
 Decorators: `@dataclass`
 
@@ -288,7 +290,7 @@ a human reason string the moment any ceiling is hit, else None.
 
 #### `PivotBudget.time_left`
 
-`method` | [estorides_core/pivot_engine.py:155](../../estorides_core/pivot_engine.py#L155)
+`method` | [estorides_core/pivot_engine.py:161](../../estorides_core/pivot_engine.py#L161)
 
 ```python
 def time_left(self) -> float
@@ -304,15 +306,15 @@ Seconds remaining before the global wall-clock deadline.
 
 #### `PivotBudget.exhausted`
 
-`method` | [estorides_core/pivot_engine.py:159](../../estorides_core/pivot_engine.py#L159)
+`method` | [estorides_core/pivot_engine.py:165](../../estorides_core/pivot_engine.py#L165)
 
 ```python
-def exhausted(self) -> Optional[str]
+def exhausted(self) -> str | None
 ```
 
 Reason the run must stop, or None while budget remains.
 
-**Returns:** `Optional[str]`
+**Returns:** `str | None`
 
 *Calls:* [`PivotBudget.time_left`](#pivotbudget-time_left)
 
@@ -324,7 +326,7 @@ Reason the run must stop, or None while budget remains.
 
 ### `PivotLead`
 
-`class` `dataclass` | [estorides_core/pivot_engine.py:172](../../estorides_core/pivot_engine.py#L172)
+`class` `dataclass` | [estorides_core/pivot_engine.py:178](../../estorides_core/pivot_engine.py#L178)
 
 Decorators: `@dataclass(frozen=True)`
 
@@ -351,7 +353,7 @@ A target waiting in the frontier.
 
 ### `PivotResult`
 
-`class` `dataclass` | [estorides_core/pivot_engine.py:184](../../estorides_core/pivot_engine.py#L184)
+`class` `dataclass` | [estorides_core/pivot_engine.py:190](../../estorides_core/pivot_engine.py#L190)
 
 Decorators: `@dataclass`
 
@@ -368,8 +370,8 @@ Terminal summary of a completed cross-search.
 | [`status`](#pivotresult-status) | `str` |  |  |
 | [`steps_done`](#pivotresult-steps_done) | `int` |  |  |
 | [`entities_seen`](#pivotresult-entities_seen) | `int` |  |  |
-| [`stop_reason`](#pivotresult-stop_reason) | `Optional[str]` | `None` |  |
-| [`error`](#pivotresult-error) | `Optional[str]` | `None` |  |
+| [`stop_reason`](#pivotresult-stop_reason) | `str \| None` | `None` |  |
+| [`error`](#pivotresult-error) | `str \| None` | `None` |  |
 
 ---
 
@@ -377,7 +379,7 @@ Terminal summary of a completed cross-search.
 
 ### `PivotEngine`
 
-`class` | [estorides_core/pivot_engine.py:195](../../estorides_core/pivot_engine.py#L195)
+`class` | [estorides_core/pivot_engine.py:201](../../estorides_core/pivot_engine.py#L201)
 
 ```python
 class PivotEngine
@@ -389,18 +391,22 @@ Drives the recursive, scored, asynchronous cross-search.
 
 | Member | Kind | Summary |
 |---|---|---|
-| [`__init__`](#pivotengine-__init__) | constructor |  |
+| [`__init__`](#pivotengine-__init__) | constructor | `max_contact` lowers what [`grant`](estorides_core.discoverer.py.md#discoverjob-grant) allows, never raises it. |
 | [`run`](#pivotengine-run) | method | Execute the cross-search from `(seed_type, seed_value)`. |
 
 <a id="pivotengine-__init__"></a>
 
 #### `PivotEngine.__init__`
 
-`constructor` | [estorides_core/pivot_engine.py:198](../../estorides_core/pivot_engine.py#L198)
+`constructor` | [estorides_core/pivot_engine.py:204](../../estorides_core/pivot_engine.py#L204)
 
 ```python
-def __init__(self, runner: EntityRunner, sink: EventSink, *, config: PivotConfig = PIVOT, policy: Optional[PivotPolicyConfig] = None, max_depth: Optional[int] = None, max_steps: Optional[int] = None, max_entities: Optional[int] = None, per_target_timeout: Optional[float] = None, deadline_seconds: Optional[float] = None, parallel: Optional[int] = None, breadth_per_step: Optional[int] = None, case_id: Optional[str] = None, should_stop: Optional[Callable[[], bool]] = None, persist: bool = True, passive_only: bool = False, proxy: Optional[str] = None) -> None
+def __init__(self, runner: EntityRunner, sink: EventSink, *, config: PivotConfig = PIVOT, policy: PivotPolicyConfig | None = None, max_depth: int | None = None, max_steps: int | None = None, max_entities: int | None = None, per_target_timeout: float | None = None, deadline_seconds: float | None = None, parallel: int | None = None, breadth_per_step: int | None = None, case_id: str | None = None, should_stop: Callable[[], bool] | None = None, persist: bool = True, passive_only: bool = False, proxy: str | None = None, grant: ContactGrant | None = None, source_names: list[str] | None = None, max_contact: str = CONTACT_ACTIVE, tool_timeout: float | None = None) -> None
 ```
+
+`max_contact` lowers what [`grant`](estorides_core.discoverer.py.md#discoverjob-grant) allows, never raises it.
+
+With `tool_timeout` each target waits that long for its local tools.
 
 **Parameters**
 
@@ -409,29 +415,33 @@ def __init__(self, runner: EntityRunner, sink: EventSink, *, config: PivotConfig
 | `runner` | `EntityRunner` |  |  |
 | `sink` | `EventSink` |  |  |
 | `config` | `PivotConfig` | `PIVOT` |  |
-| `policy` | `Optional[PivotPolicyConfig]` | `None` |  |
-| `max_depth` | `Optional[int]` | `None` |  |
-| `max_steps` | `Optional[int]` | `None` |  |
-| `max_entities` | `Optional[int]` | `None` |  |
-| `per_target_timeout` | `Optional[float]` | `None` |  |
-| `deadline_seconds` | `Optional[float]` | `None` |  |
-| `parallel` | `Optional[int]` | `None` |  |
-| `breadth_per_step` | `Optional[int]` | `None` |  |
-| `case_id` | `Optional[str]` | `None` |  |
-| `should_stop` | `Optional[Callable[[], bool]]` | `None` |  |
+| `policy` | `PivotPolicyConfig \| None` | `None` |  |
+| `max_depth` | `int \| None` | `None` |  |
+| `max_steps` | `int \| None` | `None` |  |
+| `max_entities` | `int \| None` | `None` |  |
+| `per_target_timeout` | `float \| None` | `None` |  |
+| `deadline_seconds` | `float \| None` | `None` |  |
+| `parallel` | `int \| None` | `None` |  |
+| `breadth_per_step` | `int \| None` | `None` |  |
+| `case_id` | `str \| None` | `None` |  |
+| `should_stop` | `Callable[[], bool] \| None` | `None` |  |
 | `persist` | `bool` | `True` |  |
 | `passive_only` | `bool` | `False` |  |
-| `proxy` | `Optional[str]` | `None` |  |
+| `proxy` | `str \| None` | `None` |  |
+| `grant` | `ContactGrant \| None` | `None` |  |
+| `source_names` | `list[str] \| None` | `None` |  |
+| `max_contact` | `str` | `CONTACT_ACTIVE` |  |
+| `tool_timeout` | `float \| None` | `None` |  |
 
-*Calls:* [`PivotConfig.clamp_deadline`](estorides_core.config.py.md#pivotconfig-clamp_deadline), [`PivotConfig.clamp_depth`](estorides_core.config.py.md#pivotconfig-clamp_depth), [`PivotConfig.clamp_entities`](estorides_core.config.py.md#pivotconfig-clamp_entities), [`PivotConfig.clamp_parallel`](estorides_core.config.py.md#pivotconfig-clamp_parallel), [`PivotConfig.clamp_steps`](estorides_core.config.py.md#pivotconfig-clamp_steps)
+*Calls:* [`PivotConfig.clamp_deadline`](estorides_core.config.py.md#pivotconfig-clamp_deadline), [`PivotConfig.clamp_depth`](estorides_core.config.py.md#pivotconfig-clamp_depth), [`PivotConfig.clamp_entities`](estorides_core.config.py.md#pivotconfig-clamp_entities), [`PivotConfig.clamp_parallel`](estorides_core.config.py.md#pivotconfig-clamp_parallel), [`PivotConfig.clamp_steps`](estorides_core.config.py.md#pivotconfig-clamp_steps), [`ContactGrant`](estorides_core.contact_gate.py.md#contactgrant)
 
-*Called by:* [`create_app`](estorides_web.py.md#create_app)
+*Called by:* [`cmd_pivot`](estorides_cli.py.md#cmd_pivot), [`run_profile`](estorides_cli_catalog.py.md#run_profile), [`create_app`](estorides_web.py.md#create_app)
 
 <a id="pivotengine-run"></a>
 
 #### `PivotEngine.run`
 
-`method` `async` | [estorides_core/pivot_engine.py:264](../../estorides_core/pivot_engine.py#L264)
+`method` `async` | [estorides_core/pivot_engine.py:280](../../estorides_core/pivot_engine.py#L280)
 
 ```python
 async def run(self, seed_type: str, seed_value: str) -> PivotResult
@@ -453,7 +463,7 @@ through the injected sink while the coroutine is in flight.
 
 *Calls:* [`PivotBudget`](#pivotbudget), [`PivotBudget.exhausted`](#pivotbudget-exhausted), [`PivotLead`](#pivotlead), [`PivotResult`](#pivotresult)
 
-*Called by:* [`create_app`](estorides_web.py.md#create_app)
+*Called by:* [`cmd_pivot`](estorides_cli.py.md#cmd_pivot), [`run_profile`](estorides_cli_catalog.py.md#run_profile), [`create_app`](estorides_web.py.md#create_app)
 
 ---
 
@@ -463,7 +473,7 @@ through the injected sink while the coroutine is in flight.
 
 ### `EventSink`
 
-`protocol` | [estorides_core/pivot_engine.py:59](../../estorides_core/pivot_engine.py#L59)
+`protocol` | [estorides_core/pivot_engine.py:61](../../estorides_core/pivot_engine.py#L61)
 
 Decorators: `@runtime_checkable`
 
@@ -487,7 +497,7 @@ Implementations must not raise.
 
 #### `EventSink.emit`
 
-`method` | [estorides_core/pivot_engine.py:62](../../estorides_core/pivot_engine.py#L62)
+`method` | [estorides_core/pivot_engine.py:64](../../estorides_core/pivot_engine.py#L64)
 
 ```python
 def emit(self, event: PivotEvent) -> None
@@ -509,7 +519,7 @@ A slow or failing sink must never break a run.
 
 ### `EntityRunner`
 
-`protocol` | [estorides_core/pivot_engine.py:113](../../estorides_core/pivot_engine.py#L113)
+`protocol` | [estorides_core/pivot_engine.py:115](../../estorides_core/pivot_engine.py#L115)
 
 Decorators: `@runtime_checkable`
 
@@ -534,10 +544,10 @@ Orchestrator, so it can be driven by a stub in tests.
 
 #### `EntityRunner.run`
 
-`method` `async` | [estorides_core/pivot_engine.py:120](../../estorides_core/pivot_engine.py#L120)
+`method` `async` | [estorides_core/pivot_engine.py:122](../../estorides_core/pivot_engine.py#L122)
 
 ```python
-async def run(self, query: str, *, parallel: int, timeout: float, deadline: float, on_source_done: Optional[Callable[..., None]], on_source_result: Optional[Callable[..., None]], persist: bool, case_id: Optional[str], passive_only: bool = False, proxy: Optional[str] = None) -> Dict[str, Any]
+async def run(self, query: str, *, parallel: int, timeout: float, deadline: float, on_source_done: Callable[..., None] | None, on_source_result: Callable[..., None] | None, persist: bool, case_id: str | None, passive_only: bool = False, proxy: str | None = None, max_contact: str | None = None, source_names: list[str] | None = None, tool_limits: ToolLimits | None = None, query_type: str | None = None) -> dict[str, Any]
 ```
 
 **Parameters**
@@ -548,13 +558,17 @@ async def run(self, query: str, *, parallel: int, timeout: float, deadline: floa
 | `parallel` | `int` |  |  |
 | `timeout` | `float` |  |  |
 | `deadline` | `float` |  |  |
-| `on_source_done` | `Optional[Callable[..., None]]` |  |  |
-| `on_source_result` | `Optional[Callable[..., None]]` |  |  |
+| `on_source_done` | `Callable[..., None] \| None` |  |  |
+| `on_source_result` | `Callable[..., None] \| None` |  |  |
 | `persist` | `bool` |  |  |
-| `case_id` | `Optional[str]` |  |  |
+| `case_id` | `str \| None` |  |  |
 | `passive_only` | `bool` | `False` |  |
-| `proxy` | `Optional[str]` | `None` |  |
+| `proxy` | `str \| None` | `None` |  |
+| `max_contact` | `str \| None` | `None` |  |
+| `source_names` | `list[str] \| None` | `None` |  |
+| `tool_limits` | `ToolLimits \| None` | `None` |  |
+| `query_type` | `str \| None` | `None` |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 ---

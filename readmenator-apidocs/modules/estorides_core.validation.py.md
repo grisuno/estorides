@@ -57,9 +57,11 @@ flowchart LR
     n_estorides_core_validation_py__Query(["Query"])
     n_estorides_core_validation_py__QueryValidationError___init__(["QueryValidationError.__init__"])
     n_estorides_core_entity_extraction_py__detect_query_type["entity_extraction.detect_query_type"]
+    n_estorides_core_plate_py__parse_plate["plate.parse_plate"]
     n_estorides_core_validation_py__validate_query --> n_estorides_core_validation_py__Query
     n_estorides_core_validation_py__validate_query --> n_estorides_core_validation_py__QueryValidationError___init__
     n_estorides_core_validation_py__validate_query -.-> n_estorides_core_entity_extraction_py__detect_query_type
+    n_estorides_core_validation_py__validate_query -.-> n_estorides_core_plate_py__parse_plate
 ```
 
 ## Classes
@@ -163,8 +165,8 @@ Validate and normalise a user query string.
 - `dispatch on.`
 - [`QueryValidationError`](#queryvalidationerror): (raised in the body, not documented)
 
-*Calls:* [`detect_query_type`](estorides_core.entity_extraction.py.md#detect_query_type), [`Query`](#query), [`QueryValidationError.__init__`](#queryvalidationerror-__init__)
+*Calls:* [`detect_query_type`](estorides_core.entity_extraction.py.md#detect_query_type), [`parse_plate`](estorides_core.plate.py.md#parse_plate), [`Query`](#query), [`QueryValidationError.__init__`](#queryvalidationerror-__init__)
 
-*Called by:* [`cmd_run`](estorides_cli.py.md#cmd_run), [`create_app`](estorides_web.py.md#create_app)
+*Called by:* [`cmd_pivot`](estorides_cli.py.md#cmd_pivot), [`cmd_run`](estorides_cli.py.md#cmd_run), [`cmd_test`](estorides_cli_sources.py.md#cmd_test), [`create_app`](estorides_web.py.md#create_app), [`api_sources_test`](estorides_web_sources.py.md#api_sources_test)
 
 ---

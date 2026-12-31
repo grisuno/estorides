@@ -13,6 +13,9 @@ applies_to:
 - keyword
 - username
 - domain
+- person
+- org
+- plate
 tool:
   method: GET
   url: https://api.duckduckgo.com/

@@ -15,157 +15,223 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_setup_logging` (function, line 39) `def _setup_logging(verbose)`
-  - `_collect_selectors` (function, line 46) `def _collect_selectors(events, types)`
-  - `_resolve_proxy` (function, line 62) `def _resolve_proxy(args)`
-  - `_add_opsec_flags` (function, line 75) `def _add_opsec_flags(parser)`
-  - `cmd_discover` (function, line 93) `def cmd_discover(args)`
-  - `cmd_run` (function, line 205) `def cmd_run(args)`
-  - `cmd_scope` (function, line 282) `def cmd_scope(args)`
-  - `cmd_graph_export` (function, line 328) `def cmd_graph_export(args)`
-  - `cmd_export_stix` (function, line 357) `def cmd_export_stix(args)`
-  - `cmd_export_misp` (function, line 367) `def cmd_export_misp(args)`
-  - `cmd_report` (function, line 377) `def cmd_report(args)`
-  - `cmd_diff` (function, line 418) `def cmd_diff(args)`
-  - `cmd_status` (function, line 446) `def cmd_status(_)`
-  - `cmd_fusion` (function, line 453) `def cmd_fusion(args)`
-  - `cmd_watch_add` (function, line 496) `def cmd_watch_add(args)`
-  - `_watch_runner_factory` (function, line 538) `def _watch_runner_factory(proxy, passive_only)`
-  - `cmd_watch_list` (function, line 560) `def cmd_watch_list(args)`
-  - `cmd_watch_remove` (function, line 580) `def cmd_watch_remove(args)`
-  - `cmd_watch_enable` (function, line 592) `def cmd_watch_enable(args)`
-  - `cmd_watch_disable` (function, line 605) `def cmd_watch_disable(args)`
-  - `cmd_watch_history` (function, line 617) `def cmd_watch_history(args)`
-  - `cmd_alerts_test` (function, line 638) `def cmd_alerts_test(args)`
-  - `cmd_alerts_channels` (function, line 650) `def cmd_alerts_channels(args)`
-  - `cmd_scheduler_start` (function, line 662) `def cmd_scheduler_start(args)`
-  - `cmd_scheduler_stop` (function, line 672) `def cmd_scheduler_stop(args)`
-  - `cmd_scheduler_status` (function, line 682) `def cmd_scheduler_status(args)`
-  - `cmd_serve` (function, line 690) `def cmd_serve(args)`
-  - `build_parser` (function, line 707) `def build_parser()`
-  - `main` (function, line 863) `def main(argv)`
-  - `_on_done` (function, line 222) `def _on_done(source_name, ok, status, elapsed_ms)`
-  - `_run` (function, line 546) `def _run(watch)`
-- Depends on: `estorides_core/alerter.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/fusion_store.py`, `estorides_core/knowledge_graph.py`, `estorides_core/monitoring.py`, `estorides_core/orchestrator.py`, `estorides_core/scope.py`, `estorides_core/validation.py`, `estorides_export/__init__.py`, `estorides_export/report.py`, `estorides_web.py`
-- Imported by: `tests/test_cli_watch.py`
+  - `_setup_logging` (function, line 48) `def _setup_logging(verbose, command)`
+  - `_collect_selectors` (function, line 55) `def _collect_selectors(events, types)`
+  - `_resolve_proxy` (function, line 71) `def _resolve_proxy(args)`
+  - `_add_opsec_flags` (function, line 84) `def _add_opsec_flags(parser)`
+  - `cmd_discover` (function, line 102) `def cmd_discover(args)`
+  - `_PivotPrintSink` (class, line 217) `class _PivotPrintSink`
+  - `cmd_pivot` (function, line 234) `def cmd_pivot(args)`
+  - `ev_pivoted` (function, line 295) `def ev_pivoted(events, entity)`
+  - `cmd_run` (function, line 306) `def cmd_run(args)`
+  - `cmd_scope` (function, line 388) `def cmd_scope(args)`
+  - `cmd_graph_export` (function, line 434) `def cmd_graph_export(args)`
+  - `cmd_export_stix` (function, line 462) `def cmd_export_stix(args)`
+  - `cmd_export_misp` (function, line 471) `def cmd_export_misp(args)`
+  - `cmd_report` (function, line 480) `def cmd_report(args)`
+  - `cmd_diff` (function, line 521) `def cmd_diff(args)`
+  - `cmd_status` (function, line 549) `def cmd_status(_)`
+  - `cmd_fusion` (function, line 556) `def cmd_fusion(args)`
+  - `cmd_watch_add` (function, line 599) `def cmd_watch_add(args)`
+  - `_watch_runner_factory` (function, line 641) `def _watch_runner_factory(proxy, passive_only)`
+  - `cmd_watch_list` (function, line 663) `def cmd_watch_list(args)`
+  - `cmd_watch_remove` (function, line 683) `def cmd_watch_remove(args)`
+  - `cmd_watch_enable` (function, line 695) `def cmd_watch_enable(args)`
+  - `cmd_watch_disable` (function, line 708) `def cmd_watch_disable(args)`
+  - `cmd_watch_history` (function, line 720) `def cmd_watch_history(args)`
+  - `cmd_alerts_test` (function, line 741) `def cmd_alerts_test(args)`
+  - `cmd_alerts_channels` (function, line 753) `def cmd_alerts_channels(args)`
+  - `cmd_scheduler_start` (function, line 765) `def cmd_scheduler_start(args)`
+  - `cmd_scheduler_stop` (function, line 775) `def cmd_scheduler_stop(args)`
+  - `cmd_scheduler_status` (function, line 785) `def cmd_scheduler_status(args)`
+  - `cmd_serve` (function, line 793) `def cmd_serve(args)`
+  - `build_parser` (function, line 810) `def build_parser()`
+  - `main` (function, line 990) `def main(argv)`
+  - `__init__` (method, line 220) `def __init__(self)`
+  - `emit` (method, line 223) `def emit(self, event)`
+  - `_on_done` (function, line 326) `def _on_done(source_name, ok, status, elapsed_ms)`
+  - `_run` (function, line 649) `def _run(watch)`
+- Depends on: `estorides_cli_catalog.py`, `estorides_cli_sources.py`, `estorides_core/alerter.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/contact_gate.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/fusion_store.py`, `estorides_core/knowledge_graph.py`, `estorides_core/monitoring.py`, `estorides_core/orchestrator.py`, `estorides_core/pivot_engine.py`, `estorides_core/scope.py`, `estorides_core/tool_runner.py`, `estorides_core/validation.py`, `estorides_export/__init__.py`, `estorides_export/report.py`, `estorides_web.py`
+- Imported by: `tests/test_cli_watch.py`, `tests/test_kali_pack.py`, `tests/test_profiles.py`, `tests/test_source_trial.py`, `tests/test_tool_catalog.py`
+
+## estorides_cli_catalog.py
+- Doc: estorides_cli_catalog
+- Layer: utility
+- Language: py
+- Symbols:
+  - `cmd_tool_list` (function, line 28) `def cmd_tool_list(_args)`
+  - `cmd_tool_trust` (function, line 34) `def cmd_tool_trust(args)`
+  - `_registry` (function, line 44) `def _registry()`
+  - `cmd_tool_doctor` (function, line 50) `def cmd_tool_doctor(args)`
+  - `cmd_tool_install` (function, line 65) `def cmd_tool_install(args)`
+  - `_PrintSink` (class, line 71) `class _PrintSink`
+  - `run_profile` (function, line 88) `def run_profile(args, query_type, proxy)`
+  - `cmd_profile_list` (function, line 114) `def cmd_profile_list(_args)`
+  - `add_parsers` (function, line 124) `def add_parsers(sub)`
+  - `__init__` (method, line 74) `def __init__(self)`
+  - `emit` (method, line 77) `def emit(self, event)`
+- Depends on: `estorides_core/config.py`, `estorides_core/contact_gate.py`, `estorides_core/orchestrator.py`, `estorides_core/pivot_engine.py`, `estorides_core/profiles.py`, `estorides_core/source_loader.py`, `estorides_core/tool_catalog.py`, `estorides_core/tool_doctor.py`, `estorides_core/tool_install.py`, `estorides_core/tool_trust.py`
+- Imported by: `estorides_cli.py`, `tests/test_kali_pack.py`, `tests/test_profiles.py`
+
+## estorides_cli_sources.py
+- Doc: estorides_cli_sources
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_registry` (function, line 64) `def _registry()`
+  - `_print_issues` (function, line 70) `def _print_issues(where, issues)`
+  - `cmd_list` (function, line 75) `def cmd_list(args)`
+  - `cmd_validate` (function, line 87) `def cmd_validate(args)`
+  - `cmd_new` (function, line 111) `def cmd_new(args)`
+  - `_find` (function, line 135) `def _find(registry, name)`
+  - `cmd_test` (function, line 151) `def cmd_test(args)`
+  - `add_parsers` (function, line 181) `def add_parsers(sub)`
+- Depends on: `estorides_core/config.py`, `estorides_core/contact_gate.py`, `estorides_core/orchestrator.py`, `estorides_core/source_loader.py`, `estorides_core/source_schema.py`, `estorides_core/source_trial.py`, `estorides_core/tool_catalog.py`, `estorides_core/user_catalog.py`, `estorides_core/validation.py`
+- Imported by: `estorides_cli.py`, `tests/test_source_trial.py`
 
 ## estorides_web.py
 - Doc: estorides.web
 - Layer: presentation
 - Language: py
 - Symbols:
-  - `_sse_response` (function, line 78) `def _sse_response(gen)`
-  - `_provides` (function, line 83) `def _provides(service, message)`
-  - `_client_ip` (function, line 102) `def _client_ip()`
-  - `_arg_int` (function, line 119) `def _arg_int(name, default)`
-  - `_send_and_cleanup` (function, line 135) `def _send_and_cleanup(p, tmpdir)`
-  - `_RunStreamJob` (class, line 149) `class _RunStreamJob`
-  - `_new_stream_job_id` (function, line 187) `def _new_stream_job_id()`
-  - `_rate_limit_decorator` (function, line 192) `def _rate_limit_decorator()`
-  - `_graph_rag_block` (function, line 236) `def _graph_rag_block(query, budget_tokens)`
+  - `_sse_response` (function, line 80) `def _sse_response(gen)`
+  - `_provides` (function, line 85) `def _provides(service, message)`
+  - `_client_ip` (function, line 104) `def _client_ip()`
+  - `_arg_int` (function, line 121) `def _arg_int(name, default)`
+  - `_send_and_cleanup` (function, line 137) `def _send_and_cleanup(p, tmpdir)`
+  - `_RunStreamJob` (class, line 151) `class _RunStreamJob`
+  - `_new_stream_job_id` (function, line 189) `def _new_stream_job_id()`
+  - `_rate_limit_decorator` (function, line 194) `def _rate_limit_decorator()`
+  - `_graph_rag_block` (function, line 238) `def _graph_rag_block(query, budget_tokens)`
   - `create_app` (function, line 258) `def create_app()`
-  - `_serve_loop` (function, line 1805) `def _serve_loop()`
-  - `_shape_for_ui` (function, line 1818) `def _shape_for_ui(result)`
-  - `deco` (function, line 90) `def deco(view)`
-  - `__init__` (method, line 157) `def __init__(self, job_id, query, query_type, case_id)`
-  - `stop` (method, line 166) `def stop(self)`
-  - `should_stop` (method, line 169) `def should_stop(self)`
-  - `status` (method, line 173) `def status(self)`
-  - `done` (method, line 177) `def done(self)`
-  - `deco` (function, line 199) `def deco(view)`
-  - `healthz` (function, line 294) `def healthz()`
-  - `readyz` (function, line 305) `def readyz()`
-  - `metrics` (function, line 319) `def metrics()`
-  - `openapi_doc` (function, line 326) `def openapi_doc()`
-  - `index` (function, line 331) `def index()`
-  - `api_status` (function, line 352) `def api_status()`
-  - `api_ollama_status` (function, line 358) `def api_ollama_status()`
-  - `api_run` (function, line 364) `def api_run()`
-  - `api_lan_scope` (function, line 428) `def api_lan_scope()`
-  - `api_lan_scan` (function, line 436) `def api_lan_scan()`
-  - `api_graph` (function, line 474) `def api_graph()`
-  - `api_feeds` (function, line 577) `def api_feeds()`
-  - `api_export` (function, line 621) `def api_export(fmt)`
-  - `api_cases_list` (function, line 699) `def api_cases_list()`
-  - `api_cases_get` (function, line 712) `def api_cases_get(case_id)`
-  - `api_cases_delete` (function, line 726) `def api_cases_delete(case_id)`
-  - `api_cases_save` (function, line 734) `def api_cases_save(case_id)`
-  - `api_cases_diff` (function, line 757) `def api_cases_diff()`
-  - `api_intel_resolve` (function, line 782) `def api_intel_resolve()`
-  - `api_intel_graph` (function, line 821) `def api_intel_graph()`
-  - `api_intel_stats` (function, line 860) `def api_intel_stats()`
-  - `api_fusion_stats` (function, line 881) `def api_fusion_stats()`
-  - `api_fusion_sources` (function, line 889) `def api_fusion_sources()`
-  - `api_fusion_entities` (function, line 898) `def api_fusion_entities()`
-  - `api_fusion_entity` (function, line 919) `def api_fusion_entity(eid)`
-  - `api_fusion_analytics_entity_timeline` (function, line 937) `def api_fusion_analytics_entity_timeline(eid)`
-  - `api_fusion_analytics_entity_summary` (function, line 947) `def api_fusion_analytics_entity_summary(eid)`
-  - `api_fusion_analytics_source_stats` (function, line 957) `def api_fusion_analytics_source_stats(source_name)`
-  - `api_fusion_analytics_consensus` (function, line 967) `def api_fusion_analytics_consensus(eid)`
-  - `api_fusion_analytics_top_changed` (function, line 977) `def api_fusion_analytics_top_changed()`
-  - `admin_sources` (function, line 987) `def admin_sources()`
-  - `api_sources_yaml_list` (function, line 1004) `def api_sources_yaml_list()`
-  - `api_sources_yaml_create` (function, line 1030) `def api_sources_yaml_create()`
-  - `api_sources_yaml_update` (function, line 1051) `def api_sources_yaml_update(name)`
-  - `api_sources_yaml_delete` (function, line 1070) `def api_sources_yaml_delete(name)`
-  - `api_fusion_analytics_corroboration_matrix` (function, line 1087) `def api_fusion_analytics_corroboration_matrix()`
-  - `api_socmint_resolve` (function, line 1101) `def api_socmint_resolve()`
-  - `api_socmint_platforms` (function, line 1123) `def api_socmint_platforms()`
-  - `api_socmint_discover` (function, line 1131) `def api_socmint_discover()`
-  - `api_watch_list` (function, line 1174) `def api_watch_list()`
-  - `api_watch_create` (function, line 1183) `def api_watch_create()`
-  - `api_watch_get` (function, line 1217) `def api_watch_get(watch_id)`
-  - `api_watch_delete` (function, line 1229) `def api_watch_delete(watch_id)`
-  - `api_watch_enable` (function, line 1240) `def api_watch_enable(watch_id)`
-  - `api_watch_disable` (function, line 1253) `def api_watch_disable(watch_id)`
-  - `api_watch_history` (function, line 1265) `def api_watch_history(watch_id)`
-  - `api_alerts_channels` (function, line 1275) `def api_alerts_channels()`
-  - `api_alerts_test` (function, line 1283) `def api_alerts_test()`
-  - `api_scheduler_status` (function, line 1299) `def api_scheduler_status()`
-  - `api_transforms` (function, line 1317) `def api_transforms()`
-  - `api_transform_run` (function, line 1331) `def api_transform_run()`
-  - `api_transform_stream` (function, line 1353) `def api_transform_stream()`
-  - `api_osiris_bgp` (function, line 1392) `def api_osiris_bgp()`
-  - `api_osiris_mac` (function, line 1406) `def api_osiris_mac()`
-  - `api_osiris_phone` (function, line 1420) `def api_osiris_phone()`
-  - `api_osiris_github` (function, line 1434) `def api_osiris_github()`
-  - `api_osiris_leaks` (function, line 1448) `def api_osiris_leaks()`
-  - `api_osiris_kev` (function, line 1462) `def api_osiris_kev()`
-  - `api_osiris_malware` (function, line 1471) `def api_osiris_malware()`
-  - `api_osiris_threats` (function, line 1476) `def api_osiris_threats()`
-  - `api_discover_start` (function, line 1489) `def api_discover_start()`
-  - `api_discover_jobs` (function, line 1542) `def api_discover_jobs()`
-  - `api_discover_stop` (function, line 1548) `def api_discover_stop()`
-  - `api_discover_stream` (function, line 1560) `def api_discover_stream()`
-  - `api_run_stream_start` (function, line 1610) `def api_run_stream_start()`
-  - `api_run_stream_stop` (function, line 1682) `def api_run_stream_stop()`
-  - `api_run_stream` (function, line 1694) `def api_run_stream()`
-  - `api_analyze_stream` (function, line 1741) `def api_analyze_stream()`
-  - `wrapper` (function, line 92) `def wrapper()`
-  - `wrapper` (function, line 201) `def wrapper()`
-  - `_gen` (function, line 1369) `def _gen()`
-  - `gen` (function, line 1573) `def gen()`
-  - `_drive` (function, line 1645) `def _drive()`
-  - `gen` (function, line 1700) `def gen()`
-  - `_run` (function, line 1754) `def _run()`
-  - `gen` (function, line 1776) `def gen()`
-  - `_watch_runner` (function, line 1150) `def _watch_runner(swatch)`
-  - `_err` (function, line 1364) `def _err()`
-- Depends on: `estorides_core/__init__.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_force.py`, `estorides_core/graph_kuzu.py`, `estorides_core/graph_rag_search.py`, `estorides_core/intel_resolver.py`, `estorides_core/job_registry.py`, `estorides_core/knowledge_graph.py`, `estorides_core/lan_web.py`, `estorides_core/monitoring.py`, `estorides_core/openapi.py`, `estorides_core/ops_observability.py`, `estorides_core/orchestrator.py`, `estorides_core/pivot_engine.py`, `estorides_core/search_telemetry.py`, `estorides_core/socmint.py`, `estorides_core/transforms.py`, `estorides_core/validation.py`, `estorides_core/web_security.py`, `estorides_export/__init__.py`, `estorides_export/encryption.py`, `estorides_web_tools.py`
-- Imported by: `estorides_cli.py`, `estorides_web_tools.py`, `tests/test_aerospace.py`, `tests/test_graph_rag_search.py`, `tests/test_openapi.py`, `tests/test_web_helpers.py`, `tests/test_web_tools_blueprint.py`, `tools/sync_docs.py`, `wsgi.py`
+  - `_serve_loop` (function, line 1731) `def _serve_loop()`
+  - `_shape_for_ui` (function, line 1744) `def _shape_for_ui(result)`
+  - `deco` (function, line 92) `def deco(view)`
+  - `__init__` (method, line 159) `def __init__(self, job_id, query, query_type, case_id)`
+  - `stop` (method, line 168) `def stop(self)`
+  - `should_stop` (method, line 171) `def should_stop(self)`
+  - `status` (method, line 175) `def status(self)`
+  - `done` (method, line 179) `def done(self)`
+  - `deco` (function, line 201) `def deco(view)`
+  - `healthz` (function, line 297) `def healthz()`
+  - `readyz` (function, line 308) `def readyz()`
+  - `metrics` (function, line 322) `def metrics()`
+  - `openapi_doc` (function, line 329) `def openapi_doc()`
+  - `index` (function, line 334) `def index()`
+  - `api_status` (function, line 355) `def api_status()`
+  - `api_ollama_status` (function, line 361) `def api_ollama_status()`
+  - `api_run` (function, line 367) `def api_run()`
+  - `api_lan_scope` (function, line 435) `def api_lan_scope()`
+  - `api_lan_scan` (function, line 443) `def api_lan_scan()`
+  - `api_graph` (function, line 481) `def api_graph()`
+  - `api_feeds` (function, line 582) `def api_feeds()`
+  - `api_export` (function, line 626) `def api_export(fmt)`
+  - `api_cases_list` (function, line 703) `def api_cases_list()`
+  - `api_cases_get` (function, line 716) `def api_cases_get(case_id)`
+  - `api_cases_delete` (function, line 730) `def api_cases_delete(case_id)`
+  - `api_cases_save` (function, line 738) `def api_cases_save(case_id)`
+  - `api_cases_diff` (function, line 761) `def api_cases_diff()`
+  - `api_intel_resolve` (function, line 786) `def api_intel_resolve()`
+  - `api_intel_graph` (function, line 825) `def api_intel_graph()`
+  - `api_intel_stats` (function, line 864) `def api_intel_stats()`
+  - `api_fusion_stats` (function, line 885) `def api_fusion_stats()`
+  - `api_fusion_sources` (function, line 893) `def api_fusion_sources()`
+  - `api_fusion_entities` (function, line 902) `def api_fusion_entities()`
+  - `api_fusion_entity` (function, line 923) `def api_fusion_entity(eid)`
+  - `api_fusion_analytics_entity_timeline` (function, line 941) `def api_fusion_analytics_entity_timeline(eid)`
+  - `api_fusion_analytics_entity_summary` (function, line 951) `def api_fusion_analytics_entity_summary(eid)`
+  - `api_fusion_analytics_source_stats` (function, line 961) `def api_fusion_analytics_source_stats(source_name)`
+  - `api_fusion_analytics_consensus` (function, line 971) `def api_fusion_analytics_consensus(eid)`
+  - `api_fusion_analytics_top_changed` (function, line 981) `def api_fusion_analytics_top_changed()`
+  - `api_fusion_analytics_corroboration_matrix` (function, line 990) `def api_fusion_analytics_corroboration_matrix()`
+  - `api_socmint_resolve` (function, line 1004) `def api_socmint_resolve()`
+  - `api_socmint_platforms` (function, line 1026) `def api_socmint_platforms()`
+  - `api_socmint_discover` (function, line 1034) `def api_socmint_discover()`
+  - `api_watch_list` (function, line 1077) `def api_watch_list()`
+  - `api_watch_create` (function, line 1086) `def api_watch_create()`
+  - `api_watch_get` (function, line 1120) `def api_watch_get(watch_id)`
+  - `api_watch_delete` (function, line 1132) `def api_watch_delete(watch_id)`
+  - `api_watch_enable` (function, line 1143) `def api_watch_enable(watch_id)`
+  - `api_watch_disable` (function, line 1156) `def api_watch_disable(watch_id)`
+  - `api_watch_history` (function, line 1168) `def api_watch_history(watch_id)`
+  - `api_alerts_channels` (function, line 1178) `def api_alerts_channels()`
+  - `api_alerts_test` (function, line 1186) `def api_alerts_test()`
+  - `api_scheduler_status` (function, line 1202) `def api_scheduler_status()`
+  - `api_transforms` (function, line 1220) `def api_transforms()`
+  - `api_transform_run` (function, line 1234) `def api_transform_run()`
+  - `api_transform_stream` (function, line 1256) `def api_transform_stream()`
+  - `api_osiris_bgp` (function, line 1295) `def api_osiris_bgp()`
+  - `api_osiris_mac` (function, line 1309) `def api_osiris_mac()`
+  - `api_osiris_phone` (function, line 1323) `def api_osiris_phone()`
+  - `api_osiris_github` (function, line 1337) `def api_osiris_github()`
+  - `api_osiris_leaks` (function, line 1351) `def api_osiris_leaks()`
+  - `api_osiris_kev` (function, line 1365) `def api_osiris_kev()`
+  - `api_osiris_malware` (function, line 1374) `def api_osiris_malware()`
+  - `api_osiris_threats` (function, line 1379) `def api_osiris_threats()`
+  - `api_discover_start` (function, line 1392) `def api_discover_start()`
+  - `api_discover_jobs` (function, line 1448) `def api_discover_jobs()`
+  - `api_discover_stop` (function, line 1454) `def api_discover_stop()`
+  - `api_discover_stream` (function, line 1466) `def api_discover_stream()`
+  - `api_profiles` (function, line 1516) `def api_profiles()`
+  - `api_run_stream_start` (function, line 1524) `def api_run_stream_start()`
+  - `api_run_stream_stop` (function, line 1608) `def api_run_stream_stop()`
+  - `api_run_stream` (function, line 1620) `def api_run_stream()`
+  - `api_analyze_stream` (function, line 1667) `def api_analyze_stream()`
+  - `wrapper` (function, line 94) `def wrapper()`
+  - `wrapper` (function, line 203) `def wrapper()`
+  - `_gen` (function, line 1272) `def _gen()`
+  - `gen` (function, line 1479) `def gen()`
+  - `_drive` (function, line 1571) `def _drive()`
+  - `gen` (function, line 1626) `def gen()`
+  - `_run` (function, line 1680) `def _run()`
+  - `gen` (function, line 1702) `def gen()`
+  - `_watch_runner` (function, line 1053) `def _watch_runner(swatch)`
+  - `_err` (function, line 1267) `def _err()`
+- Depends on: `estorides_core/__init__.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/contact_gate.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_force.py`, `estorides_core/graph_kuzu.py`, `estorides_core/graph_rag_search.py`, `estorides_core/intel_resolver.py`, `estorides_core/job_registry.py`, `estorides_core/knowledge_graph.py`, `estorides_core/lan_web.py`, `estorides_core/monitoring.py`, `estorides_core/openapi.py`, `estorides_core/ops_observability.py`, `estorides_core/orchestrator.py`, `estorides_core/pivot_engine.py`, `estorides_core/profiles.py`, `estorides_core/search_telemetry.py`, `estorides_core/socmint.py`, `estorides_core/transforms.py`, `estorides_core/validation.py`, `estorides_core/web_security.py`, `estorides_export/__init__.py`, `estorides_export/encryption.py`, `estorides_web_sources.py`, `estorides_web_tools.py`
+- Imported by: `estorides_cli.py`, `estorides_web_sources.py`, `estorides_web_tools.py`, `tests/test_aerospace.py`, `tests/test_contact_gate.py`, `tests/test_graph_rag_search.py`, `tests/test_kali_pack.py`, `tests/test_openapi.py`, `tests/test_ops_observability.py`, `tests/test_profiles.py`, `tests/test_source_trial.py`, `tests/test_user_catalog.py`, `tests/test_web_helpers.py`, `tests/test_web_tools_blueprint.py`, `tools/sync_docs.py`, `wsgi.py`
+
+## estorides_web_sources.py
+- Doc: estorides_web_sources
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `_registry` (function, line 41) `def _registry()`
+  - `_body` (function, line 46) `def _body()`
+  - `_source_in` (function, line 51) `def _source_in(body)`
+  - `_audit` (function, line 63) `def _audit(action, name)`
+  - `_invalid` (function, line 69) `def _invalid(exc)`
+  - `_unknown` (function, line 74) `def _unknown(_exc)`
+  - `admin_sources` (function, line 80) `def admin_sources()`
+  - `api_sources_yaml_list` (function, line 92) `def api_sources_yaml_list()`
+  - `api_sources_yaml_create` (function, line 102) `def api_sources_yaml_create()`
+  - `api_sources_yaml_update` (function, line 111) `def api_sources_yaml_update(name)`
+  - `api_sources_yaml_delete` (function, line 121) `def api_sources_yaml_delete(name)`
+  - `api_sources_yaml_enabled` (function, line 130) `def api_sources_yaml_enabled(name)`
+  - `api_sources_yaml_export` (function, line 143) `def api_sources_yaml_export(name)`
+  - `api_sources_validate` (function, line 152) `def api_sources_validate()`
+  - `_checked` (function, line 163) `def _checked(body)`
+  - `_field` (function, line 171) `def _field(body, name)`
+  - `_json_body` (function, line 178) `def _json_body()`
+  - `api_sources_preview` (function, line 186) `def api_sources_preview()`
+  - `api_sources_test` (function, line 195) `def api_sources_test()`
+  - `api_sources_schema` (function, line 216) `def api_sources_schema()`
+- Depends on: `estorides_core/audit.py`, `estorides_core/contact_gate.py`, `estorides_core/lan_web.py`, `estorides_core/parsers.py`, `estorides_core/source_loader.py`, `estorides_core/source_schema.py`, `estorides_core/source_trial.py`, `estorides_core/user_catalog.py`, `estorides_core/validation.py`, `estorides_core/web_security.py`, `estorides_web.py`
+- Imported by: `estorides_web.py`
 
 ## estorides_web_tools.py
 - Doc: estorides_web_tools
 - Layer: presentation
 - Language: py
 - Symbols:
-  - `api_tools_list` (function, line 49) `def api_tools_list()`
-  - `api_tools_doctor` (function, line 68) `def api_tools_doctor()`
-  - `api_tool_install` (function, line 75) `def api_tool_install(name)`
-  - `api_tool_install_status` (function, line 120) `def api_tool_install_status(name)`
-  - `_worker` (function, line 91) `def _worker()`
-- Depends on: `estorides_core/audit.py`, `estorides_core/tool_install.py`, `estorides_core/web_security.py`, `estorides_web.py`
-- Imported by: `estorides_web.py`
+  - `api_tools_list` (function, line 52) `def api_tools_list()`
+  - `api_tools_doctor` (function, line 71) `def api_tools_doctor()`
+  - `api_tools_catalog` (function, line 80) `def api_tools_catalog()`
+  - `api_tool_help` (function, line 93) `def api_tool_help(name)`
+  - `api_tool_install` (function, line 103) `def api_tool_install(name)`
+  - `api_tool_install_status` (function, line 148) `def api_tool_install_status(name)`
+  - `_worker` (function, line 119) `def _worker()`
+- Depends on: `estorides_core/audit.py`, `estorides_core/tool_catalog.py`, `estorides_core/tool_doctor.py`, `estorides_core/tool_install.py`, `estorides_core/web_security.py`, `estorides_web.py`
+- Imported by: `estorides_web.py`, `tests/test_source_trial.py`
 
 ## install.sh
 - Doc: Bootstrap a venv and install the runtime + optional test dependencies.
@@ -174,6 +240,7 @@
 - Symbols:
   - `install_full` (function, line 51)
   - `install_minimal` (function, line 55)
+- Imported by: `static/js/source_manager.js`
 
 ## web.py
 - Doc: Deprecated entry point.

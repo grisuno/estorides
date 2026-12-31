@@ -43,10 +43,12 @@ flowchart LR
     n_estorides_core_discoverer_py__DiscoverJob_push_event(["DiscoverJob.push_event"])
     n_estorides_core_discoverer_py__start_discover(["start_discover"])
     n_estorides_core_discoverer_py__start_discover_threadsafe(["start_discover_threadsafe"])
+    n_estorides_core_contact_gate_py__ContactGrant["contact_gate.ContactGrant"]
     n_estorides_core_discoverer_py__create_discover_job --> n_estorides_core_discoverer_py__DiscoverJob
     n_estorides_core_discoverer_py__create_discover_job --> n_estorides_core_discoverer_py__DiscoverJob_push_event
     n_estorides_core_discoverer_py__start_discover --> n_estorides_core_discoverer_py__create_discover_job
     n_estorides_core_discoverer_py__start_discover_threadsafe --> n_estorides_core_discoverer_py__create_discover_job
+    n_estorides_core_discoverer_py__create_discover_job -.-> n_estorides_core_contact_gate_py__ContactGrant
 ```
 
 ## Classes
@@ -55,7 +57,7 @@ flowchart LR
 
 ### `DiscoverJob`
 
-`class` `dataclass` | [estorides_core/discoverer.py:50](../../estorides_core/discoverer.py#L50)
+`class` `dataclass` | [estorides_core/discoverer.py:51](../../estorides_core/discoverer.py#L51)
 
 Decorators: `@dataclass`
 
@@ -83,6 +85,7 @@ exiting (so a UI reload reconnects and resumes).
 | [`parallel`](#discoverjob-parallel) | `int` | `PIVOT.parallel` |  |
 | [`passive_only`](#discoverjob-passive_only) | `bool` | `False` |  |
 | [`proxy`](#discoverjob-proxy) | `str \| None` | `None` |  |
+| [`grant`](#discoverjob-grant) | `ContactGrant` | `field(default_factory=ContactGrant)` |  |
 | [`started_at`](#discoverjob-started_at) | `float` | `field(default_factory=time.time)` |  |
 | [`status`](#discoverjob-status) | `str` | `'queued'` |  |
 | [`steps_done`](#discoverjob-steps_done) | `int` | `0` |  |
@@ -104,7 +107,7 @@ exiting (so a UI reload reconnects and resumes).
 
 #### `DiscoverJob.stop`
 
-`method` | [estorides_core/discoverer.py:78](../../estorides_core/discoverer.py#L78)
+`method` | [estorides_core/discoverer.py:80](../../estorides_core/discoverer.py#L80)
 
 ```python
 def stop(self) -> None
@@ -114,7 +117,7 @@ def stop(self) -> None
 
 #### `DiscoverJob.should_stop`
 
-`method` | [estorides_core/discoverer.py:81](../../estorides_core/discoverer.py#L81)
+`method` | [estorides_core/discoverer.py:83](../../estorides_core/discoverer.py#L83)
 
 ```python
 def should_stop(self) -> bool
@@ -126,7 +129,7 @@ def should_stop(self) -> bool
 
 #### `DiscoverJob.push_event`
 
-`method` | [estorides_core/discoverer.py:84](../../estorides_core/discoverer.py#L84)
+`method` | [estorides_core/discoverer.py:86](../../estorides_core/discoverer.py#L86)
 
 ```python
 def push_event(self, ev: dict[str, Any]) -> None
@@ -150,10 +153,10 @@ Append an event and keep the buffer bounded.
 
 ### `create_discover_job`
 
-`function` | [estorides_core/discoverer.py:194](../../estorides_core/discoverer.py#L194)
+`function` | [estorides_core/discoverer.py:201](../../estorides_core/discoverer.py#L201)
 
 ```python
-def create_discover_job(seed_type: str, seed_value: str, *, max_depth: int = DEFAULT_MAX_DEPTH, max_steps: int = DEFAULT_MAX_STEPS, max_entities: int = DEFAULT_MAX_ENTITIES, deadline_s: float = PIVOT.per_target_timeout_seconds, parallel: int = PIVOT.parallel, passive_only: bool = False, proxy: str | None = None) -> DiscoverJob
+def create_discover_job(seed_type: str, seed_value: str, *, max_depth: int = DEFAULT_MAX_DEPTH, max_steps: int = DEFAULT_MAX_STEPS, max_entities: int = DEFAULT_MAX_ENTITIES, deadline_s: float = PIVOT.per_target_timeout_seconds, parallel: int = PIVOT.parallel, passive_only: bool = False, proxy: str | None = None, grant: ContactGrant | None = None) -> DiscoverJob
 ```
 
 Create and register a discovery job synchronously.
@@ -177,10 +180,11 @@ caller never blocks on the shared background loop.
 | `parallel` | `int` | `PIVOT.parallel` |  |
 | `passive_only` | `bool` | `False` |  |
 | `proxy` | `str \| None` | `None` |  |
+| `grant` | `ContactGrant \| None` | `None` |  |
 
 **Returns:** `DiscoverJob`
 
-*Calls:* [`DiscoverJob`](#discoverjob), [`DiscoverJob.push_event`](#discoverjob-push_event)
+*Calls:* [`ContactGrant`](estorides_core.contact_gate.py.md#contactgrant), [`DiscoverJob`](#discoverjob), [`DiscoverJob.push_event`](#discoverjob-push_event)
 
 *Called by:* [`start_discover`](#start_discover), [`start_discover_threadsafe`](#start_discover_threadsafe)
 
@@ -190,10 +194,10 @@ caller never blocks on the shared background loop.
 
 ### `start_discover`
 
-`function` `async` | [estorides_core/discoverer.py:252](../../estorides_core/discoverer.py#L252)
+`function` `async` | [estorides_core/discoverer.py:261](../../estorides_core/discoverer.py#L261)
 
 ```python
-async def start_discover(seed_type: str, seed_value: str, *, max_depth: int = DEFAULT_MAX_DEPTH, max_steps: int = DEFAULT_MAX_STEPS, max_entities: int = DEFAULT_MAX_ENTITIES, deadline_s: float = PIVOT.per_target_timeout_seconds, parallel: int = PIVOT.parallel, passive_only: bool = False, proxy: str | None = None) -> DiscoverJob
+async def start_discover(seed_type: str, seed_value: str, *, max_depth: int = DEFAULT_MAX_DEPTH, max_steps: int = DEFAULT_MAX_STEPS, max_entities: int = DEFAULT_MAX_ENTITIES, deadline_s: float = PIVOT.per_target_timeout_seconds, parallel: int = PIVOT.parallel, passive_only: bool = False, proxy: str | None = None, grant: ContactGrant | None = None) -> DiscoverJob
 ```
 
 Create a discovery job and schedule its worker on the current loop.
@@ -215,6 +219,7 @@ which never blocks the request thread on the background loop.
 | `parallel` | `int` | `PIVOT.parallel` |  |
 | `passive_only` | `bool` | `False` |  |
 | `proxy` | `str \| None` | `None` |  |
+| `grant` | `ContactGrant \| None` | `None` |  |
 
 **Returns:** `DiscoverJob`
 
@@ -228,10 +233,10 @@ which never blocks the request thread on the background loop.
 
 ### `start_discover_threadsafe`
 
-`function` | [estorides_core/discoverer.py:285](../../estorides_core/discoverer.py#L285)
+`function` | [estorides_core/discoverer.py:298](../../estorides_core/discoverer.py#L298)
 
 ```python
-def start_discover_threadsafe(loop: asyncio.AbstractEventLoop, seed_type: str, seed_value: str, *, max_depth: int = DEFAULT_MAX_DEPTH, max_steps: int = DEFAULT_MAX_STEPS, max_entities: int = DEFAULT_MAX_ENTITIES, deadline_s: float = PIVOT.per_target_timeout_seconds, parallel: int = PIVOT.parallel, passive_only: bool = False, proxy: str | None = None) -> DiscoverJob
+def start_discover_threadsafe(loop: asyncio.AbstractEventLoop, seed_type: str, seed_value: str, *, max_depth: int = DEFAULT_MAX_DEPTH, max_steps: int = DEFAULT_MAX_STEPS, max_entities: int = DEFAULT_MAX_ENTITIES, deadline_s: float = PIVOT.per_target_timeout_seconds, parallel: int = PIVOT.parallel, passive_only: bool = False, proxy: str | None = None, grant: ContactGrant | None = None) -> DiscoverJob
 ```
 
 Create the job in the calling thread, fire its worker on `loop`.
@@ -254,6 +259,7 @@ a busy loop (a concurrent deep-run) can never make this call time out.
 | `parallel` | `int` | `PIVOT.parallel` |  |
 | `passive_only` | `bool` | `False` |  |
 | `proxy` | `str \| None` | `None` |  |
+| `grant` | `ContactGrant \| None` | `None` |  |
 
 **Returns:** `DiscoverJob`
 
@@ -267,7 +273,7 @@ a busy loop (a concurrent deep-run) can never make this call time out.
 
 ### `list_jobs`
 
-`function` | [estorides_core/discoverer.py:349](../../estorides_core/discoverer.py#L349)
+`function` | [estorides_core/discoverer.py:365](../../estorides_core/discoverer.py#L365)
 
 ```python
 def list_jobs(limit: int = 20) -> list[dict[str, Any]]
@@ -291,7 +297,7 @@ Snapshot of the recent jobs for the /api/discover/jobs endpoint.
 
 ### `DEFAULT_MAX_DEPTH`
 
-`constant` | [estorides_core/discoverer.py:44](../../estorides_core/discoverer.py#L44)
+`constant` | [estorides_core/discoverer.py:45](../../estorides_core/discoverer.py#L45)
 
 ```python
 DEFAULT_MAX_DEPTH: int = PIVOT.max_depth
@@ -303,7 +309,7 @@ DEFAULT_MAX_DEPTH: int = PIVOT.max_depth
 
 ### `DEFAULT_MAX_STEPS`
 
-`constant` | [estorides_core/discoverer.py:45](../../estorides_core/discoverer.py#L45)
+`constant` | [estorides_core/discoverer.py:46](../../estorides_core/discoverer.py#L46)
 
 ```python
 DEFAULT_MAX_STEPS: int = PIVOT.max_steps
@@ -315,7 +321,7 @@ DEFAULT_MAX_STEPS: int = PIVOT.max_steps
 
 ### `DEFAULT_MAX_ENTITIES`
 
-`constant` | [estorides_core/discoverer.py:46](../../estorides_core/discoverer.py#L46)
+`constant` | [estorides_core/discoverer.py:47](../../estorides_core/discoverer.py#L47)
 
 ```python
 DEFAULT_MAX_ENTITIES: int = PIVOT.max_entities
@@ -327,7 +333,7 @@ DEFAULT_MAX_ENTITIES: int = PIVOT.max_entities
 
 ### `DISCOVER_JOBS`
 
-`constant` | [estorides_core/discoverer.py:183](../../estorides_core/discoverer.py#L183)
+`constant` | [estorides_core/discoverer.py:185](../../estorides_core/discoverer.py#L185)
 
 ```python
 DISCOVER_JOBS

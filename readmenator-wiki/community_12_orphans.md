@@ -1,10 +1,10 @@
 # orphans
 
-*Community 12 | 27 files | cohesion 0.00*
+*Community 12 | 25 files | cohesion 0.00*
 
 ## Definition
 
-This community groups 27 file(s) rooted at `.scratchpad` with dominant language py (cohesion 0.00). Central symbols: `LanPolicyDecision`, `LanPolicyRequest`, `TestAutoDetectType`, `TestBatchResultSerialization`, `TestConfigurableWeights`, `TestCriticalTarget`, `TestCrownJewelDetection`, `TestCsvImport`. Core file: `static/js/graph_force.js` (115 symbols). Documented purpose: estorides_core.lan_policy.
+This community groups 25 file(s) rooted at `.scratchpad` with dominant language py (cohesion 0.00). Central symbols: `LanPolicyDecision`, `LanPolicyRequest`, `TestAutoDetectType`, `TestBatchResultSerialization`, `TestConfigurableWeights`, `TestCriticalTarget`, `TestCrownJewelDetection`, `TestCsvImport`. Core file: `static/js/graph_force.js` (115 symbols). Documented purpose: estorides_core.lan_policy.
 
 ## Files
 
@@ -17,6 +17,7 @@ This community groups 27 file(s) rooted at `.scratchpad` with dominant language 
 | `.scratchpad/gfv2_click.py` | py | utility | 0 | no |
 | `.scratchpad/gfv2_data.py` | py | data_access | 0 | no |
 | `.scratchpad/gfv2_debug.py` | py | utility | 0 | no |
+| `.scratchpad/gfv2_dom.py` | py | utility | 0 | no |
 
 ### `tests` (6 files)
 
@@ -27,21 +28,7 @@ This community groups 27 file(s) rooted at `.scratchpad` with dominant language 
 | `tests/test_graph_bundle_assets.py` | py | testing | 1 | yes |
 | `tests/test_target_management.py` | py | testing | 86 | no |
 | `tests/test_target_scoring.py` | py | testing | 18 | yes |
-
-### `static/js` (3 files)
-
-| File | Language | Layer | Symbols | Doc |
-|------|----------|-------|---------|-----|
-| `static/js/graph_bundle.js` | js | utility | 66 | yes |
-| `static/js/graph_force.js` | js | utility | 115 | yes |
-| `static/js/source_manager.js` | js | utility | 19 | yes |
-
-### `.` (2 files)
-
-| File | Language | Layer | Symbols | Doc |
-|------|----------|-------|---------|-----|
-| `_multi_test.sh` | sh | testing | 0 | no |
-| `install.sh` | sh | utility | 2 | yes |
+| `tests/test_ui_visibility.py` | py | testing | 9 | yes |
 
 ### `estorides_core` (2 files)
 
@@ -50,6 +37,13 @@ This community groups 27 file(s) rooted at `.scratchpad` with dominant language 
 | `estorides_core/lan_policy.py` | py | business_logic | 9 | yes |
 | `estorides_core/lan_scope.py` | py | utility | 5 | yes |
 
+### `static/js` (2 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `static/js/graph_bundle.js` | js | utility | 66 | yes |
+| `static/js/graph_force.js` | js | utility | 115 | yes |
+
 ### `tests/properties` (2 files)
 
 | File | Language | Layer | Symbols | Doc |
@@ -57,13 +51,19 @@ This community groups 27 file(s) rooted at `.scratchpad` with dominant language 
 | `tests/properties/conftest.py` | py | testing | 0 | yes |
 | `tests/properties/test_target_management_properties.py` | py | testing | 10 | no |
 
+### `.` (1 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `_multi_test.sh` | sh | testing | 0 | no |
+
 ### `tools` (1 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
 | `tools/split_sources.py` | py | utility | 1 | yes |
 
-*... and 7 more files in this community.*
+*... and 5 more files in this community.*
 
 
 ## Key Symbols
@@ -82,8 +82,6 @@ This community groups 27 file(s) rooted at `.scratchpad` with dominant language 
 - `default_scope` (function, `estorides_core/lan_scope.py:79`) `def default_scope(interfaces)` - First private CIDR, or None when no private network exists.
 - `parse_ip_addr_output` (function, `estorides_core/lan_scope.py:85`) `def parse_ip_addr_output(text)` - Parse `ip addr` output into address dicts. Pure, never raises.
 - `read_local_interfaces` (function, `estorides_core/lan_scope.py:92`) `def read_local_interfaces()` - Read local interface addresses. Fail-soft, no probes sent.
-- `install_full` (function, `install.sh:51`) - 3) Two install passes: full first, minimal fallback. We don't want a single Cython build error to le
-- `install_minimal` (function, `install.sh:55`)
 - `djb2KindColor` (function, `static/js/graph_bundle.js:33`)
 - `mk` (function, `static/js/graph_bundle.js:61`)
 - `clip` (function, `static/js/graph_bundle.js:67`)
@@ -98,6 +96,8 @@ This community groups 27 file(s) rooted at `.scratchpad` with dominant language 
 - `resize` (function, `static/js/graph_bundle.js:149`)
 - `radius` (function, `static/js/graph_bundle.js:161`)
 - `center` (function, `static/js/graph_bundle.js:165`)
+- `makeProjector` (function, `static/js/graph_bundle.js:166`)
+- `depthAlpha` (function, `static/js/graph_bundle.js:176`)
 
 ## Internal vs External Edges
 
@@ -134,10 +134,10 @@ This community groups 27 file(s) rooted at `.scratchpad` with dominant language 
 - `_multi_test.sh`
 - `estorides_core/lan_policy.py`
 - `estorides_core/lan_scope.py`
-- `install.sh`
 - `static/js/graph_bundle.js`
 - `static/js/graph_force.js`
-- `static/js/source_manager.js`
 - `tests/conftest.py`
 - `tests/properties/conftest.py`
-- *... and 7 more*
+- `tests/properties/test_target_management_properties.py`
+- `tests/test_envutil.py`
+- *... and 5 more*

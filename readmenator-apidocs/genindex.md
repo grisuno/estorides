@@ -2,7 +2,7 @@
 
 [Back to index](index.md)
 
-[A](#a) | [B](#b) | [C](#c) | [D](#d) | [E](#e) | [F](#f) | [G](#g) | [H](#h) | [I](#i) | [J](#j) | [K](#k) | [L](#l) | [M](#m) | [N](#n) | [O](#o) | [P](#p) | [Q](#q) | [R](#r) | [S](#s) | [T](#t) | [U](#u) | [V](#v) | [W](#w)
+[A](#a) | [B](#b) | [C](#c) | [D](#d) | [E](#e) | [F](#f) | [G](#g) | [H](#h) | [I](#i) | [J](#j) | [K](#k) | [L](#l) | [M](#m) | [N](#n) | [O](#o) | [P](#p) | [Q](#q) | [R](#r) | [S](#s) | [T](#t) | [U](#u) | [V](#v) | [W](#w) | [Y](#y)
 
 <a id="a"></a>
 
@@ -10,11 +10,15 @@
 
 - [`A`](modules/estorides_core.reliability_scoring.py.md#sourcereliability-a) attribute of `SourceReliability` in `estorides_core.reliability_scoring`
 - [`a`](modules/static.js.graph_force.js.md#a) function in `static/js/graph_force.js`
+- [`accepts`](modules/estorides_core.profiles.py.md#profile-accepts) method of `Profile` in `estorides_core.profiles`
+- [`accepts`](modules/estorides_core.orchestrator.py.md#accepts) function in `estorides_core.orchestrator`
 - [`accessible`](modules/estorides_core.cloud_asset_discovery.py.md#cloudasset-accessible) attribute of `CloudAsset` in `estorides_core.cloud_asset_discovery`
 - [`accessible_count`](modules/estorides_core.cloud_asset_discovery.py.md#cloudassetdiscoveryresult-accessible_count) attribute of `CloudAssetDiscoveryResult` in `estorides_core.cloud_asset_discovery`
 - [`actions`](modules/static.js.estorides.js.md#actions) function in `static/js/estorides.js`
+- [`active`](modules/estorides_core.contact_gate.py.md#contactgrant-active) attribute of `ContactGrant` in `estorides_core.contact_gate`
 - [`active`](modules/estorides_core.search_telemetry.py.md#progressview-active) attribute of `ProgressView` in `estorides_core.search_telemetry`
 - [`active`](modules/estorides_core.search_telemetry.py.md#searchphase-active) attribute of `SearchPhase` in `estorides_core.search_telemetry`
+- [`active_args`](modules/estorides_core.tool_catalog.py.md#toolspec-active_args) attribute of `ToolSpec` in `estorides_core.tool_catalog`
 - [`active_permitted`](modules/estorides_core.lan_policy.py.md#lanpolicydecision-active_permitted) attribute of `LanPolicyDecision` in `estorides_core.lan_policy`
 - [`ACTIVE_TOOLS`](modules/estorides_core.lan_inventory.py.md#active_tools) constant in `estorides_core.lan_inventory`
 - [`active_used`](modules/estorides_core.lan_runner.py.md#lanscanresult-active_used) attribute of `LanScanResult` in `estorides_core.lan_runner`
@@ -27,10 +31,13 @@
 - [`add_observation`](modules/estorides_core.cases.py.md#casestore-add_observation) method of `CaseStore` in `estorides_core.cases`
 - [`add_observation`](modules/estorides_core.fusion_store.py.md#fusionstore-add_observation) method of `FusionStore` in `estorides_core.fusion_store`
 - [`add_observation`](modules/estorides_core.knowledge_graph.py.md#knowledgegraph-add_observation) method of `KnowledgeGraph` in `estorides_core.knowledge_graph`
+- [`add_parsers`](modules/estorides_cli_catalog.py.md#add_parsers) function in `estorides_cli_catalog`
+- [`add_parsers`](modules/estorides_cli_sources.py.md#add_parsers) function in `estorides_cli_sources`
 - [`add_relationship`](modules/estorides_core.knowledge_graph.py.md#knowledgegraph-add_relationship) method of `KnowledgeGraph` in `estorides_core.knowledge_graph`
 - [`addDiscoverEntityToTab`](modules/static.js.estorides.js.md#adddiscoverentitytotab) function in `static/js/estorides.js`
 - [`added`](modules/estorides_core.change_detection.py.md#diff-added) attribute of `Diff` in `estorides_core.change_detection`
 - [`addText`](modules/static.js.estorides.js.md#addtext) function in `static/js/estorides.js`
+- [`admin_sources`](modules/estorides_web_sources.py.md#admin_sources) function in `estorides_web_sources`
 - [`aeroBboxParam`](modules/static.js.estorides.js.md#aerobboxparam) function in `static/js/estorides.js`
 - [`aeroEnabledSet`](modules/static.js.estorides.js.md#aeroenabledset) function in `static/js/estorides.js`
 - [`aeroPersist`](modules/static.js.estorides.js.md#aeropersist) function in `static/js/estorides.js`
@@ -72,23 +79,38 @@
 - [`analyse_third_parties`](modules/estorides_core.supply_chain.py.md#analyse_third_parties) function in `estorides_core.supply_chain`
 - [`analyseEntity`](modules/static.js.estorides.js.md#analyseentity) function in `static/js/estorides.js`
 - [`angles`](modules/estorides_core.graph_bundle.py.md#bundlelayout-angles) attribute of `BundleLayout` in `estorides_core.graph_bundle`
+- [`answer`](modules/estorides_core.system_app_sources.py.md#systemappresult-answer) attribute of `SystemAppResult` in `estorides_core.system_app_sources`
 - [`ANTHROPIC_URL`](modules/estorides_core.config.py.md#anthropic_url) constant in `estorides_core.config`
 - [`AnthropicBackend`](modules/estorides_llm.manager.py.md#anthropicbackend) class in `estorides_llm.manager`
+- [`api`](modules/static.js.source_manager.js.md#api) function in `static/js/source_manager.js`
+- [`api_sources_preview`](modules/estorides_web_sources.py.md#api_sources_preview) function in `estorides_web_sources`
+- [`api_sources_schema`](modules/estorides_web_sources.py.md#api_sources_schema) function in `estorides_web_sources`
+- [`api_sources_test`](modules/estorides_web_sources.py.md#api_sources_test) function in `estorides_web_sources`
+- [`api_sources_validate`](modules/estorides_web_sources.py.md#api_sources_validate) function in `estorides_web_sources`
+- [`api_sources_yaml_create`](modules/estorides_web_sources.py.md#api_sources_yaml_create) function in `estorides_web_sources`
+- [`api_sources_yaml_delete`](modules/estorides_web_sources.py.md#api_sources_yaml_delete) function in `estorides_web_sources`
+- [`api_sources_yaml_enabled`](modules/estorides_web_sources.py.md#api_sources_yaml_enabled) function in `estorides_web_sources`
+- [`api_sources_yaml_export`](modules/estorides_web_sources.py.md#api_sources_yaml_export) function in `estorides_web_sources`
+- [`api_sources_yaml_list`](modules/estorides_web_sources.py.md#api_sources_yaml_list) function in `estorides_web_sources`
+- [`api_sources_yaml_update`](modules/estorides_web_sources.py.md#api_sources_yaml_update) function in `estorides_web_sources`
+- [`api_tool_help`](modules/estorides_web_tools.py.md#api_tool_help) function in `estorides_web_tools`
 - [`api_tool_install`](modules/estorides_web_tools.py.md#api_tool_install) function in `estorides_web_tools`
 - [`api_tool_install_status`](modules/estorides_web_tools.py.md#api_tool_install_status) function in `estorides_web_tools`
+- [`api_tools_catalog`](modules/estorides_web_tools.py.md#api_tools_catalog) function in `estorides_web_tools`
 - [`api_tools_doctor`](modules/estorides_web_tools.py.md#api_tools_doctor) function in `estorides_web_tools`
 - [`api_tools_list`](modules/estorides_web_tools.py.md#api_tools_list) function in `estorides_web_tools`
-- [`apiFetch`](modules/static.js.source_manager.js.md#apifetch) function in `static/js/source_manager.js`
 - [`app_version`](modules/estorides_core.ops_observability.py.md#opsconfig-app_version) attribute of `OpsConfig` in `estorides_core.ops_observability`
 - [`appendStreamEntity`](modules/static.js.estorides.js.md#appendstreamentity) function in `static/js/estorides.js`
 - [`appendStreamObservation`](modules/static.js.estorides.js.md#appendstreamobservation) function in `static/js/estorides.js`
 - [`applies`](modules/estorides_core.transforms.py.md#transform-applies) attribute of `Transform` in `estorides_core.transforms`
+- [`applies_to`](modules/estorides_core.profiles.py.md#profile-applies_to) attribute of `Profile` in `estorides_core.profiles`
 - [`applyFilters`](modules/static.js.graph_force.js.md#applyfilters) function in `static/js/graph_force.js`
 - [`applyLayout3D`](modules/static.js.graph_force.js.md#applylayout3d) function in `static/js/graph_force.js`
 - [`applyLevelStyles`](modules/static.js.estorides.js.md#applylevelstyles) function in `static/js/estorides.js`
 - [`applyResultFilters`](modules/static.js.estorides.js.md#applyresultfilters) function in `static/js/estorides.js`
 - [`approx_tokens`](modules/estorides_core.graph_rag_search.py.md#ragcontext-approx_tokens) attribute of `RagContext` in `estorides_core.graph_rag_search`
 - [`apt`](modules/estorides_core.tool_install.py.md#installrecipe-apt) attribute of `InstallRecipe` in `estorides_core.tool_install`
+- [`area`](modules/static.js.source_manager.js.md#area) function in `static/js/source_manager.js`
 - [`aria_busy`](modules/estorides_core.search_telemetry.py.md#progressview-aria_busy) attribute of `ProgressView` in `estorides_core.search_telemetry`
 - [`aria_valuemax`](modules/estorides_core.search_telemetry.py.md#progressview-aria_valuemax) attribute of `ProgressView` in `estorides_core.search_telemetry`
 - [`aria_valuenow`](modules/estorides_core.search_telemetry.py.md#progressview-aria_valuenow) attribute of `ProgressView` in `estorides_core.search_telemetry`
@@ -127,10 +149,9 @@
 - [`AUTH_META`](modules/estorides_core.web_security.py.md#auth_meta) constant in `estorides_core.web_security`
 - [`auth_meta_for_index`](modules/estorides_core.web_security.py.md#authgate-auth_meta_for_index) method of `AuthGate` in `estorides_core.web_security`
 - [`AuthGate`](modules/estorides_core.web_security.py.md#authgate) class in `estorides_core.web_security`
-- [`authHeaders`](modules/static.js.source_manager.js.md#authheaders) function in `static/js/source_manager.js`
 - [`AUTO_GENERATED_TOKEN`](modules/estorides_core.web_security.py.md#auto_generated_token) constant in `estorides_core.web_security`
 - [`auto_generated_token`](modules/estorides_core.web_security.py.md#auto_generated_token) function in `estorides_core.web_security`
-- [`available`](modules/estorides_core.tool_install.py.md#toolstatus-available) attribute of `ToolStatus` in `estorides_core.tool_install`
+- [`available`](modules/estorides_core.tool_doctor.py.md#toolstatus-available) attribute of `ToolStatus` in `estorides_core.tool_doctor`
 - [`available_channels`](modules/estorides_core.alerter.py.md#alertdispatcher-available_channels) method of `AlertDispatcher` in `estorides_core.alerter`
 - [`avatar_url`](modules/estorides_core.socmint.py.md#socialmediaprofile-avatar_url) attribute of `SocialMediaProfile` in `estorides_core.socmint`
 - [`avg_health_score`](modules/estorides_core.source_health_monitoring.py.md#dashboardsummary-avg_health_score) attribute of `DashboardSummary` in `estorides_core.source_health_monitoring`
@@ -149,14 +170,18 @@
 - [`base_s`](modules/estorides_core.config.py.md#retryconfig-base_s) attribute of `RetryConfig` in `estorides_core.config`
 - [`base_url`](modules/estorides_llm.manager.py.md#openaibackend-base_url) attribute of `OpenAIBackend` in `estorides_llm.manager`
 - [`base_url`](modules/estorides_llm.manager.py.md#openrouterbackend-base_url) attribute of `OpenRouterBackend` in `estorides_llm.manager`
+- [`basics`](modules/static.js.source_manager.js.md#basics) function in `static/js/source_manager.js`
 - [`BBOX_CACHE_MAX_FILES`](modules/estorides_core.feeds.py.md#bbox_cache_max_files) constant in `estorides_core.feeds`
 - [`bbox_center_radius`](modules/estorides_core.aviation.py.md#bbox_center_radius) function in `estorides_core.aviation`
 - [`bbox_ttl_s`](modules/estorides_core.feeds.py.md#aircraftfeed-bbox_ttl_s) attribute of `AircraftFeed` in `estorides_core.feeds`
 - [`bbox_ttl_s`](modules/estorides_core.feeds.py.md#feed-bbox_ttl_s) attribute of `Feed` in `estorides_core.feeds`
 - [`before`](modules/estorides_core.change_detection.py.md#change-before) attribute of `Change` in `estorides_core.change_detection`
+- [`binary`](modules/estorides_core.tool_catalog.py.md#toolspec-binary) attribute of `ToolSpec` in `estorides_core.tool_catalog`
+- [`BINARY_RE`](modules/estorides_core.tool_catalog.py.md#binary_re) constant in `estorides_core.tool_catalog`
 - [`bindResultFilters`](modules/static.js.estorides.js.md#bindresultfilters) function in `static/js/estorides.js`
 - [`bindStagePointer`](modules/static.js.graph_force.js.md#bindstagepointer) function in `static/js/graph_force.js`
 - [`bio`](modules/estorides_core.socmint.py.md#socialmediaprofile-bio) attribute of `SocialMediaProfile` in `estorides_core.socmint`
+- [`block`](modules/static.js.source_manager.js.md#block) function in `static/js/source_manager.js`
 - [`block_reason`](modules/estorides_core.lan_policy.py.md#lanpolicydecision-block_reason) attribute of `LanPolicyDecision` in `estorides_core.lan_policy`
 - [`block_reason`](modules/estorides_core.lan_runner.py.md#lanscanresult-block_reason) attribute of `LanScanResult` in `estorides_core.lan_runner`
 - [`blocking_keys`](modules/estorides_core.entity_resolution.py.md#blocking_keys) function in `estorides_core.entity_resolution`
@@ -230,12 +255,14 @@
 - [`cap_records`](modules/estorides_core.aerospace.py.md#cap_records) function in `estorides_core.aerospace`
 - [`cap_s`](modules/estorides_core.config.py.md#retryconfig-cap_s) attribute of `RetryConfig` in `estorides_core.config`
 - [`case_id`](modules/estorides_core.discoverer.py.md#discoverjob-case_id) attribute of `DiscoverJob` in `estorides_core.discoverer`
+- [`case_store`](modules/estorides_core.orchestrator.py.md#case_store) variable in `estorides_core.orchestrator`
 - [`caseActionDiff`](modules/static.js.estorides.js.md#caseactiondiff) function in `static/js/estorides.js`
 - [`caseActionReport`](modules/static.js.estorides.js.md#caseactionreport) function in `static/js/estorides.js`
 - [`caseActionSave`](modules/static.js.estorides.js.md#caseactionsave) function in `static/js/estorides.js`
 - [`cases_default_limit`](modules/estorides_core.config.py.md#webconfig-cases_default_limit) attribute of `WebConfig` in `estorides_core.config`
 - [`CaseStore`](modules/estorides_core.cases.py.md#casestore) class in `estorides_core.cases`
 - [`cat`](modules/static.js.estorides.js.md#cat) function in `static/js/estorides.js`
+- [`catalog`](modules/estorides_core.source_loader.py.md#sourceregistry-catalog) method of `SourceRegistry` in `estorides_core.source_loader`
 - [`categories`](modules/estorides_core.source_loader.py.md#sourceregistry-categories) method of `SourceRegistry` in `estorides_core.source_loader`
 - [`category`](modules/estorides_core.observation_models.py.md#observation-category) attribute of `Observation` in `estorides_core.observation_models`
 - [`category`](modules/estorides_core.socmint.py.md#platforminfo-category) attribute of `PlatformInfo` in `estorides_core.socmint`
@@ -243,7 +270,9 @@
 - [`CATEGORY_PALETTE`](modules/estorides_core.config.py.md#category_palette) constant in `estorides_core.config`
 - [`CDN_HEADERS`](modules/estorides_core.tech_fingerprint.py.md#cdn_headers) constant in `estorides_core.tech_fingerprint`
 - [`CDN_PATTERNS`](modules/estorides_core.supply_chain.py.md#cdn_patterns) constant in `estorides_core.supply_chain`
+- [`ceiling_for`](modules/estorides_core.contact_gate.py.md#contactgrant-ceiling_for) method of `ContactGrant` in `estorides_core.contact_gate`
 - [`celestrak_group_url`](modules/estorides_core.aerospace.py.md#celestrak_group_url) function in `estorides_core.aerospace`
+- [`cell`](modules/static.js.source_manager.js.md#cell) function in `static/js/source_manager.js`
 - [`center`](modules/estorides_core.graph_bundle.py.md#bundlelayout-center) attribute of `BundleLayout` in `estorides_core.graph_bundle`
 - [`center`](modules/static.js.graph_bundle.js.md#center) function in `static/js/graph_bundle.js`
 - [`CertRecord`](modules/estorides_core.pdns_monitor.py.md#certrecord) class in `estorides_core.pdns_monitor`
@@ -251,16 +280,24 @@
 - [`CHANGE_KINDS`](modules/estorides_core.change_detection.py.md#change_kinds) constant in `estorides_core.change_detection`
 - [`ChangeConfig`](modules/estorides_core.change_detection.py.md#changeconfig) class in `estorides_core.change_detection`
 - [`changed`](modules/estorides_core.change_detection.py.md#diff-changed) attribute of `Diff` in `estorides_core.change_detection`
+- [`changed`](modules/static.js.source_manager.js.md#changed) function in `static/js/source_manager.js`
 - [`ChangeReport`](modules/estorides_core.change_detection.py.md#changereport) class in `estorides_core.change_detection`
 - [`changes`](modules/estorides_core.change_detection.py.md#changereport-changes) attribute of `ChangeReport` in `estorides_core.change_detection`
 - [`ChangeSummary`](modules/estorides_core.change_detection.py.md#changesummary) class in `estorides_core.change_detection`
 - [`channels`](modules/estorides_core.monitoring.py.md#watchtarget-channels) attribute of `WatchTarget` in `estorides_core.monitoring`
 - [`chars_per_token`](modules/estorides_core.graph_rag_search.py.md#graphragconfig-chars_per_token) attribute of `GraphRagConfig` in `estorides_core.graph_rag_search`
 - [`check`](modules/estorides_core.web_security.py.md#authgate-check) method of `AuthGate` in `estorides_core.web_security`
+- [`check`](modules/estorides_core.source_loader.py.md#sourceregistry-check) method of `SourceRegistry` in `estorides_core.source_loader`
 - [`check`](modules/static.js.estorides.js.md#check) function in `static/js/estorides.js`
+- [`check`](modules/static.js.source_manager.js.md#check) function in `static/js/source_manager.js`
+- [`check_name`](modules/estorides_core.source_schema.py.md#check_name) function in `estorides_core.source_schema`
 - [`check_observation`](modules/estorides_core.ontology.py.md#ontologyengine-check_observation) method of `OntologyEngine` in `estorides_core.ontology`
+- [`check_selectors`](modules/estorides_core.source_schema.py.md#check_selectors) function in `estorides_core.source_schema`
+- [`check_source`](modules/estorides_core.source_schema.py.md#check_source) function in `estorides_core.source_schema`
 - [`check_url`](modules/estorides_core.ssrf_guard.py.md#check_url) function in `estorides_core.ssrf_guard`
 - [`children`](modules/estorides_core.graph_rag_search.py.md#ragcommunity-children) attribute of `RagCommunity` in `estorides_core.graph_rag_search`
+- [`choose`](modules/estorides_core.profiles.py.md#choose) function in `estorides_core.profiles`
+- [`choose`](modules/static.js.source_manager.js.md#choose) function in `static/js/source_manager.js`
 - [`choose_mode`](modules/estorides_core.graph_rag_search.py.md#graphragsearcher-choose_mode) method of `GraphRagSearcher` in `estorides_core.graph_rag_search`
 - [`cid`](modules/static.js.estorides.js.md#cid) function in `static/js/estorides.js`
 - [`cid`](modules/static.js.graph_force.js.md#cid) function in `static/js/graph_force.js`
@@ -298,7 +335,6 @@
 - [`clear`](modules/estorides_core.event_bus.py.md#eventbus-clear) method of `EventBus` in `estorides_core.event_bus`
 - [`clear`](modules/estorides_core.ontology.py.md#wikidatacache-clear) method of `WikidataCache` in `estorides_core.ontology`
 - [`clearAll`](modules/static.js.estorides.js.md#clearall) function in `static/js/estorides.js`
-- [`clearEditor`](modules/static.js.source_manager.js.md#cleareditor) function in `static/js/source_manager.js`
 - [`clearMap`](modules/static.js.estorides.js.md#clearmap) function in `static/js/estorides.js`
 - [`clearSelection`](modules/static.js.graph_force.js.md#clearselection) function in `static/js/graph_force.js`
 - [`clip`](modules/static.js.graph_bundle.js.md#clip) function in `static/js/graph_bundle.js`
@@ -322,6 +358,10 @@
 - [`cmd_export_stix`](modules/estorides_cli.py.md#cmd_export_stix) function in `estorides_cli`
 - [`cmd_fusion`](modules/estorides_cli.py.md#cmd_fusion) function in `estorides_cli`
 - [`cmd_graph_export`](modules/estorides_cli.py.md#cmd_graph_export) function in `estorides_cli`
+- [`cmd_list`](modules/estorides_cli_sources.py.md#cmd_list) function in `estorides_cli_sources`
+- [`cmd_new`](modules/estorides_cli_sources.py.md#cmd_new) function in `estorides_cli_sources`
+- [`cmd_pivot`](modules/estorides_cli.py.md#cmd_pivot) function in `estorides_cli`
+- [`cmd_profile_list`](modules/estorides_cli_catalog.py.md#cmd_profile_list) function in `estorides_cli_catalog`
 - [`cmd_report`](modules/estorides_cli.py.md#cmd_report) function in `estorides_cli`
 - [`cmd_run`](modules/estorides_cli.py.md#cmd_run) function in `estorides_cli`
 - [`cmd_scheduler_start`](modules/estorides_cli.py.md#cmd_scheduler_start) function in `estorides_cli`
@@ -330,6 +370,12 @@
 - [`cmd_scope`](modules/estorides_cli.py.md#cmd_scope) function in `estorides_cli`
 - [`cmd_serve`](modules/estorides_cli.py.md#cmd_serve) function in `estorides_cli`
 - [`cmd_status`](modules/estorides_cli.py.md#cmd_status) function in `estorides_cli`
+- [`cmd_test`](modules/estorides_cli_sources.py.md#cmd_test) function in `estorides_cli_sources`
+- [`cmd_tool_doctor`](modules/estorides_cli_catalog.py.md#cmd_tool_doctor) function in `estorides_cli_catalog`
+- [`cmd_tool_install`](modules/estorides_cli_catalog.py.md#cmd_tool_install) function in `estorides_cli_catalog`
+- [`cmd_tool_list`](modules/estorides_cli_catalog.py.md#cmd_tool_list) function in `estorides_cli_catalog`
+- [`cmd_tool_trust`](modules/estorides_cli_catalog.py.md#cmd_tool_trust) function in `estorides_cli_catalog`
+- [`cmd_validate`](modules/estorides_cli_sources.py.md#cmd_validate) function in `estorides_cli_sources`
 - [`cmd_watch_add`](modules/estorides_cli.py.md#cmd_watch_add) function in `estorides_cli`
 - [`cmd_watch_disable`](modules/estorides_cli.py.md#cmd_watch_disable) function in `estorides_cli`
 - [`cmd_watch_enable`](modules/estorides_cli.py.md#cmd_watch_enable) function in `estorides_cli`
@@ -351,6 +397,7 @@
 - [`communities`](modules/estorides_core.graph_rag_search.py.md#graphragindex-communities) attribute of `GraphRagIndex` in `estorides_core.graph_rag_search`
 - [`communities`](modules/estorides_core.knowledge_graph.py.md#knowledgegraph-communities) method of `KnowledgeGraph` in `estorides_core.knowledge_graph`
 - [`community_id`](modules/estorides_core.graph_rag_search.py.md#ragcommunity-community_id) attribute of `RagCommunity` in `estorides_core.graph_rag_search`
+- [`compact_source`](modules/estorides_core.source_schema.py.md#compact_source) function in `estorides_core.source_schema`
 - [`completed`](modules/estorides_core.search_telemetry.py.md#progressview-completed) attribute of `ProgressView` in `estorides_core.search_telemetry`
 - [`compute_attack_readiness`](modules/estorides_core.vuln_correlation.py.md#compute_attack_readiness) function in `estorides_core.vuln_correlation`
 - [`compute_confidence`](modules/estorides_core.reliability_scoring.py.md#compute_confidence) function in `estorides_core.reliability_scoring`
@@ -360,21 +407,16 @@
 - [`computeHighlight`](modules/static.js.graph_force.js.md#computehighlight) function in `static/js/graph_force.js`
 - [`confidence`](modules/estorides_core.entity_resolution.py.md#canonicalentity-confidence) attribute of `CanonicalEntity` in `estorides_core.entity_resolution`
 - [`confidence`](modules/estorides_core.cloud_asset_discovery.py.md#cloudasset-confidence) attribute of `CloudAsset` in `estorides_core.cloud_asset_discovery`
-- [`confidence`](modules/estorides_core.active_recon.py.md#dnsreconresult-confidence) attribute of `DnsreconResult` in `estorides_core.active_recon`
 - [`confidence`](modules/estorides_core.entity_extraction.py.md#entity-confidence) attribute of `Entity` in `estorides_core.entity_extraction`
 - [`confidence`](modules/estorides_core.hypothesis_engine.py.md#hypothesis-confidence) attribute of `Hypothesis` in `estorides_core.hypothesis_engine`
-- [`confidence`](modules/estorides_core.active_recon.py.md#niktoresult-confidence) attribute of `NiktoResult` in `estorides_core.active_recon`
-- [`confidence`](modules/estorides_core.active_recon.py.md#nmapresult-confidence) attribute of `NmapResult` in `estorides_core.active_recon`
 - [`confidence`](modules/estorides_core.observation_models.py.md#observedentity-confidence) attribute of `ObservedEntity` in `estorides_core.observation_models`
 - [`confidence`](modules/estorides_core.socmint.py.md#profilematch-confidence) attribute of `ProfileMatch` in `estorides_core.socmint`
 - [`confidence`](modules/estorides_core.graph_rag_search.py.md#ragrelation-confidence) attribute of `RagRelation` in `estorides_core.graph_rag_search`
 - [`confidence`](modules/estorides_core.supply_chain.py.md#relationship-confidence) attribute of `Relationship` in `estorides_core.supply_chain`
 - [`confidence`](modules/estorides_core.supply_chain.py.md#sharedinfra-confidence) attribute of `SharedInfra` in `estorides_core.supply_chain`
 - [`confidence`](modules/estorides_core.change_detection.py.md#snapshotentity-confidence) attribute of `SnapshotEntity` in `estorides_core.change_detection`
-- [`confidence`](modules/estorides_core.active_recon.py.md#sqlmapresult-confidence) attribute of `SqlmapResult` in `estorides_core.active_recon`
 - [`confidence`](modules/estorides_core.tech_fingerprint.py.md#tech-confidence) attribute of `Tech` in `estorides_core.tech_fingerprint`
 - [`confidence`](modules/estorides_core.tech_fingerprint.py.md#techfingerprintresult-confidence) attribute of `TechFingerprintResult` in `estorides_core.tech_fingerprint`
-- [`confidence`](modules/estorides_core.active_recon.py.md#theharvesterresult-confidence) attribute of `TheHarvesterResult` in `estorides_core.active_recon`
 - [`confidence`](modules/estorides_core.supply_chain.py.md#thirdparty-confidence) attribute of `ThirdParty` in `estorides_core.supply_chain`
 - [`confidence`](modules/estorides_core.tool_runner.py.md#toolresult-confidence) attribute of `ToolResult` in `estorides_core.tool_runner`
 - [`confidence`](modules/estorides_core.vuln_correlation.py.md#vulnentry-confidence) attribute of `VulnEntry` in `estorides_core.vuln_correlation`
@@ -386,12 +428,15 @@
 - [`consent`](modules/estorides_core.lan_policy.py.md#lanpolicyrequest-consent) attribute of `LanPolicyRequest` in `estorides_core.lan_policy`
 - [`CONSENT_NOTICE`](modules/estorides_core.lan_policy.py.md#consent_notice) constant in `estorides_core.lan_policy`
 - [`consonant_skeleton`](modules/estorides_core.transliteration.py.md#consonant_skeleton) function in `estorides_core.transliteration`
+- [`contact`](modules/estorides_core.profiles.py.md#profile-contact) attribute of `Profile` in `estorides_core.profiles`
 - [`CONTACT_ACTIVE`](modules/estorides_core.config.py.md#contact_active) constant in `estorides_core.config`
 - [`CONTACT_BROKER`](modules/estorides_core.config.py.md#contact_broker) constant in `estorides_core.config`
+- [`contact_floor`](modules/estorides_core.tool_catalog.py.md#toolspec-contact_floor) method of `ToolSpec` in `estorides_core.tool_catalog`
 - [`contact_for_tool`](modules/estorides_core.lan_inventory.py.md#contact_for_tool) function in `estorides_core.lan_inventory`
 - [`contact_level`](modules/estorides_core.config.py.md#contact_level) function in `estorides_core.config`
 - [`CONTACT_LEVELS`](modules/estorides_core.config.py.md#contact_levels) constant in `estorides_core.config`
 - [`CONTACT_NONE`](modules/estorides_core.config.py.md#contact_none) constant in `estorides_core.config`
+- [`ContactGrant`](modules/estorides_core.contact_gate.py.md#contactgrant) class in `estorides_core.contact_gate`
 - [`content`](modules/estorides_export.recon_report.py.md#reportsection-content) attribute of `ReportSection` in `estorides_export.recon_report`
 - [`content_type`](modules/estorides_core.observation_models.py.md#observationmeta-content_type) attribute of `ObservationMeta` in `estorides_core.observation_models`
 - [`context`](modules/estorides_core.entity_extraction.py.md#entity-context) attribute of `Entity` in `estorides_core.entity_extraction`
@@ -403,6 +448,7 @@
 - [`contradicting`](modules/estorides_core.hypothesis_engine.py.md#hypothesis-contradicting) attribute of `Hypothesis` in `estorides_core.hypothesis_engine`
 - [`convexHullPts`](modules/static.js.graph_force.js.md#convexhullpts) function in `static/js/graph_force.js`
 - [`COORD_DIGITS`](modules/estorides_core.graph_bundle.py.md#coord_digits) constant in `estorides_core.graph_bundle`
+- [`coordinates`](modules/estorides_core.entity_extraction.py.md#coordinates) function in `estorides_core.entity_extraction`
 - [`copyDeepLink`](modules/static.js.graph_force.js.md#copydeeplink) function in `static/js/graph_force.js`
 - [`correlate_breaches`](modules/estorides_core.people_intel.py.md#correlate_breaches) function in `estorides_core.people_intel`
 - [`correlate_technologies`](modules/estorides_core.vuln_correlation.py.md#correlate_technologies) function in `estorides_core.vuln_correlation`
@@ -414,7 +460,9 @@
 - [`cost`](modules/estorides_core.transforms.py.md#transform-cost) attribute of `Transform` in `estorides_core.transforms`
 - [`count_results`](modules/estorides_core.pagination.py.md#count_results) function in `estorides_core.pagination`
 - [`countries`](modules/estorides_core.ontology.py.md#sanctionentry-countries) attribute of `SanctionEntry` in `estorides_core.ontology`
+- [`country`](modules/estorides_core.plate.py.md#plateinfo-country) attribute of `PlateInfo` in `estorides_core.plate`
 - [`COUNTRY_CENTROIDS`](modules/estorides_core.osiris_sources.py.md#country_centroids) constant in `estorides_core.osiris_sources`
+- [`create`](modules/static.js.source_manager.js.md#create) function in `static/js/source_manager.js`
 - [`create_app`](modules/estorides_web.py.md#create_app) function in `estorides_web`
 - [`create_case`](modules/estorides_core.cases.py.md#casestore-create_case) method of `CaseStore` in `estorides_core.cases`
 - [`create_discover_job`](modules/estorides_core.discoverer.py.md#create_discover_job) function in `estorides_core.discoverer`
@@ -457,6 +505,7 @@
 - [`DATASET_PATH`](modules/estorides_core.config.py.md#dataset_path) constant in `estorides_core.config`
 - [`date`](modules/estorides_export.recon_report.py.md#reportmetadata-date) attribute of `ReportMetadata` in `estorides_export.recon_report`
 - [`DB_PATH`](modules/estorides_core.cases.py.md#db_path) constant in `estorides_core.cases`
+- [`deadline`](modules/estorides_core.profiles.py.md#profile-deadline) attribute of `Profile` in `estorides_core.profiles`
 - [`deadline_cap_seconds`](modules/estorides_core.config.py.md#pivotconfig-deadline_cap_seconds) attribute of `PivotConfig` in `estorides_core.config`
 - [`deadline_s`](modules/estorides_core.discoverer.py.md#discoverjob-deadline_s) attribute of `DiscoverJob` in `estorides_core.discoverer`
 - [`deadline_seconds`](modules/estorides_core.pivot_engine.py.md#pivotbudget-deadline_seconds) attribute of `PivotBudget` in `estorides_core.pivot_engine`
@@ -511,10 +560,10 @@
 - [`degree`](modules/estorides_core.graph_rag_search.py.md#ragentity-degree) attribute of `RagEntity` in `estorides_core.graph_rag_search`
 - [`delay`](modules/estorides_core.config.py.md#retryconfig-delay) method of `RetryConfig` in `estorides_core.config`
 - [`delete_case`](modules/estorides_core.cases.py.md#casestore-delete_case) method of `CaseStore` in `estorides_core.cases`
-- [`delete_source_file`](modules/estorides_core.source_loader.py.md#sourceregistry-delete_source_file) method of `SourceRegistry` in `estorides_core.source_loader`
 - [`delete_watch`](modules/estorides_core.monitoring.py.md#watchstore-delete_watch) method of `WatchStore` in `estorides_core.monitoring`
-- [`deleteSource`](modules/static.js.source_manager.js.md#deletesource) function in `static/js/source_manager.js`
+- [`delimiter`](modules/estorides_core.declarative_parser.py.md#parsespec-delimiter) attribute of `ParseSpec` in `estorides_core.declarative_parser`
 - [`depth`](modules/estorides_core.pivot_engine.py.md#pivotlead-depth) attribute of `PivotLead` in `estorides_core.pivot_engine`
+- [`depth`](modules/estorides_core.profiles.py.md#profile-depth) attribute of `Profile` in `estorides_core.profiles`
 - [`depth_decay`](modules/estorides_core.config.py.md#pivotpolicyconfig-depth_decay) attribute of `PivotPolicyConfig` in `estorides_core.config`
 - [`depthAlpha`](modules/static.js.graph_bundle.js.md#depthalpha) function in `static/js/graph_bundle.js`
 - [`deriveClusters`](modules/static.js.estorides.js.md#deriveclusters) function in `static/js/estorides.js`
@@ -533,17 +582,20 @@
 - [`description`](modules/estorides_core.feeds.py.md#militaryaircraftfeed-description) attribute of `MilitaryAircraftFeed` in `estorides_core.feeds`
 - [`description`](modules/estorides_core.feeds.py.md#newsfeed-description) attribute of `NewsFeed` in `estorides_core.feeds`
 - [`description`](modules/estorides_core.observation_models.py.md#observation-description) attribute of `Observation` in `estorides_core.observation_models`
+- [`description`](modules/estorides_core.profiles.py.md#profile-description) attribute of `Profile` in `estorides_core.profiles`
 - [`description`](modules/estorides_core.graph_rag_search.py.md#ragentity-description) attribute of `RagEntity` in `estorides_core.graph_rag_search`
 - [`description`](modules/estorides_core.graph_rag_search.py.md#ragrelation-description) attribute of `RagRelation` in `estorides_core.graph_rag_search`
 - [`description`](modules/estorides_core.feeds.py.md#rocketlaunchesfeed-description) attribute of `RocketLaunchesFeed` in `estorides_core.feeds`
 - [`description`](modules/estorides_core.feeds.py.md#satellitesfeed-description) attribute of `SatellitesFeed` in `estorides_core.feeds`
 - [`description`](modules/estorides_core.supply_chain.py.md#sharedinfra-description) attribute of `SharedInfra` in `estorides_core.supply_chain`
+- [`description`](modules/estorides_core.tool_catalog.py.md#toolspec-description) attribute of `ToolSpec` in `estorides_core.tool_catalog`
 - [`description`](modules/estorides_core.transforms.py.md#transform-description) attribute of `Transform` in `estorides_core.transforms`
 - [`description`](modules/estorides_core.vuln_correlation.py.md#vulnentry-description) attribute of `VulnEntry` in `estorides_core.vuln_correlation`
 - [`detect_cdn`](modules/estorides_core.supply_chain.py.md#detect_cdn) function in `estorides_core.supply_chain`
 - [`detect_changes`](modules/estorides_core.change_detection.py.md#detect_changes) function in `estorides_core.change_detection`
 - [`detect_mx_provider`](modules/estorides_core.supply_chain.py.md#detect_mx_provider) function in `estorides_core.supply_chain`
 - [`detect_ns_provider`](modules/estorides_core.supply_chain.py.md#detect_ns_provider) function in `estorides_core.supply_chain`
+- [`detect_plate`](modules/estorides_core.plate.py.md#detect_plate) function in `estorides_core.plate`
 - [`detect_query_type`](modules/estorides_core.entity_extraction.py.md#detect_query_type) function in `estorides_core.entity_extraction`
 - [`detect_shared_infrastructure`](modules/estorides_core.supply_chain.py.md#detect_shared_infrastructure) function in `estorides_core.supply_chain`
 - [`detected_at`](modules/estorides_core.change_detection.py.md#change-detected_at) attribute of `Change` in `estorides_core.change_detection`
@@ -573,8 +625,7 @@
 - [`display_name`](modules/estorides_core.socmint.py.md#socialmediaprofile-display_name) attribute of `SocialMediaProfile` in `estorides_core.socmint`
 - [`djb2KindColor`](modules/static.js.graph_bundle.js.md#djb2kindcolor) function in `static/js/graph_bundle.js`
 - [`dns_names`](modules/estorides_core.pdns_monitor.py.md#certrecord-dns_names) attribute of `CertRecord` in `estorides_core.pdns_monitor`
-- [`DnsreconResult`](modules/estorides_core.active_recon.py.md#dnsreconresult) class in `estorides_core.active_recon`
-- [`doctor`](modules/estorides_core.tool_install.py.md#doctor) function in `estorides_core.tool_install`
+- [`doctor`](modules/estorides_core.tool_doctor.py.md#doctor) function in `estorides_core.tool_doctor`
 - [`domain`](modules/estorides_core.supply_chain.py.md#thirdparty-domain) attribute of `ThirdParty` in `estorides_core.supply_chain`
 - [`DOMAIN_BLACKLIST`](modules/estorides_core.config.py.md#domain_blacklist) constant in `estorides_core.config`
 - [`DOMAIN_RE`](modules/estorides_core.people_intel.py.md#domain_re) constant in `estorides_core.people_intel`
@@ -583,17 +634,23 @@
 - [`doSearch`](modules/static.js.estorides.js.md#dosearch) function in `static/js/estorides.js`
 - [`DOUBTFUL`](modules/estorides_core.reliability_scoring.py.md#credibility-doubtful) attribute of `Credibility` in `estorides_core.reliability_scoring`
 - [`draw`](modules/static.js.graph_bundle.js.md#draw) function in `static/js/graph_bundle.js`
+- [`drawForm`](modules/static.js.source_manager.js.md#drawform) function in `static/js/source_manager.js`
 - [`drawGlyph3D`](modules/static.js.graph_force.js.md#drawglyph3d) function in `static/js/graph_force.js`
 - [`drawGraph`](modules/static.js.estorides.js.md#drawgraph) function in `static/js/estorides.js`
 - [`drawGraphWithExtras`](modules/static.js.estorides.js.md#drawgraphwithextras) function in `static/js/estorides.js`
 - [`drawGroups`](modules/static.js.graph_bundle.js.md#drawgroups) function in `static/js/graph_bundle.js`
+- [`drawHead`](modules/static.js.source_manager.js.md#drawhead) function in `static/js/source_manager.js`
 - [`drawHud`](modules/static.js.graph_bundle.js.md#drawhud) function in `static/js/graph_bundle.js`
 - [`drawHulls`](modules/static.js.estorides.js.md#drawhulls) function in `static/js/estorides.js`
+- [`drawIssues`](modules/static.js.source_manager.js.md#drawissues) function in `static/js/source_manager.js`
 - [`drawLabel3D`](modules/static.js.graph_force.js.md#drawlabel3d) function in `static/js/graph_force.js`
 - [`drawLabels`](modules/static.js.graph_bundle.js.md#drawlabels) function in `static/js/graph_bundle.js`
+- [`drawList`](modules/static.js.source_manager.js.md#drawlist) function in `static/js/source_manager.js`
 - [`drawNodes`](modules/static.js.graph_bundle.js.md#drawnodes) function in `static/js/graph_bundle.js`
+- [`drawTrial`](modules/static.js.source_manager.js.md#drawtrial) function in `static/js/source_manager.js`
 - [`dst`](modules/estorides_core.change_detection.py.md#edge-dst) attribute of `Edge` in `estorides_core.change_detection`
 - [`due_watches`](modules/estorides_core.monitoring.py.md#watchstore-due_watches) method of `WatchStore` in `estorides_core.monitoring`
+- [`dump_yaml`](modules/estorides_core.source_loader.py.md#dump_yaml) function in `estorides_core.source_loader`
 - [`duration_s`](modules/estorides_core.tool_install.py.md#installresult-duration_s) attribute of `InstallResult` in `estorides_core.tool_install`
 - [`duration_s`](modules/estorides_core.system_app_sources.py.md#systemappresult-duration_s) attribute of `SystemAppResult` in `estorides_core.system_app_sources`
 - [`duration_s`](modules/estorides_core.tool_runner.py.md#toolerrorresult-duration_s) attribute of `ToolErrorResult` in `estorides_core.tool_runner`
@@ -604,6 +661,7 @@
 ## E
 
 - [`E`](modules/estorides_core.reliability_scoring.py.md#sourcereliability-e) attribute of `SourceReliability` in `estorides_core.reliability_scoring`
+- [`each`](modules/estorides_core.declarative_parser.py.md#parsespec-each) attribute of `ParseSpec` in `estorides_core.declarative_parser`
 - [`EARTH_MU_KM3_S2`](modules/estorides_core.aerospace.py.md#earth_mu_km3_s2) constant in `estorides_core.aerospace`
 - [`EARTH_RADIUS_KM`](modules/estorides_core.aerospace.py.md#earth_radius_km) constant in `estorides_core.aerospace`
 - [`EARTH_RADIUS_KM`](modules/estorides_core.aviation.py.md#earth_radius_km) constant in `estorides_core.aviation`
@@ -616,6 +674,7 @@
 - [`edgeState`](modules/static.js.graph_bundle.js.md#edgestate) function in `static/js/graph_bundle.js`
 - [`effective_proxies`](modules/estorides_core.config.py.md#effective_proxies) function in `estorides_core.config`
 - [`ego_subgraph`](modules/estorides_core.knowledge_graph.py.md#knowledgegraph-ego_subgraph) method of `KnowledgeGraph` in `estorides_core.knowledge_graph`
+- [`el`](modules/static.js.source_manager.js.md#el) function in `static/js/source_manager.js`
 - [`email`](modules/estorides_core.people_intel.py.md#breachcontext-email) attribute of `BreachContext` in `estorides_core.people_intel`
 - [`email`](modules/estorides_core.people_intel.py.md#breachrecord-email) attribute of `BreachRecord` in `estorides_core.people_intel`
 - [`email`](modules/estorides_core.socmint.py.md#socialmediaprofile-email) attribute of `SocialMediaProfile` in `estorides_core.socmint`
@@ -623,7 +682,6 @@
 - [`email_pattern_confidence`](modules/estorides_core.people_intel.py.md#peopleintelresult-email_pattern_confidence) attribute of `PeopleIntelResult` in `estorides_core.people_intel`
 - [`EMAIL_RE`](modules/estorides_core.people_intel.py.md#email_re) constant in `estorides_core.people_intel`
 - [`emails`](modules/estorides_core.people_intel.py.md#employee-emails) attribute of `Employee` in `estorides_core.people_intel`
-- [`emails`](modules/estorides_core.active_recon.py.md#theharvesterresult-emails) attribute of `TheHarvesterResult` in `estorides_core.active_recon`
 - [`EMERGENCY_KINDS`](modules/estorides_core.aviation.py.md#emergency_kinds) constant in `estorides_core.aviation`
 - [`emergency_phrase`](modules/estorides_core.aviation.py.md#emergency_phrase) function in `estorides_core.aviation`
 - [`emergency_status`](modules/estorides_core.aviation.py.md#emergency_status) function in `estorides_core.aviation`
@@ -640,21 +698,18 @@
 - [`encrypt_file`](modules/estorides_export.encryption.py.md#encrypt_file) function in `estorides_export.encryption`
 - [`encrypt_text`](modules/estorides_core.case_crypto.py.md#encrypt_text) function in `estorides_core.case_crypto`
 - [`engagement`](modules/estorides_export.recon_report.py.md#reportmetadata-engagement) attribute of `ReportMetadata` in `estorides_export.recon_report`
+- [`engine_options`](modules/estorides_core.profiles.py.md#engine_options) function in `estorides_core.profiles`
 - [`ensure_data_dirs`](modules/estorides_core.config.py.md#ensure_data_dirs) function in `estorides_core.config`
 - [`ensure_reports_dir`](modules/estorides_core.config.py.md#ensure_reports_dir) function in `estorides_core.config`
 - [`ensureLanConsent`](modules/static.js.estorides.js.md#ensurelanconsent) function in `static/js/estorides.js`
-- [`entities`](modules/estorides_core.active_recon.py.md#dnsreconresult-entities) attribute of `DnsreconResult` in `estorides_core.active_recon`
 - [`entities`](modules/estorides_core.graph_rag_search.py.md#graphragindex-entities) attribute of `GraphRagIndex` in `estorides_core.graph_rag_search`
 - [`entities`](modules/estorides_core.hypothesis_engine.py.md#hypothesis-entities) attribute of `Hypothesis` in `estorides_core.hypothesis_engine`
 - [`entities`](modules/estorides_core.lan_runner.py.md#lanscanresult-entities) attribute of `LanScanResult` in `estorides_core.lan_runner`
-- [`entities`](modules/estorides_core.active_recon.py.md#niktoresult-entities) attribute of `NiktoResult` in `estorides_core.active_recon`
-- [`entities`](modules/estorides_core.active_recon.py.md#nmapresult-entities) attribute of `NmapResult` in `estorides_core.active_recon`
 - [`entities`](modules/estorides_core.graph_rag_search.py.md#ragcontext-entities) attribute of `RagContext` in `estorides_core.graph_rag_search`
 - [`entities`](modules/estorides_core.entity_resolution.py.md#resolutionresult-entities) attribute of `ResolutionResult` in `estorides_core.entity_resolution`
 - [`entities`](modules/estorides_core.observation_models.py.md#runresult-entities) attribute of `RunResult` in `estorides_core.observation_models`
 - [`entities`](modules/estorides_core.change_detection.py.md#snapshot-entities) attribute of `Snapshot` in `estorides_core.change_detection`
-- [`entities`](modules/estorides_core.active_recon.py.md#sqlmapresult-entities) attribute of `SqlmapResult` in `estorides_core.active_recon`
-- [`entities`](modules/estorides_core.active_recon.py.md#theharvesterresult-entities) attribute of `TheHarvesterResult` in `estorides_core.active_recon`
+- [`entities`](modules/estorides_core.source_trial.py.md#trial-entities) attribute of `Trial` in `estorides_core.source_trial`
 - [`entities`](modules/static.js.estorides.js.md#entities) function in `static/js/estorides.js`
 - [`entities`](modules/static.js.graph_force.js.md#entities) function in `static/js/graph_force.js`
 - [`entities_added`](modules/estorides_core.change_detection.py.md#changesummary-entities_added) attribute of `ChangeSummary` in `estorides_core.change_detection`
@@ -685,6 +740,7 @@
 - [`EntityRunner`](modules/estorides_core.pivot_engine.py.md#entityrunner) protocol in `estorides_core.pivot_engine`
 - [`EntityStore`](modules/estorides_core.entity_store.py.md#entitystore) class in `estorides_core.entity_store`
 - [`entries`](modules/estorides_core.ontology.py.md#sanctionsindex-entries) method of `SanctionsIndex` in `estorides_core.ontology`
+- [`EntryModel`](modules/estorides_core.source_schema.py.md#entrymodel) class in `estorides_core.source_schema`
 - [`env_key`](modules/estorides_llm.manager.py.md#openaibackend-env_key) attribute of `OpenAIBackend` in `estorides_llm.manager`
 - [`env_key`](modules/estorides_llm.manager.py.md#openrouterbackend-env_key) attribute of `OpenRouterBackend` in `estorides_llm.manager`
 - [`ER_ENABLED`](modules/estorides_core.config.py.md#er_enabled) constant in `estorides_core.config`
@@ -693,16 +749,12 @@
 - [`ER_MERGE_THRESHOLD`](modules/estorides_core.config.py.md#er_merge_threshold) constant in `estorides_core.config`
 - [`ER_PERSIST`](modules/estorides_core.config.py.md#er_persist) constant in `estorides_core.config`
 - [`error`](modules/estorides_core.discoverer.py.md#discoverjob-error) attribute of `DiscoverJob` in `estorides_core.discoverer`
-- [`error`](modules/estorides_core.active_recon.py.md#dnsreconresult-error) attribute of `DnsreconResult` in `estorides_core.active_recon`
 - [`error`](modules/estorides_core.tool_install.py.md#installresult-error) attribute of `InstallResult` in `estorides_core.tool_install`
 - [`error`](modules/estorides_core.lan_web.py.md#lanwebverdict-error) attribute of `LanWebVerdict` in `estorides_core.lan_web`
-- [`error`](modules/estorides_core.active_recon.py.md#niktoresult-error) attribute of `NiktoResult` in `estorides_core.active_recon`
-- [`error`](modules/estorides_core.active_recon.py.md#nmapresult-error) attribute of `NmapResult` in `estorides_core.active_recon`
 - [`error`](modules/estorides_core.observation_models.py.md#observationmeta-error) attribute of `ObservationMeta` in `estorides_core.observation_models`
 - [`error`](modules/estorides_core.pivot_engine.py.md#pivotresult-error) attribute of `PivotResult` in `estorides_core.pivot_engine`
 - [`error`](modules/estorides_core.observation_models.py.md#runresult-error) attribute of `RunResult` in `estorides_core.observation_models`
-- [`error`](modules/estorides_core.active_recon.py.md#sqlmapresult-error) attribute of `SqlmapResult` in `estorides_core.active_recon`
-- [`error`](modules/estorides_core.active_recon.py.md#theharvesterresult-error) attribute of `TheHarvesterResult` in `estorides_core.active_recon`
+- [`error`](modules/estorides_core.source_trial.py.md#trial-error) attribute of `Trial` in `estorides_core.source_trial`
 - [`error_code`](modules/estorides_core.system_app_sources.py.md#systemappresult-error_code) attribute of `SystemAppResult` in `estorides_core.system_app_sources`
 - [`error_code`](modules/estorides_core.tool_runner.py.md#toolerrorresult-error_code) attribute of `ToolErrorResult` in `estorides_core.tool_runner`
 - [`error_code`](modules/estorides_core.tool_runner.py.md#toolresult-error_code) attribute of `ToolResult` in `estorides_core.tool_runner`
@@ -713,8 +765,7 @@
 - [`escapeAttr`](modules/static.js.estorides.js.md#escapeattr) function in `static/js/estorides.js`
 - [`escapeHTML`](modules/static.js.estorides.js.md#escapehtml) function in `static/js/estorides.js`
 - [`escapeHtml`](modules/static.js.estorides.js.md#escapehtml) function in `static/js/estorides.js`
-- [`escAttr`](modules/static.js.source_manager.js.md#escattr) function in `static/js/source_manager.js`
-- [`escHtml`](modules/static.js.source_manager.js.md#eschtml) function in `static/js/source_manager.js`
+- [`ev_pivoted`](modules/estorides_cli.py.md#ev_pivoted) function in `estorides_cli`
 - [`evaluate`](modules/estorides_core.lan_policy.py.md#evaluate) function in `estorides_core.lan_policy`
 - [`event`](modules/estorides_core.audit.py.md#auditevent-event) attribute of `AuditEvent` in `estorides_core.audit`
 - [`event_from_graph`](modules/estorides_export.misp.py.md#event_from_graph) function in `estorides_export.misp`
@@ -728,16 +779,12 @@
 - [`ExactHostRule`](modules/estorides_core.scope.py.md#exacthostrule) class in `estorides_core.scope`
 - [`execute`](modules/estorides_core.system_app_sources.py.md#execute) function in `estorides_core.system_app_sources`
 - [`exhausted`](modules/estorides_core.pivot_engine.py.md#pivotbudget-exhausted) method of `PivotBudget` in `estorides_core.pivot_engine`
-- [`exit_code`](modules/estorides_core.active_recon.py.md#dnsreconresult-exit_code) attribute of `DnsreconResult` in `estorides_core.active_recon`
-- [`exit_code`](modules/estorides_core.active_recon.py.md#niktoresult-exit_code) attribute of `NiktoResult` in `estorides_core.active_recon`
-- [`exit_code`](modules/estorides_core.active_recon.py.md#nmapresult-exit_code) attribute of `NmapResult` in `estorides_core.active_recon`
-- [`exit_code`](modules/estorides_core.active_recon.py.md#sqlmapresult-exit_code) attribute of `SqlmapResult` in `estorides_core.active_recon`
 - [`exit_code`](modules/estorides_core.system_app_sources.py.md#systemappresult-exit_code) attribute of `SystemAppResult` in `estorides_core.system_app_sources`
-- [`exit_code`](modules/estorides_core.active_recon.py.md#theharvesterresult-exit_code) attribute of `TheHarvesterResult` in `estorides_core.active_recon`
 - [`exit_code`](modules/estorides_core.tool_runner.py.md#toolerrorresult-exit_code) attribute of `ToolErrorResult` in `estorides_core.tool_runner`
 - [`exit_code`](modules/estorides_core.tool_runner.py.md#toolresult-exit_code) attribute of `ToolResult` in `estorides_core.tool_runner`
 - [`expandNode`](modules/static.js.estorides.js.md#expandnode) function in `static/js/estorides.js`
 - [`expandSelected`](modules/static.js.graph_force.js.md#expandselected) function in `static/js/graph_force.js`
+- [`explain`](modules/estorides_core.source_schema.py.md#explain) function in `estorides_core.source_schema`
 - [`exploit_available`](modules/estorides_core.vuln_correlation.py.md#vulnentry-exploit_available) attribute of `VulnEntry` in `estorides_core.vuln_correlation`
 - [`exploit_available_count`](modules/estorides_core.vuln_correlation.py.md#vulncorrelationresult-exploit_available_count) attribute of `VulnCorrelationResult` in `estorides_core.vuln_correlation`
 - [`exploit_db_id`](modules/estorides_core.vuln_correlation.py.md#vulnentry-exploit_db_id) attribute of `VulnEntry` in `estorides_core.vuln_correlation`
@@ -749,6 +796,7 @@
 - [`export_lazyown`](modules/estorides_core.knowledge_graph.py.md#knowledgegraph-export_lazyown) method of `KnowledgeGraph` in `estorides_core.knowledge_graph`
 - [`export_misp_encrypted`](modules/estorides_export.encryption.py.md#export_misp_encrypted) function in `estorides_export.encryption`
 - [`export_stix_encrypted`](modules/estorides_export.encryption.py.md#export_stix_encrypted) function in `estorides_export.encryption`
+- [`exportYaml`](modules/static.js.source_manager.js.md#exportyaml) function in `static/js/source_manager.js`
 - [`extra`](modules/estorides_core.audit.py.md#auditevent-extra) attribute of `AuditEvent` in `estorides_core.audit`
 - [`extra`](modules/estorides_core.feeds.py.md#feedpoint-extra) attribute of `FeedPoint` in `estorides_core.feeds`
 - [`extract_cursor`](modules/estorides_core.pagination.py.md#extract_cursor) function in `estorides_core.pagination`
@@ -786,16 +834,21 @@
 - [`fetch_leaks`](modules/estorides_core.osiris_sources.py.md#fetch_leaks) function in `estorides_core.osiris_sources`
 - [`fetch_mac`](modules/estorides_core.osiris_sources.py.md#fetch_mac) function in `estorides_core.osiris_sources`
 - [`fetch_malware_c2`](modules/estorides_core.osiris_sources.py.md#fetch_malware_c2) function in `estorides_core.osiris_sources`
+- [`fetch_one`](modules/estorides_core.orchestrator.py.md#orchestrator-fetch_one) method of `Orchestrator` in `estorides_core.orchestrator`
 - [`fetch_phone`](modules/estorides_core.osiris_sources.py.md#fetch_phone) function in `estorides_core.osiris_sources`
+- [`fetch_publication`](modules/estorides_core.plate_web.py.md#fetch_publication) function in `estorides_core.plate_web`
 - [`fibonacci_sphere`](modules/estorides_core.graph_bundle.py.md#fibonacci_sphere) function in `estorides_core.graph_bundle`
 - [`field`](modules/estorides_core.hypothesis_engine.py.md#evidence-field) attribute of `Evidence` in `estorides_core.hypothesis_engine`
+- [`field`](modules/estorides_core.source_schema.py.md#sourceissue-field) attribute of `SourceIssue` in `estorides_core.source_schema`
+- [`field`](modules/static.js.source_manager.js.md#field) function in `static/js/source_manager.js`
+- [`fields`](modules/estorides_core.declarative_parser.py.md#parsespec-fields) attribute of `ParseSpec` in `estorides_core.declarative_parser`
 - [`file_path`](modules/estorides_core.code_exposure.py.md#codefinding-file_path) attribute of `CodeFinding` in `estorides_core.code_exposure`
 - [`files`](modules/estorides_core.cloud_asset_discovery.py.md#cloudasset-files) attribute of `CloudAsset` in `estorides_core.cloud_asset_discovery`
 - [`filter`](modules/estorides_core.source_loader.py.md#sourceregistry-filter) method of `SourceRegistry` in `estorides_core.source_loader`
 - [`filterTimeline`](modules/static.js.estorides.js.md#filtertimeline) function in `static/js/estorides.js`
 - [`finalise`](modules/estorides_core.cases.py.md#casestore-finalise) method of `CaseStore` in `estorides_core.cases`
+- [`find_tool`](modules/estorides_core.tool_catalog.py.md#find_tool) function in `estorides_core.tool_catalog`
 - [`findings`](modules/estorides_core.code_exposure.py.md#codeexposureresult-findings) attribute of `CodeExposureResult` in `estorides_core.code_exposure`
-- [`findings`](modules/estorides_core.active_recon.py.md#niktoresult-findings) attribute of `NiktoResult` in `estorides_core.active_recon`
 - [`findings`](modules/estorides_core.graph_rag_search.py.md#ragcommunity-findings) attribute of `RagCommunity` in `estorides_core.graph_rag_search`
 - [`fingerprint`](modules/estorides_core.tech_fingerprint.py.md#fingerprint) function in `estorides_core.tech_fingerprint`
 - [`FiresFeed`](modules/estorides_core.feeds.py.md#firesfeed) class in `estorides_core.feeds`
@@ -805,6 +858,7 @@
 - [`first_seen`](modules/estorides_core.pdns_monitor.py.md#iprecord-first_seen) attribute of `IPRecord` in `estorides_core.pdns_monitor`
 - [`first_seen`](modules/estorides_core.change_detection.py.md#snapshotentity-first_seen) attribute of `SnapshotEntity` in `estorides_core.change_detection`
 - [`first_seen_in`](modules/estorides_core.tech_fingerprint.py.md#tech-first_seen_in) attribute of `Tech` in `estorides_core.tech_fingerprint`
+- [`fix`](modules/estorides_core.source_schema.py.md#sourceissue-fix) attribute of `SourceIssue` in `estorides_core.source_schema`
 - [`FLASK_DEBUG`](modules/estorides_core.config.py.md#flask_debug) constant in `estorides_core.config`
 - [`FLASK_HOST`](modules/estorides_core.config.py.md#flask_host) constant in `estorides_core.config`
 - [`FLASK_PORT`](modules/estorides_core.config.py.md#flask_port) constant in `estorides_core.config`
@@ -823,11 +877,14 @@
 - [`focusState`](modules/static.js.graph_bundle.js.md#focusstate) function in `static/js/graph_bundle.js`
 - [`FOOT_TO_M`](modules/estorides_core.aerospace.py.md#foot_to_m) constant in `estorides_core.aerospace`
 - [`for_type`](modules/estorides_core.transforms.py.md#transformregistry-for_type) method of `TransformRegistry` in `estorides_core.transforms`
+- [`forbidden_args`](modules/estorides_core.tool_catalog.py.md#toolspec-forbidden_args) attribute of `ToolSpec` in `estorides_core.tool_catalog`
 - [`force`](modules/static.js.graph_force.js.md#force) function in `static/js/graph_force.js`
 - [`force`](modules/static.js.graph_force.js.md#force) function in `static/js/graph_force.js`
 - [`force`](modules/static.js.graph_force.js.md#force) function in `static/js/graph_force.js`
 - [`force_https`](modules/estorides_core.web_security.py.md#websecurityconfig-force_https) attribute of `WebSecurityConfig` in `estorides_core.web_security`
 - [`force_settings`](modules/estorides_core.graph_force.py.md#force_settings) function in `estorides_core.graph_force`
+- [`format`](modules/estorides_core.declarative_parser.py.md#parsespec-format) attribute of `ParseSpec` in `estorides_core.declarative_parser`
+- [`format`](modules/estorides_core.plate.py.md#plateinfo-format) attribute of `PlateInfo` in `estorides_core.plate`
 - [`format_context`](modules/estorides_llm.intelligence_prompts.py.md#format_context) function in `estorides_llm.intelligence_prompts`
 - [`format_event`](modules/estorides_core.ops_observability.py.md#format_event) function in `estorides_core.ops_observability`
 - [`FPM_TO_MPS`](modules/estorides_core.aerospace.py.md#fpm_to_mps) constant in `estorides_core.aerospace`
@@ -837,12 +894,11 @@
 - [`freshness_hours`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthresult-freshness_hours) attribute of `SourceHealthResult` in `estorides_core.source_health_monitoring`
 - [`freshness_max_hours`](modules/estorides_core.config.py.md#reconfusionconfig-freshness_max_hours) attribute of `ReconFusionConfig` in `estorides_core.config`
 - [`freshness_weight`](modules/estorides_core.reliability_scoring.py.md#confidenceresult-freshness_weight) attribute of `ConfidenceResult` in `estorides_core.reliability_scoring`
-- [`from`](modules/static.js.source_manager.js.md#from) class in `static/js/source_manager.js`
 - [`from_dict`](modules/estorides_core.graph_rag_search.py.md#graphragindex-from_dict) classmethod of `GraphRagIndex` in `estorides_core.graph_rag_search`
 - [`from_dict`](modules/estorides_core.pagination.py.md#paginationconfig-from_dict) staticmethod of `PaginationConfig` in `estorides_core.pagination`
 - [`from_dict`](modules/estorides_core.monitoring.py.md#watchtarget-from_dict) classmethod of `WatchTarget` in `estorides_core.monitoring`
-- [`from_failure`](modules/estorides_core.tool_runner.py.md#toolresult-from_failure) classmethod of `ToolResult` in `estorides_core.tool_runner`
 - [`from_row`](modules/estorides_core.monitoring.py.md#watchtarget-from_row) classmethod of `WatchTarget` in `estorides_core.monitoring`
+- [`fromLines`](modules/static.js.source_manager.js.md#fromlines) function in `static/js/source_manager.js`
 - [`fts_available`](modules/estorides_core.cases.py.md#casestore-fts_available) method of `CaseStore` in `estorides_core.cases`
 - [`fuse_entities`](modules/estorides_core.fusion_store.py.md#fusionstore-fuse_entities) method of `FusionStore` in `estorides_core.fusion_store`
 - [`fuse_entity`](modules/estorides_core.fusion_store.py.md#fusionstore-fuse_entity) method of `FusionStore` in `estorides_core.fusion_store`
@@ -882,7 +938,6 @@
 - [`get_parser`](modules/estorides_core.parsers.py.md#get_parser) function in `estorides_core.parsers`
 - [`get_status`](modules/estorides_llm.manager.py.md#ollamabackend-get_status) staticmethod of `OllamaBackend` in `estorides_llm.manager`
 - [`get_watch`](modules/estorides_core.monitoring.py.md#watchstore-get_watch) method of `WatchStore` in `estorides_core.monitoring`
-- [`getCheckedTags`](modules/static.js.source_manager.js.md#getcheckedtags) function in `static/js/source_manager.js`
 - [`github`](modules/estorides_core.people_intel.py.md#employee-github) attribute of `Employee` in `estorides_core.people_intel`
 - [`GITHUB_TOKEN_RE`](modules/estorides_core.code_exposure.py.md#github_token_re) constant in `estorides_core.code_exposure`
 - [`GLOBAL_HINTS`](modules/estorides_core.graph_rag_search.py.md#global_hints) constant in `estorides_core.graph_rag_search`
@@ -890,6 +945,9 @@
 - [`global_top_reports`](modules/estorides_core.graph_rag_search.py.md#graphragconfig-global_top_reports) attribute of `GraphRagConfig` in `estorides_core.graph_rag_search`
 - [`glyphPath`](modules/static.js.graph_force.js.md#glyphpath) function in `static/js/graph_force.js`
 - [`gmst_deg`](modules/estorides_core.aerospace.py.md#gmst_deg) function in `estorides_core.aerospace`
+- [`grant`](modules/estorides_core.discoverer.py.md#discoverjob-grant) attribute of `DiscoverJob` in `estorides_core.discoverer`
+- [`grant_for_seed`](modules/estorides_core.contact_gate.py.md#grant_for_seed) function in `estorides_core.contact_gate`
+- [`grant_from_request`](modules/estorides_core.contact_gate.py.md#grant_from_request) function in `estorides_core.contact_gate`
 - [`graph_context_block`](modules/estorides_core.graph_rag_search.py.md#graph_context_block) function in `estorides_core.graph_rag_search`
 - [`graph_node_base_size`](modules/estorides_core.config.py.md#webconfig-graph_node_base_size) attribute of `WebConfig` in `estorides_core.config`
 - [`graph_node_max_bonus`](modules/estorides_core.config.py.md#webconfig-graph_node_max_bonus) attribute of `WebConfig` in `estorides_core.config`
@@ -905,6 +963,7 @@
 - [`groups`](modules/estorides_core.graph_bundle.py.md#bundlelayout-groups) attribute of `BundleLayout` in `estorides_core.graph_bundle`
 - [`groups`](modules/estorides_core.graph_bundle.py.md#spherebundlelayout-groups) attribute of `SphereBundleLayout` in `estorides_core.graph_bundle`
 - [`guard`](modules/estorides_core.lan_web.py.md#guard) function in `estorides_core.lan_web`
+- [`guarded`](modules/static.js.source_manager.js.md#guarded) function in `static/js/source_manager.js`
 - [`GuardResult`](modules/estorides_core.ssrf_guard.py.md#guardresult) class in `estorides_core.ssrf_guard`
 
 <a id="h"></a>
@@ -915,8 +974,10 @@
 - [`handleRunStreamEvent`](modules/static.js.estorides.js.md#handlerunstreamevent) function in `static/js/estorides.js`
 - [`has_apt`](modules/estorides_core.tool_install.py.md#installrecipe-has_apt) method of `InstallRecipe` in `estorides_core.tool_install`
 - [`has_git`](modules/estorides_core.tool_install.py.md#installrecipe-has_git) method of `InstallRecipe` in `estorides_core.tool_install`
+- [`has_pipx`](modules/estorides_core.tool_install.py.md#installrecipe-has_pipx) method of `InstallRecipe` in `estorides_core.tool_install`
 - [`has_runner`](modules/estorides_core.monitoring.py.md#watchscheduler-has_runner) property of `WatchScheduler` in `estorides_core.monitoring`
 - [`haversine_km`](modules/estorides_core.aviation.py.md#haversine_km) function in `estorides_core.aviation`
+- [`header`](modules/estorides_core.declarative_parser.py.md#parsespec-header) attribute of `ParseSpec` in `estorides_core.declarative_parser`
 - [`HEADER_PATTERNS`](modules/estorides_core.tech_fingerprint.py.md#header_patterns) constant in `estorides_core.tech_fingerprint`
 - [`health_payload`](modules/estorides_core.ops_observability.py.md#health_payload) function in `estorides_core.ops_observability`
 - [`health_score`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthresult-health_score) attribute of `SourceHealthResult` in `estorides_core.source_health_monitoring`
@@ -947,9 +1008,7 @@
 - [`host`](modules/estorides_core.ssrf_guard.py.md#guardresult-host) attribute of `GuardResult` in `estorides_core.ssrf_guard`
 - [`host`](modules/estorides_core.observation_models.py.md#observationmeta-host) attribute of `ObservationMeta` in `estorides_core.observation_models`
 - [`hostnames`](modules/estorides_core.lan_inventory.py.md#landevice-hostnames) attribute of `LanDevice` in `estorides_core.lan_inventory`
-- [`hosts`](modules/estorides_core.active_recon.py.md#nmapresult-hosts) attribute of `NmapResult` in `estorides_core.active_recon`
 - [`hosts`](modules/estorides_core.scope.py.md#scopereport-hosts) property of `ScopeReport` in `estorides_core.scope`
-- [`hosts`](modules/estorides_core.active_recon.py.md#theharvesterresult-hosts) attribute of `TheHarvesterResult` in `estorides_core.active_recon`
 - [`hot_min_entities`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthconfig-hot_min_entities) attribute of `SourceHealthConfig` in `estorides_core.source_health_monitoring`
 - [`hot_sources`](modules/estorides_core.source_health_monitoring.py.md#healthdashboard-hot_sources) attribute of `HealthDashboard` in `estorides_core.source_health_monitoring`
 - [`hoverAt3D`](modules/static.js.graph_force.js.md#hoverat3d) function in `static/js/graph_force.js`
@@ -983,6 +1042,8 @@
 - [`id`](modules/estorides_core.transforms.py.md#transform-id) attribute of `Transform` in `estorides_core.transforms`
 - [`id`](modules/estorides_core.monitoring.py.md#watchtarget-id) attribute of `WatchTarget` in `estorides_core.monitoring`
 - [`IDENTITY_REF`](modules/estorides_export.stix.py.md#identity_ref) constant in `estorides_export.stix`
+- [`IdentityStore`](modules/estorides_core.entity_resolution.py.md#identitystore) protocol in `estorides_core.entity_resolution`
+- [`importYaml`](modules/static.js.source_manager.js.md#importyaml) function in `static/js/source_manager.js`
 - [`IMPROBABLE`](modules/estorides_core.reliability_scoring.py.md#credibility-improbable) attribute of `Credibility` in `estorides_core.reliability_scoring`
 - [`in_rules`](modules/estorides_core.scope.py.md#scopematcher-in_rules) property of `ScopeMatcher` in `estorides_core.scope`
 - [`IN_SCOPE`](modules/estorides_core.scope.py.md#in_scope) constant in `estorides_core.scope`
@@ -1027,14 +1088,18 @@
 - [`__init__`](modules/estorides_core.search_telemetry.py.md#searchtelemetry-__init__) constructor of `SearchTelemetry` in `estorides_core.search_telemetry`
 - [`__init__`](modules/estorides_core.socmint.py.md#socialmediainferer-__init__) constructor of `SocialMediaInferer` in `estorides_core.socmint`
 - [`__init__`](modules/estorides_core.source_loader.py.md#source-__init__) constructor of `Source` in `estorides_core.source_loader`
+- [`__init__`](modules/estorides_core.source_schema.py.md#sourceinvalid-__init__) constructor of `SourceInvalid` in `estorides_core.source_schema`
 - [`__init__`](modules/estorides_core.source_loader.py.md#sourceregistry-__init__) constructor of `SourceRegistry` in `estorides_core.source_loader`
 - [`__init__`](modules/estorides_core.sqlite_store.py.md#sqlitestore-__init__) constructor of `SqliteStore` in `estorides_core.sqlite_store`
 - [`__init__`](modules/estorides_core.transforms.py.md#transformregistry-__init__) constructor of `TransformRegistry` in `estorides_core.transforms`
 - [`__init__`](modules/estorides_core.monitoring.py.md#watchscheduler-__init__) constructor of `WatchScheduler` in `estorides_core.monitoring`
 - [`__init__`](modules/estorides_core.ontology.py.md#wikidatacache-__init__) constructor of `WikidataCache` in `estorides_core.ontology`
+- [`__init__`](modules/estorides_core.user_catalog.py.md#yamlfolder-__init__) constructor of `YamlFolder` in `estorides_core.user_catalog`
 - [`initAerospaceLayers`](modules/static.js.estorides.js.md#initaerospacelayers) function in `static/js/estorides.js`
 - [`ink`](modules/static.js.graph_bundle.js.md#ink) function in `static/js/graph_bundle.js`
+- [`input`](modules/static.js.source_manager.js.md#input) function in `static/js/source_manager.js`
 - [`inspectInGraph`](modules/static.js.graph_bundle.js.md#inspectingraph) function in `static/js/graph_bundle.js`
+- [`install`](modules/static.js.source_manager.js.md#install) function in `static/js/source_manager.js`
 - [`install_auth_gate`](modules/estorides_core.web_security.py.md#install_auth_gate) function in `estorides_core.web_security`
 - [`install_command`](modules/estorides_core.tool_install.py.md#installrecipe-install_command) attribute of `InstallRecipe` in `estorides_core.tool_install`
 - [`install_full`](modules/install.sh.md#install_full) function in `install.sh`
@@ -1042,12 +1107,13 @@
 - [`install_path`](modules/estorides_core.tool_install.py.md#installrecipe-install_path) attribute of `InstallRecipe` in `estorides_core.tool_install`
 - [`install_security`](modules/estorides_core.web_security.py.md#install_security) function in `estorides_core.web_security`
 - [`install_tool`](modules/estorides_core.tool_install.py.md#install_tool) function in `estorides_core.tool_install`
-- [`installable`](modules/estorides_core.tool_install.py.md#toolstatus-installable) attribute of `ToolStatus` in `estorides_core.tool_install`
+- [`installable`](modules/estorides_core.tool_doctor.py.md#toolstatus-installable) attribute of `ToolStatus` in `estorides_core.tool_doctor`
 - [`InstallRecipe`](modules/estorides_core.tool_install.py.md#installrecipe) class in `estorides_core.tool_install`
 - [`InstallResult`](modules/estorides_core.tool_install.py.md#installresult) class in `estorides_core.tool_install`
 - [`intel_level`](modules/estorides_core.knowledge_graph.py.md#knowledgegraph-intel_level) method of `KnowledgeGraph` in `estorides_core.knowledge_graph`
 - [`INTEL_LEVELS`](modules/estorides_core.knowledge_graph.py.md#intel_levels) constant in `estorides_core.knowledge_graph`
 - [`intel_neighbor_hops`](modules/estorides_core.config.py.md#webconfig-intel_neighbor_hops) attribute of `WebConfig` in `estorides_core.config`
+- [`intel_resolver`](modules/estorides_core.orchestrator.py.md#intel_resolver) variable in `estorides_core.orchestrator`
 - [`INTERNAL_URL_RE`](modules/estorides_core.code_exposure.py.md#internal_url_re) constant in `estorides_core.code_exposure`
 - [`interval_minutes`](modules/estorides_core.monitoring.py.md#watchtarget-interval_minutes) attribute of `WatchTarget` in `estorides_core.monitoring`
 - [`InvalidTelemetryConfigError`](modules/estorides_core.search_telemetry.py.md#invalidtelemetryconfigerror) exception in `estorides_core.search_telemetry`
@@ -1060,8 +1126,10 @@
 - [`is3DActive`](modules/static.js.estorides.js.md#is3dactive) function in `static/js/estorides.js`
 - [`is_active`](modules/estorides_core.config.py.md#cacheconfig-is_active) property of `CacheConfig` in `estorides_core.config`
 - [`is_active`](modules/estorides_core.pdns_monitor.py.md#historicalsubdomain-is_active) attribute of `HistoricalSubdomain` in `estorides_core.pdns_monitor`
+- [`is_allowed_key_env`](modules/estorides_core.config.py.md#is_allowed_key_env) function in `estorides_core.config`
 - [`is_cors_enabled`](modules/estorides_core.web_security.py.md#websecurityconfig-is_cors_enabled) property of `WebSecurityConfig` in `estorides_core.web_security`
 - [`is_emergency`](modules/estorides_core.aviation.py.md#is_emergency) function in `estorides_core.aviation`
+- [`is_general_purpose`](modules/estorides_core.tool_catalog.py.md#is_general_purpose) function in `estorides_core.tool_catalog`
 - [`is_ip`](modules/estorides_core.scope.py.md#is_ip) function in `estorides_core.scope`
 - [`is_lan_request`](modules/estorides_core.lan_web.py.md#is_lan_request) function in `estorides_core.lan_web`
 - [`is_non_latin`](modules/estorides_core.transliteration.py.md#is_non_latin) function in `estorides_core.transliteration`
@@ -1073,8 +1141,10 @@
 - [`is_valid_recipe_name`](modules/estorides_core.tool_install.py.md#is_valid_recipe_name) function in `estorides_core.tool_install`
 - [`is_wildcard`](modules/estorides_core.pdns_monitor.py.md#certrecord-is_wildcard) attribute of `CertRecord` in `estorides_core.pdns_monitor`
 - [`isLanQueryLocal`](modules/static.js.estorides.js.md#islanquerylocal) function in `static/js/estorides.js`
+- [`isLocal`](modules/static.js.source_manager.js.md#islocal) function in `static/js/source_manager.js`
 - [`issue_session_cookie_kwargs`](modules/estorides_core.web_security.py.md#authgate-issue_session_cookie_kwargs) method of `AuthGate` in `estorides_core.web_security`
 - [`issuer`](modules/estorides_core.pdns_monitor.py.md#certrecord-issuer) attribute of `CertRecord` in `estorides_core.pdns_monitor`
+- [`issues`](modules/estorides_core.source_schema.py.md#sourcecheck-issues) attribute of `SourceCheck` in `estorides_core.source_schema`
 - [`iter_sse_events`](modules/estorides_core.transforms.py.md#iter_sse_events) function in `estorides_core.transforms`
 
 <a id="j"></a>
@@ -1096,6 +1166,7 @@
 - [`k`](modules/static.js.estorides.js.md#k) function in `static/js/estorides.js`
 - [`kepler_subsatellite_point`](modules/estorides_core.aerospace.py.md#kepler_subsatellite_point) function in `estorides_core.aerospace`
 - [`key`](modules/estorides_core.search_telemetry.py.md#searchphase-key) attribute of `SearchPhase` in `estorides_core.search_telemetry`
+- [`key`](modules/static.js.source_manager.js.md#key) function in `static/js/source_manager.js`
 - [`key_entities`](modules/estorides_core.graph_rag_search.py.md#ragcommunity-key_entities) attribute of `RagCommunity` in `estorides_core.graph_rag_search`
 - [`key_findings`](modules/estorides_core.recon_fusion.py.md#groupedentity-key_findings) attribute of `GroupedEntity` in `estorides_core.recon_fusion`
 - [`key_relations`](modules/estorides_core.graph_rag_search.py.md#ragcommunity-key_relations) attribute of `RagCommunity` in `estorides_core.graph_rag_search`
@@ -1113,6 +1184,7 @@
 - [`KM_PER_NM`](modules/estorides_core.aviation.py.md#km_per_nm) constant in `estorides_core.aviation`
 - [`KNOT_TO_MPS`](modules/estorides_core.aerospace.py.md#knot_to_mps) constant in `estorides_core.aerospace`
 - [`KnowledgeGraph`](modules/estorides_core.knowledge_graph.py.md#knowledgegraph) class in `estorides_core.knowledge_graph`
+- [`kuzu_backend`](modules/estorides_core.orchestrator.py.md#kuzu_backend) variable in `estorides_core.orchestrator`
 - [`KUZU_PATH`](modules/estorides_core.graph_kuzu.py.md#kuzu_path) constant in `estorides_core.graph_kuzu`
 - [`KuzuGraphBackend`](modules/estorides_core.graph_kuzu.py.md#kuzugraphbackend) class in `estorides_core.graph_kuzu`
 
@@ -1148,6 +1220,7 @@
 - [`LAZYOWN_TYPE_MAP`](modules/estorides_core.knowledge_graph.py.md#knowledgegraph-lazyown_type_map) attribute of `KnowledgeGraph` in `estorides_core.knowledge_graph`
 - [`lead_score`](modules/estorides_core.config.py.md#pivotpolicyconfig-lead_score) method of `PivotPolicyConfig` in `estorides_core.config`
 - [`LEASE_READ_CAP_BYTES`](modules/estorides_core.lan_runner.py.md#lease_read_cap_bytes) constant in `estorides_core.lan_runner`
+- [`leave`](modules/static.js.source_manager.js.md#leave) function in `static/js/source_manager.js`
 - [`leaves`](modules/estorides_core.graph_bundle.py.md#bundlelayout-leaves) attribute of `BundleLayout` in `estorides_core.graph_bundle`
 - [`leaves`](modules/estorides_core.graph_bundle.py.md#spherebundlelayout-leaves) attribute of `SphereBundleLayout` in `estorides_core.graph_bundle`
 - [`left`](modules/estorides_core.entity_resolution.py.md#sameaslink-left) attribute of `SameAsLink` in `estorides_core.entity_resolution`
@@ -1157,6 +1230,7 @@
 - [`limit_param`](modules/estorides_core.pagination.py.md#paginationconfig-limit_param) attribute of `PaginationConfig` in `estorides_core.pagination`
 - [`linked_platforms`](modules/estorides_core.socmint.py.md#socialmediaprofile-linked_platforms) attribute of `SocialMediaProfile` in `estorides_core.socmint`
 - [`linkedin`](modules/estorides_core.people_intel.py.md#employee-linkedin) attribute of `Employee` in `estorides_core.people_intel`
+- [`links`](modules/estorides_core.source_trial.py.md#trial-links) attribute of `Trial` in `estorides_core.source_trial`
 - [`links`](modules/static.js.graph_force.js.md#links) function in `static/js/graph_force.js`
 - [`linkStrengthFn`](modules/static.js.graph_force.js.md#linkstrengthfn) function in `static/js/graph_force.js`
 - [`list_entities`](modules/estorides_core.cases.py.md#casestore-list_entities) method of `CaseStore` in `estorides_core.cases`
@@ -1168,6 +1242,7 @@
 - [`list_sources`](modules/estorides_core.fusion_store.py.md#fusionstore-list_sources) method of `FusionStore` in `estorides_core.fusion_store`
 - [`list_watches`](modules/estorides_core.monitoring.py.md#watchstore-list_watches) method of `WatchStore` in `estorides_core.monitoring`
 - [`ListEventSink`](modules/estorides_core.pivot_engine.py.md#listeventsink) class in `estorides_core.pivot_engine`
+- [`listFrom`](modules/static.js.source_manager.js.md#listfrom) function in `static/js/source_manager.js`
 - [`listing_count`](modules/estorides_core.cloud_asset_discovery.py.md#cloudassetdiscoveryresult-listing_count) attribute of `CloudAssetDiscoveryResult` in `estorides_core.cloud_asset_discovery`
 - [`listing_enabled`](modules/estorides_core.cloud_asset_discovery.py.md#cloudasset-listing_enabled) attribute of `CloudAsset` in `estorides_core.cloud_asset_discovery`
 - [`listInto`](modules/static.js.graph_bundle.js.md#listinto) function in `static/js/graph_bundle.js`
@@ -1182,8 +1257,10 @@
 - [`LLM_TEMPERATURE`](modules/estorides_core.config.py.md#llm_temperature) constant in `estorides_core.config`
 - [`LLMBackend`](modules/estorides_llm.manager.py.md#llmbackend) protocol in `estorides_llm.manager`
 - [`LLMManager`](modules/estorides_llm.manager.py.md#llmmanager) class in `estorides_llm.manager`
+- [`load`](modules/estorides_core.knowledge_graph.py.md#knowledgegraph-load) classmethod of `KnowledgeGraph` in `estorides_core.knowledge_graph`
 - [`load`](modules/estorides_core.source_loader.py.md#sourceregistry-load) method of `SourceRegistry` in `estorides_core.source_loader`
 - [`load_assets`](modules/estorides_core.scope.py.md#load_assets) function in `estorides_core.scope`
+- [`load_profiles`](modules/estorides_core.profiles.py.md#load_profiles) function in `estorides_core.profiles`
 - [`load_recipe`](modules/estorides_core.tool_install.py.md#load_recipe) function in `estorides_core.tool_install`
 - [`load_rules_file`](modules/estorides_core.scope.py.md#load_rules_file) function in `estorides_core.scope`
 - [`load_security_config`](modules/estorides_core.web_security.py.md#load_security_config) function in `estorides_core.web_security`
@@ -1196,9 +1273,11 @@
 - [`loadFusionStats`](modules/static.js.estorides.js.md#loadfusionstats) function in `static/js/estorides.js`
 - [`loadFusionTab`](modules/static.js.estorides.js.md#loadfusiontab) function in `static/js/estorides.js`
 - [`loadFusionTopChanged`](modules/static.js.estorides.js.md#loadfusiontopchanged) function in `static/js/estorides.js`
+- [`loadList`](modules/static.js.source_manager.js.md#loadlist) function in `static/js/source_manager.js`
+- [`loadProfiles`](modules/static.js.estorides.js.md#loadprofiles) function in `static/js/estorides.js`
 - [`loadSidebarCollapsed`](modules/static.js.estorides.js.md#loadsidebarcollapsed) function in `static/js/estorides.js`
 - [`loadSidebarWidth`](modules/static.js.estorides.js.md#loadsidebarwidth) function in `static/js/estorides.js`
-- [`loadSources`](modules/static.js.source_manager.js.md#loadsources) function in `static/js/source_manager.js`
+- [`loadTools`](modules/static.js.source_manager.js.md#loadtools) function in `static/js/source_manager.js`
 - [`local_search`](modules/estorides_core.graph_rag_search.py.md#graphragsearcher-local_search) method of `GraphRagSearcher` in `estorides_core.graph_rag_search`
 - [`local_top_entities`](modules/estorides_core.graph_rag_search.py.md#graphragconfig-local_top_entities) attribute of `GraphRagConfig` in `estorides_core.graph_rag_search`
 - [`local_top_relations`](modules/estorides_core.graph_rag_search.py.md#graphragconfig-local_top_relations) attribute of `GraphRagConfig` in `estorides_core.graph_rag_search`
@@ -1208,6 +1287,7 @@
 - [`location`](modules/estorides_core.socmint.py.md#socialmediaprofile-location) attribute of `SocialMediaProfile` in `estorides_core.socmint`
 - [`lon`](modules/estorides_core.feeds.py.md#feedpoint-lon) attribute of `FeedPoint` in `estorides_core.feeds`
 - [`lookup`](modules/estorides_core.entity_store.py.md#entitystore-lookup) method of `EntityStore` in `estorides_core.entity_store`
+- [`lookup`](modules/estorides_core.entity_resolution.py.md#identitystore-lookup) method of `IdentityStore` in `estorides_core.entity_resolution`
 - [`lookup`](modules/estorides_core.ontology.py.md#sanctionsindex-lookup) method of `SanctionsIndex` in `estorides_core.ontology`
 - [`lookup_crypto`](modules/estorides_core.ontology.py.md#sanctionsindex-lookup_crypto) method of `SanctionsIndex` in `estorides_core.ontology`
 - [`lookup_cve_for_tech`](modules/estorides_core.vuln_correlation.py.md#lookup_cve_for_tech) function in `estorides_core.vuln_correlation`
@@ -1232,6 +1312,7 @@
 - [`markdown`](modules/estorides_core.graph_rag_search.py.md#ragcontext-markdown) attribute of `RagContext` in `estorides_core.graph_rag_search`
 - [`markdown`](modules/estorides_export.recon_report.py.md#reportresult-markdown) attribute of `ReportResult` in `estorides_export.recon_report`
 - [`markFamilies`](modules/static.js.graph_force.js.md#markfamilies) function in `static/js/graph_force.js`
+- [`match`](modules/estorides_core.declarative_parser.py.md#parsespec-match) attribute of `ParseSpec` in `estorides_core.declarative_parser`
 - [`match_method`](modules/estorides_core.entity_resolution.py.md#canonicalentity-match_method) attribute of `CanonicalEntity` in `estorides_core.entity_resolution`
 - [`match_score`](modules/estorides_core.entity_resolution.py.md#canonicalentity-match_score) attribute of `CanonicalEntity` in `estorides_core.entity_resolution`
 - [`matched_pattern`](modules/estorides_core.code_exposure.py.md#codefinding-matched_pattern) attribute of `CodeFinding` in `estorides_core.code_exposure`
@@ -1260,6 +1341,7 @@
 - [`max_entities`](modules/estorides_core.config.py.md#pivotconfig-max_entities) attribute of `PivotConfig` in `estorides_core.config`
 - [`max_entities_cap`](modules/estorides_core.config.py.md#pivotconfig-max_entities_cap) attribute of `PivotConfig` in `estorides_core.config`
 - [`MAX_HEADER_BYTES`](modules/estorides_core.tech_fingerprint.py.md#max_header_bytes) constant in `estorides_core.tech_fingerprint`
+- [`MAX_HELP_CHARS`](modules/estorides_web_tools.py.md#max_help_chars) constant in `estorides_web_tools`
 - [`MAX_HTML_BYTES`](modules/estorides_core.tech_fingerprint.py.md#max_html_bytes) constant in `estorides_core.tech_fingerprint`
 - [`MAX_ID_LEN`](modules/estorides_core.transforms.py.md#max_id_len) constant in `estorides_core.transforms`
 - [`max_iter`](modules/estorides_core.graph_rag_search.py.md#graphragconfig-max_iter) attribute of `GraphRagConfig` in `estorides_core.graph_rag_search`
@@ -1271,6 +1353,7 @@
 - [`max_pages`](modules/estorides_core.pagination.py.md#paginationconfig-max_pages) attribute of `PaginationConfig` in `estorides_core.pagination`
 - [`MAX_REGIONAL_RADIUS_NM`](modules/estorides_core.aviation.py.md#max_regional_radius_nm) constant in `estorides_core.aviation`
 - [`MAX_REQS_PER_SEC`](modules/estorides_core.cloud_asset_discovery.py.md#max_reqs_per_sec) constant in `estorides_core.cloud_asset_discovery`
+- [`MAX_SAMPLE_CHARS`](modules/estorides_web_sources.py.md#max_sample_chars) constant in `estorides_web_sources`
 - [`MAX_SNIPPET_CHARS`](modules/estorides_core.code_exposure.py.md#max_snippet_chars) constant in `estorides_core.code_exposure`
 - [`MAX_STATIC_LINKS`](modules/estorides_core.transforms.py.md#max_static_links) constant in `estorides_core.transforms`
 - [`MAX_STATIC_NODES`](modules/estorides_core.transforms.py.md#max_static_nodes) constant in `estorides_core.transforms`
@@ -1280,12 +1363,14 @@
 - [`max_steps_cap`](modules/estorides_core.config.py.md#pivotconfig-max_steps_cap) attribute of `PivotConfig` in `estorides_core.config`
 - [`MAX_STR_LEN`](modules/estorides_core.observation_models.py.md#max_str_len) constant in `estorides_core.observation_models`
 - [`max_str_len`](modules/estorides_core.config.py.md#schemaconfig-max_str_len) attribute of `SchemaConfig` in `estorides_core.config`
+- [`max_targets`](modules/estorides_core.profiles.py.md#profile-max_targets) attribute of `Profile` in `estorides_core.profiles`
 - [`MAX_TYPE_LEN`](modules/estorides_core.transforms.py.md#max_type_len) constant in `estorides_core.transforms`
 - [`MAX_URL_LEN`](modules/estorides_core.observation_models.py.md#max_url_len) constant in `estorides_core.observation_models`
 - [`max_url_len`](modules/estorides_core.config.py.md#schemaconfig-max_url_len) attribute of `SchemaConfig` in `estorides_core.config`
 - [`MAX_VALUE_LEN`](modules/estorides_core.observation_models.py.md#max_value_len) constant in `estorides_core.observation_models`
 - [`MAX_VALUE_LEN`](modules/estorides_core.transforms.py.md#max_value_len) constant in `estorides_core.transforms`
 - [`max_value_len`](modules/estorides_core.config.py.md#schemaconfig-max_value_len) attribute of `SchemaConfig` in `estorides_core.config`
+- [`MAX_YAML_CHARS`](modules/estorides_web_sources.py.md#max_yaml_chars) constant in `estorides_web_sources`
 - [`maybePlotDiscoverEntity`](modules/static.js.estorides.js.md#maybeplotdiscoverentity) function in `static/js/estorides.js`
 - [`MEDIUM`](modules/estorides_core.recon_fusion.py.md#relevancetier-medium) attribute of `RelevanceTier` in `estorides_core.recon_fusion`
 - [`medium`](modules/estorides_core.code_exposure.py.md#severitysummary-medium) attribute of `SeveritySummary` in `estorides_core.code_exposure`
@@ -1301,6 +1386,7 @@
 - [`message`](modules/estorides_core.lan_runner.py.md#lanscanresult-message) attribute of `LanScanResult` in `estorides_core.lan_runner`
 - [`message`](modules/estorides_core.lan_web.py.md#lanwebverdict-message) attribute of `LanWebVerdict` in `estorides_core.lan_web`
 - [`message`](modules/estorides_core.tool_runner.py.md#toolerrorresult-message) attribute of `ToolErrorResult` in `estorides_core.tool_runner`
+- [`message`](modules/estorides_core.source_trial.py.md#trial-message) attribute of `Trial` in `estorides_core.source_trial`
 - [`meta`](modules/estorides_core.graph_rag_search.py.md#graphragindex-meta) attribute of `GraphRagIndex` in `estorides_core.graph_rag_search`
 - [`meta`](modules/estorides_core.observation_models.py.md#observation-meta) attribute of `Observation` in `estorides_core.observation_models`
 - [`META_TECH_MAP`](modules/estorides_core.tech_fingerprint.py.md#meta_tech_map) constant in `estorides_core.tech_fingerprint`
@@ -1317,6 +1403,7 @@
 - [`MIL_URL`](modules/estorides_core.feeds.py.md#militaryaircraftfeed-mil_url) attribute of `MilitaryAircraftFeed` in `estorides_core.feeds`
 - [`MilitaryAircraftFeed`](modules/estorides_core.feeds.py.md#militaryaircraftfeed) class in `estorides_core.feeds`
 - [`min_change_score`](modules/estorides_core.change_detection.py.md#changeconfig-min_change_score) attribute of `ChangeConfig` in `estorides_core.change_detection`
+- [`min_contact`](modules/estorides_core.tool_catalog.py.md#toolspec-min_contact) attribute of `ToolSpec` in `estorides_core.tool_catalog`
 - [`min_fetches`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthconfig-min_fetches) attribute of `SourceHealthConfig` in `estorides_core.source_health_monitoring`
 - [`min_reliability`](modules/estorides_core.change_detection.py.md#changeconfig-min_reliability) attribute of `ChangeConfig` in `estorides_core.change_detection`
 - [`min_token_len`](modules/estorides_core.graph_rag_search.py.md#graphragconfig-min_token_len) attribute of `GraphRagConfig` in `estorides_core.graph_rag_search`
@@ -1324,6 +1411,9 @@
 - [`mitre`](modules/estorides_core.observation_models.py.md#observation-mitre) attribute of `Observation` in `estorides_core.observation_models`
 - [`mk`](modules/static.js.graph_bundle.js.md#mk) function in `static/js/graph_bundle.js`
 - [`mode`](modules/estorides_core.graph_rag_search.py.md#ragcontext-mode) attribute of `RagContext` in `estorides_core.graph_rag_search`
+- [`model_config`](modules/estorides_core.source_schema.py.md#entrymodel-model_config) attribute of `EntryModel` in `estorides_core.source_schema`
+- [`model_config`](modules/estorides_core.declarative_parser.py.md#parsespec-model_config) attribute of `ParseSpec` in `estorides_core.declarative_parser`
+- [`model_config`](modules/estorides_core.tool_catalog.py.md#toolspec-model_config) attribute of `ToolSpec` in `estorides_core.tool_catalog`
 - [`MONITOR_DB`](modules/estorides_core.monitoring.py.md#monitor_db) constant in `estorides_core.monitoring`
 - [`MONITOR_POLL_INTERVAL_S`](modules/estorides_core.pdns_monitor.py.md#monitor_poll_interval_s) constant in `estorides_core.pdns_monitor`
 - [`most_critical`](modules/estorides_core.vuln_correlation.py.md#vulncorrelationresult-most_critical) attribute of `VulnCorrelationResult` in `estorides_core.vuln_correlation`
@@ -1331,7 +1421,6 @@
 - [`msg`](modules/static.js.estorides.js.md#msg) function in `static/js/estorides.js`
 - [`multi_source_consensus`](modules/estorides_core.fusion_analytics.py.md#fusionanalytics-multi_source_consensus) method of `FusionAnalytics` in `estorides_core.fusion_analytics`
 - [`MX_PROVIDER_MAP`](modules/estorides_core.supply_chain.py.md#mx_provider_map) constant in `estorides_core.supply_chain`
-- [`mx_records`](modules/estorides_core.active_recon.py.md#dnsreconresult-mx_records) attribute of `DnsreconResult` in `estorides_core.active_recon`
 
 <a id="n"></a>
 
@@ -1352,13 +1441,15 @@
 - [`name`](modules/estorides_llm.manager.py.md#openaibackend-name) attribute of `OpenAIBackend` in `estorides_llm.manager`
 - [`name`](modules/estorides_llm.manager.py.md#openrouterbackend-name) attribute of `OpenRouterBackend` in `estorides_llm.manager`
 - [`name`](modules/estorides_core.socmint.py.md#platforminfo-name) attribute of `PlatformInfo` in `estorides_core.socmint`
+- [`name`](modules/estorides_core.profiles.py.md#profile-name) attribute of `Profile` in `estorides_core.profiles`
 - [`name`](modules/estorides_core.graph_rag_search.py.md#ragentity-name) attribute of `RagEntity` in `estorides_core.graph_rag_search`
 - [`name`](modules/estorides_core.feeds.py.md#rocketlaunchesfeed-name) attribute of `RocketLaunchesFeed` in `estorides_core.feeds`
 - [`name`](modules/estorides_core.ontology.py.md#sanctionentry-name) attribute of `SanctionEntry` in `estorides_core.ontology`
 - [`name`](modules/estorides_core.feeds.py.md#satellitesfeed-name) attribute of `SatellitesFeed` in `estorides_core.feeds`
 - [`name`](modules/estorides_core.tech_fingerprint.py.md#tech-name) attribute of `Tech` in `estorides_core.tech_fingerprint`
 - [`name`](modules/estorides_core.supply_chain.py.md#thirdparty-name) attribute of `ThirdParty` in `estorides_core.supply_chain`
-- [`name`](modules/estorides_core.tool_install.py.md#toolstatus-name) attribute of `ToolStatus` in `estorides_core.tool_install`
+- [`name`](modules/estorides_core.tool_catalog.py.md#toolspec-name) attribute of `ToolSpec` in `estorides_core.tool_catalog`
+- [`name`](modules/estorides_core.tool_doctor.py.md#toolstatus-name) attribute of `ToolStatus` in `estorides_core.tool_doctor`
 - [`names`](modules/estorides_core.source_loader.py.md#sourceregistry-names) method of `SourceRegistry` in `estorides_core.source_loader`
 - [`names`](modules/static.js.estorides.js.md#names) class in `static/js/estorides.js`
 - [`NAV_LEVELS`](modules/estorides_core.aviation.py.md#nav_levels) constant in `estorides_core.aviation`
@@ -1370,13 +1461,10 @@
 - [`network`](modules/estorides_core.scope.py.md#cidrrule-network) attribute of `CidrRule` in `estorides_core.scope`
 - [`new_certs`](modules/estorides_core.pdns_monitor.py.md#pdnsresult-new_certs) attribute of `PDNSResult` in `estorides_core.pdns_monitor`
 - [`NewsFeed`](modules/estorides_core.feeds.py.md#newsfeed) class in `estorides_core.feeds`
-- [`newSource`](modules/static.js.source_manager.js.md#newsource) function in `static/js/source_manager.js`
 - [`next_run_at`](modules/estorides_core.monitoring.py.md#watchtarget-next_run_at) attribute of `WatchTarget` in `estorides_core.monitoring`
-- [`NiktoResult`](modules/estorides_core.active_recon.py.md#niktoresult) class in `estorides_core.active_recon`
 - [`NMAP_TIMEOUT_S`](modules/estorides_core.lan_runner.py.md#nmap_timeout_s) constant in `estorides_core.lan_runner`
 - [`NMAP_TOOL`](modules/estorides_core.lan_runner.py.md#nmap_tool) constant in `estorides_core.lan_runner`
 - [`NMAP_XML_MAX_BYTES`](modules/estorides_core.lan_inventory.py.md#nmap_xml_max_bytes) constant in `estorides_core.lan_inventory`
-- [`NmapResult`](modules/estorides_core.active_recon.py.md#nmapresult) class in `estorides_core.active_recon`
 - [`node_count`](modules/estorides_core.lan_bundle.py.md#lanbundleresult-node_count) attribute of `LanBundleResult` in `estorides_core.lan_bundle`
 - [`NODE_KIND`](modules/estorides_core.knowledge_graph.py.md#node_kind) constant in `estorides_core.knowledge_graph`
 - [`node_value`](modules/estorides_core.graph_force.py.md#node_value) function in `estorides_core.graph_force`
@@ -1397,12 +1485,14 @@
 - [`normalize_mac`](modules/estorides_core.lan_inventory.py.md#normalize_mac) function in `estorides_core.lan_inventory`
 - [`normalize_opensky_states`](modules/estorides_core.aerospace.py.md#normalize_opensky_states) function in `estorides_core.aerospace`
 - [`normalize_opensky_track`](modules/estorides_core.aerospace.py.md#normalize_opensky_track) function in `estorides_core.aerospace`
+- [`normalize_plate`](modules/estorides_core.plate.py.md#normalize_plate) function in `estorides_core.plate`
 - [`normalize_query`](modules/estorides_core.entity_extraction.py.md#normalize_query) function in `estorides_core.entity_extraction`
 - [`normalize_squawk`](modules/estorides_core.aviation.py.md#normalize_squawk) function in `estorides_core.aviation`
 - [`normalize_type_code`](modules/estorides_core.aviation.py.md#normalize_type_code) function in `estorides_core.aviation`
 - [`normalize_value`](modules/estorides_core.entity_resolution.py.md#normalize_value) function in `estorides_core.entity_resolution`
 - [`normalized`](modules/estorides_core.entity_resolution.py.md#canonicalentity-normalized) attribute of `CanonicalEntity` in `estorides_core.entity_resolution`
 - [`normalized`](modules/estorides_core.recon_fusion.py.md#groupedentity-normalized) attribute of `GroupedEntity` in `estorides_core.recon_fusion`
+- [`normalized`](modules/estorides_core.plate.py.md#plateinfo-normalized) attribute of `PlateInfo` in `estorides_core.plate`
 - [`not_after`](modules/estorides_core.pdns_monitor.py.md#certrecord-not_after) attribute of `CertRecord` in `estorides_core.pdns_monitor`
 - [`not_before`](modules/estorides_core.pdns_monitor.py.md#certrecord-not_before) attribute of `CertRecord` in `estorides_core.pdns_monitor`
 - [`notes`](modules/estorides_core.monitoring.py.md#watchtarget-notes) attribute of `WatchTarget` in `estorides_core.monitoring`
@@ -1410,7 +1500,6 @@
 - [`notice`](modules/estorides_core.lan_web.py.md#lanwebverdict-notice) attribute of `LanWebVerdict` in `estorides_core.lan_web`
 - [`now`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthinput-now) attribute of `SourceHealthInput` in `estorides_core.source_health_monitoring`
 - [`NS_PROVIDER_MAP`](modules/estorides_core.supply_chain.py.md#ns_provider_map) constant in `estorides_core.supply_chain`
-- [`ns_records`](modules/estorides_core.active_recon.py.md#dnsreconresult-ns_records) attribute of `DnsreconResult` in `estorides_core.active_recon`
 
 <a id="o"></a>
 
@@ -1427,6 +1516,7 @@
 - [`observed_at`](modules/estorides_core.observation_models.py.md#observation-observed_at) attribute of `Observation` in `estorides_core.observation_models`
 - [`ObservedEntity`](modules/estorides_core.observation_models.py.md#observedentity) class in `estorides_core.observation_models`
 - [`offset_param`](modules/estorides_core.pagination.py.md#paginationconfig-offset_param) attribute of `PaginationConfig` in `estorides_core.pagination`
+- [`ok`](modules/estorides_core.source_trial.py.md#trial-ok) attribute of `Trial` in `estorides_core.source_trial`
 - [`ok_count`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthinput-ok_count) attribute of `SourceHealthInput` in `estorides_core.source_health_monitoring`
 - [`OLLAMA_URL`](modules/estorides_core.config.py.md#ollama_url) constant in `estorides_core.config`
 - [`OllamaBackend`](modules/estorides_llm.manager.py.md#ollamabackend) class in `estorides_llm.manager`
@@ -1437,7 +1527,7 @@
 - [`ontology`](modules/estorides_core.observation_models.py.md#observation-ontology) attribute of `Observation` in `estorides_core.observation_models`
 - [`OntologyEngine`](modules/estorides_core.ontology.py.md#ontologyengine) class in `estorides_core.ontology`
 - [`onYes`](modules/static.js.estorides.js.md#onyes) function in `static/js/estorides.js`
-- [`open_ports`](modules/estorides_core.active_recon.py.md#nmapresult-open_ports) attribute of `NmapResult` in `estorides_core.active_recon`
+- [`open`](modules/static.js.source_manager.js.md#open) function in `static/js/source_manager.js`
 - [`open_store`](modules/estorides_core.entity_store.py.md#open_store) function in `estorides_core.entity_store`
 - [`open_store`](modules/estorides_core.fusion_store.py.md#open_store) function in `estorides_core.fusion_store`
 - [`open_until`](modules/estorides_core.async_client.py.md#circuitbreaker-open_until) attribute of `CircuitBreaker` in `estorides_core.async_client`
@@ -1450,16 +1540,20 @@
 - [`operator`](modules/estorides_export.recon_report.py.md#reportmetadata-operator) attribute of `ReportMetadata` in `estorides_export.recon_report`
 - [`OPS`](modules/estorides_core.ops_observability.py.md#ops) constant in `estorides_core.ops_observability`
 - [`OpsConfig`](modules/estorides_core.ops_observability.py.md#opsconfig) class in `estorides_core.ops_observability`
+- [`OptionInjectionError`](modules/estorides_core.system_app_sources.py.md#optioninjectionerror) exception in `estorides_core.system_app_sources`
 - [`Orchestrator`](modules/estorides_core.orchestrator.py.md#orchestrator) class in `estorides_core.orchestrator`
 - [`ordered`](modules/estorides_core.recon_fusion.py.md#relevancetier-ordered) classmethod of `RelevanceTier` in `estorides_core.recon_fusion`
 - [`ordered`](modules/static.js.graph_force.js.md#ordered) function in `static/js/graph_force.js`
+- [`origin`](modules/estorides_core.source_loader.py.md#sourceregistry-origin) method of `SourceRegistry` in `estorides_core.source_loader`
 - [`other_domains`](modules/estorides_core.supply_chain.py.md#sharedinfra-other_domains) attribute of `SharedInfra` in `estorides_core.supply_chain`
 - [`out`](modules/static.js.estorides.js.md#out) function in `static/js/estorides.js`
 - [`OUT_OF_SCOPE`](modules/estorides_core.scope.py.md#out_of_scope) constant in `estorides_core.scope`
 - [`out_of_scope`](modules/estorides_core.scope.py.md#scopereport-out_of_scope) attribute of `ScopeReport` in `estorides_core.scope`
 - [`OUT_OF_SCOPE_DIVIDER`](modules/estorides_core.scope.py.md#out_of_scope_divider) constant in `estorides_core.scope`
 - [`out_rules`](modules/estorides_core.scope.py.md#scopematcher-out_rules) property of `ScopeMatcher` in `estorides_core.scope`
+- [`outgoing`](modules/static.js.source_manager.js.md#outgoing) function in `static/js/source_manager.js`
 - [`output`](modules/estorides_core.tool_install.py.md#installresult-output) attribute of `InstallResult` in `estorides_core.tool_install`
+- [`output`](modules/estorides_core.source_trial.py.md#trial-output) attribute of `Trial` in `estorides_core.source_trial`
 - [`output_types`](modules/estorides_core.transforms.py.md#transform-output_types) attribute of `Transform` in `estorides_core.transforms`
 - [`overlayTick`](modules/static.js.graph_force.js.md#overlaytick) function in `static/js/graph_force.js`
 
@@ -1478,12 +1572,12 @@
 - [`parent`](modules/estorides_core.graph_rag_search.py.md#ragcommunity-parent) attribute of `RagCommunity` in `estorides_core.graph_rag_search`
 - [`parent_type`](modules/estorides_core.pivot_engine.py.md#pivotlead-parent_type) attribute of `PivotLead` in `estorides_core.pivot_engine`
 - [`parent_value`](modules/estorides_core.pivot_engine.py.md#pivotlead-parent_value) attribute of `PivotLead` in `estorides_core.pivot_engine`
+- [`parse`](modules/estorides_core.declarative_parser.py.md#parse) function in `estorides_core.declarative_parser`
 - [`parse_abuseipdb`](modules/estorides_core.parsers.py.md#parse_abuseipdb) function in `estorides_core.parsers`
 - [`parse_active_output`](modules/estorides_core.lan_inventory.py.md#parse_active_output) function in `estorides_core.lan_inventory`
 - [`parse_adsbdb`](modules/estorides_core.parsers.py.md#parse_adsbdb) function in `estorides_core.parsers`
 - [`parse_adsblol_aircraft`](modules/estorides_core.parsers.py.md#parse_adsblol_aircraft) function in `estorides_core.parsers`
 - [`parse_airports_csv`](modules/estorides_core.airports.py.md#parse_airports_csv) function in `estorides_core.airports`
-- [`parse_amass_json`](modules/estorides_core.system_app_sources.py.md#parse_amass_json) function in `estorides_core.system_app_sources`
 - [`parse_arp_table`](modules/estorides_core.lan_inventory.py.md#parse_arp_table) function in `estorides_core.lan_inventory`
 - [`parse_arxiv`](modules/estorides_core.parsers.py.md#parse_arxiv) function in `estorides_core.parsers`
 - [`parse_bgpview`](modules/estorides_core.parsers.py.md#parse_bgpview) function in `estorides_core.parsers`
@@ -1496,12 +1590,8 @@
 - [`parse_dev_to`](modules/estorides_core.parsers.py.md#parse_dev_to) function in `estorides_core.parsers`
 - [`parse_dhcp_leases`](modules/estorides_core.lan_inventory.py.md#parse_dhcp_leases) function in `estorides_core.lan_inventory`
 - [`parse_discord_discovery`](modules/estorides_core.parsers.py.md#parse_discord_discovery) function in `estorides_core.parsers`
-- [`parse_dmitry_text`](modules/estorides_core.system_app_sources.py.md#parse_dmitry_text) function in `estorides_core.system_app_sources`
 - [`parse_dns_json`](modules/estorides_core.parsers.py.md#parse_dns_json) function in `estorides_core.parsers`
-- [`parse_dnsenum_text`](modules/estorides_core.system_app_sources.py.md#parse_dnsenum_text) function in `estorides_core.system_app_sources`
-- [`parse_dnsrecon_text`](modules/estorides_core.system_app_sources.py.md#parse_dnsrecon_text) function in `estorides_core.system_app_sources`
 - [`parse_ethplorer`](modules/estorides_core.parsers.py.md#parse_ethplorer) function in `estorides_core.parsers`
-- [`parse_fierce_text`](modules/estorides_core.system_app_sources.py.md#parse_fierce_text) function in `estorides_core.system_app_sources`
 - [`parse_github_advisories`](modules/estorides_core.parsers.py.md#parse_github_advisories) function in `estorides_core.parsers`
 - [`parse_github_search`](modules/estorides_core.parsers.py.md#parse_github_search) function in `estorides_core.parsers`
 - [`parse_github_user`](modules/estorides_core.parsers.py.md#parse_github_user) function in `estorides_core.parsers`
@@ -1511,7 +1601,6 @@
 - [`parse_hexdb_route`](modules/estorides_core.parsers.py.md#parse_hexdb_route) function in `estorides_core.parsers`
 - [`parse_hibp_breach`](modules/estorides_core.parsers.py.md#parse_hibp_breach) function in `estorides_core.parsers`
 - [`parse_hibp_paste`](modules/estorides_core.parsers.py.md#parse_hibp_paste) function in `estorides_core.parsers`
-- [`parse_holehe_text`](modules/estorides_core.system_app_sources.py.md#parse_holehe_text) function in `estorides_core.system_app_sources`
 - [`parse_http_headers`](modules/estorides_core.parsers.py.md#parse_http_headers) function in `estorides_core.parsers`
 - [`parse_interface_addr`](modules/estorides_core.lan_scope.py.md#parse_interface_addr) function in `estorides_core.lan_scope`
 - [`parse_ip_addr_output`](modules/estorides_core.lan_scope.py.md#parse_ip_addr_output) function in `estorides_core.lan_scope`
@@ -1521,11 +1610,8 @@
 - [`parse_ipwhois`](modules/estorides_core.parsers.py.md#parse_ipwhois) function in `estorides_core.parsers`
 - [`parse_keybase`](modules/estorides_core.parsers.py.md#parse_keybase) function in `estorides_core.parsers`
 - [`parse_launch_library`](modules/estorides_core.parsers.py.md#parse_launch_library) function in `estorides_core.parsers`
-- [`parse_maigret_json`](modules/estorides_core.system_app_sources.py.md#parse_maigret_json) function in `estorides_core.system_app_sources`
-- [`parse_mailfy_text`](modules/estorides_core.system_app_sources.py.md#parse_mailfy_text) function in `estorides_core.system_app_sources`
 - [`parse_malwarebazaar`](modules/estorides_core.parsers.py.md#parse_malwarebazaar) function in `estorides_core.parsers`
 - [`parse_mastodon`](modules/estorides_core.parsers.py.md#parse_mastodon) function in `estorides_core.parsers`
-- [`parse_metagoofil_text`](modules/estorides_core.system_app_sources.py.md#parse_metagoofil_text) function in `estorides_core.system_app_sources`
 - [`parse_microlink`](modules/estorides_core.parsers.py.md#parse_microlink) function in `estorides_core.parsers`
 - [`parse_nmap_grepable`](modules/estorides_core.lan_inventory.py.md#parse_nmap_grepable) function in `estorides_core.lan_inventory`
 - [`parse_nmap_xml`](modules/estorides_core.lan_inventory.py.md#parse_nmap_xml) function in `estorides_core.lan_inventory`
@@ -1536,8 +1622,8 @@
 - [`parse_opensky_track`](modules/estorides_core.parsers.py.md#parse_opensky_track) function in `estorides_core.parsers`
 - [`parse_otx`](modules/estorides_core.parsers.py.md#parse_otx) function in `estorides_core.parsers`
 - [`parse_phonebook`](modules/estorides_core.parsers.py.md#parse_phonebook) function in `estorides_core.parsers`
-- [`parse_phonefy_text`](modules/estorides_core.system_app_sources.py.md#parse_phonefy_text) function in `estorides_core.system_app_sources`
-- [`parse_phoneinfoga_json`](modules/estorides_core.system_app_sources.py.md#parse_phoneinfoga_json) function in `estorides_core.system_app_sources`
+- [`parse_plate`](modules/estorides_core.plate.py.md#parse_plate) function in `estorides_core.plate`
+- [`parse_publication`](modules/estorides_core.plate_web.py.md#parse_publication) function in `estorides_core.plate_web`
 - [`parse_raw_text`](modules/estorides_core.parsers.py.md#parse_raw_text) function in `estorides_core.parsers`
 - [`parse_rdap`](modules/estorides_core.parsers.py.md#parse_rdap) function in `estorides_core.parsers`
 - [`parse_reddit`](modules/estorides_core.parsers.py.md#parse_reddit) function in `estorides_core.parsers`
@@ -1545,38 +1631,34 @@
 - [`parse_ripe_stat`](modules/estorides_core.parsers.py.md#parse_ripe_stat) function in `estorides_core.parsers`
 - [`parse_rule`](modules/estorides_core.scope.py.md#parse_rule) function in `estorides_core.scope`
 - [`parse_rules`](modules/estorides_core.scope.py.md#parse_rules) function in `estorides_core.scope`
-- [`parse_searchfy_text`](modules/estorides_core.system_app_sources.py.md#parse_searchfy_text) function in `estorides_core.system_app_sources`
-- [`parse_sherlock_text`](modules/estorides_core.system_app_sources.py.md#parse_sherlock_text) function in `estorides_core.system_app_sources`
 - [`parse_shodan_internetdb`](modules/estorides_core.parsers.py.md#parse_shodan_internetdb) function in `estorides_core.parsers`
-- [`parse_sublist3r_lines`](modules/estorides_core.system_app_sources.py.md#parse_sublist3r_lines) function in `estorides_core.system_app_sources`
 - [`parse_text_lines`](modules/estorides_core.parsers.py.md#parse_text_lines) function in `estorides_core.parsers`
-- [`parse_theharvester_text`](modules/estorides_core.system_app_sources.py.md#parse_theharvester_text) function in `estorides_core.system_app_sources`
 - [`parse_threatfox`](modules/estorides_core.parsers.py.md#parse_threatfox) function in `estorides_core.parsers`
 - [`parse_tle_catalog`](modules/estorides_core.aerospace.py.md#parse_tle_catalog) function in `estorides_core.aerospace`
 - [`parse_tool_output`](modules/estorides_core.system_app_sources.py.md#parse_tool_output) function in `estorides_core.system_app_sources`
 - [`parse_twitch_user`](modules/estorides_core.parsers.py.md#parse_twitch_user) function in `estorides_core.parsers`
 - [`parse_twitter_user`](modules/estorides_core.parsers.py.md#parse_twitter_user) function in `estorides_core.parsers`
-- [`parse_urlcrazy_text`](modules/estorides_core.system_app_sources.py.md#parse_urlcrazy_text) function in `estorides_core.system_app_sources`
 - [`parse_urlhaus`](modules/estorides_core.parsers.py.md#parse_urlhaus) function in `estorides_core.parsers`
 - [`parse_urlhaus_payloads`](modules/estorides_core.parsers.py.md#parse_urlhaus_payloads) function in `estorides_core.parsers`
 - [`parse_urlscan`](modules/estorides_core.parsers.py.md#parse_urlscan) function in `estorides_core.parsers`
-- [`parse_usufy_text`](modules/estorides_core.system_app_sources.py.md#parse_usufy_text) function in `estorides_core.system_app_sources`
+- [`parse_vehicle`](modules/estorides_core.parsers.py.md#parse_vehicle) function in `estorides_core.parsers`
 - [`parse_vt_domain`](modules/estorides_core.parsers.py.md#parse_vt_domain) function in `estorides_core.parsers`
 - [`parse_vt_file`](modules/estorides_core.parsers.py.md#parse_vt_file) function in `estorides_core.parsers`
 - [`parse_vt_ip`](modules/estorides_core.parsers.py.md#parse_vt_ip) function in `estorides_core.parsers`
-- [`parse_wafw00f_text`](modules/estorides_core.system_app_sources.py.md#parse_wafw00f_text) function in `estorides_core.system_app_sources`
 - [`parse_wayback_avail`](modules/estorides_core.parsers.py.md#parse_wayback_avail) function in `estorides_core.parsers`
 - [`parse_wayback_cdx`](modules/estorides_core.parsers.py.md#parse_wayback_cdx) function in `estorides_core.parsers`
-- [`parse_whatweb_text`](modules/estorides_core.system_app_sources.py.md#parse_whatweb_text) function in `estorides_core.system_app_sources`
 - [`parse_whois_text`](modules/estorides_core.parsers.py.md#parse_whois_text) function in `estorides_core.parsers`
 - [`parse_wikidata`](modules/estorides_core.parsers.py.md#parse_wikidata) function in `estorides_core.parsers`
 - [`parse_wikipedia`](modules/estorides_core.parsers.py.md#parse_wikipedia) function in `estorides_core.parsers`
+- [`parse_yaml_documents`](modules/estorides_core.user_catalog.py.md#parse_yaml_documents) function in `estorides_core.user_catalog`
 - [`parse_youtube_user`](modules/estorides_core.parsers.py.md#parse_youtube_user) function in `estorides_core.parsers`
 - [`parsed`](modules/estorides_core.observation_models.py.md#observation-parsed) attribute of `Observation` in `estorides_core.observation_models`
 - [`parsed`](modules/estorides_core.system_app_sources.py.md#systemappresult-parsed) attribute of `SystemAppResult` in `estorides_core.system_app_sources`
 - [`parsed_entities`](modules/estorides_core.tool_runner.py.md#toolresult-parsed_entities) attribute of `ToolResult` in `estorides_core.tool_runner`
 - [`parser`](modules/estorides_core.observation_models.py.md#observation-parser) attribute of `Observation` in `estorides_core.observation_models`
+- [`parser_for`](modules/estorides_core.declarative_parser.py.md#parser_for) function in `estorides_core.declarative_parser`
 - [`PARSERS`](modules/estorides_core.parsers.py.md#parsers) constant in `estorides_core.parsers`
+- [`ParseSpec`](modules/estorides_core.declarative_parser.py.md#parsespec) class in `estorides_core.declarative_parser`
 - [`partition`](modules/estorides_core.scope.py.md#scopematcher-partition) method of `ScopeMatcher` in `estorides_core.scope`
 - [`passive_only`](modules/estorides_core.discoverer.py.md#discoverjob-passive_only) attribute of `DiscoverJob` in `estorides_core.discoverer`
 - [`PASSIVE_ONLY`](modules/estorides_core.config.py.md#passive_only) constant in `estorides_core.config`
@@ -1602,6 +1684,7 @@
 - [`phases`](modules/estorides_core.search_telemetry.py.md#telemetryconfig-phases) attribute of `TelemetryConfig` in `estorides_core.search_telemetry`
 - [`phone`](modules/estorides_core.people_intel.py.md#employee-phone) attribute of `Employee` in `estorides_core.people_intel`
 - [`pickHit`](modules/static.js.graph_force.js.md#pickhit) function in `static/js/graph_force.js`
+- [`pipx`](modules/estorides_core.tool_install.py.md#installrecipe-pipx) attribute of `InstallRecipe` in `estorides_core.tool_install`
 - [`PIVOT`](modules/estorides_core.config.py.md#pivot) constant in `estorides_core.config`
 - [`PIVOT_POLICY_FULL`](modules/estorides_core.config.py.md#pivot_policy_full) constant in `estorides_core.config`
 - [`PIVOT_POLICY_INFRA`](modules/estorides_core.config.py.md#pivot_policy_infra) constant in `estorides_core.config`
@@ -1614,6 +1697,7 @@
 - [`PivotPolicyConfig`](modules/estorides_core.config.py.md#pivotpolicyconfig) class in `estorides_core.config`
 - [`PivotResult`](modules/estorides_core.pivot_engine.py.md#pivotresult) class in `estorides_core.pivot_engine`
 - [`PLACEHOLDER_RE`](modules/estorides_core.code_exposure.py.md#placeholder_re) constant in `estorides_core.code_exposure`
+- [`PlateInfo`](modules/estorides_core.plate.py.md#plateinfo) class in `estorides_core.plate`
 - [`platform`](modules/estorides_core.socmint.py.md#profilematch-platform) attribute of `ProfileMatch` in `estorides_core.socmint`
 - [`platform_list`](modules/estorides_core.socmint.py.md#socialmediainferer-platform_list) method of `SocialMediaInferer` in `estorides_core.socmint`
 - [`platform_profiles`](modules/estorides_core.socmint.py.md#socialmediaprofile-platform_profiles) attribute of `SocialMediaProfile` in `estorides_core.socmint`
@@ -1633,12 +1717,21 @@
 - [`POSSIBLY_TRUE`](modules/estorides_core.reliability_scoring.py.md#credibility-possibly_true) attribute of `Credibility` in `estorides_core.reliability_scoring`
 - [`ppr_alpha`](modules/estorides_core.graph_rag_search.py.md#graphragconfig-ppr_alpha) attribute of `GraphRagConfig` in `estorides_core.graph_rag_search`
 - [`PREFERRED_OLLAMA_MODELS`](modules/estorides_llm.manager.py.md#preferred_ollama_models) constant in `estorides_llm.manager`
+- [`preview`](modules/static.js.source_manager.js.md#preview) function in `static/js/source_manager.js`
 - [`PRIMARY`](modules/estorides_core.reliability_scoring.py.md#sourcetype-primary) attribute of `SourceType` in `estorides_core.reliability_scoring`
 - [`PRIVATE_KEY_RE`](modules/estorides_core.code_exposure.py.md#private_key_re) constant in `estorides_core.code_exposure`
 - [`PROBABLY_TRUE`](modules/estorides_core.reliability_scoring.py.md#credibility-probably_true) attribute of `Credibility` in `estorides_core.reliability_scoring`
+- [`problem`](modules/estorides_core.source_schema.py.md#sourceissue-problem) attribute of `SourceIssue` in `estorides_core.source_schema`
+- [`problems`](modules/estorides_core.profiles.py.md#profileset-problems) attribute of `ProfileSet` in `estorides_core.profiles`
+- [`Profile`](modules/estorides_core.profiles.py.md#profile) class in `estorides_core.profiles`
 - [`profile_url`](modules/estorides_core.socmint.py.md#profilematch-profile_url) attribute of `ProfileMatch` in `estorides_core.socmint`
 - [`profile_url_template`](modules/estorides_core.socmint.py.md#platforminfo-profile_url_template) attribute of `PlatformInfo` in `estorides_core.socmint`
 - [`ProfileMatch`](modules/estorides_core.socmint.py.md#profilematch) class in `estorides_core.socmint`
+- [`profiles`](modules/estorides_core.profiles.py.md#profileset-profiles) attribute of `ProfileSet` in `estorides_core.profiles`
+- [`PROFILES_DIR`](modules/estorides_core.config.py.md#profiles_dir) constant in `estorides_core.config`
+- [`ProfileSet`](modules/estorides_core.profiles.py.md#profileset) class in `estorides_core.profiles`
+- [`ProfileUnusable`](modules/estorides_core.profiles.py.md#profileunusable) exception in `estorides_core.profiles`
+- [`program`](modules/static.js.source_manager.js.md#program) function in `static/js/source_manager.js`
 - [`programs`](modules/estorides_core.ontology.py.md#sanctionentry-programs) attribute of `SanctionEntry` in `estorides_core.ontology`
 - [`progress`](modules/estorides_core.search_telemetry.py.md#searchtelemetry-progress) method of `SearchTelemetry` in `estorides_core.search_telemetry`
 - [`ProgressView`](modules/estorides_core.search_telemetry.py.md#progressview) class in `estorides_core.search_telemetry`
@@ -1652,13 +1745,19 @@
 - [`proxied`](modules/estorides_core.observation_models.py.md#observationmeta-proxied) attribute of `ObservationMeta` in `estorides_core.observation_models`
 - [`proxy`](modules/estorides_core.discoverer.py.md#discoverjob-proxy) attribute of `DiscoverJob` in `estorides_core.discoverer`
 - [`PROXY_REMOTE_DNS`](modules/estorides_core.config.py.md#proxy_remote_dns) constant in `estorides_core.config`
+- [`prune`](modules/static.js.source_manager.js.md#prune) function in `static/js/source_manager.js`
 - [`public_host`](modules/estorides_core.web_security.py.md#websecurityconfig-public_host) attribute of `WebSecurityConfig` in `estorides_core.web_security`
+- [`publication_key`](modules/estorides_core.plate_web.py.md#publication_key) function in `estorides_core.plate_web`
+- [`PUBLICATION_SOURCE`](modules/estorides_core.plate_web.py.md#publication_source) constant in `estorides_core.plate_web`
+- [`publication_url`](modules/estorides_core.plate_web.py.md#publication_url) function in `estorides_core.plate_web`
 - [`publish`](modules/estorides_core.event_bus.py.md#eventbus-publish) method of `EventBus` in `estorides_core.event_bus`
 - [`pump`](modules/static.js.estorides.js.md#pump) function in `static/js/estorides.js`
 - [`purifyHTML`](modules/static.js.estorides.js.md#purifyhtml) function in `static/js/estorides.js`
 - [`push_event`](modules/estorides_core.discoverer.py.md#discoverjob-push_event) method of `DiscoverJob` in `estorides_core.discoverer`
 - [`pushLink`](modules/static.js.estorides.js.md#pushlink) function in `static/js/estorides.js`
 - [`put`](modules/estorides_core.ontology.py.md#wikidatacache-put) method of `WikidataCache` in `estorides_core.ontology`
+- [`put`](modules/estorides_core.user_catalog.py.md#yamlfolder-put) method of `YamlFolder` in `estorides_core.user_catalog`
+- [`put`](modules/static.js.source_manager.js.md#put) function in `static/js/source_manager.js`
 
 <a id="q"></a>
 
@@ -1697,37 +1796,40 @@
 - [`rating`](modules/estorides_core.graph_rag_search.py.md#ragcommunity-rating) attribute of `RagCommunity` in `estorides_core.graph_rag_search`
 - [`rating_explanation`](modules/estorides_core.graph_rag_search.py.md#ragcommunity-rating_explanation) attribute of `RagCommunity` in `estorides_core.graph_rag_search`
 - [`raw`](modules/estorides_core.observation_models.py.md#observation-raw) attribute of `Observation` in `estorides_core.observation_models`
+- [`raw`](modules/estorides_core.plate.py.md#plateinfo-raw) attribute of `PlateInfo` in `estorides_core.plate`
 - [`raw`](modules/estorides_core.validation.py.md#query-raw) attribute of `Query` in `estorides_core.validation`
-- [`raw_output`](modules/estorides_core.active_recon.py.md#dnsreconresult-raw_output) attribute of `DnsreconResult` in `estorides_core.active_recon`
-- [`raw_output`](modules/estorides_core.active_recon.py.md#niktoresult-raw_output) attribute of `NiktoResult` in `estorides_core.active_recon`
-- [`raw_output`](modules/estorides_core.active_recon.py.md#nmapresult-raw_output) attribute of `NmapResult` in `estorides_core.active_recon`
-- [`raw_output`](modules/estorides_core.active_recon.py.md#sqlmapresult-raw_output) attribute of `SqlmapResult` in `estorides_core.active_recon`
-- [`raw_output`](modules/estorides_core.active_recon.py.md#theharvesterresult-raw_output) attribute of `TheHarvesterResult` in `estorides_core.active_recon`
 - [`raw_output_sha1`](modules/estorides_core.system_app_sources.py.md#systemappresult-raw_output_sha1) attribute of `SystemAppResult` in `estorides_core.system_app_sources`
 - [`raw_output_sha1`](modules/estorides_core.tool_runner.py.md#toolresult-raw_output_sha1) attribute of `ToolResult` in `estorides_core.tool_runner`
 - [`read_arp_table`](modules/estorides_core.lan_runner.py.md#read_arp_table) function in `estorides_core.lan_runner`
 - [`read_dhcp_leases`](modules/estorides_core.lan_runner.py.md#read_dhcp_leases) function in `estorides_core.lan_runner`
 - [`read_local_interfaces`](modules/estorides_core.lan_scope.py.md#read_local_interfaces) function in `estorides_core.lan_scope`
-- [`readForm`](modules/static.js.source_manager.js.md#readform) function in `static/js/source_manager.js`
+- [`read_sample`](modules/estorides_core.source_trial.py.md#read_sample) function in `estorides_core.source_trial`
+- [`read_tools`](modules/estorides_core.tool_catalog.py.md#read_tools) function in `estorides_core.tool_catalog`
+- [`read_yaml_documents`](modules/estorides_core.user_catalog.py.md#read_yaml_documents) function in `estorides_core.user_catalog`
 - [`readHash`](modules/static.js.graph_bundle.js.md#readhash) function in `static/js/graph_bundle.js`
 - [`readHash`](modules/static.js.graph_force.js.md#readhash) function in `static/js/graph_force.js`
+- [`reading`](modules/static.js.source_manager.js.md#reading) function in `static/js/source_manager.js`
+- [`readValue`](modules/static.js.source_manager.js.md#readvalue) function in `static/js/source_manager.js`
 - [`ready_payload`](modules/estorides_core.ops_observability.py.md#ready_payload) function in `estorides_core.ops_observability`
 - [`reanalyze`](modules/static.js.estorides.js.md#reanalyze) function in `static/js/estorides.js`
 - [`reason`](modules/estorides_core.ssrf_guard.py.md#guardresult-reason) attribute of `GuardResult` in `estorides_core.ssrf_guard`
 - [`reasoning`](modules/estorides_core.hypothesis_engine.py.md#hypothesis-reasoning) attribute of `Hypothesis` in `estorides_core.hypothesis_engine`
 - [`rebuildRaw`](modules/static.js.graph_force.js.md#rebuildraw) function in `static/js/graph_force.js`
-- [`recipe`](modules/estorides_core.tool_install.py.md#toolstatus-recipe) attribute of `ToolStatus` in `estorides_core.tool_install`
+- [`recipe`](modules/estorides_core.tool_doctor.py.md#toolstatus-recipe) attribute of `ToolStatus` in `estorides_core.tool_doctor`
 - [`recipe_available`](modules/estorides_core.tool_install.py.md#recipe_available) function in `estorides_core.tool_install`
 - [`RECON_FUSION`](modules/estorides_core.config.py.md#recon_fusion) constant in `estorides_core.config`
 - [`ReconFusionConfig`](modules/estorides_core.config.py.md#reconfusionconfig) class in `estorides_core.config`
 - [`ReconFusionEngine`](modules/estorides_core.recon_fusion.py.md#reconfusionengine) class in `estorides_core.recon_fusion`
 - [`record`](modules/estorides_core.audit.py.md#auditlog-record) method of `AuditLog` in `estorides_core.audit`
+- [`record_count`](modules/estorides_core.source_trial.py.md#trial-record_count) attribute of `Trial` in `estorides_core.source_trial`
 - [`record_failure`](modules/estorides_core.async_client.py.md#circuitbreaker-record_failure) method of `CircuitBreaker` in `estorides_core.async_client`
+- [`record_links`](modules/estorides_core.relationship_inference.py.md#record_links) function in `estorides_core.relationship_inference`
 - [`record_request`](modules/estorides_core.ops_observability.py.md#record_request) function in `estorides_core.ops_observability`
 - [`record_run_complete`](modules/estorides_core.monitoring.py.md#watchstore-record_run_complete) method of `WatchStore` in `estorides_core.monitoring`
 - [`record_run_start`](modules/estorides_core.monitoring.py.md#watchstore-record_run_start) method of `WatchStore` in `estorides_core.monitoring`
 - [`record_source`](modules/estorides_core.ops_observability.py.md#record_source) function in `estorides_core.ops_observability`
 - [`record_success`](modules/estorides_core.async_client.py.md#circuitbreaker-record_success) method of `CircuitBreaker` in `estorides_core.async_client`
+- [`records`](modules/estorides_core.source_trial.py.md#trial-records) attribute of `Trial` in `estorides_core.source_trial`
 - [`REDACT_PATTERNS`](modules/estorides_export.recon_report.py.md#redact_patterns) constant in `estorides_export.recon_report`
 - [`redact_sensitive`](modules/estorides_export.recon_report.py.md#redact_sensitive) function in `estorides_export.recon_report`
 - [`reducedMotion`](modules/static.js.graph_force.js.md#reducedmotion) function in `static/js/graph_force.js`
@@ -1735,6 +1837,7 @@
 - [`refresh3D`](modules/static.js.graph_force.js.md#refresh3d) function in `static/js/graph_force.js`
 - [`refreshFamList`](modules/static.js.graph_force.js.md#refreshfamlist) function in `static/js/graph_force.js`
 - [`refused`](modules/estorides_core.lan_runner.py.md#lanscanresult-refused) attribute of `LanScanResult` in `estorides_core.lan_runner`
+- [`refused_arg`](modules/estorides_core.tool_catalog.py.md#toolspec-refused_arg) method of `ToolSpec` in `estorides_core.tool_catalog`
 - [`RegexRule`](modules/estorides_core.scope.py.md#regexrule) class in `estorides_core.scope`
 - [`region`](modules/estorides_core.cloud_asset_discovery.py.md#cloudasset-region) attribute of `CloudAsset` in `estorides_core.cloud_asset_discovery`
 - [`register`](modules/estorides_core.job_registry.py.md#boundedjobregistry-register) method of `BoundedJobRegistry` in `estorides_core.job_registry`
@@ -1763,6 +1866,9 @@
 - [`reliability_weight_for_letter`](modules/estorides_core.reliability_scoring.py.md#reliability_weight_for_letter) function in `estorides_core.reliability_scoring`
 - [`reload3D`](modules/static.js.graph_force.js.md#reload3d) function in `static/js/graph_force.js`
 - [`remote_ip`](modules/estorides_core.audit.py.md#auditevent-remote_ip) attribute of `AuditEvent` in `estorides_core.audit`
+- [`remove`](modules/estorides_core.source_loader.py.md#sourceregistry-remove) method of `SourceRegistry` in `estorides_core.source_loader`
+- [`remove`](modules/estorides_core.user_catalog.py.md#yamlfolder-remove) method of `YamlFolder` in `estorides_core.user_catalog`
+- [`remove`](modules/static.js.source_manager.js.md#remove) function in `static/js/source_manager.js`
 - [`removed`](modules/estorides_core.change_detection.py.md#diff-removed) attribute of `Diff` in `estorides_core.change_detection`
 - [`removed`](modules/static.js.estorides.js.md#removed) function in `static/js/estorides.js`
 - [`render_args`](modules/estorides_core.system_app_sources.py.md#render_args) function in `estorides_core.system_app_sources`
@@ -1778,12 +1884,13 @@
 - [`renderLanResults`](modules/static.js.estorides.js.md#renderlanresults) function in `static/js/estorides.js`
 - [`renderLegend`](modules/static.js.graph_bundle.js.md#renderlegend) function in `static/js/graph_bundle.js`
 - [`renderLegend`](modules/static.js.graph_force.js.md#renderlegend) function in `static/js/graph_force.js`
-- [`renderList`](modules/static.js.source_manager.js.md#renderlist) function in `static/js/source_manager.js`
 - [`renderMarkdownInto`](modules/static.js.estorides.js.md#rendermarkdowninto) function in `static/js/estorides.js`
 - [`renderPanel`](modules/static.js.graph_bundle.js.md#renderpanel) function in `static/js/graph_bundle.js`
 - [`renderResult`](modules/static.js.estorides.js.md#renderresult) function in `static/js/estorides.js`
 - [`renderTieredResults`](modules/static.js.estorides.js.md#rendertieredresults) function in `static/js/estorides.js`
 - [`renderTimeline`](modules/static.js.estorides.js.md#rendertimeline) function in `static/js/estorides.js`
+- [`reopen`](modules/static.js.source_manager.js.md#reopen) function in `static/js/source_manager.js`
+- [`repair_source`](modules/estorides_core.source_schema.py.md#repair_source) function in `estorides_core.source_schema`
 - [`replotStreamData`](modules/static.js.estorides.js.md#replotstreamdata) function in `static/js/estorides.js`
 - [`repo_url`](modules/estorides_core.tool_install.py.md#installrecipe-repo_url) attribute of `InstallRecipe` in `estorides_core.tool_install`
 - [`report_key_entities`](modules/estorides_core.graph_rag_search.py.md#graphragconfig-report_key_entities) attribute of `GraphRagConfig` in `estorides_core.graph_rag_search`
@@ -1797,6 +1904,7 @@
 - [`requestAnimationFrame`](modules/static.js.graph_force.js.md#requestanimationframe) method in `static/js/graph_force.js`
 - [`requested_contact`](modules/estorides_core.lan_policy.py.md#lanpolicyrequest-requested_contact) attribute of `LanPolicyRequest` in `estorides_core.lan_policy`
 - [`requestToolInstall`](modules/static.js.estorides.js.md#requesttoolinstall) function in `static/js/estorides.js`
+- [`require`](modules/estorides_core.declarative_parser.py.md#parsespec-require) attribute of `ParseSpec` in `estorides_core.declarative_parser`
 - [`require_auth`](modules/estorides_core.web_security.py.md#require_auth) function in `estorides_core.web_security`
 - [`required_token`](modules/estorides_core.web_security.py.md#authgate-required_token) attribute of `AuthGate` in `estorides_core.web_security`
 - [`requires_consent`](modules/estorides_core.lan_policy.py.md#requires_consent) function in `estorides_core.lan_policy`
@@ -1837,13 +1945,9 @@
 - [`run`](modules/estorides_core.transforms.py.md#transformregistry-run) method of `TransformRegistry` in `estorides_core.transforms`
 - [`run_active_scan`](modules/estorides_core.lan_runner.py.md#run_active_scan) function in `estorides_core.lan_runner`
 - [`RUN_DEADLINE`](modules/estorides_core.config.py.md#run_deadline) constant in `estorides_core.config`
-- [`run_dnsrecon`](modules/estorides_core.active_recon.py.md#run_dnsrecon) function in `estorides_core.active_recon`
-- [`run_nikto`](modules/estorides_core.active_recon.py.md#run_nikto) function in `estorides_core.active_recon`
-- [`run_nmap`](modules/estorides_core.active_recon.py.md#run_nmap) function in `estorides_core.active_recon`
 - [`run_passive_recon`](modules/estorides_core.recon_pipeline.py.md#run_passive_recon) function in `estorides_core.recon_pipeline`
-- [`run_sqlmap`](modules/estorides_core.active_recon.py.md#run_sqlmap) function in `estorides_core.active_recon`
+- [`run_profile`](modules/estorides_cli_catalog.py.md#run_profile) function in `estorides_cli_catalog`
 - [`RUN_STREAM_JOBS`](modules/estorides_web.py.md#run_stream_jobs) constant in `estorides_web`
-- [`run_theHarvester`](modules/estorides_core.active_recon.py.md#run_theharvester) function in `estorides_core.active_recon`
 - [`run_tool`](modules/estorides_core.tool_runner.py.md#run_tool) function in `estorides_core.tool_runner`
 - [`runner`](modules/estorides_core.transforms.py.md#transform-runner) attribute of `Transform` in `estorides_core.transforms`
 - [`running`](modules/estorides_core.monitoring.py.md#watchscheduler-running) property of `WatchScheduler` in `estorides_core.monitoring`
@@ -1875,11 +1979,13 @@
 - [`SanctionsIndex`](modules/estorides_core.ontology.py.md#sanctionsindex) class in `estorides_core.ontology`
 - [`sanitize_stem`](modules/estorides_core.lan_bundle.py.md#sanitize_stem) function in `estorides_core.lan_bundle`
 - [`SatellitesFeed`](modules/estorides_core.feeds.py.md#satellitesfeed) class in `estorides_core.feeds`
+- [`save`](modules/estorides_core.source_loader.py.md#sourceregistry-save) method of `SourceRegistry` in `estorides_core.source_loader`
+- [`save`](modules/static.js.source_manager.js.md#save) function in `static/js/source_manager.js`
 - [`saved`](modules/static.js.estorides.js.md#saved) function in `static/js/estorides.js`
 - [`saveLevelOverrides`](modules/static.js.estorides.js.md#saveleveloverrides) function in `static/js/estorides.js`
 - [`saveSidebarCollapsed`](modules/static.js.estorides.js.md#savesidebarcollapsed) function in `static/js/estorides.js`
 - [`saveSidebarWidth`](modules/static.js.estorides.js.md#savesidebarwidth) function in `static/js/estorides.js`
-- [`saveSource`](modules/static.js.source_manager.js.md#savesource) function in `static/js/source_manager.js`
+- [`say`](modules/static.js.source_manager.js.md#say) function in `static/js/source_manager.js`
 - [`SCAFFOLD_TYPES`](modules/estorides_core.graph_bundle.py.md#scaffold_types) constant in `estorides_core.graph_bundle`
 - [`scan`](modules/estorides_core.lan_runner.py.md#scan) function in `estorides_core.lan_runner`
 - [`scan_timestamp`](modules/estorides_core.code_exposure.py.md#codeexposureresult-scan_timestamp) attribute of `CodeExposureResult` in `estorides_core.code_exposure`
@@ -1891,6 +1997,7 @@
 - [`SCHEMA_VERSION`](modules/estorides_core.observation_models.py.md#schema_version) constant in `estorides_core.observation_models`
 - [`schema_version`](modules/estorides_core.config.py.md#schemaconfig-schema_version) attribute of `SchemaConfig` in `estorides_core.config`
 - [`SchemaConfig`](modules/estorides_core.config.py.md#schemaconfig) class in `estorides_core.config`
+- [`scope`](modules/estorides_core.contact_gate.py.md#contactgrant-scope) attribute of `ContactGrant` in `estorides_core.contact_gate`
 - [`scope`](modules/static.js.estorides.js.md#scope) function in `static/js/estorides.js`
 - [`scope_cidr`](modules/estorides_core.lan_policy.py.md#lanpolicydecision-scope_cidr) attribute of `LanPolicyDecision` in `estorides_core.lan_policy`
 - [`scope_cidr`](modules/estorides_core.lan_policy.py.md#lanpolicyrequest-scope_cidr) attribute of `LanPolicyRequest` in `estorides_core.lan_policy`
@@ -1926,7 +2033,10 @@
 - [`SearchTelemetry`](modules/estorides_core.search_telemetry.py.md#searchtelemetry) class in `estorides_core.search_telemetry`
 - [`SearchTelemetryError`](modules/estorides_core.search_telemetry.py.md#searchtelemetryerror) exception in `estorides_core.search_telemetry`
 - [`SECONDARY`](modules/estorides_core.reliability_scoring.py.md#sourcetype-secondary) attribute of `SourceType` in `estorides_core.reliability_scoring`
+- [`seconds`](modules/estorides_core.source_trial.py.md#trial-seconds) attribute of `Trial` in `estorides_core.source_trial`
+- [`section`](modules/static.js.source_manager.js.md#section) function in `static/js/source_manager.js`
 - [`sections`](modules/estorides_export.recon_report.py.md#reportresult-sections) attribute of `ReportResult` in `estorides_export.recon_report`
+- [`seed_scope`](modules/estorides_core.contact_gate.py.md#seed_scope) function in `estorides_core.contact_gate`
 - [`seed_score`](modules/estorides_core.config.py.md#pivotconfig-seed_score) attribute of `PivotConfig` in `estorides_core.config`
 - [`seed_top_k`](modules/estorides_core.graph_rag_search.py.md#graphragconfig-seed_top_k) attribute of `GraphRagConfig` in `estorides_core.graph_rag_search`
 - [`seed_type`](modules/estorides_core.discoverer.py.md#discoverjob-seed_type) attribute of `DiscoverJob` in `estorides_core.discoverer`
@@ -1935,19 +2045,19 @@
 - [`segDist`](modules/static.js.graph_force.js.md#segdist) function in `static/js/graph_force.js`
 - [`select_private_cidrs`](modules/estorides_core.lan_scope.py.md#select_private_cidrs) function in `estorides_core.lan_scope`
 - [`selectNode`](modules/static.js.estorides.js.md#selectnode) function in `static/js/estorides.js`
-- [`selectSource`](modules/static.js.source_manager.js.md#selectsource) function in `static/js/source_manager.js`
+- [`SELECTOR_TYPES`](modules/estorides_core.source_schema.py.md#selector_types) constant in `estorides_core.source_schema`
 - [`send`](modules/estorides_core.alerter.py.md#alertdispatcher-send) method of `AlertDispatcher` in `estorides_core.alerter`
 - [`send_watch_alert`](modules/estorides_core.alerter.py.md#alertdispatcher-send_watch_alert) method of `AlertDispatcher` in `estorides_core.alerter`
+- [`sentence`](modules/static.js.source_manager.js.md#sentence) function in `static/js/source_manager.js`
 - [`serial`](modules/estorides_core.pdns_monitor.py.md#certrecord-serial) attribute of `CertRecord` in `estorides_core.pdns_monitor`
-- [`services`](modules/estorides_core.active_recon.py.md#nmapresult-services) attribute of `NmapResult` in `estorides_core.active_recon`
 - [`session`](modules/estorides_core.async_client.py.md#asyncclient-session) property of `AsyncClient` in `estorides_core.async_client`
 - [`set`](modules/estorides_core.async_client.py.md#responsecache-set) method of `ResponseCache` in `estorides_core.async_client`
 - [`set`](modules/static.js.estorides.js.md#set) function in `static/js/estorides.js`
 - [`set_alerter`](modules/estorides_core.monitoring.py.md#watchscheduler-set_alerter) method of `WatchScheduler` in `estorides_core.monitoring`
+- [`set_enabled`](modules/estorides_core.source_loader.py.md#sourceregistry-set_enabled) method of `SourceRegistry` in `estorides_core.source_loader`
 - [`set_notes`](modules/estorides_core.cases.py.md#casestore-set_notes) method of `CaseStore` in `estorides_core.cases`
 - [`set_runner`](modules/estorides_core.monitoring.py.md#watchscheduler-set_runner) method of `WatchScheduler` in `estorides_core.monitoring`
 - [`setBeta`](modules/static.js.graph_bundle.js.md#setbeta) function in `static/js/graph_bundle.js`
-- [`setCheckedTags`](modules/static.js.source_manager.js.md#setcheckedtags) function in `static/js/source_manager.js`
 - [`setColor`](modules/static.js.graph_bundle.js.md#setcolor) function in `static/js/graph_bundle.js`
 - [`setDir`](modules/static.js.graph_bundle.js.md#setdir) function in `static/js/graph_bundle.js`
 - [`setDiscoverProgress`](modules/static.js.estorides.js.md#setdiscoverprogress) function in `static/js/estorides.js`
@@ -1964,7 +2074,6 @@
 - [`setTimeout`](modules/static.js.graph_force.js.md#settimeout) method in `static/js/graph_force.js`
 - [`setTimeout`](modules/static.js.graph_force.js.md#settimeout) method in `static/js/graph_force.js`
 - [`setTimeout`](modules/static.js.graph_force.js.md#settimeout) method in `static/js/graph_force.js`
-- [`setTimeout`](modules/static.js.source_manager.js.md#settimeout) method in `static/js/source_manager.js`
 - [`settings`](modules/static.js.graph_force.js.md#settings) function in `static/js/graph_force.js`
 - [`setView`](modules/static.js.graph_bundle.js.md#setview) function in `static/js/graph_bundle.js`
 - [`setVisible`](modules/static.js.estorides.js.md#setvisible) function in `static/js/estorides.js`
@@ -1982,11 +2091,13 @@
 - [`shortcuts`](modules/estorides_core.search_telemetry.py.md#searchtelemetry-shortcuts) method of `SearchTelemetry` in `estorides_core.search_telemetry`
 - [`shortcuts`](modules/estorides_core.search_telemetry.py.md#telemetryconfig-shortcuts) attribute of `TelemetryConfig` in `estorides_core.search_telemetry`
 - [`should_stop`](modules/estorides_core.discoverer.py.md#discoverjob-should_stop) method of `DiscoverJob` in `estorides_core.discoverer`
+- [`should_stop`](modules/estorides_core.tool_runner.py.md#toollimits-should_stop) attribute of `ToolLimits` in `estorides_core.tool_runner`
 - [`show3DChrome`](modules/static.js.graph_force.js.md#show3dchrome) function in `static/js/graph_force.js`
 - [`showBridgeTooltip`](modules/static.js.estorides.js.md#showbridgetooltip) function in `static/js/estorides.js`
 - [`showContextMenu`](modules/static.js.estorides.js.md#showcontextmenu) function in `static/js/estorides.js`
 - [`showEmptyState`](modules/static.js.estorides.js.md#showemptystate) function in `static/js/estorides.js`
 - [`showFriendlyError`](modules/static.js.estorides.js.md#showfriendlyerror) function in `static/js/estorides.js`
+- [`showHelp`](modules/static.js.source_manager.js.md#showhelp) function in `static/js/source_manager.js`
 - [`showNodeTooltip`](modules/static.js.estorides.js.md#shownodetooltip) function in `static/js/estorides.js`
 - [`showReportModal`](modules/static.js.estorides.js.md#showreportmodal) function in `static/js/estorides.js`
 - [`showToast`](modules/static.js.estorides.js.md#showtoast) function in `static/js/estorides.js`
@@ -2018,9 +2129,13 @@
 - [`source`](modules/estorides_core.graph_rag_search.py.md#ragrelation-source) attribute of `RagRelation` in `estorides_core.graph_rag_search`
 - [`source`](modules/estorides_core.supply_chain.py.md#relationship-source) attribute of `Relationship` in `estorides_core.supply_chain`
 - [`Source`](modules/estorides_core.source_loader.py.md#source) class in `estorides_core.source_loader`
+- [`source`](modules/estorides_core.source_schema.py.md#sourcecheck-source) attribute of `SourceCheck` in `estorides_core.source_schema`
 - [`source_corroboration_matrix`](modules/estorides_core.fusion_analytics.py.md#fusionanalytics-source_corroboration_matrix) method of `FusionAnalytics` in `estorides_core.fusion_analytics`
 - [`source_count`](modules/estorides_core.recon_fusion.py.md#groupedentity-source_count) attribute of `GroupedEntity` in `estorides_core.recon_fusion`
 - [`source_count`](modules/estorides_core.tech_fingerprint.py.md#techfingerprintresult-source_count) attribute of `TechFingerprintResult` in `estorides_core.tech_fingerprint`
+- [`source_json_schema`](modules/estorides_core.source_schema.py.md#source_json_schema) function in `estorides_core.source_schema`
+- [`SOURCE_KEY_ENV_PREFIX`](modules/estorides_core.config.py.md#source_key_env_prefix) constant in `estorides_core.config`
+- [`SOURCE_KEY_ENVS`](modules/estorides_core.config.py.md#source_key_envs) constant in `estorides_core.config`
 - [`source_name`](modules/estorides_core.socmint.py.md#platforminfo-source_name) attribute of `PlatformInfo` in `estorides_core.socmint`
 - [`source_name`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthinput-source_name) attribute of `SourceHealthInput` in `estorides_core.source_health_monitoring`
 - [`source_name`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthresult-source_name) attribute of `SourceHealthResult` in `estorides_core.source_health_monitoring`
@@ -2036,10 +2151,13 @@
 - [`SOURCE_TYPE_MAP`](modules/estorides_core.reliability_scoring.py.md#source_type_map) constant in `estorides_core.reliability_scoring`
 - [`source_type_weight`](modules/estorides_core.reliability_scoring.py.md#confidenceresult-source_type_weight) attribute of `ConfidenceResult` in `estorides_core.reliability_scoring`
 - [`SOURCE_TYPE_WEIGHT`](modules/estorides_core.reliability_scoring.py.md#source_type_weight) constant in `estorides_core.reliability_scoring`
+- [`SourceCheck`](modules/estorides_core.source_schema.py.md#sourcecheck) class in `estorides_core.source_schema`
 - [`SourceHealthConfig`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthconfig) class in `estorides_core.source_health_monitoring`
 - [`SourceHealthInput`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthinput) class in `estorides_core.source_health_monitoring`
 - [`SourceHealthResult`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthresult) class in `estorides_core.source_health_monitoring`
 - [`SourceHealthStatus`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthstatus) enum in `estorides_core.source_health_monitoring`
+- [`SourceInvalid`](modules/estorides_core.source_schema.py.md#sourceinvalid) exception in `estorides_core.source_schema`
+- [`SourceIssue`](modules/estorides_core.source_schema.py.md#sourceissue) class in `estorides_core.source_schema`
 - [`SourceRegistry`](modules/estorides_core.source_loader.py.md#sourceregistry) class in `estorides_core.source_loader`
 - [`SourceReliability`](modules/estorides_core.reliability_scoring.py.md#sourcereliability) enum in `estorides_core.reliability_scoring`
 - [`sources`](modules/estorides_core.audit.py.md#auditevent-sources) attribute of `AuditEvent` in `estorides_core.audit`
@@ -2052,8 +2170,9 @@
 - [`sources`](modules/estorides_core.hypothesis_engine.py.md#hypothesis-sources) attribute of `Hypothesis` in `estorides_core.hypothesis_engine`
 - [`sources`](modules/estorides_core.lan_inventory.py.md#landevice-sources) attribute of `LanDevice` in `estorides_core.lan_inventory`
 - [`sources`](modules/estorides_core.observation_models.py.md#observedentity-sources) attribute of `ObservedEntity` in `estorides_core.observation_models`
+- [`sources`](modules/estorides_core.profiles.py.md#profile-sources) attribute of `Profile` in `estorides_core.profiles`
 - [`sources`](modules/estorides_core.change_detection.py.md#snapshotentity-sources) attribute of `SnapshotEntity` in `estorides_core.change_detection`
-- [`sources`](modules/estorides_core.tool_install.py.md#toolstatus-sources) attribute of `ToolStatus` in `estorides_core.tool_install`
+- [`sources`](modules/estorides_core.tool_doctor.py.md#toolstatus-sources) attribute of `ToolStatus` in `estorides_core.tool_doctor`
 - [`SOURCES_DIR`](modules/estorides_core.config.py.md#sources_dir) constant in `estorides_core.config`
 - [`SOURCES_DIR`](modules/tools.split_sources.py.md#sources_dir) constant in `tools.split_sources`
 - [`sources_succeeded`](modules/estorides_core.observation_models.py.md#runresult-sources_succeeded) attribute of `RunResult` in `estorides_core.observation_models`
@@ -2062,7 +2181,6 @@
 - [`spherical_edge_bundling`](modules/estorides_core.graph_bundle.py.md#spherical_edge_bundling) function in `estorides_core.graph_bundle`
 - [`SplashTip`](modules/estorides_core.search_telemetry.py.md#splashtip) class in `estorides_core.search_telemetry`
 - [`SqliteStore`](modules/estorides_core.sqlite_store.py.md#sqlitestore) class in `estorides_core.sqlite_store`
-- [`SqlmapResult`](modules/estorides_core.active_recon.py.md#sqlmapresult) class in `estorides_core.active_recon`
 - [`SQUAWK_URL`](modules/estorides_core.feeds.py.md#aircraftemergencyfeed-squawk_url) attribute of `AircraftEmergencyFeed` in `estorides_core.feeds`
 - [`SQUAWKS`](modules/estorides_core.feeds.py.md#aircraftemergencyfeed-squawks) attribute of `AircraftEmergencyFeed` in `estorides_core.feeds`
 - [`src`](modules/static.js.graph_force.js.md#src) function in `static/js/graph_force.js`
@@ -2074,6 +2192,7 @@
 - [`stale_count`](modules/estorides_core.source_health_monitoring.py.md#dashboardsummary-stale_count) attribute of `DashboardSummary` in `estorides_core.source_health_monitoring`
 - [`stale_hours`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthconfig-stale_hours) attribute of `SourceHealthConfig` in `estorides_core.source_health_monitoring`
 - [`start`](modules/estorides_core.monitoring.py.md#watchscheduler-start) method of `WatchScheduler` in `estorides_core.monitoring`
+- [`start`](modules/static.js.source_manager.js.md#start) function in `static/js/source_manager.js`
 - [`start_discover`](modules/estorides_core.discoverer.py.md#start_discover) function in `estorides_core.discoverer`
 - [`start_discover_threadsafe`](modules/estorides_core.discoverer.py.md#start_discover_threadsafe) function in `estorides_core.discoverer`
 - [`start_dispatch_timeout_seconds`](modules/estorides_core.config.py.md#streamconfig-start_dispatch_timeout_seconds) attribute of `StreamConfig` in `estorides_core.config`
@@ -2119,22 +2238,18 @@
 - [`stream_generate`](modules/estorides_llm.manager.py.md#llmbackend-stream_generate) method of `LLMBackend` in `estorides_llm.manager`
 - [`stream_generate`](modules/estorides_llm.manager.py.md#ollamabackend-stream_generate) method of `OllamaBackend` in `estorides_llm.manager`
 - [`StreamConfig`](modules/estorides_core.config.py.md#streamconfig) class in `estorides_core.config`
+- [`strip`](modules/estorides_core.declarative_parser.py.md#parsespec-strip) attribute of `ParseSpec` in `estorides_core.declarative_parser`
+- [`strip`](modules/static.js.source_manager.js.md#strip) function in `static/js/source_manager.js`
 - [`STRIPE_KEY_RE`](modules/estorides_core.code_exposure.py.md#stripe_key_re) constant in `estorides_core.code_exposure`
 - [`strokeCurve`](modules/static.js.graph_bundle.js.md#strokecurve) function in `static/js/graph_bundle.js`
-- [`subdomains`](modules/estorides_core.active_recon.py.md#dnsreconresult-subdomains) attribute of `DnsreconResult` in `estorides_core.active_recon`
 - [`subdomains`](modules/estorides_core.pdns_monitor.py.md#pdnsresult-subdomains) attribute of `PDNSResult` in `estorides_core.pdns_monitor`
 - [`subject`](modules/estorides_core.pdns_monitor.py.md#certrecord-subject) attribute of `CertRecord` in `estorides_core.pdns_monitor`
 - [`subsatellite_point`](modules/estorides_core.aerospace.py.md#subsatellite_point) function in `estorides_core.aerospace`
 - [`subscribe`](modules/estorides_core.event_bus.py.md#eventbus-subscribe) method of `EventBus` in `estorides_core.event_bus`
 - [`subscriber_count`](modules/estorides_core.event_bus.py.md#eventbus-subscriber_count) method of `EventBus` in `estorides_core.event_bus`
 - [`subsidiaries`](modules/estorides_core.supply_chain.py.md#supplychainresult-subsidiaries) attribute of `SupplyChainResult` in `estorides_core.supply_chain`
-- [`success`](modules/estorides_core.active_recon.py.md#dnsreconresult-success) attribute of `DnsreconResult` in `estorides_core.active_recon`
 - [`success`](modules/estorides_core.tool_install.py.md#installresult-success) attribute of `InstallResult` in `estorides_core.tool_install`
-- [`success`](modules/estorides_core.active_recon.py.md#niktoresult-success) attribute of `NiktoResult` in `estorides_core.active_recon`
-- [`success`](modules/estorides_core.active_recon.py.md#nmapresult-success) attribute of `NmapResult` in `estorides_core.active_recon`
-- [`success`](modules/estorides_core.active_recon.py.md#sqlmapresult-success) attribute of `SqlmapResult` in `estorides_core.active_recon`
 - [`success`](modules/estorides_core.system_app_sources.py.md#systemappresult-success) attribute of `SystemAppResult` in `estorides_core.system_app_sources`
-- [`success`](modules/estorides_core.active_recon.py.md#theharvesterresult-success) attribute of `TheHarvesterResult` in `estorides_core.active_recon`
 - [`success_rate`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthresult-success_rate) attribute of `SourceHealthResult` in `estorides_core.source_health_monitoring`
 - [`suffix`](modules/estorides_core.scope.py.md#wildcardrule-suffix) attribute of `WildcardRule` in `estorides_core.scope`
 - [`summariseObservation`](modules/static.js.estorides.js.md#summariseobservation) function in `static/js/estorides.js`
@@ -2145,6 +2260,7 @@
 - [`summary`](modules/estorides_core.source_loader.py.md#sourceregistry-summary) method of `SourceRegistry` in `estorides_core.source_loader`
 - [`summary`](modules/estorides_core.transforms.py.md#transform-summary) method of `Transform` in `estorides_core.transforms`
 - [`SupplyChainResult`](modules/estorides_core.supply_chain.py.md#supplychainresult) class in `estorides_core.supply_chain`
+- [`SUPPORTED_COUNTRIES`](modules/estorides_core.plate.py.md#supported_countries) constant in `estorides_core.plate`
 - [`supporting`](modules/estorides_core.hypothesis_engine.py.md#hypothesis-supporting) attribute of `Hypothesis` in `estorides_core.hypothesis_engine`
 - [`switchCanvasTab`](modules/static.js.estorides.js.md#switchcanvastab) function in `static/js/estorides.js`
 - [`switchSidebarTab`](modules/static.js.estorides.js.md#switchsidebartab) function in `static/js/estorides.js`
@@ -2169,6 +2285,7 @@
 - [`t`](modules/static.js.graph_force.js.md#t) function in `static/js/graph_force.js`
 - [`t0`](modules/static.js.graph_bundle.js.md#t0) function in `static/js/graph_bundle.js`
 - [`tabActive`](modules/static.js.graph_bundle.js.md#tabactive) function in `static/js/graph_bundle.js`
+- [`table`](modules/static.js.source_manager.js.md#table) function in `static/js/source_manager.js`
 - [`TACTICAL_PROMPT`](modules/estorides_llm.intelligence_prompts.py.md#tactical_prompt) constant in `estorides_llm.intelligence_prompts`
 - [`tag`](modules/static.js.estorides.js.md#tag) function in `static/js/estorides.js`
 - [`tag`](modules/static.js.graph_bundle.js.md#tag) function in `static/js/graph_bundle.js`
@@ -2176,6 +2293,7 @@
 - [`tagline`](modules/estorides_core.search_telemetry.py.md#telemetryconfig-tagline) attribute of `TelemetryConfig` in `estorides_core.search_telemetry`
 - [`target`](modules/estorides_core.graph_rag_search.py.md#ragrelation-target) attribute of `RagRelation` in `estorides_core.graph_rag_search`
 - [`target`](modules/estorides_core.supply_chain.py.md#relationship-target) attribute of `Relationship` in `estorides_core.supply_chain`
+- [`target`](modules/static.js.source_manager.js.md#target) function in `static/js/source_manager.js`
 - [`Tech`](modules/estorides_core.tech_fingerprint.py.md#tech) class in `estorides_core.tech_fingerprint`
 - [`TechFingerprintResult`](modules/estorides_core.tech_fingerprint.py.md#techfingerprintresult) class in `estorides_core.tech_fingerprint`
 - [`technologies`](modules/estorides_core.tech_fingerprint.py.md#techfingerprintresult-technologies) attribute of `TechFingerprintResult` in `estorides_core.tech_fingerprint`
@@ -2185,11 +2303,11 @@
 - [`TEMPLATES_DIR`](modules/estorides_core.config.py.md#templates_dir) constant in `estorides_core.config`
 - [`TERTIARY`](modules/estorides_core.reliability_scoring.py.md#sourcetype-tertiary) attribute of `SourceType` in `estorides_core.reliability_scoring`
 - [`test`](modules/estorides_core.alerter.py.md#alertdispatcher-test) method of `AlertDispatcher` in `estorides_core.alerter`
+- [`test`](modules/static.js.source_manager.js.md#test) function in `static/js/source_manager.js`
 - [`text`](modules/estorides_core.graph_rag_search.py.md#ragtextunit-text) attribute of `RagTextUnit` in `estorides_core.graph_rag_search`
 - [`text`](modules/static.js.estorides.js.md#text) function in `static/js/estorides.js`
 - [`text_units`](modules/estorides_core.graph_rag_search.py.md#graphragindex-text_units) attribute of `GraphRagIndex` in `estorides_core.graph_rag_search`
 - [`text_units`](modules/estorides_core.graph_rag_search.py.md#ragcontext-text_units) attribute of `RagContext` in `estorides_core.graph_rag_search`
-- [`TheHarvesterResult`](modules/estorides_core.active_recon.py.md#theharvesterresult) class in `estorides_core.active_recon`
 - [`third_parties`](modules/estorides_core.supply_chain.py.md#supplychainresult-third_parties) attribute of `SupplyChainResult` in `estorides_core.supply_chain`
 - [`ThirdParty`](modules/estorides_core.supply_chain.py.md#thirdparty) class in `estorides_core.supply_chain`
 - [`THREAT_SOURCES`](modules/estorides_core.knowledge_graph.py.md#threat_sources) constant in `estorides_core.knowledge_graph`
@@ -2226,7 +2344,6 @@
 - [`to_dict`](modules/estorides_core.code_exposure.py.md#codefinding-to_dict) method of `CodeFinding` in `estorides_core.code_exposure`
 - [`to_dict`](modules/estorides_core.vuln_correlation.py.md#defaultcred-to_dict) method of `DefaultCred` in `estorides_core.vuln_correlation`
 - [`to_dict`](modules/estorides_core.sqlite_store.py.md#dictmixin-to_dict) method of `DictMixin` in `estorides_core.sqlite_store`
-- [`to_dict`](modules/estorides_core.active_recon.py.md#dnsreconresult-to_dict) method of `DnsreconResult` in `estorides_core.active_recon`
 - [`to_dict`](modules/estorides_core.people_intel.py.md#employee-to_dict) method of `Employee` in `estorides_core.people_intel`
 - [`to_dict`](modules/estorides_core.entity_extraction.py.md#entity-to_dict) method of `Entity` in `estorides_core.entity_extraction`
 - [`to_dict`](modules/estorides_core.feeds.py.md#feedpoint-to_dict) method of `FeedPoint` in `estorides_core.feeds`
@@ -2242,8 +2359,6 @@
 - [`to_dict`](modules/estorides_core.lan_policy.py.md#lanpolicydecision-to_dict) method of `LanPolicyDecision` in `estorides_core.lan_policy`
 - [`to_dict`](modules/estorides_core.lan_runner.py.md#lanscanresult-to_dict) method of `LanScanResult` in `estorides_core.lan_runner`
 - [`to_dict`](modules/estorides_core.lan_web.py.md#lanwebverdict-to_dict) method of `LanWebVerdict` in `estorides_core.lan_web`
-- [`to_dict`](modules/estorides_core.active_recon.py.md#niktoresult-to_dict) method of `NiktoResult` in `estorides_core.active_recon`
-- [`to_dict`](modules/estorides_core.active_recon.py.md#nmapresult-to_dict) method of `NmapResult` in `estorides_core.active_recon`
 - [`to_dict`](modules/estorides_core.pdns_monitor.py.md#pdnsresult-to_dict) method of `PDNSResult` in `estorides_core.pdns_monitor`
 - [`to_dict`](modules/estorides_core.people_intel.py.md#peopleintelresult-to_dict) method of `PeopleIntelResult` in `estorides_core.people_intel`
 - [`to_dict`](modules/estorides_core.socmint.py.md#profilematch-to_dict) method of `ProfileMatch` in `estorides_core.socmint`
@@ -2259,24 +2374,18 @@
 - [`to_dict`](modules/estorides_core.supply_chain.py.md#sharedinfra-to_dict) method of `SharedInfra` in `estorides_core.supply_chain`
 - [`to_dict`](modules/estorides_core.socmint.py.md#socialmediaprofile-to_dict) method of `SocialMediaProfile` in `estorides_core.socmint`
 - [`to_dict`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthresult-to_dict) method of `SourceHealthResult` in `estorides_core.source_health_monitoring`
-- [`to_dict`](modules/estorides_core.active_recon.py.md#sqlmapresult-to_dict) method of `SqlmapResult` in `estorides_core.active_recon`
+- [`to_dict`](modules/estorides_core.source_schema.py.md#sourceissue-to_dict) method of `SourceIssue` in `estorides_core.source_schema`
 - [`to_dict`](modules/estorides_core.supply_chain.py.md#supplychainresult-to_dict) method of `SupplyChainResult` in `estorides_core.supply_chain`
 - [`to_dict`](modules/estorides_core.system_app_sources.py.md#systemappresult-to_dict) method of `SystemAppResult` in `estorides_core.system_app_sources`
 - [`to_dict`](modules/estorides_core.tech_fingerprint.py.md#tech-to_dict) method of `Tech` in `estorides_core.tech_fingerprint`
 - [`to_dict`](modules/estorides_core.tech_fingerprint.py.md#techfingerprintresult-to_dict) method of `TechFingerprintResult` in `estorides_core.tech_fingerprint`
-- [`to_dict`](modules/estorides_core.active_recon.py.md#theharvesterresult-to_dict) method of `TheHarvesterResult` in `estorides_core.active_recon`
 - [`to_dict`](modules/estorides_core.supply_chain.py.md#thirdparty-to_dict) method of `ThirdParty` in `estorides_core.supply_chain`
 - [`to_dict`](modules/estorides_core.tool_runner.py.md#toolerrorresult-to_dict) method of `ToolErrorResult` in `estorides_core.tool_runner`
 - [`to_dict`](modules/estorides_core.tool_runner.py.md#toolresult-to_dict) method of `ToolResult` in `estorides_core.tool_runner`
-- [`to_dict`](modules/estorides_core.tool_install.py.md#toolstatus-to_dict) method of `ToolStatus` in `estorides_core.tool_install`
+- [`to_dict`](modules/estorides_core.source_trial.py.md#trial-to_dict) method of `Trial` in `estorides_core.source_trial`
 - [`to_dict`](modules/estorides_core.vuln_correlation.py.md#vulncorrelationresult-to_dict) method of `VulnCorrelationResult` in `estorides_core.vuln_correlation`
 - [`to_dict`](modules/estorides_core.vuln_correlation.py.md#vulnentry-to_dict) method of `VulnEntry` in `estorides_core.vuln_correlation`
 - [`to_dict`](modules/estorides_core.monitoring.py.md#watchtarget-to_dict) method of `WatchTarget` in `estorides_core.monitoring`
-- [`to_entities`](modules/estorides_core.active_recon.py.md#dnsreconresult-to_entities) method of `DnsreconResult` in `estorides_core.active_recon`
-- [`to_entities`](modules/estorides_core.active_recon.py.md#niktoresult-to_entities) method of `NiktoResult` in `estorides_core.active_recon`
-- [`to_entities`](modules/estorides_core.active_recon.py.md#nmapresult-to_entities) method of `NmapResult` in `estorides_core.active_recon`
-- [`to_entities`](modules/estorides_core.active_recon.py.md#sqlmapresult-to_entities) method of `SqlmapResult` in `estorides_core.active_recon`
-- [`to_entities`](modules/estorides_core.active_recon.py.md#theharvesterresult-to_entities) method of `TheHarvesterResult` in `estorides_core.active_recon`
 - [`to_entity`](modules/estorides_core.entity_resolution.py.md#canonicalentity-to_entity) method of `CanonicalEntity` in `estorides_core.entity_resolution`
 - [`to_jsonl`](modules/estorides_core.audit.py.md#auditevent-to_jsonl) method of `AuditEvent` in `estorides_core.audit`
 - [`to_latin`](modules/estorides_core.transliteration.py.md#to_latin) function in `estorides_core.transliteration`
@@ -2286,38 +2395,43 @@
 - [`to_legacy_dict`](modules/estorides_core.observation_models.py.md#runresult-to_legacy_dict) method of `RunResult` in `estorides_core.observation_models`
 - [`to_response`](modules/estorides_core.lan_web.py.md#lanwebverdict-to_response) method of `LanWebVerdict` in `estorides_core.lan_web`
 - [`toast`](modules/static.js.graph_force.js.md#toast) function in `static/js/graph_force.js`
-- [`toast`](modules/static.js.source_manager.js.md#toast) function in `static/js/source_manager.js`
 - [`toggle`](modules/static.js.graph_force.js.md#toggle) function in `static/js/graph_force.js`
 - [`toggle`](modules/static.js.graph_force.js.md#toggle) method in `static/js/graph_force.js`
+- [`toggle`](modules/static.js.source_manager.js.md#toggle) function in `static/js/source_manager.js`
 - [`toggleBridges`](modules/static.js.graph_force.js.md#togglebridges) function in `static/js/graph_force.js`
 - [`toggleOrbit`](modules/static.js.graph_force.js.md#toggleorbit) function in `static/js/graph_force.js`
 - [`toggleThinking`](modules/static.js.estorides.js.md#togglethinking) function in `static/js/estorides.js`
 - [`toggleTierSection`](modules/static.js.estorides.js.md#toggletiersection) function in `static/js/estorides.js`
 - [`tokenize`](modules/estorides_core.graph_rag_search.py.md#tokenize) function in `estorides_core.graph_rag_search`
 - [`tolerance`](modules/estorides_core.graph_rag_search.py.md#graphragconfig-tolerance) attribute of `GraphRagConfig` in `estorides_core.graph_rag_search`
-- [`TOOL_ALLOWLIST`](modules/estorides_core.config.py.md#tool_allowlist) constant in `estorides_core.config`
+- [`toLines`](modules/static.js.source_manager.js.md#tolines) function in `static/js/source_manager.js`
+- [`TOOL_ALLOWLIST_OVERRIDE`](modules/estorides_core.config.py.md#tool_allowlist_override) constant in `estorides_core.config`
 - [`tool_available`](modules/estorides_core.system_app_sources.py.md#tool_available) function in `estorides_core.system_app_sources`
 - [`tool_available`](modules/estorides_core.tool_install.py.md#tool_available) function in `estorides_core.tool_install`
+- [`TOOL_ENV_ALLOWLIST`](modules/estorides_core.config.py.md#tool_env_allowlist) constant in `estorides_core.config`
+- [`tool_help`](modules/estorides_core.tool_doctor.py.md#tool_help) function in `estorides_core.tool_doctor`
 - [`TOOL_INSTALL_MAX_OUTPUT_BYTES`](modules/estorides_core.config.py.md#tool_install_max_output_bytes) constant in `estorides_core.config`
 - [`TOOL_INSTALL_TIMEOUT_S`](modules/estorides_core.config.py.md#tool_install_timeout_s) constant in `estorides_core.config`
-- [`TOOL_MAP`](modules/estorides_core.active_recon.py.md#tool_map) constant in `estorides_core.active_recon`
 - [`TOOL_MAX_OUTPUT_BYTES`](modules/estorides_core.config.py.md#tool_max_output_bytes) constant in `estorides_core.config`
 - [`tool_name`](modules/estorides_core.tool_install.py.md#installresult-tool_name) attribute of `InstallResult` in `estorides_core.tool_install`
 - [`tool_name`](modules/estorides_core.system_app_sources.py.md#systemappresult-tool_name) attribute of `SystemAppResult` in `estorides_core.system_app_sources`
 - [`tool_name`](modules/estorides_core.tool_runner.py.md#toolerrorresult-tool_name) attribute of `ToolErrorResult` in `estorides_core.tool_runner`
 - [`tool_name`](modules/estorides_core.tool_runner.py.md#toolresult-tool_name) attribute of `ToolResult` in `estorides_core.tool_runner`
-- [`TOOL_PARSER_NAMES`](modules/estorides_core.system_app_sources.py.md#tool_parser_names) constant in `estorides_core.system_app_sources`
 - [`TOOL_RECIPES_DIR`](modules/estorides_core.config.py.md#tool_recipes_dir) constant in `estorides_core.config`
 - [`TOOL_TIMEOUT`](modules/estorides_core.config.py.md#tool_timeout) constant in `estorides_core.config`
 - [`toolBinary`](modules/static.js.estorides.js.md#toolbinary) function in `static/js/estorides.js`
 - [`ToolError`](modules/estorides_core.tool_runner.py.md#toolerror) exception in `estorides_core.tool_runner`
 - [`ToolErrorResult`](modules/estorides_core.tool_runner.py.md#toolerrorresult) class in `estorides_core.tool_runner`
 - [`ToolInjectionError`](modules/estorides_core.tool_runner.py.md#toolinjectionerror) exception in `estorides_core.tool_runner`
+- [`ToolLimits`](modules/estorides_core.tool_runner.py.md#toollimits) class in `estorides_core.tool_runner`
 - [`ToolNotAllowedError`](modules/estorides_core.tool_runner.py.md#toolnotallowederror) exception in `estorides_core.tool_runner`
 - [`ToolNotFoundError`](modules/estorides_core.tool_runner.py.md#toolnotfounderror) exception in `estorides_core.tool_runner`
 - [`ToolResult`](modules/estorides_core.tool_runner.py.md#toolresult) class in `estorides_core.tool_runner`
+- [`tools`](modules/estorides_core.tool_catalog.py.md#tools) function in `estorides_core.tool_catalog`
 - [`TOOLS_DIR`](modules/estorides_core.config.py.md#tools_dir) constant in `estorides_core.config`
-- [`ToolStatus`](modules/estorides_core.tool_install.py.md#toolstatus) class in `estorides_core.tool_install`
+- [`ToolSpec`](modules/estorides_core.tool_catalog.py.md#toolspec) class in `estorides_core.tool_catalog`
+- [`ToolStatus`](modules/estorides_core.tool_doctor.py.md#toolstatus) class in `estorides_core.tool_doctor`
+- [`ToolStopped`](modules/estorides_core.tool_runner.py.md#toolstopped) class in `estorides_core.tool_runner`
 - [`ToolTimeoutError`](modules/estorides_core.tool_runner.py.md#tooltimeouterror) exception in `estorides_core.tool_runner`
 - [`top_changed`](modules/estorides_core.fusion_analytics.py.md#fusionanalytics-top_changed) method of `FusionAnalytics` in `estorides_core.fusion_analytics`
 - [`top_entities`](modules/estorides_core.knowledge_graph.py.md#knowledgegraph-top_entities) method of `KnowledgeGraph` in `estorides_core.knowledge_graph`
@@ -2344,9 +2458,15 @@
 - [`Transform`](modules/estorides_core.transforms.py.md#transform) class in `estorides_core.transforms`
 - [`TransformRegistry`](modules/estorides_core.transforms.py.md#transformregistry) class in `estorides_core.transforms`
 - [`TRANSFORMS_DIR`](modules/estorides_core.config.py.md#transforms_dir) constant in `estorides_core.config`
+- [`Trial`](modules/estorides_core.source_trial.py.md#trial) class in `estorides_core.source_trial`
+- [`TRIAL_SECONDS`](modules/estorides_core.source_trial.py.md#trial_seconds) constant in `estorides_core.source_trial`
 - [`truncate`](modules/static.js.estorides.js.md#truncate) function in `static/js/estorides.js`
 - [`truncated`](modules/estorides_core.system_app_sources.py.md#systemappresult-truncated) attribute of `SystemAppResult` in `estorides_core.system_app_sources`
 - [`truncated`](modules/estorides_core.tool_runner.py.md#toolresult-truncated) attribute of `ToolResult` in `estorides_core.tool_runner`
+- [`trust`](modules/estorides_core.tool_trust.py.md#trust) function in `estorides_core.tool_trust`
+- [`trust`](modules/static.js.source_manager.js.md#trust) function in `static/js/source_manager.js`
+- [`TrustRefused`](modules/estorides_core.tool_trust.py.md#trustrefused) exception in `estorides_core.tool_trust`
+- [`try_source`](modules/estorides_core.source_trial.py.md#try_source) function in `estorides_core.source_trial`
 - [`tt`](modules/static.js.graph_bundle.js.md#tt) function in `static/js/graph_bundle.js`
 - [`ttl_seconds`](modules/estorides_core.config.py.md#cacheconfig-ttl_seconds) attribute of `CacheConfig` in `estorides_core.config`
 - [`twitter`](modules/estorides_core.people_intel.py.md#employee-twitter) attribute of `Employee` in `estorides_core.people_intel`
@@ -2376,18 +2496,25 @@
 - [`UNKNOWN`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthstatus-unknown) attribute of `SourceHealthStatus` in `estorides_core.source_health_monitoring`
 - [`UNKNOWN`](modules/estorides_core.scope.py.md#unknown) constant in `estorides_core.scope`
 - [`unknown_count`](modules/estorides_core.source_health_monitoring.py.md#dashboardsummary-unknown_count) attribute of `DashboardSummary` in `estorides_core.source_health_monitoring`
+- [`unknown_options`](modules/estorides_core.tool_doctor.py.md#toolstatus-unknown_options) attribute of `ToolStatus` in `estorides_core.tool_doctor`
 - [`unknown_sources`](modules/estorides_core.source_health_monitoring.py.md#healthdashboard-unknown_sources) attribute of `HealthDashboard` in `estorides_core.source_health_monitoring`
 - [`UnknownPhaseError`](modules/estorides_core.search_telemetry.py.md#unknownphaseerror) exception in `estorides_core.search_telemetry`
 - [`unsubscribe`](modules/estorides_core.event_bus.py.md#eventbus-unsubscribe) method of `EventBus` in `estorides_core.event_bus`
 - [`update_watch`](modules/estorides_core.monitoring.py.md#watchstore-update_watch) method of `WatchStore` in `estorides_core.monitoring`
 - [`updateQueryChip`](modules/static.js.estorides.js.md#updatequerychip) function in `static/js/estorides.js`
-- [`updateYamlPreview`](modules/static.js.source_manager.js.md#updateyamlpreview) function in `static/js/source_manager.js`
 - [`upsert`](modules/estorides_core.entity_store.py.md#entitystore-upsert) method of `EntityStore` in `estorides_core.entity_store`
+- [`upsert`](modules/estorides_core.entity_resolution.py.md#identitystore-upsert) method of `IdentityStore` in `estorides_core.entity_resolution`
 - [`upsert_entity`](modules/estorides_core.graph_kuzu.py.md#kuzugraphbackend-upsert_entity) method of `KuzuGraphBackend` in `estorides_core.graph_kuzu`
 - [`upsert_relationship`](modules/estorides_core.graph_kuzu.py.md#kuzugraphbackend-upsert_relationship) method of `KuzuGraphBackend` in `estorides_core.graph_kuzu`
 - [`url`](modules/estorides_core.cloud_asset_discovery.py.md#cloudasset-url) attribute of `CloudAsset` in `estorides_core.cloud_asset_discovery`
 - [`url`](modules/estorides_core.observation_models.py.md#observationmeta-url) attribute of `ObservationMeta` in `estorides_core.observation_models`
+- [`url`](modules/static.js.source_manager.js.md#url) function in `static/js/source_manager.js`
 - [`USER_AGENT`](modules/estorides_core.config.py.md#user_agent) constant in `estorides_core.config`
+- [`USER_DIR`](modules/estorides_core.config.py.md#user_dir) constant in `estorides_core.config`
+- [`USER_PROFILES_DIR`](modules/estorides_core.config.py.md#user_profiles_dir) constant in `estorides_core.config`
+- [`USER_SOURCES_DIR`](modules/estorides_core.config.py.md#user_sources_dir) constant in `estorides_core.config`
+- [`USER_TOOLS_DIR`](modules/estorides_core.config.py.md#user_tools_dir) constant in `estorides_core.config`
+- [`USER_TRANSFORMS_DIR`](modules/estorides_core.config.py.md#user_transforms_dir) constant in `estorides_core.config`
 - [`username`](modules/estorides_core.vuln_correlation.py.md#defaultcred-username) attribute of `DefaultCred` in `estorides_core.vuln_correlation`
 - [`username`](modules/estorides_core.socmint.py.md#profilematch-username) attribute of `ProfileMatch` in `estorides_core.socmint`
 - [`username`](modules/estorides_core.socmint.py.md#socialmediaprofile-username) attribute of `SocialMediaProfile` in `estorides_core.socmint`
@@ -2400,8 +2527,6 @@
 - [`V`](modules/estorides_core.job_registry.py.md#v) constant in `estorides_core.job_registry`
 - [`v`](modules/static.js.graph_bundle.js.md#v) function in `static/js/graph_bundle.js`
 - [`VALID_CONTACTS`](modules/estorides_core.lan_policy.py.md#valid_contacts) constant in `estorides_core.lan_policy`
-- [`VALID_KINDS`](modules/estorides_core.system_app_sources.py.md#valid_kinds) constant in `estorides_core.system_app_sources`
-- [`VALID_OUTPUT_FORMATS`](modules/estorides_core.system_app_sources.py.md#valid_output_formats) constant in `estorides_core.system_app_sources`
 - [`validate_aws_key`](modules/estorides_core.code_exposure.py.md#validate_aws_key) function in `estorides_core.code_exposure`
 - [`validate_query`](modules/estorides_core.validation.py.md#validate_query) function in `estorides_core.validation`
 - [`validCoord`](modules/static.js.estorides.js.md#validcoord) function in `static/js/estorides.js`
@@ -2418,6 +2543,8 @@
 - [`verified`](modules/estorides_core.socmint.py.md#platforminfo-verified) attribute of `PlatformInfo` in `estorides_core.socmint`
 - [`verified`](modules/estorides_core.socmint.py.md#profilematch-verified) attribute of `ProfileMatch` in `estorides_core.socmint`
 - [`version`](modules/estorides_core.tech_fingerprint.py.md#tech-version) attribute of `Tech` in `estorides_core.tech_fingerprint`
+- [`version`](modules/estorides_core.tool_doctor.py.md#toolstatus-version) attribute of `ToolStatus` in `estorides_core.tool_doctor`
+- [`version_args`](modules/estorides_core.tool_catalog.py.md#toolspec-version_args) attribute of `ToolSpec` in `estorides_core.tool_catalog`
 - [`VERSION_RE`](modules/estorides_core.vuln_correlation.py.md#version_re) constant in `estorides_core.vuln_correlation`
 - [`visiblePayload`](modules/static.js.graph_force.js.md#visiblepayload) function in `static/js/graph_force.js`
 - [`VT_API_BASE`](modules/estorides_core.intel_resolver.py.md#vt_api_base) constant in `estorides_core.intel_resolver`
@@ -2425,19 +2552,22 @@
 - [`VULN_DB`](modules/estorides_core.vuln_correlation.py.md#vuln_db) constant in `estorides_core.vuln_correlation`
 - [`VulnCorrelationResult`](modules/estorides_core.vuln_correlation.py.md#vulncorrelationresult) class in `estorides_core.vuln_correlation`
 - [`VulnEntry`](modules/estorides_core.vuln_correlation.py.md#vulnentry) class in `estorides_core.vuln_correlation`
-- [`vulnerabilities`](modules/estorides_core.active_recon.py.md#sqlmapresult-vulnerabilities) attribute of `SqlmapResult` in `estorides_core.active_recon`
 - [`vulnerabilities`](modules/estorides_core.vuln_correlation.py.md#vulncorrelationresult-vulnerabilities) attribute of `VulnCorrelationResult` in `estorides_core.vuln_correlation`
 
 <a id="w"></a>
 
 ## W
 
+- [`wait_s`](modules/estorides_core.tool_runner.py.md#toollimits-wait_s) attribute of `ToolLimits` in `estorides_core.tool_runner`
+- [`waiting`](modules/static.js.source_manager.js.md#waiting) function in `static/js/source_manager.js`
 - [`WatchScheduler`](modules/estorides_core.monitoring.py.md#watchscheduler) class in `estorides_core.monitoring`
 - [`WatchStore`](modules/estorides_core.monitoring.py.md#watchstore) class in `estorides_core.monitoring`
 - [`WatchTarget`](modules/estorides_core.monitoring.py.md#watchtarget) class in `estorides_core.monitoring`
 - [`WEB`](modules/estorides_core.config.py.md#web) constant in `estorides_core.config`
+- [`web_authorable`](modules/estorides_core.tool_catalog.py.md#toolspec-web_authorable) attribute of `ToolSpec` in `estorides_core.tool_catalog`
 - [`WebConfig`](modules/estorides_core.config.py.md#webconfig) class in `estorides_core.config`
 - [`WebSecurityConfig`](modules/estorides_core.web_security.py.md#websecurityconfig) class in `estorides_core.web_security`
+- [`website`](modules/static.js.source_manager.js.md#website) function in `static/js/source_manager.js`
 - [`weight`](modules/estorides_core.hypothesis_engine.py.md#evidence-weight) attribute of `Evidence` in `estorides_core.hypothesis_engine`
 - [`weight`](modules/estorides_core.graph_rag_search.py.md#ragrelation-weight) attribute of `RagRelation` in `estorides_core.graph_rag_search`
 - [`WIKIDATA_ENDPOINT`](modules/estorides_core.intel_resolver.py.md#wikidata_endpoint) constant in `estorides_core.intel_resolver`
@@ -2453,7 +2583,12 @@
 - [`word_count`](modules/estorides_export.recon_report.py.md#reportresult-word_count) attribute of `ReportResult` in `estorides_export.recon_report`
 - [`write_bundle`](modules/estorides_core.lan_bundle.py.md#write_bundle) function in `estorides_core.lan_bundle`
 - [`write_flat_lists`](modules/estorides_core.scope.py.md#write_flat_lists) function in `estorides_core.scope`
-- [`write_source_file`](modules/estorides_core.source_loader.py.md#sourceregistry-write_source_file) method of `SourceRegistry` in `estorides_core.source_loader`
-- [`writeForm`](modules/static.js.source_manager.js.md#writeform) function in `static/js/source_manager.js`
 - [`writeHash`](modules/static.js.graph_bundle.js.md#writehash) function in `static/js/graph_bundle.js`
 - [`writeHash`](modules/static.js.graph_force.js.md#writehash) function in `static/js/graph_force.js`
+
+<a id="y"></a>
+
+## Y
+
+- [`yaml_paths`](modules/estorides_core.user_catalog.py.md#yaml_paths) function in `estorides_core.user_catalog`
+- [`YamlFolder`](modules/estorides_core.user_catalog.py.md#yamlfolder) class in `estorides_core.user_catalog`

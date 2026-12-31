@@ -1,41 +1,10 @@
-# Subsystem: tests (page 1 of 5)
-Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md), [KB_tests_p3.md](KB_tests_p3.md), [KB_tests_p4.md](KB_tests_p4.md), [KB_tests_p5.md](KB_tests_p5.md)
+# Subsystem: tests (page 1 of 6)
+Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md), [KB_tests_p3.md](KB_tests_p3.md), [KB_tests_p4.md](KB_tests_p4.md), [KB_tests_p5.md](KB_tests_p5.md), [KB_tests_p6.md](KB_tests_p6.md)
 
 ## tests/conftest.py
 - Doc: Pytest configuration and shared fixtures for the estorides test suite.
 - Layer: testing
 - Language: py
-
-## tests/test_active_recon.py
-- Doc: ATDD + BDD tests for estorides_core.active_recon.
-- Layer: testing
-- Language: py
-- Symbols:
-  - `TestNmapResult` (class, line 24) `class TestNmapResult`
-  - `TestNiktoResult` (class, line 45) `class TestNiktoResult`
-  - `TestSqlmapResult` (class, line 58) `class TestSqlmapResult`
-  - `TestDnsreconResult` (class, line 71) `class TestDnsreconResult`
-  - `TestTheHarvesterResult` (class, line 84) `class TestTheHarvesterResult`
-  - `TestResultTypes` (class, line 97) `class TestResultTypes`
-  - `TestErrorResultsFlowThrough` (class, line 135) `class TestErrorResultsFlowThrough`
-  - `test_run_nmap_returns_result` (method, line 25) `def test_run_nmap_returns_result(self)`
-  - `test_nmap_result_has_to_dict` (method, line 29) `def test_nmap_result_has_to_dict(self)`
-  - `test_nmap_result_to_entities_is_list` (method, line 38) `def test_nmap_result_to_entities_is_list(self)`
-  - `test_run_nikto_returns_result` (method, line 46) `def test_run_nikto_returns_result(self)`
-  - `test_nikto_result_has_to_dict` (method, line 50) `def test_nikto_result_has_to_dict(self)`
-  - `test_run_sqlmap_returns_result` (method, line 59) `def test_run_sqlmap_returns_result(self)`
-  - `test_sqlmap_result_has_to_dict` (method, line 63) `def test_sqlmap_result_has_to_dict(self)`
-  - `test_run_dnsrecon_returns_result` (method, line 72) `def test_run_dnsrecon_returns_result(self)`
-  - `test_dnsrecon_result_has_to_dict` (method, line 76) `def test_dnsrecon_result_has_to_dict(self)`
-  - `test_run_theHarvester_returns_result` (method, line 85) `def test_run_theHarvester_returns_result(self)`
-  - `test_harvester_result_has_to_dict` (method, line 89) `def test_harvester_result_has_to_dict(self)`
-  - `test_nmap_result_is_dataclass` (method, line 98) `def test_nmap_result_is_dataclass(self)`
-  - `test_nikto_result_is_dataclass` (method, line 106) `def test_nikto_result_is_dataclass(self)`
-  - `test_sqlmap_result_is_dataclass` (method, line 113) `def test_sqlmap_result_is_dataclass(self)`
-  - `test_dnsrecon_result_is_dataclass` (method, line 120) `def test_dnsrecon_result_is_dataclass(self)`
-  - `test_harvester_result_is_dataclass` (method, line 127) `def test_harvester_result_is_dataclass(self)`
-  - `test_nmap_error_result_has_empty_entities` (method, line 136) `def test_nmap_error_result_has_empty_entities(self)`
-- Depends on: `estorides_core/active_recon.py`, `estorides_core/tool_runner.py`
 
 ## tests/test_aerospace.py
 - Doc: BDD tests for spec/aerospace.md.
@@ -215,11 +184,11 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md), [KB_tests_p
 - Layer: testing
 - Language: py
 - Symbols:
-  - `_ev` (function, line 12) `def _ev(ts)`
-  - `test_audit_log_appends` (function, line 22) `def test_audit_log_appends(tmp_path)`
-  - `test_audit_log_rotates_when_cap_exceeded` (function, line 31) `def test_audit_log_rotates_when_cap_exceeded(tmp_path)`
-  - `test_audit_log_rotation_respects_keep_count` (function, line 48) `def test_audit_log_rotation_respects_keep_count(tmp_path)`
-  - `test_audit_log_no_rotation_when_disabled` (function, line 61) `def test_audit_log_no_rotation_when_disabled(tmp_path)`
+  - `_ev` (function, line 7) `def _ev(ts)`
+  - `test_audit_log_appends` (function, line 17) `def test_audit_log_appends(tmp_path)`
+  - `test_audit_log_rotates_when_cap_exceeded` (function, line 26) `def test_audit_log_rotates_when_cap_exceeded(tmp_path)`
+  - `test_audit_log_rotation_respects_keep_count` (function, line 43) `def test_audit_log_rotation_respects_keep_count(tmp_path)`
+  - `test_audit_log_no_rotation_when_disabled` (function, line 56) `def test_audit_log_no_rotation_when_disabled(tmp_path)`
 - Depends on: `estorides_core/audit.py`
 
 ## tests/test_auth_gate.py
@@ -454,6 +423,47 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md), [KB_tests_p
   - `test_malformed_numeric_env_does_not_break_import` (method, line 77) `def test_malformed_numeric_env_does_not_break_import(self)`
   - `test_exact_dedup_keys_are_stripped` (method, line 93) `def test_exact_dedup_keys_are_stripped(self)`
 - Depends on: `estorides_core/config.py`
+
+## tests/test_contact_gate.py
+- Doc: BDD tests for estorides_core.contact_gate (spec/contact_gate.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `TestSeedScope` (class, line 17) `class TestSeedScope`
+  - `TestRequestGrant` (class, line 49) `class TestRequestGrant`
+  - `TestOrchestratorCeiling` (class, line 68) `class TestOrchestratorCeiling`
+  - `_Sink` (class, line 96) `class _Sink`
+  - `_Runner` (class, line 101) `class _Runner`
+  - `TestPivotScope` (class, line 113) `class TestPivotScope`
+  - `TestWebRoutes` (class, line 124) `class TestWebRoutes`
+  - `TestConsentUi` (class, line 183) `class TestConsentUi`
+  - `test_s1_consented_target_is_active` (method, line 28) `def test_s1_consented_target_is_active(self, seed, target)`
+  - `test_s2_s5_s7_other_targets_stay_broker` (method, line 41) `def test_s2_s5_s7_other_targets_stay_broker(self, seed, target)`
+  - `test_seeds_without_network_scope` (method, line 45) `def test_seeds_without_network_scope(self, seed)`
+  - `test_strict_true_is_consent` (method, line 50) `def test_strict_true_is_consent(self)`
+  - `test_s4_anything_else_is_not_consent` (method, line 57) `def test_s4_anything_else_is_not_consent(self, body)`
+  - `test_s6_lan_ceiling_is_authoritative` (method, line 60) `def test_s6_lan_ceiling_is_authoritative(self)`
+  - `seen` (method, line 70) `def seen(self, monkeypatch)`
+  - `_run` (method, line 80) `def _run(self)`
+  - `test_ceiling_reaches_selection` (method, line 83) `def test_ceiling_reaches_selection(self, seen)`
+  - `test_s8_passive_only_wins` (method, line 88) `def test_s8_passive_only_wins(self, seen, monkeypatch)`
+  - `emit` (method, line 97) `def emit(self, event)`
+  - `__init__` (method, line 104) `def __init__(self)`
+  - `run` (method, line 107) `def run(self, query)`
+  - `test_s2_pivot_never_probes_third_parties` (method, line 114) `def test_s2_pivot_never_probes_third_parties(self)`
+  - `post` (method, line 128) `def post(self, monkeypatch)`
+  - `test_run` (method, line 138) `def test_run(self, post, monkeypatch)`
+  - `test_stream` (method, line 152) `def test_stream(self, post, monkeypatch)`
+  - `test_discover` (method, line 169) `def test_discover(self, post, monkeypatch)`
+  - `test_checkbox_is_unticked_and_sent_with_every_run` (method, line 184) `def test_checkbox_is_unticked_and_sent_with_every_run(self)`
+  - `fake` (function, line 73) `def fake(self, names)`
+  - `send` (function, line 133) `def send(url)`
+  - `fake_run` (function, line 141) `def fake_run(_self, _query)`
+  - `FakeEngine` (class, line 156) `class FakeEngine`
+  - `fake_start` (function, line 173) `def fake_start(_loop)`
+  - `__init__` (method, line 157) `def __init__(self)`
+  - `run` (method, line 160) `def run(self)`
+- Depends on: `estorides_core/__init__.py`, `estorides_core/config.py`, `estorides_core/contact_gate.py`, `estorides_core/orchestrator.py`, `estorides_core/pivot_engine.py`, `estorides_web.py`
 
 ## tests/test_csp_safe_styles.py
 - Doc: CSP-safe styles: regression tests for the inline-style bug introduced by the CSP tightening in...

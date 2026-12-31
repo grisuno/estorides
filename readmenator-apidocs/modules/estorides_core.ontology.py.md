@@ -51,9 +51,9 @@ classDiagram
     SanctionEntry : str id
     SanctionEntry : str schema
     SanctionEntry : str name
-    SanctionEntry : List[str] aliases
-    SanctionEntry : List[str] countries
-    SanctionEntry : List[str] programs
+    SanctionEntry : list[str] aliases
+    SanctionEntry : list[str] countries
+    SanctionEntry : list[str] programs
     SanctionEntry : str sanctions
     SanctionEntry : to_dict()
     class SanctionsIndex
@@ -102,7 +102,7 @@ flowchart LR
 
 ### `SanctionEntry`
 
-`class` `dataclass` | [estorides_core/ontology.py:70](../../estorides_core/ontology.py#L70)
+`class` `dataclass` | [estorides_core/ontology.py:68](../../estorides_core/ontology.py#L68)
 
 Decorators: `@dataclass`
 
@@ -117,9 +117,9 @@ class SanctionEntry
 | [`id`](#sanctionentry-id) | `str` |  |  |
 | [`schema`](#sanctionentry-schema) | `str` |  |  |
 | [`name`](#sanctionentry-name) | `str` |  |  |
-| [`aliases`](#sanctionentry-aliases) | `List[str]` | `field(default_factory=list)` |  |
-| [`countries`](#sanctionentry-countries) | `List[str]` | `field(default_factory=list)` |  |
-| [`programs`](#sanctionentry-programs) | `List[str]` | `field(default_factory=list)` |  |
+| [`aliases`](#sanctionentry-aliases) | `list[str]` | `field(default_factory=list)` |  |
+| [`countries`](#sanctionentry-countries) | `list[str]` | `field(default_factory=list)` |  |
+| [`programs`](#sanctionentry-programs) | `list[str]` | `field(default_factory=list)` |  |
 | [`sanctions`](#sanctionentry-sanctions) | `str` | `''` |  |
 
 **Members**
@@ -132,13 +132,13 @@ class SanctionEntry
 
 #### `SanctionEntry.to_dict`
 
-`method` | [estorides_core/ontology.py:79](../../estorides_core/ontology.py#L79)
+`method` | [estorides_core/ontology.py:77](../../estorides_core/ontology.py#L77)
 
 ```python
-def to_dict(self) -> Dict[str, Any]
+def to_dict(self) -> dict[str, Any]
 ```
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 ---
 
@@ -146,7 +146,7 @@ def to_dict(self) -> Dict[str, Any]
 
 ### `SanctionsIndex`
 
-`class` | [estorides_core/ontology.py:96](../../estorides_core/ontology.py#L96)
+`class` | [estorides_core/ontology.py:94](../../estorides_core/ontology.py#L94)
 
 ```python
 class SanctionsIndex
@@ -184,7 +184,7 @@ log a warning and fall back to in-memory only.
 
 #### `SanctionsIndex.__init__`
 
-`constructor` | [estorides_core/ontology.py:115](../../estorides_core/ontology.py#L115)
+`constructor` | [estorides_core/ontology.py:113](../../estorides_core/ontology.py#L113)
 
 ```python
 def __init__(self, *, url: str = SDN_CSV_URL, ttl_seconds: int = SDN_TTL_SECONDS, local_cache_path: str = SDN_LOCAL_CACHE) -> None
@@ -204,7 +204,7 @@ def __init__(self, *, url: str = SDN_CSV_URL, ttl_seconds: int = SDN_TTL_SECONDS
 
 #### `SanctionsIndex.is_ready`
 
-`method` | [estorides_core/ontology.py:131](../../estorides_core/ontology.py#L131)
+`method` | [estorides_core/ontology.py:129](../../estorides_core/ontology.py#L129)
 
 ```python
 def is_ready(self) -> bool
@@ -216,15 +216,15 @@ def is_ready(self) -> bool
 
 #### `SanctionsIndex.entries`
 
-`method` | [estorides_core/ontology.py:134](../../estorides_core/ontology.py#L134)
+`method` | [estorides_core/ontology.py:132](../../estorides_core/ontology.py#L132)
 
 ```python
-def entries(self) -> List[SanctionEntry]
+def entries(self) -> list[SanctionEntry]
 ```
 
 Return the current snapshot, loading if necessary.
 
-**Returns:** `List[SanctionEntry]`
+**Returns:** `list[SanctionEntry]`
 
 *Called by:* [`SanctionsIndex.lookup`](#sanctionsindex-lookup), [`SanctionsIndex.lookup_crypto`](#sanctionsindex-lookup_crypto), [`SanctionsIndex.size`](#sanctionsindex-size)
 
@@ -232,10 +232,10 @@ Return the current snapshot, loading if necessary.
 
 #### `SanctionsIndex.lookup`
 
-`method` | [estorides_core/ontology.py:141](../../estorides_core/ontology.py#L141)
+`method` | [estorides_core/ontology.py:138](../../estorides_core/ontology.py#L138)
 
 ```python
-def lookup(self, name: str) -> List[SanctionEntry]
+def lookup(self, name: str) -> list[SanctionEntry]
 ```
 
 Find sanction entries whose name or alias matches [`name`](#sanctionentry-name).
@@ -246,7 +246,7 @@ Find sanction entries whose name or alias matches [`name`](#sanctionentry-name).
 |---|---|---|---|
 | `name` | `str` |  |  |
 
-**Returns:** `List[SanctionEntry]`
+**Returns:** `list[SanctionEntry]`
 
 *Calls:* [`SanctionsIndex.entries`](#sanctionsindex-entries)
 
@@ -256,10 +256,10 @@ Find sanction entries whose name or alias matches [`name`](#sanctionentry-name).
 
 #### `SanctionsIndex.lookup_crypto`
 
-`method` | [estorides_core/ontology.py:151](../../estorides_core/ontology.py#L151)
+`method` | [estorides_core/ontology.py:146](../../estorides_core/ontology.py#L146)
 
 ```python
-def lookup_crypto(self, address: str) -> List[SanctionEntry]
+def lookup_crypto(self, address: str) -> list[SanctionEntry]
 ```
 
 Cross-check a BTC/ETH address against the SDN list.
@@ -277,7 +277,7 @@ the entries whose alias list contains the literal address.
 |---|---|---|---|
 | `address` | `str` |  |  |
 
-**Returns:** `List[SanctionEntry]`
+**Returns:** `list[SanctionEntry]`
 
 *Calls:* [`SanctionsIndex.entries`](#sanctionsindex-entries)
 
@@ -285,7 +285,7 @@ the entries whose alias list contains the literal address.
 
 #### `SanctionsIndex.size`
 
-`method` | [estorides_core/ontology.py:168](../../estorides_core/ontology.py#L168)
+`method` | [estorides_core/ontology.py:163](../../estorides_core/ontology.py#L163)
 
 ```python
 def size(self) -> int
@@ -301,7 +301,7 @@ def size(self) -> int
 
 ### `WikidataCache`
 
-`class` | [estorides_core/ontology.py:268](../../estorides_core/ontology.py#L268)
+`class` | [estorides_core/ontology.py:263](../../estorides_core/ontology.py#L263)
 
 ```python
 class WikidataCache
@@ -327,7 +327,7 @@ most common lookups in OSINT workflows.
 
 #### `WikidataCache.__init__`
 
-`constructor` | [estorides_core/ontology.py:276](../../estorides_core/ontology.py#L276)
+`constructor` | [estorides_core/ontology.py:271](../../estorides_core/ontology.py#L271)
 
 ```python
 def __init__(self, *, max_items: int = WIKIDATA_LRU_MAX, ttl: int = WIKIDATA_TTL_SECONDS) -> None
@@ -346,10 +346,10 @@ def __init__(self, *, max_items: int = WIKIDATA_LRU_MAX, ttl: int = WIKIDATA_TTL
 
 #### `WikidataCache.get`
 
-`method` | [estorides_core/ontology.py:282](../../estorides_core/ontology.py#L282)
+`method` | [estorides_core/ontology.py:277](../../estorides_core/ontology.py#L277)
 
 ```python
-def get(self, kind: str, value: str) -> Optional[List[Dict[str, Any]]]
+def get(self, kind: str, value: str) -> list[dict[str, Any]] | None
 ```
 
 **Parameters**
@@ -359,16 +359,16 @@ def get(self, kind: str, value: str) -> Optional[List[Dict[str, Any]]]
 | `kind` | `str` |  |  |
 | `value` | `str` |  |  |
 
-**Returns:** `Optional[List[Dict[str, Any]]]`
+**Returns:** `list[dict[str, Any]] | None`
 
 <a id="wikidatacache-put"></a>
 
 #### `WikidataCache.put`
 
-`method` | [estorides_core/ontology.py:296](../../estorides_core/ontology.py#L296)
+`method` | [estorides_core/ontology.py:291](../../estorides_core/ontology.py#L291)
 
 ```python
-def put(self, kind: str, value: str, payload: List[Dict[str, Any]]) -> None
+def put(self, kind: str, value: str, payload: list[dict[str, Any]]) -> None
 ```
 
 **Parameters**
@@ -377,25 +377,25 @@ def put(self, kind: str, value: str, payload: List[Dict[str, Any]]) -> None
 |---|---|---|---|
 | `kind` | `str` |  |  |
 | `value` | `str` |  |  |
-| `payload` | `List[Dict[str, Any]]` |  |  |
+| `payload` | `list[dict[str, Any]]` |  |  |
 
 <a id="wikidatacache-stats"></a>
 
 #### `WikidataCache.stats`
 
-`method` | [estorides_core/ontology.py:304](../../estorides_core/ontology.py#L304)
+`method` | [estorides_core/ontology.py:299](../../estorides_core/ontology.py#L299)
 
 ```python
-def stats(self) -> Dict[str, int]
+def stats(self) -> dict[str, int]
 ```
 
-**Returns:** `Dict[str, int]`
+**Returns:** `dict[str, int]`
 
 <a id="wikidatacache-clear"></a>
 
 #### `WikidataCache.clear`
 
-`method` | [estorides_core/ontology.py:308](../../estorides_core/ontology.py#L308)
+`method` | [estorides_core/ontology.py:303](../../estorides_core/ontology.py#L303)
 
 ```python
 def clear(self) -> None
@@ -407,7 +407,7 @@ def clear(self) -> None
 
 ### `OntologyEngine`
 
-`class` | [estorides_core/ontology.py:314](../../estorides_core/ontology.py#L314)
+`class` | [estorides_core/ontology.py:309](../../estorides_core/ontology.py#L309)
 
 ```python
 class OntologyEngine
@@ -428,7 +428,7 @@ Hands out the sanction index and wikidata cache.
 
 #### `OntologyEngine.__init__`
 
-`constructor` | [estorides_core/ontology.py:317](../../estorides_core/ontology.py#L317)
+`constructor` | [estorides_core/ontology.py:312](../../estorides_core/ontology.py#L312)
 
 ```python
 def __init__(self) -> None
@@ -440,10 +440,10 @@ def __init__(self) -> None
 
 #### `OntologyEngine.check_observation`
 
-`method` | [estorides_core/ontology.py:321](../../estorides_core/ontology.py#L321)
+`method` | [estorides_core/ontology.py:316](../../estorides_core/ontology.py#L316)
 
 ```python
-def check_observation(self, observation: Dict[str, Any]) -> Dict[str, Any]
+def check_observation(self, observation: dict[str, Any]) -> dict[str, Any]
 ```
 
 Run a single observation through the ontology.
@@ -464,9 +464,9 @@ line ("SANCTIONED — OFAC SDN match on registrant").
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `observation` | `Dict[str, Any]` |  |  |
+| `observation` | `dict[str, Any]` |  |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Calls:* [`SanctionsIndex.lookup`](#sanctionsindex-lookup)
 
@@ -478,7 +478,7 @@ line ("SANCTIONED — OFAC SDN match on registrant").
 
 ### `SDN_CSV_URL`
 
-`constant` | [estorides_core/ontology.py:58](../../estorides_core/ontology.py#L58)
+`constant` | [estorides_core/ontology.py:56](../../estorides_core/ontology.py#L56)
 
 ```python
 SDN_CSV_URL = 'https://data.opensanctions.org/datasets/latest/us_ofac_sdn/targets.simple.csv'
@@ -490,7 +490,7 @@ SDN_CSV_URL = 'https://data.opensanctions.org/datasets/latest/us_ofac_sdn/target
 
 ### `SDN_LOCAL_CACHE`
 
-`constant` | [estorides_core/ontology.py:61](../../estorides_core/ontology.py#L61)
+`constant` | [estorides_core/ontology.py:59](../../estorides_core/ontology.py#L59)
 
 ```python
 SDN_LOCAL_CACHE: str = str(DATA_DIR / 'ontology_sdn.json')
@@ -502,7 +502,7 @@ SDN_LOCAL_CACHE: str = str(DATA_DIR / 'ontology_sdn.json')
 
 ### `SDN_TTL_SECONDS`
 
-`constant` | [estorides_core/ontology.py:62](../../estorides_core/ontology.py#L62)
+`constant` | [estorides_core/ontology.py:60](../../estorides_core/ontology.py#L60)
 
 ```python
 SDN_TTL_SECONDS: int = 24 * 60 * 60
@@ -514,7 +514,7 @@ SDN_TTL_SECONDS: int = 24 * 60 * 60
 
 ### `WIKIDATA_TTL_SECONDS`
 
-`constant` | [estorides_core/ontology.py:63](../../estorides_core/ontology.py#L63)
+`constant` | [estorides_core/ontology.py:61](../../estorides_core/ontology.py#L61)
 
 ```python
 WIKIDATA_TTL_SECONDS: int = 24 * 60 * 60
@@ -526,7 +526,7 @@ WIKIDATA_TTL_SECONDS: int = 24 * 60 * 60
 
 ### `WIKIDATA_LRU_MAX`
 
-`constant` | [estorides_core/ontology.py:64](../../estorides_core/ontology.py#L64)
+`constant` | [estorides_core/ontology.py:62](../../estorides_core/ontology.py#L62)
 
 ```python
 WIKIDATA_LRU_MAX: int = 10000
@@ -538,7 +538,7 @@ WIKIDATA_LRU_MAX: int = 10000
 
 ### `WIKIDATA_ENDPOINT`
 
-`constant` | [estorides_core/ontology.py:65](../../estorides_core/ontology.py#L65)
+`constant` | [estorides_core/ontology.py:63](../../estorides_core/ontology.py#L63)
 
 ```python
 WIKIDATA_ENDPOINT: str = 'https://query.wikidata.org/sparql'
@@ -550,7 +550,7 @@ WIKIDATA_ENDPOINT: str = 'https://query.wikidata.org/sparql'
 
 ### `WIKIDATA_UA`
 
-`constant` | [estorides_core/ontology.py:66](../../estorides_core/ontology.py#L66)
+`constant` | [estorides_core/ontology.py:64](../../estorides_core/ontology.py#L64)
 
 ```python
 WIKIDATA_UA: str = 'Estorides/1.0 (+open-source OSINT platform; ontology engine)'

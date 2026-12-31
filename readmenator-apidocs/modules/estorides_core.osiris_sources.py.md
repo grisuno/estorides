@@ -7,7 +7,7 @@ estorides_core.osiris_sources ============================= Extra OSINT endpoint
 Each function returns a Flask Response-ready dict; the Blueprint in [`estorides_web`](estorides_web.py.md) wires them up to public routes.
 
 Why a separate module:
-  The main 99 sources are YAML-defined and go through the orchestrator
+  The main sources are YAML-defined and go through the orchestrator
   pipeline (parser → entity extraction → KG). The Osiris-style
   endpoints are narrower: they hit a single free API and return a
   flat JSON response without going through the orchestrator. Mixing
@@ -54,10 +54,10 @@ flowchart LR
 
 ### `fetch_bgp`
 
-`function` | [estorides_core/osiris_sources.py:119](../../estorides_core/osiris_sources.py#L119)
+`function` | [estorides_core/osiris_sources.py:117](../../estorides_core/osiris_sources.py#L117)
 
 ```python
-def fetch_bgp(query: str) -> Dict[str, Any]
+def fetch_bgp(query: str) -> dict[str, Any]
 ```
 
 Look up an IP or AS number against bgpview.io (free, no key).
@@ -68,7 +68,7 @@ Look up an IP or AS number against bgpview.io (free, no key).
 |---|---|---|---|
 | `query` | `str` |  |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Calls:* [`assert_safe`](estorides_core.ssrf_guard.py.md#assert_safe)
 
@@ -80,10 +80,10 @@ Look up an IP or AS number against bgpview.io (free, no key).
 
 ### `fetch_mac`
 
-`function` | [estorides_core/osiris_sources.py:185](../../estorides_core/osiris_sources.py#L185)
+`function` | [estorides_core/osiris_sources.py:183](../../estorides_core/osiris_sources.py#L183)
 
 ```python
-def fetch_mac(mac: str) -> Dict[str, Any]
+def fetch_mac(mac: str) -> dict[str, Any]
 ```
 
 Look up a MAC address against macvendors.co (free, no key).
@@ -94,7 +94,7 @@ Look up a MAC address against macvendors.co (free, no key).
 |---|---|---|---|
 | `mac` | `str` |  |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Calls:* [`assert_safe`](estorides_core.ssrf_guard.py.md#assert_safe)
 
@@ -106,10 +106,10 @@ Look up a MAC address against macvendors.co (free, no key).
 
 ### `fetch_phone`
 
-`function` | [estorides_core/osiris_sources.py:233](../../estorides_core/osiris_sources.py#L233)
+`function` | [estorides_core/osiris_sources.py:231](../../estorides_core/osiris_sources.py#L231)
 
 ```python
-def fetch_phone(number: str) -> Dict[str, Any]
+def fetch_phone(number: str) -> dict[str, Any]
 ```
 
 Best-effort phone geolocation.
@@ -125,7 +125,7 @@ with Osiris' /api/osint/phone.
 |---|---|---|---|
 | `number` | `str` |  |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Called by:* [`create_app`](estorides_web.py.md#create_app)
 
@@ -135,10 +135,10 @@ with Osiris' /api/osint/phone.
 
 ### `fetch_github_user`
 
-`function` | [estorides_core/osiris_sources.py:302](../../estorides_core/osiris_sources.py#L302)
+`function` | [estorides_core/osiris_sources.py:300](../../estorides_core/osiris_sources.py#L300)
 
 ```python
-def fetch_github_user(username: str) -> Dict[str, Any]
+def fetch_github_user(username: str) -> dict[str, Any]
 ```
 
 Look up a GitHub user (keyless, rate-limited).
@@ -149,7 +149,7 @@ Look up a GitHub user (keyless, rate-limited).
 |---|---|---|---|
 | `username` | `str` |  |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Calls:* [`assert_safe`](estorides_core.ssrf_guard.py.md#assert_safe)
 
@@ -161,10 +161,10 @@ Look up a GitHub user (keyless, rate-limited).
 
 ### `fetch_leaks`
 
-`function` | [estorides_core/osiris_sources.py:356](../../estorides_core/osiris_sources.py#L356)
+`function` | [estorides_core/osiris_sources.py:354](../../estorides_core/osiris_sources.py#L354)
 
 ```python
-def fetch_leaks(email: str) -> Dict[str, Any]
+def fetch_leaks(email: str) -> dict[str, Any]
 ```
 
 Breach analytics for `email` via xposedornot (free, no key).
@@ -175,7 +175,7 @@ Breach analytics for `email` via xposedornot (free, no key).
 |---|---|---|---|
 | `email` | `str` |  |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Calls:* [`assert_safe`](estorides_core.ssrf_guard.py.md#assert_safe)
 
@@ -187,10 +187,10 @@ Breach analytics for `email` via xposedornot (free, no key).
 
 ### `fetch_cisa_kev`
 
-`function` | [estorides_core/osiris_sources.py:400](../../estorides_core/osiris_sources.py#L400)
+`function` | [estorides_core/osiris_sources.py:398](../../estorides_core/osiris_sources.py#L398)
 
 ```python
-def fetch_cisa_kev(limit: int = 10, days: int = 30) -> Dict[str, Any]
+def fetch_cisa_kev(limit: int = 10, days: int = 30) -> dict[str, Any]
 ```
 
 Recently-added CVEs from the CISA KEV feed (authoritative).
@@ -202,7 +202,7 @@ Recently-added CVEs from the CISA KEV feed (authoritative).
 | `limit` | `int` | `10` |  |
 | `days` | `int` | `30` |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Called by:* [`create_app`](estorides_web.py.md#create_app)
 
@@ -212,10 +212,10 @@ Recently-added CVEs from the CISA KEV feed (authoritative).
 
 ### `fetch_malware_c2`
 
-`function` | [estorides_core/osiris_sources.py:452](../../estorides_core/osiris_sources.py#L452)
+`function` | [estorides_core/osiris_sources.py:450](../../estorides_core/osiris_sources.py#L450)
 
 ```python
-def fetch_malware_c2(limit: int = 200) -> Dict[str, Any]
+def fetch_malware_c2(limit: int = 200) -> dict[str, Any]
 ```
 
 Active botnet C2 (Feodo) + recent malware URLs (URLhaus).
@@ -230,7 +230,7 @@ threats in the same country don't stack on the same pixel.
 |---|---|---|---|
 | `limit` | `int` | `200` |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Calls:* [`assert_safe`](estorides_core.ssrf_guard.py.md#assert_safe)
 
@@ -244,10 +244,10 @@ threats in the same country don't stack on the same pixel.
 
 ### `COUNTRY_CENTROIDS`
 
-`constant` | [estorides_core/osiris_sources.py:47](../../estorides_core/osiris_sources.py#L47)
+`constant` | [estorides_core/osiris_sources.py:45](../../estorides_core/osiris_sources.py#L45)
 
 ```python
-COUNTRY_CENTROIDS: Dict[str, Tuple[float, float]]
+COUNTRY_CENTROIDS: dict[str, tuple[float, float]]
 ```
 
 ---
@@ -256,7 +256,7 @@ COUNTRY_CENTROIDS: Dict[str, Tuple[float, float]]
 
 ### `CACHE_DIR`
 
-`constant` | [estorides_core/osiris_sources.py:70](../../estorides_core/osiris_sources.py#L70)
+`constant` | [estorides_core/osiris_sources.py:68](../../estorides_core/osiris_sources.py#L68)
 
 ```python
 CACHE_DIR: Path

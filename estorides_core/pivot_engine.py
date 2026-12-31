@@ -135,6 +135,7 @@ class EntityRunner(Protocol):
         max_contact: str | None = None,
         source_names: list[str] | None = None,
         tool_limits: ToolLimits | None = None,
+        query_type: str | None = None,
     ) -> dict[str, Any]:
         ...
 
@@ -403,6 +404,7 @@ class PivotEngine:
                 max_contact=min(self._grant.ceiling_for(lead.value), self._max_contact, key=contact_level),
                 source_names=self._source_names,
                 tool_limits=ToolLimits(wait_s=wait, should_stop=self._should_stop),
+                query_type=lead.entity_type,
             )
         except Exception as e:
             budget.steps_done += 1

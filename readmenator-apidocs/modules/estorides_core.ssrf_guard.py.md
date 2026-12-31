@@ -57,7 +57,7 @@ classDiagram
     GuardResult : bool allowed
     GuardResult : str reason
     GuardResult : str host
-    GuardResult : FrozenSet[str] resolved
+    GuardResult : frozenset[str] resolved
     class SSRFError
     <<exception>> SSRFError
 ```
@@ -98,7 +98,7 @@ class GuardResult
 | [`allowed`](#guardresult-allowed) | `bool` |  |  |
 | [`reason`](#guardresult-reason) | `str` | `''` |  |
 | [`host`](#guardresult-host) | `str` | `''` |  |
-| [`resolved`](#guardresult-resolved) | `FrozenSet[str]` | `frozenset()` |  |
+| [`resolved`](#guardresult-resolved) | `frozenset[str]` | `frozenset()` |  |
 
 ---
 
@@ -159,7 +159,7 @@ Validate a URL for outbound fetch.
 def assert_safe(url: str) -> None
 ```
 
-Raise SSRFError if `url` is not safe to fetch.
+Raise SSRFError if [`url`](static.js.source_manager.js.md#url) is not safe to fetch.
 
 **Parameters**
 

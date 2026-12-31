@@ -86,7 +86,7 @@ flowchart LR
 
 ### `WatchTarget`
 
-`class` `dataclass` | [estorides_core/monitoring.py:91](../../estorides_core/monitoring.py#L91)
+`class` `dataclass` | [estorides_core/monitoring.py:92](../../estorides_core/monitoring.py#L92)
 
 Decorators: `@dataclass`
 
@@ -124,7 +124,7 @@ A recurring OSINT investigation.
 
 #### `WatchTarget.to_dict`
 
-`method` | [estorides_core/monitoring.py:110](../../estorides_core/monitoring.py#L110)
+`method` | [estorides_core/monitoring.py:111](../../estorides_core/monitoring.py#L111)
 
 ```python
 def to_dict(self) -> dict[str, Any]
@@ -136,7 +136,7 @@ def to_dict(self) -> dict[str, Any]
 
 #### `WatchTarget.from_dict`
 
-`classmethod` | [estorides_core/monitoring.py:126](../../estorides_core/monitoring.py#L126)
+`classmethod` | [estorides_core/monitoring.py:127](../../estorides_core/monitoring.py#L127)
 
 Decorators: `@classmethod`
 
@@ -156,7 +156,7 @@ def from_dict(cls, d: dict[str, Any]) -> WatchTarget
 
 #### `WatchTarget.from_row`
 
-`classmethod` | [estorides_core/monitoring.py:142](../../estorides_core/monitoring.py#L142)
+`classmethod` | [estorides_core/monitoring.py:143](../../estorides_core/monitoring.py#L143)
 
 Decorators: `@classmethod`
 
@@ -180,7 +180,7 @@ def from_row(cls, row: sqlite3.Row) -> WatchTarget
 
 ### `WatchStore`
 
-`class` | [estorides_core/monitoring.py:155](../../estorides_core/monitoring.py#L155)
+`class` | [estorides_core/monitoring.py:175](../../estorides_core/monitoring.py#L175)
 
 ```python
 class WatchStore(SqliteStore)
@@ -209,7 +209,7 @@ Thread-safe SQLite store for watch targets.
 
 #### `WatchStore.create_watch`
 
-`method` | [estorides_core/monitoring.py:162](../../estorides_core/monitoring.py#L162)
+`method` | [estorides_core/monitoring.py:182](../../estorides_core/monitoring.py#L182)
 
 ```python
 def create_watch(self, watch: WatchTarget) -> WatchTarget
@@ -229,7 +229,7 @@ Persist a new watch target.
 
 #### `WatchStore.get_watch`
 
-`method` | [estorides_core/monitoring.py:177](../../estorides_core/monitoring.py#L177)
+`method` | [estorides_core/monitoring.py:197](../../estorides_core/monitoring.py#L197)
 
 ```python
 def get_watch(self, watch_id: str) -> WatchTarget | None
@@ -249,7 +249,7 @@ def get_watch(self, watch_id: str) -> WatchTarget | None
 
 #### `WatchStore.update_watch`
 
-`method` | [estorides_core/monitoring.py:186](../../estorides_core/monitoring.py#L186)
+`method` | [estorides_core/monitoring.py:206](../../estorides_core/monitoring.py#L206)
 
 ```python
 def update_watch(self, watch: WatchTarget) -> WatchTarget
@@ -267,7 +267,7 @@ def update_watch(self, watch: WatchTarget) -> WatchTarget
 
 #### `WatchStore.delete_watch`
 
-`method` | [estorides_core/monitoring.py:199](../../estorides_core/monitoring.py#L199)
+`method` | [estorides_core/monitoring.py:219](../../estorides_core/monitoring.py#L219)
 
 ```python
 def delete_watch(self, watch_id: str) -> None
@@ -283,7 +283,7 @@ def delete_watch(self, watch_id: str) -> None
 
 #### `WatchStore.list_watches`
 
-`method` | [estorides_core/monitoring.py:203](../../estorides_core/monitoring.py#L203)
+`method` | [estorides_core/monitoring.py:223](../../estorides_core/monitoring.py#L223)
 
 ```python
 def list_watches(self, enabled_only: bool = False) -> list[WatchTarget]
@@ -303,7 +303,7 @@ def list_watches(self, enabled_only: bool = False) -> list[WatchTarget]
 
 #### `WatchStore.due_watches`
 
-`method` | [estorides_core/monitoring.py:213](../../estorides_core/monitoring.py#L213)
+`method` | [estorides_core/monitoring.py:233](../../estorides_core/monitoring.py#L233)
 
 ```python
 def due_watches(self, now: float | None = None) -> list[WatchTarget]
@@ -325,7 +325,7 @@ Return enabled watches whose next_run_at <= now.
 
 #### `WatchStore.record_run_start`
 
-`method` | [estorides_core/monitoring.py:226](../../estorides_core/monitoring.py#L226)
+`method` | [estorides_core/monitoring.py:246](../../estorides_core/monitoring.py#L246)
 
 ```python
 def record_run_start(self, watch_id: str) -> int
@@ -345,7 +345,7 @@ Record a watch run start, return history entry id.
 
 #### `WatchStore.record_run_complete`
 
-`method` | [estorides_core/monitoring.py:236](../../estorides_core/monitoring.py#L236)
+`method` | [estorides_core/monitoring.py:255](../../estorides_core/monitoring.py#L255)
 
 ```python
 def record_run_complete(self, history_id: int, status: str = 'ok', entity_count: int = 0, obs_count: int = 0, error: str | None = None, alert_sent: bool = False) -> None
@@ -366,7 +366,7 @@ def record_run_complete(self, history_id: int, status: str = 'ok', entity_count:
 
 #### `WatchStore.history`
 
-`method` | [estorides_core/monitoring.py:249](../../estorides_core/monitoring.py#L249)
+`method` | [estorides_core/monitoring.py:268](../../estorides_core/monitoring.py#L268)
 
 ```python
 def history(self, watch_id: str, limit: int = 20) -> list[dict[str, Any]]
@@ -385,7 +385,7 @@ def history(self, watch_id: str, limit: int = 20) -> list[dict[str, Any]]
 
 #### `WatchStore.stats`
 
-`method` | [estorides_core/monitoring.py:266](../../estorides_core/monitoring.py#L266)
+`method` | [estorides_core/monitoring.py:285](../../estorides_core/monitoring.py#L285)
 
 ```python
 def stats(self) -> dict[str, Any]
@@ -399,7 +399,7 @@ def stats(self) -> dict[str, Any]
 
 ### `WatchScheduler`
 
-`class` | [estorides_core/monitoring.py:280](../../estorides_core/monitoring.py#L280)
+`class` | [estorides_core/monitoring.py:299](../../estorides_core/monitoring.py#L299)
 
 ```python
 class WatchScheduler
@@ -426,10 +426,10 @@ APScheduler by setting ESTORIDES_SCHEDULER_DRIVER=apscheduler.
 
 #### `WatchScheduler.__init__`
 
-`constructor` | [estorides_core/monitoring.py:287](../../estorides_core/monitoring.py#L287)
+`constructor` | [estorides_core/monitoring.py:306](../../estorides_core/monitoring.py#L306)
 
 ```python
-def __init__(self, store: WatchStore | None = None, runner: Callable[[WatchTarget], dict[str, Any]] | None = None, alerter: Any | None = None) -> None
+def __init__(self, store: WatchStore | None = None, runner: Runner | None = None, alerter: Any | None = None) -> None
 ```
 
 **Parameters**
@@ -437,7 +437,7 @@ def __init__(self, store: WatchStore | None = None, runner: Callable[[WatchTarge
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `store` | `WatchStore \| None` | `None` |  |
-| `runner` | `Callable[[WatchTarget], dict[str, Any]] \| None` | `None` |  |
+| `runner` | `Runner \| None` | `None` |  |
 | `alerter` | `Any \| None` | `None` |  |
 
 *Calls:* [`WatchStore`](#watchstore)
@@ -446,7 +446,7 @@ def __init__(self, store: WatchStore | None = None, runner: Callable[[WatchTarge
 
 #### `WatchScheduler.running`
 
-`property` | [estorides_core/monitoring.py:300](../../estorides_core/monitoring.py#L300)
+`property` | [estorides_core/monitoring.py:319](../../estorides_core/monitoring.py#L319)
 
 Decorators: `@property`
 
@@ -460,7 +460,7 @@ def running(self) -> bool
 
 #### `WatchScheduler.has_runner`
 
-`property` | [estorides_core/monitoring.py:304](../../estorides_core/monitoring.py#L304)
+`property` | [estorides_core/monitoring.py:323](../../estorides_core/monitoring.py#L323)
 
 Decorators: `@property`
 
@@ -476,7 +476,7 @@ True once an executor has been wired via set_runner().
 
 #### `WatchScheduler.start`
 
-`method` | [estorides_core/monitoring.py:308](../../estorides_core/monitoring.py#L308)
+`method` | [estorides_core/monitoring.py:327](../../estorides_core/monitoring.py#L327)
 
 ```python
 def start(self) -> None
@@ -486,7 +486,7 @@ def start(self) -> None
 
 #### `WatchScheduler.stop`
 
-`method` | [estorides_core/monitoring.py:319](../../estorides_core/monitoring.py#L319)
+`method` | [estorides_core/monitoring.py:338](../../estorides_core/monitoring.py#L338)
 
 ```python
 def stop(self) -> None
@@ -496,10 +496,10 @@ def stop(self) -> None
 
 #### `WatchScheduler.set_runner`
 
-`method` | [estorides_core/monitoring.py:325](../../estorides_core/monitoring.py#L325)
+`method` | [estorides_core/monitoring.py:344](../../estorides_core/monitoring.py#L344)
 
 ```python
-def set_runner(self, runner: Callable[[WatchTarget], dict[str, Any] | Awaitable[dict[str, Any]]]) -> None
+def set_runner(self, runner: Runner) -> None
 ```
 
 Set the orchestrator runner function (sync or async).
@@ -508,13 +508,13 @@ Set the orchestrator runner function (sync or async).
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `runner` | `Callable[[WatchTarget], dict[str, Any] \| Awaitable[dict[str, Any]]]` |  |  |
+| `runner` | `Runner` |  |  |
 
 <a id="watchscheduler-set_alerter"></a>
 
 #### `WatchScheduler.set_alerter`
 
-`method` | [estorides_core/monitoring.py:329](../../estorides_core/monitoring.py#L329)
+`method` | [estorides_core/monitoring.py:348](../../estorides_core/monitoring.py#L348)
 
 ```python
 def set_alerter(self, alerter: Any) -> None
@@ -536,7 +536,7 @@ Set the alert dispatcher.
 
 ### `MONITOR_DB`
 
-`constant` | [estorides_core/monitoring.py:39](../../estorides_core/monitoring.py#L39)
+`constant` | [estorides_core/monitoring.py:40](../../estorides_core/monitoring.py#L40)
 
 ```python
 MONITOR_DB: Path

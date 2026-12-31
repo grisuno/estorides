@@ -1,0 +1,10 @@
+name: freedom
+description: FreeDom headless browser (--headless/--impersonate) for pages that need a real TLS/JS engine.
+min_contact: none
+web_authorable: false
+os: any
+version_args: ["--version"]
+git:
+  repo_url: https://github.com/grisuno/FreeDom.git
+  install_path: freedom
+  install_command: make all

@@ -117,7 +117,7 @@ flowchart LR
 
 ### `FusionStore`
 
-`class` | [estorides_core/fusion_store.py:190](../../estorides_core/fusion_store.py#L190)
+`class` | [estorides_core/fusion_store.py:191](../../estorides_core/fusion_store.py#L191)
 
 ```python
 class FusionStore(SqliteStore)
@@ -152,10 +152,10 @@ provenance, properties and edges.
 
 #### `FusionStore.register_sources`
 
-`method` | [estorides_core/fusion_store.py:222](../../estorides_core/fusion_store.py#L222)
+`method` | [estorides_core/fusion_store.py:223](../../estorides_core/fusion_store.py#L223)
 
 ```python
-def register_sources(self, sources: Iterable[Dict[str, Any]]) -> None
+def register_sources(self, sources: Iterable[dict[str, Any]]) -> None
 ```
 
 Mirror the YAML source catalogue into the store.
@@ -168,16 +168,16 @@ the catalogue tracks edits to the YAML without losing fetch history.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `sources` | `Iterable[Dict[str, Any]]` |  |  |
+| `sources` | `Iterable[dict[str, Any]]` |  |  |
 
 <a id="fusionstore-add_observation"></a>
 
 #### `FusionStore.add_observation`
 
-`method` | [estorides_core/fusion_store.py:259](../../estorides_core/fusion_store.py#L259)
+`method` | [estorides_core/fusion_store.py:260](../../estorides_core/fusion_store.py#L260)
 
 ```python
-def add_observation(self, observation: Dict[str, Any], *, query: str = '', query_type: str = '', case_id: Optional[str] = None) -> None
+def add_observation(self, observation: dict[str, Any], *, query: str = '', query_type: str = '', case_id: str | None = None) -> None
 ```
 
 Fuse a single source response into the cross-run observation log and bump the source's fetch/ok counters.
@@ -186,19 +186,19 @@ Fuse a single source response into the cross-run observation log and bump the so
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `observation` | `Dict[str, Any]` |  |  |
+| `observation` | `dict[str, Any]` |  |  |
 | `query` | `str` | `''` |  |
 | `query_type` | `str` | `''` |  |
-| `case_id` | `Optional[str]` | `None` |  |
+| `case_id` | `str \| None` | `None` |  |
 
 <a id="fusionstore-fuse_entity"></a>
 
 #### `FusionStore.fuse_entity`
 
-`method` | [estorides_core/fusion_store.py:300](../../estorides_core/fusion_store.py#L300)
+`method` | [estorides_core/fusion_store.py:301](../../estorides_core/fusion_store.py#L301)
 
 ```python
-def fuse_entity(self, entity: Dict[str, Any], *, case_id: Optional[str] = None) -> str
+def fuse_entity(self, entity: dict[str, Any], *, case_id: str | None = None) -> str
 ```
 
 Fuse one entity into the canonical store and return its id.
@@ -217,8 +217,8 @@ unreliable source cannot override a well-corroborated primary one.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `entity` | `Dict[str, Any]` |  |  |
-| `case_id` | `Optional[str]` | `None` |  |
+| `entity` | `dict[str, Any]` |  |  |
+| `case_id` | `str \| None` | `None` |  |
 
 **Returns:** `str`
 
@@ -230,10 +230,10 @@ unreliable source cannot override a well-corroborated primary one.
 
 #### `FusionStore.fuse_entities`
 
-`method` | [estorides_core/fusion_store.py:403](../../estorides_core/fusion_store.py#L403)
+`method` | [estorides_core/fusion_store.py:404](../../estorides_core/fusion_store.py#L404)
 
 ```python
-def fuse_entities(self, entities: Iterable[Dict[str, Any]], *, case_id: Optional[str] = None) -> List[str]
+def fuse_entities(self, entities: Iterable[dict[str, Any]], *, case_id: str | None = None) -> list[str]
 ```
 
 Fuse a batch of entities, returning the list of fused ids.
@@ -242,10 +242,10 @@ Fuse a batch of entities, returning the list of fused ids.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `entities` | `Iterable[Dict[str, Any]]` |  |  |
-| `case_id` | `Optional[str]` | `None` |  |
+| `entities` | `Iterable[dict[str, Any]]` |  |  |
+| `case_id` | `str \| None` | `None` |  |
 
-**Returns:** `List[str]`
+**Returns:** `list[str]`
 
 *Calls:* [`FusionStore.fuse_entity`](#fusionstore-fuse_entity)
 
@@ -253,7 +253,7 @@ Fuse a batch of entities, returning the list of fused ids.
 
 #### `FusionStore.fuse_properties`
 
-`method` | [estorides_core/fusion_store.py:416](../../estorides_core/fusion_store.py#L416)
+`method` | [estorides_core/fusion_store.py:417](../../estorides_core/fusion_store.py#L417)
 
 ```python
 def fuse_properties(self, eid: str, parsed: Any, source: str) -> int
@@ -281,7 +281,7 @@ primary key means re-running the same source is idempotent while a
 
 #### `FusionStore.fuse_relationship`
 
-`method` | [estorides_core/fusion_store.py:462](../../estorides_core/fusion_store.py#L462)
+`method` | [estorides_core/fusion_store.py:463](../../estorides_core/fusion_store.py#L463)
 
 ```python
 def fuse_relationship(self, src_type: str, src_value: str, relation: str, dst_type: str, dst_value: str, *, source: str = '', confidence: float = 1.0) -> None
@@ -315,7 +315,7 @@ of a well-corroborated edge.
 
 #### `FusionStore.fuse_graph`
 
-`method` | [estorides_core/fusion_store.py:532](../../estorides_core/fusion_store.py#L532)
+`method` | [estorides_core/fusion_store.py:533](../../estorides_core/fusion_store.py#L533)
 
 ```python
 def fuse_graph(self, kg: Any) -> int
@@ -343,10 +343,10 @@ swallowed rather than aborting a run.
 
 #### `FusionStore.get_entity`
 
-`method` | [estorides_core/fusion_store.py:568](../../estorides_core/fusion_store.py#L568)
+`method` | [estorides_core/fusion_store.py:569](../../estorides_core/fusion_store.py#L569)
 
 ```python
-def get_entity(self, eid: str) -> Optional[Dict[str, Any]]
+def get_entity(self, eid: str) -> dict[str, Any] | None
 ```
 
 Return one fused entity with its provenance, properties and edges.
@@ -357,16 +357,16 @@ Return one fused entity with its provenance, properties and edges.
 |---|---|---|---|
 | `eid` | `str` |  |  |
 
-**Returns:** `Optional[Dict[str, Any]]`
+**Returns:** `dict[str, Any] | None`
 
 <a id="fusionstore-search_entities"></a>
 
 #### `FusionStore.search_entities`
 
-`method` | [estorides_core/fusion_store.py:614](../../estorides_core/fusion_store.py#L614)
+`method` | [estorides_core/fusion_store.py:615](../../estorides_core/fusion_store.py#L615)
 
 ```python
-def search_entities(self, term: str = '', etype: str = '', *, min_sources: int = 0, limit: int = 50) -> List[Dict[str, Any]]
+def search_entities(self, term: str = '', etype: str = '', *, min_sources: int = 0, limit: int = 50) -> list[dict[str, Any]]
 ```
 
 Search fused entities by value substring and/or type.
@@ -384,16 +384,16 @@ query. Ordered by source breadth then recency.
 | `min_sources` | `int` | `0` |  |
 | `limit` | `int` | `50` |  |
 
-**Returns:** `List[Dict[str, Any]]`
+**Returns:** `list[dict[str, Any]]`
 
 <a id="fusionstore-corroborated_properties"></a>
 
 #### `FusionStore.corroborated_properties`
 
-`method` | [estorides_core/fusion_store.py:657](../../estorides_core/fusion_store.py#L657)
+`method` | [estorides_core/fusion_store.py:658](../../estorides_core/fusion_store.py#L658)
 
 ```python
-def corroborated_properties(self, eid: str, min_sources: int = 2) -> List[Dict[str, Any]]
+def corroborated_properties(self, eid: str, min_sources: int = 2) -> list[dict[str, Any]]
 ```
 
 Return an entity's properties that at least ``min_sources`` distinct feeds independently asserted — the fusion store's confidence signal.
@@ -405,16 +405,16 @@ Return an entity's properties that at least ``min_sources`` distinct feeds indep
 | `eid` | `str` |  |  |
 | `min_sources` | `int` | `2` |  |
 
-**Returns:** `List[Dict[str, Any]]`
+**Returns:** `list[dict[str, Any]]`
 
 <a id="fusionstore-list_sources"></a>
 
 #### `FusionStore.list_sources`
 
-`method` | [estorides_core/fusion_store.py:674](../../estorides_core/fusion_store.py#L674)
+`method` | [estorides_core/fusion_store.py:675](../../estorides_core/fusion_store.py#L675)
 
 ```python
-def list_sources(self, limit: int = 200) -> List[Dict[str, Any]]
+def list_sources(self, limit: int = 200) -> list[dict[str, Any]]
 ```
 
 Return the source catalogue with accumulated fetch/ok counters.
@@ -425,21 +425,21 @@ Return the source catalogue with accumulated fetch/ok counters.
 |---|---|---|---|
 | `limit` | `int` | `200` |  |
 
-**Returns:** `List[Dict[str, Any]]`
+**Returns:** `list[dict[str, Any]]`
 
 <a id="fusionstore-stats"></a>
 
 #### `FusionStore.stats`
 
-`method` | [estorides_core/fusion_store.py:692](../../estorides_core/fusion_store.py#L692)
+`method` | [estorides_core/fusion_store.py:693](../../estorides_core/fusion_store.py#L693)
 
 ```python
-def stats(self) -> Dict[str, Any]
+def stats(self) -> dict[str, Any]
 ```
 
 One-glance dashboard of the fused store's size.
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 ---
 
@@ -449,10 +449,10 @@ One-glance dashboard of the fused store's size.
 
 ### `entity_id`
 
-`function` | [estorides_core/fusion_store.py:177](../../estorides_core/fusion_store.py#L177)
+`function` | [estorides_core/fusion_store.py:178](../../estorides_core/fusion_store.py#L178)
 
 ```python
-def entity_id(etype: str, value: str, normalized: Optional[str] = None) -> str
+def entity_id(etype: str, value: str, normalized: str | None = None) -> str
 ```
 
 Deterministic, run-independent id for an entity.
@@ -467,7 +467,7 @@ produced it — the property that makes cross-run fusion automatic.
 |---|---|---|---|
 | `etype` | `str` |  |  |
 | `value` | `str` |  |  |
-| `normalized` | `Optional[str]` | `None` |  |
+| `normalized` | `str \| None` | `None` |  |
 
 **Returns:** `str`
 
@@ -481,10 +481,10 @@ produced it — the property that makes cross-run fusion automatic.
 
 ### `open_store`
 
-`function` | [estorides_core/fusion_store.py:723](../../estorides_core/fusion_store.py#L723)
+`function` | [estorides_core/fusion_store.py:724](../../estorides_core/fusion_store.py#L724)
 
 ```python
-def open_store(path: Optional[Path] = None) -> Optional[FusionStore]
+def open_store(path: Path | None = None) -> FusionStore | None
 ```
 
 Open the fusion store, returning None instead of raising on failure.
@@ -497,9 +497,9 @@ investigation.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `path` | `Optional[Path]` | `None` |  |
+| `path` | `Path \| None` | `None` |  |
 
-**Returns:** `Optional[FusionStore]`
+**Returns:** `FusionStore | None`
 
 *Calls:* [`FusionStore`](#fusionstore)
 

@@ -47,7 +47,7 @@ flowchart LR
 
 ### `to_latin`
 
-`function` | [estorides_core/transliteration.py:87](../../estorides_core/transliteration.py#L87)
+`function` | [estorides_core/transliteration.py:86](../../estorides_core/transliteration.py#L86)
 
 ```python
 def to_latin(text: str) -> str
@@ -80,7 +80,7 @@ safe failure mode for fuzzy matching.
 
 ### `consonant_skeleton`
 
-`function` | [estorides_core/transliteration.py:112](../../estorides_core/transliteration.py#L112)
+`function` | [estorides_core/transliteration.py:111](../../estorides_core/transliteration.py#L111)
 
 ```python
 def consonant_skeleton(text: str) -> str
@@ -117,7 +117,7 @@ script that marks it with a diacritic instead of doubling the letter
 
 ### `is_non_latin`
 
-`function` | [estorides_core/transliteration.py:139](../../estorides_core/transliteration.py#L139)
+`function` | [estorides_core/transliteration.py:138](../../estorides_core/transliteration.py#L138)
 
 ```python
 def is_non_latin(text: str) -> bool

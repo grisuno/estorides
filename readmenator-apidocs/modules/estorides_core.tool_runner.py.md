@@ -1,10 +1,16 @@
 # `estorides_core.tool_runner`
 
-> Source: [estorides_core/tool_runner.py:1](../../estorides_core/tool_runner.py#L1) | language `py` | coverage 0.0% | [API index](../index.md)
+> Source: [estorides_core/tool_runner.py:1](../../estorides_core/tool_runner.py#L1) | language `py` | coverage 30.8% | [API index](../index.md)
+
+estorides_core.tool_runner ========================== Sandboxed execution of local CLI tools (``spec/tool_runner.md``).
+
+Argument lists only, allowlisted binaries, minimal environment, no stdin,
+output capped while reading, and the whole process group is killed when the
+tool ends, times out or reaches the cap. POSIX only.
 
 ## Contents
 
-- **Classes:** [`ToolResult`](#toolresult), [`ToolErrorResult`](#toolerrorresult)
+- **Classes:** [`ToolResult`](#toolresult), [`ToolErrorResult`](#toolerrorresult), [`ToolLimits`](#toollimits), [`ToolStopped`](#toolstopped)
 - **Exceptions:** [`ToolError`](#toolerror), [`ToolNotAllowedError`](#toolnotallowederror), [`ToolInjectionError`](#toolinjectionerror), [`ToolNotFoundError`](#toolnotfounderror), [`ToolTimeoutError`](#tooltimeouterror)
 - **Functions:** [`run_tool`](#run_tool)
 - **Constants:** [`SHELL_METACHAR_RE`](#shell_metachar_re)
@@ -37,7 +43,6 @@ classDiagram
     ToolResult : str  None error_code
     ToolResult : str  None error_message
     ToolResult : to_dict()
-    ToolResult : from_failure()
     class ToolErrorResult
     ToolErrorResult : str tool_name
     ToolErrorResult : str error_code
@@ -45,6 +50,10 @@ classDiagram
     ToolErrorResult : int  None exit_code
     ToolErrorResult : float duration_s
     ToolErrorResult : to_dict()
+    class ToolLimits
+    ToolLimits : float  None wait_s
+    ToolLimits : Callable[[], bool] should_stop
+    class ToolStopped
     ToolError <|-- ToolNotAllowedError
     ToolError <|-- ToolInjectionError
     ToolError <|-- ToolNotFoundError
@@ -60,8 +69,10 @@ flowchart LR
     n_estorides_core_tool_runner_py__run_tool(["run_tool"])
     n_estorides_core_tool_runner_py__ToolErrorResult(["ToolErrorResult"])
     n_estorides_core_tool_runner_py__ToolResult(["ToolResult"])
+    n_static_js_graph_force_js__fail["graph_force.fail"]
     n_estorides_core_tool_runner_py__run_tool --> n_estorides_core_tool_runner_py__ToolErrorResult
     n_estorides_core_tool_runner_py__run_tool --> n_estorides_core_tool_runner_py__ToolResult
+    n_estorides_core_tool_runner_py__run_tool -.-> n_static_js_graph_force_js__fail
 ```
 
 ## Classes
@@ -70,7 +81,7 @@ flowchart LR
 
 ### `ToolResult`
 
-`class` `dataclass` | [estorides_core/tool_runner.py:38](../../estorides_core/tool_runner.py#L38)
+`class` `dataclass` | [estorides_core/tool_runner.py:64](../../estorides_core/tool_runner.py#L64)
 
 Decorators: `@dataclass(frozen=True)`
 
@@ -99,13 +110,12 @@ class ToolResult
 | Member | Kind | Summary |
 |---|---|---|
 | [`to_dict`](#toolresult-to_dict) | method |  |
-| [`from_failure`](#toolresult-from_failure) | classmethod |  |
 
 <a id="toolresult-to_dict"></a>
 
 #### `ToolResult.to_dict`
 
-`method` | [estorides_core/tool_runner.py:51](../../estorides_core/tool_runner.py#L51)
+`method` | [estorides_core/tool_runner.py:77](../../estorides_core/tool_runner.py#L77)
 
 ```python
 def to_dict(self) -> dict[str, Any]
@@ -113,40 +123,13 @@ def to_dict(self) -> dict[str, Any]
 
 **Returns:** `dict[str, Any]`
 
-<a id="toolresult-from_failure"></a>
-
-#### `ToolResult.from_failure`
-
-`classmethod` | [estorides_core/tool_runner.py:59](../../estorides_core/tool_runner.py#L59)
-
-Decorators: `@classmethod`
-
-```python
-def from_failure(cls, tool_name: str, error_code: str, error_message: str, duration_s: float, exit_code: int | None = None, stdout: str = '', stderr: str = '', parsed_entities: list[dict[str, Any]] | None = None) -> ToolResult
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `tool_name` | `str` |  |  |
-| `error_code` | `str` |  |  |
-| `error_message` | `str` |  |  |
-| `duration_s` | `float` |  |  |
-| `exit_code` | `int \| None` | `None` |  |
-| `stdout` | `str` | `''` |  |
-| `stderr` | `str` | `''` |  |
-| `parsed_entities` | `list[dict[str, Any]] \| None` | `None` |  |
-
-**Returns:** `ToolResult`
-
 ---
 
 <a id="toolerrorresult"></a>
 
 ### `ToolErrorResult`
 
-`class` `dataclass` | [estorides_core/tool_runner.py:86](../../estorides_core/tool_runner.py#L86)
+`class` `dataclass` | [estorides_core/tool_runner.py:82](../../estorides_core/tool_runner.py#L82)
 
 Decorators: `@dataclass(frozen=True)`
 
@@ -174,7 +157,7 @@ class ToolErrorResult
 
 #### `ToolErrorResult.to_dict`
 
-`method` | [estorides_core/tool_runner.py:93](../../estorides_core/tool_runner.py#L93)
+`method` | [estorides_core/tool_runner.py:89](../../estorides_core/tool_runner.py#L89)
 
 ```python
 def to_dict(self) -> dict[str, Any]
@@ -184,13 +167,54 @@ def to_dict(self) -> dict[str, Any]
 
 ---
 
+<a id="toollimits"></a>
+
+### `ToolLimits`
+
+`class` `dataclass` | [estorides_core/tool_runner.py:207](../../estorides_core/tool_runner.py#L207)
+
+Decorators: `@dataclass(frozen=True)`
+
+```python
+class ToolLimits
+```
+
+How long a run waits for its tools, and whether it was stopped.
+
+Without [`wait_s`](#toollimits-wait_s) the run does not wait: tools finish on their own time.
+
+**Attributes**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| [`wait_s`](#toollimits-wait_s) | `float \| None` | `None` |  |
+| [`should_stop`](#toollimits-should_stop) | `Callable[[], bool]` | `_never` |  |
+
+---
+
+<a id="toolstopped"></a>
+
+### `ToolStopped`
+
+`class` | [estorides_core/tool_runner.py:216](../../estorides_core/tool_runner.py#L216)
+
+```python
+class ToolStopped(subprocess.TimeoutExpired)
+```
+
+Bases: `subprocess.TimeoutExpired`
+
+The run was stopped while the tool was working.
+
+---
+
 ## Exceptions
 
 <a id="toolerror"></a>
 
 ### `ToolError`
 
-`exception` | [estorides_core/tool_runner.py:17](../../estorides_core/tool_runner.py#L17)
+`exception` | [estorides_core/tool_runner.py:43](../../estorides_core/tool_runner.py#L43)
 
 ```python
 class ToolError(Exception)
@@ -206,7 +230,7 @@ Subclasses: [`ToolInjectionError`](#toolinjectionerror), [`ToolNotAllowedError`]
 
 ### `ToolNotAllowedError`
 
-`exception` | [estorides_core/tool_runner.py:21](../../estorides_core/tool_runner.py#L21)
+`exception` | [estorides_core/tool_runner.py:47](../../estorides_core/tool_runner.py#L47)
 
 ```python
 class ToolNotAllowedError(ToolError)
@@ -220,7 +244,7 @@ Bases: [`ToolError`](#toolerror)
 
 ### `ToolInjectionError`
 
-`exception` | [estorides_core/tool_runner.py:25](../../estorides_core/tool_runner.py#L25)
+`exception` | [estorides_core/tool_runner.py:51](../../estorides_core/tool_runner.py#L51)
 
 ```python
 class ToolInjectionError(ToolError)
@@ -234,7 +258,7 @@ Bases: [`ToolError`](#toolerror)
 
 ### `ToolNotFoundError`
 
-`exception` | [estorides_core/tool_runner.py:29](../../estorides_core/tool_runner.py#L29)
+`exception` | [estorides_core/tool_runner.py:55](../../estorides_core/tool_runner.py#L55)
 
 ```python
 class ToolNotFoundError(ToolError)
@@ -248,7 +272,7 @@ Bases: [`ToolError`](#toolerror)
 
 ### `ToolTimeoutError`
 
-`exception` | [estorides_core/tool_runner.py:33](../../estorides_core/tool_runner.py#L33)
+`exception` | [estorides_core/tool_runner.py:59](../../estorides_core/tool_runner.py#L59)
 
 ```python
 class ToolTimeoutError(ToolError)
@@ -264,11 +288,15 @@ Bases: [`ToolError`](#toolerror)
 
 ### `run_tool`
 
-`function` | [estorides_core/tool_runner.py:156](../../estorides_core/tool_runner.py#L156)
+`function` | [estorides_core/tool_runner.py:288](../../estorides_core/tool_runner.py#L288)
 
 ```python
-def run_tool(tool_name: str, args: list[str], target: str = '', timeout: int | None = None, max_output_bytes: int = TOOL_MAX_OUTPUT_BYTES, cwd: str | None = None) -> ToolResult | ToolErrorResult
+def run_tool(tool_name: str, args: list[str], target: str = '', timeout: int | None = None, max_output_bytes: int = TOOL_MAX_OUTPUT_BYTES, cwd: str | None = None, should_stop: Callable[[], bool] = _never) -> ToolResult | ToolErrorResult
 ```
+
+Run an allowlisted tool.
+
+Failures are values, never exceptions.
 
 **Parameters**
 
@@ -280,12 +308,11 @@ def run_tool(tool_name: str, args: list[str], target: str = '', timeout: int | N
 | `timeout` | `int \| None` | `None` |  |
 | `max_output_bytes` | `int` | `TOOL_MAX_OUTPUT_BYTES` |  |
 | `cwd` | `str \| None` | `None` |  |
+| `should_stop` | `Callable[[], bool]` | `_never` |  |
 
 **Returns:** `ToolResult | ToolErrorResult`
 
-*Calls:* [`ToolErrorResult`](#toolerrorresult), [`ToolResult`](#toolresult)
-
-*Called by:* [`run_dnsrecon`](estorides_core.active_recon.py.md#run_dnsrecon), [`run_nikto`](estorides_core.active_recon.py.md#run_nikto), [`run_nmap`](estorides_core.active_recon.py.md#run_nmap), [`run_sqlmap`](estorides_core.active_recon.py.md#run_sqlmap), [`run_theHarvester`](estorides_core.active_recon.py.md#run_theharvester)
+*Calls:* [`ToolErrorResult`](#toolerrorresult), [`ToolResult`](#toolresult), [`fail`](static.js.graph_force.js.md#fail)
 
 ---
 
@@ -295,10 +322,10 @@ def run_tool(tool_name: str, args: list[str], target: str = '', timeout: int | N
 
 ### `SHELL_METACHAR_RE`
 
-`constant` | [estorides_core/tool_runner.py:14](../../estorides_core/tool_runner.py#L14)
+`constant` | [estorides_core/tool_runner.py:33](../../estorides_core/tool_runner.py#L33)
 
 ```python
-SHELL_METACHAR_RE = __import__('re').compile('[;|`$()\\n\\r]')
+SHELL_METACHAR_RE = re.compile('[;|`$()\\n\\r]')
 ```
 
 ---

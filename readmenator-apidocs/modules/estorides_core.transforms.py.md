@@ -35,7 +35,7 @@ Transforms can also be added without code: drop a ``*.yaml`` file in
     engine: resolver
     relations: [resolves_to]
 
-Engines: ``resolver`` (filter over ``intel_resolver``), ``osiris_bgp`` /
+Engines: ``resolver`` (filter over `[`intel_resolver`](estorides_core.orchestrator.py.md#intel_resolver)`), ``osiris_bgp`` /
 ``osiris_leaks`` / ``osiris_github``, ``static`` (fixed nodes/links with
 ``{query}`` substitution). Loaded via [`TransformRegistry.load_yaml_dir`](#transformregistry-load_yaml_dir)
 (YAML multi-doc / lists, like ``source_loader``); broken files are skipped

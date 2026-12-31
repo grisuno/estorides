@@ -2,119 +2,119 @@
 
 Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
 
-- `estorides` | files=135 | mentions=284 | `app.py`, `estorides_cli.py`, `estorides_core/__init__.py`, `estorides_core/active_recon.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`
-- `when` | files=78 | mentions=168 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/case_crypto.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`
-- `not` | files=74 | mentions=154 | `app.py`, `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`
-- `source` | files=69 | mentions=344 | `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_kuzu.py`
-- `returns` | files=69 | mentions=197 | `estorides_cli.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/feeds.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_kuzu.py`
-- `run` | files=69 | mentions=187 | `estorides_cli.py`, `estorides_core/active_recon.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`
-- `empty` | files=62 | mentions=127 | `estorides_core/aerospace.py`, `estorides_core/aviation.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/entity_resolution.py`, `estorides_core/event_bus.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`, `estorides_core/job_registry.py`, `estorides_core/pagination.py`
-- `only` | files=61 | mentions=112 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/case_crypto.py`, `estorides_core/cases.py`, `estorides_core/config.py`
-- `one` | files=60 | mentions=169 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`
-- `dict` | files=59 | mentions=159 | `estorides_cli.py`, `estorides_core/active_recon.py`, `estorides_core/aerospace.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cloud_asset_discovery.py`, `estorides_core/code_exposure.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`
-- `bdd` | files=59 | mentions=66 | `tests/properties/test_observation_models_properties.py`, `tests/test_active_recon.py`, `tests/test_aerospace.py`, `tests/test_airports.py`, `tests/test_async_client.py`, `tests/test_aviation.py`, `tests/test_case_crypto.py`, `tests/test_change_detection.py`, `tests/test_cli_watch.py`, `tests/test_cloud_asset_discovery.py`
-- `never` | files=58 | mentions=135 | `estorides_cli.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/case_crypto.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`
-- `none` | files=57 | mentions=123 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/aviation.py`, `estorides_core/case_crypto.py`, `estorides_core/change_detection.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_store.py`
-- `list` | files=56 | mentions=149 | `estorides_cli.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`
-- `every` | files=52 | mentions=106 | `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`
-- `single` | files=52 | mentions=91 | `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/fusion_store.py`
-- `type` | files=50 | mentions=150 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/async_client.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`
-- `sources` | files=48 | mentions=144 | `estorides_cli.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`
-- `error` | files=47 | mentions=109 | `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/cloud_asset_discovery.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_store.py`, `estorides_core/graph_bundle.py`, `estorides_core/graph_force.py`, `estorides_core/lan_policy.py`, `estorides_core/observation_models.py`
-- `spec` | files=47 | mentions=91 | `estorides_core/parsers.py`, `estorides_core/search_telemetry.py`, `estorides_core/system_app_sources.py`, `estorides_export/stix.py`, `estorides_web.py`, `static/js/graph_force.js`, `tests/properties/test_change_detection_properties.py`, `tests/properties/test_hypothesis_engine_properties.py`, `tests/properties/test_observation_models_properties.py`, `tests/properties/test_search_telemetry_properties.py`
-- `return` | files=46 | mentions=133 | `estorides_core/aerospace.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/case_crypto.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`
-- `value` | files=46 | mentions=110 | `estorides_core/aerospace.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/fusion_analytics.py`, `estorides_core/fusion_store.py`
-- `entity` | files=45 | mentions=239 | `estorides_cli.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/fusion_analytics.py`, `estorides_core/fusion_store.py`
-- `default` | files=45 | mentions=83 | `estorides_cli.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/config.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/graph_bundle.py`, `estorides_core/graph_force.py`, `estorides_core/lan_bundle.py`, `estorides_core/lan_runner.py`
-- `all` | files=44 | mentions=77 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/alerter.py`, `estorides_core/aviation.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`, `estorides_core/job_registry.py`, `estorides_core/lan_bundle.py`
-- `safe` | files=44 | mentions=67 | `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_force.py`, `estorides_core/graph_kuzu.py`, `estorides_core/graph_rag_search.py`
-- `module` | files=44 | mentions=53 | `app.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_resolution.py`
-- `result` | files=43 | mentions=106 | `estorides_cli.py`, `estorides_core/active_recon.py`, `estorides_core/audit.py`, `estorides_core/cloud_asset_discovery.py`, `estorides_core/code_exposure.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/intel_resolver.py`, `estorides_core/lan_bundle.py`, `estorides_core/lan_runner.py`
-- `same` | files=43 | mentions=102 | `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/fusion_store.py`
-- `can` | files=43 | mentions=78 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`
-- `key` | files=42 | mentions=106 | `estorides_core/airports.py`, `estorides_core/async_client.py`, `estorides_core/case_crypto.py`, `estorides_core/change_detection.py`, `estorides_core/code_exposure.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`
-- `json` | files=42 | mentions=91 | `estorides_cli.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/entity_extraction.py`, `estorides_core/feeds.py`, `estorides_core/graph_force.py`, `estorides_core/intel_resolver.py`, `estorides_core/job_registry.py`, `estorides_core/knowledge_graph.py`
-- `without` | files=42 | mentions=66 | `estorides_core/aerospace.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/entity_resolution.py`, `estorides_core/event_bus.py`, `estorides_core/feeds.py`
-- `name` | files=41 | mentions=130 | `estorides_core/aerospace.py`, `estorides_core/change_detection.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/event_bus.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`, `estorides_core/graph_force.py`, `estorides_core/hypothesis_engine.py`, `estorides_core/intel_resolver.py`
-- `given` | files=41 | mentions=119 | `estorides_cli.py`, `estorides_core/airports.py`, `estorides_core/cases.py`, `estorides_core/entity_resolution.py`, `estorides_core/graph_kuzu.py`, `estorides_core/knowledge_graph.py`, `estorides_core/pagination.py`, `estorides_core/pivot_engine.py`, `estorides_core/relationship_inference.py`, `estorides_core/source_loader.py`
-- `path` | files=41 | mentions=100 | `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/hypothesis_engine.py`, `estorides_core/intel_resolver.py`, `estorides_core/lan_runner.py`, `estorides_core/ontology.py`, `estorides_core/pagination.py`
-- `raises` | files=41 | mentions=86 | `estorides_core/feeds.py`, `estorides_core/lan_bundle.py`, `estorides_core/lan_inventory.py`, `estorides_core/lan_policy.py`, `estorides_core/lan_runner.py`, `estorides_core/lan_scope.py`, `estorides_core/lan_web.py`, `estorides_core/observation_models.py`, `estorides_core/parsers.py`, `estorides_core/recon_fusion.py`
-- `each` | files=41 | mentions=63 | `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/event_bus.py`, `estorides_core/feeds.py`, `estorides_core/fusion_store.py`
-- `then` | files=40 | mentions=46 | `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/fusion_store.py`, `estorides_core/ontology.py`, `estorides_core/orchestrator.py`, `estorides_core/tool_install.py`, `estorides_core/transforms.py`
-- `data` | files=39 | mentions=80 | `.scratchpad/gfv2_data.py`, `estorides_core/airports.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/fusion_store.py`
-- `unknown` | files=38 | mentions=80 | `estorides_core/airports.py`, `estorides_core/aviation.py`, `estorides_core/config.py`, `estorides_core/feeds.py`, `estorides_core/graph_kuzu.py`, `estorides_core/lan_inventory.py`, `estorides_core/observation_models.py`, `estorides_core/parsers.py`, `estorides_core/reliability_scoring.py`, `estorides_core/scope.py`
-- `per` | files=38 | mentions=75 | `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`
-- `input` | files=37 | mentions=77 | `estorides_core/aviation.py`, `estorides_core/change_detection.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/graph_bundle.py`, `estorides_core/graph_force.py`, `estorides_core/hypothesis_engine.py`, `estorides_core/lan_bundle.py`, `estorides_core/lan_policy.py`, `estorides_core/reliability_scoring.py`
-- `must` | files=37 | mentions=74 | `estorides_core/audit.py`, `estorides_core/config.py`, `estorides_core/entity_store.py`, `estorides_core/observation_models.py`, `estorides_core/orchestrator.py`, `estorides_core/pivot_engine.py`, `estorides_core/relationship_inference.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_install.py`, `estorides_core/web_security.py`
-- `back` | files=37 | mentions=59 | `estorides_core/async_client.py`, `estorides_core/aviation.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/graph_kuzu.py`, `estorides_core/knowledge_graph.py`, `estorides_core/lan_bundle.py`
-- `first` | files=36 | mentions=55 | `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/fusion_store.py`, `estorides_core/lan_inventory.py`
-- `graph` | files=35 | mentions=152 | `estorides_cli.py`, `estorides_core/cases.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_bundle.py`, `estorides_core/graph_force.py`, `estorides_core/graph_kuzu.py`, `estorides_core/graph_rag_search.py`
-- `query` | files=35 | mentions=108 | `estorides_cli.py`, `estorides_core/airports.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/entity_extraction.py`, `estorides_core/feeds.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_kuzu.py`
-- `set` | files=35 | mentions=88 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/job_registry.py`
-- `build` | files=35 | mentions=58 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/aviation.py`, `estorides_core/change_detection.py`, `estorides_core/entity_resolution.py`, `estorides_core/graph_bundle.py`, `estorides_core/graph_force.py`, `estorides_core/graph_rag_search.py`, `estorides_core/hypothesis_engine.py`
+- `estorides` | files=149 | mentions=321 | `app.py`, `estorides_cli.py`, `estorides_cli_catalog.py`, `estorides_cli_sources.py`, `estorides_core/__init__.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`
+- `not` | files=93 | mentions=194 | `app.py`, `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`
+- `source` | files=88 | mentions=410 | `estorides_cli_sources.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`
+- `when` | files=84 | mentions=186 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/case_crypto.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/contact_gate.py`
+- `run` | files=80 | mentions=223 | `estorides_cli.py`, `estorides_cli_catalog.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/contact_gate.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`
+- `one` | files=78 | mentions=201 | `estorides_cli.py`, `estorides_cli_sources.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/contact_gate.py`
+- `only` | files=77 | mentions=135 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/case_crypto.py`, `estorides_core/cases.py`, `estorides_core/config.py`
+- `never` | files=76 | mentions=167 | `estorides_cli.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/case_crypto.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/contact_gate.py`, `estorides_core/declarative_parser.py`, `estorides_core/discoverer.py`
+- `spec` | files=74 | mentions=122 | `estorides_cli_sources.py`, `estorides_core/contact_gate.py`, `estorides_core/declarative_parser.py`, `estorides_core/parsers.py`, `estorides_core/plate.py`, `estorides_core/plate_web.py`, `estorides_core/profiles.py`, `estorides_core/search_telemetry.py`, `estorides_core/source_schema.py`, `estorides_core/source_trial.py`
+- `returns` | files=69 | mentions=195 | `estorides_cli.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/feeds.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_kuzu.py`
+- `every` | files=69 | mentions=134 | `estorides_cli_catalog.py`, `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`
+- `bdd` | files=67 | mentions=74 | `tests/properties/test_observation_models_properties.py`, `tests/test_aerospace.py`, `tests/test_airports.py`, `tests/test_async_client.py`, `tests/test_aviation.py`, `tests/test_case_crypto.py`, `tests/test_change_detection.py`, `tests/test_cli_watch.py`, `tests/test_cloud_asset_discovery.py`, `tests/test_code_exposure.py`
+- `empty` | files=63 | mentions=128 | `estorides_core/aerospace.py`, `estorides_core/aviation.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_resolution.py`, `estorides_core/event_bus.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`, `estorides_core/job_registry.py`
+- `list` | files=62 | mentions=156 | `estorides_cli.py`, `estorides_cli_catalog.py`, `estorides_cli_sources.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`
+- `none` | files=62 | mentions=133 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/aviation.py`, `estorides_core/case_crypto.py`, `estorides_core/change_detection.py`, `estorides_core/contact_gate.py`, `estorides_core/declarative_parser.py`
+- `sources` | files=61 | mentions=160 | `estorides_cli.py`, `estorides_cli_sources.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/contact_gate.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`
+- `dict` | files=60 | mentions=153 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cloud_asset_discovery.py`, `estorides_core/code_exposure.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`
+- `type` | files=55 | mentions=157 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/async_client.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`
+- `single` | files=53 | mentions=93 | `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/fusion_store.py`
+- `can` | files=53 | mentions=89 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/contact_gate.py`
+- `name` | files=52 | mentions=132 | `estorides_cli_sources.py`, `estorides_core/aerospace.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/event_bus.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`
+- `without` | files=52 | mentions=77 | `estorides_core/aerospace.py`, `estorides_core/alerter.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/entity_resolution.py`, `estorides_core/event_bus.py`, `estorides_core/feeds.py`
+- `value` | files=51 | mentions=121 | `estorides_core/aerospace.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/fusion_analytics.py`
+- `same` | files=51 | mentions=110 | `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/fusion_store.py`
+- `json` | files=50 | mentions=108 | `estorides_cli.py`, `estorides_cli_catalog.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/contact_gate.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/feeds.py`, `estorides_core/graph_force.py`
+- `default` | files=50 | mentions=87 | `estorides_cli.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/config.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/graph_bundle.py`, `estorides_core/graph_force.py`, `estorides_core/lan_bundle.py`, `estorides_core/lan_runner.py`
+- `key` | files=49 | mentions=125 | `estorides_core/airports.py`, `estorides_core/async_client.py`, `estorides_core/case_crypto.py`, `estorides_core/change_detection.py`, `estorides_core/code_exposure.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`
+- `each` | files=48 | mentions=70 | `estorides_cli.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/event_bus.py`
+- `error` | files=47 | mentions=113 | `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/cloud_asset_discovery.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_store.py`, `estorides_core/graph_bundle.py`, `estorides_core/graph_force.py`, `estorides_core/lan_policy.py`, `estorides_core/observation_models.py`
+- `raises` | files=47 | mentions=95 | `estorides_core/declarative_parser.py`, `estorides_core/feeds.py`, `estorides_core/lan_bundle.py`, `estorides_core/lan_inventory.py`, `estorides_core/lan_policy.py`, `estorides_core/lan_runner.py`, `estorides_core/lan_scope.py`, `estorides_core/lan_web.py`, `estorides_core/observation_models.py`, `estorides_core/parsers.py`
+- `module` | files=47 | mentions=56 | `app.py`, `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_resolution.py`
+- `return` | files=46 | mentions=123 | `estorides_core/aerospace.py`, `estorides_core/alerter.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/case_crypto.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`
+- `file` | files=46 | mentions=95 | `app.py`, `estorides_cli_sources.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/intel_resolver.py`, `estorides_core/knowledge_graph.py`, `estorides_core/lan_bundle.py`, `estorides_core/lan_inventory.py`
+- `entity` | files=45 | mentions=240 | `estorides_cli.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/fusion_analytics.py`, `estorides_core/fusion_store.py`
+- `unknown` | files=45 | mentions=88 | `estorides_core/airports.py`, `estorides_core/aviation.py`, `estorides_core/config.py`, `estorides_core/feeds.py`, `estorides_core/graph_kuzu.py`, `estorides_core/lan_inventory.py`, `estorides_core/observation_models.py`, `estorides_core/parsers.py`, `estorides_core/reliability_scoring.py`, `estorides_core/scope.py`
+- `safe` | files=45 | mentions=69 | `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_force.py`, `estorides_core/graph_kuzu.py`, `estorides_core/graph_rag_search.py`
+- `all` | files=44 | mentions=73 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/alerter.py`, `estorides_core/aviation.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`, `estorides_core/job_registry.py`, `estorides_core/lan_bundle.py`
+- `data` | files=43 | mentions=83 | `.scratchpad/gfv2_data.py`, `estorides_core/airports.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/fusion_store.py`
+- `result` | files=43 | mentions=81 | `estorides_cli.py`, `estorides_core/audit.py`, `estorides_core/cloud_asset_discovery.py`, `estorides_core/code_exposure.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/intel_resolver.py`, `estorides_core/lan_bundle.py`, `estorides_core/lan_runner.py`, `estorides_core/mitre_attack.py`
+- `path` | files=42 | mentions=96 | `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/hypothesis_engine.py`, `estorides_core/intel_resolver.py`, `estorides_core/lan_runner.py`, `estorides_core/ontology.py`
+- `read` | files=42 | mentions=83 | `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/case_crypto.py`, `estorides_core/config.py`, `estorides_core/contact_gate.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_store.py`, `estorides_core/feeds.py`, `estorides_core/fusion_analytics.py`, `estorides_core/graph_bundle.py`
+- `given` | files=41 | mentions=119 | `estorides_cli.py`, `estorides_cli_sources.py`, `estorides_core/airports.py`, `estorides_core/cases.py`, `estorides_core/entity_resolution.py`, `estorides_core/graph_kuzu.py`, `estorides_core/knowledge_graph.py`, `estorides_core/pagination.py`, `estorides_core/pivot_engine.py`, `estorides_core/relationship_inference.py`
+- `per` | files=41 | mentions=78 | `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`
+- `output` | files=41 | mentions=76 | `estorides_cli.py`, `estorides_core/change_detection.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_resolution.py`, `estorides_core/hypothesis_engine.py`, `estorides_core/lan_bundle.py`, `estorides_core/lan_inventory.py`, `estorides_core/lan_scope.py`, `estorides_core/mitre_attack.py`, `estorides_core/ops_observability.py`
+- `set` | files=40 | mentions=89 | `estorides_cli.py`, `estorides_core/aerospace.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/aviation.py`, `estorides_core/cases.py`, `estorides_core/change_detection.py`, `estorides_core/entity_resolution.py`, `estorides_core/feeds.py`, `estorides_core/job_registry.py`
+- `input` | files=40 | mentions=78 | `estorides_core/aviation.py`, `estorides_core/change_detection.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/graph_bundle.py`, `estorides_core/graph_force.py`, `estorides_core/hypothesis_engine.py`, `estorides_core/lan_bundle.py`, `estorides_core/lan_policy.py`, `estorides_core/parsers.py`
+- `out` | files=40 | mentions=76 | `estorides_cli.py`, `estorides_core/async_client.py`, `estorides_core/audit.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/discoverer.py`, `estorides_core/entity_extraction.py`, `estorides_core/feeds.py`, `estorides_core/hypothesis_engine.py`, `estorides_core/intel_resolver.py`
+- `first` | files=40 | mentions=60 | `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/alerter.py`, `estorides_core/change_detection.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/fusion_store.py`, `estorides_core/lan_inventory.py`
+- `graph` | files=39 | mentions=159 | `estorides_cli.py`, `estorides_core/cases.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_bundle.py`, `estorides_core/graph_force.py`, `estorides_core/graph_kuzu.py`, `estorides_core/graph_rag_search.py`
+- `text` | files=39 | mentions=111 | `estorides_core/aerospace.py`, `estorides_core/airports.py`, `estorides_core/aviation.py`, `estorides_core/case_crypto.py`, `estorides_core/cases.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/graph_rag_search.py`, `estorides_core/lan_inventory.py`, `estorides_core/mitre_attack.py`
 
 ## Verb Edges
 
-- `run` --depends_on--> `estorides` (strength 1.00)
-- `returns` --depends_on--> `estorides` (strength 0.99)
-- `when` --depends_on--> `estorides` (strength 0.99)
-- `not` --depends_on--> `estorides` (strength 0.97)
-- `estorides` --depends_on--> `not` (strength 0.87)
-- `one` --depends_on--> `estorides` (strength 0.86)
-- `only` --depends_on--> `estorides` (strength 0.85)
-- `sources` --depends_on--> `estorides` (strength 0.85)
-- `list` --depends_on--> `estorides` (strength 0.84)
-- `estorides` --depends_on--> `source` (strength 0.82)
-- `source` --depends_on--> `estorides` (strength 0.82)
-- `estorides` --depends_on--> `single` (strength 0.81)
-- `estorides` --depends_on--> `can` (strength 0.80)
-- `estorides` --depends_on--> `one` (strength 0.80)
-- `none` --depends_on--> `estorides` (strength 0.78)
-- `type` --depends_on--> `estorides` (strength 0.78)
-- `entity` --depends_on--> `estorides` (strength 0.76)
-- `estorides` --depends_on--> `when` (strength 0.76)
-- `estorides` --depends_on--> `every` (strength 0.75)
-- `estorides` --depends_on--> `list` (strength 0.75)
-- `estorides` --depends_on--> `return` (strength 0.75)
-- `estorides` --depends_on--> `returns` (strength 0.75)
-- `every` --depends_on--> `estorides` (strength 0.73)
-- `estorides` --depends_on--> `entity` (strength 0.72)
-- `estorides` --depends_on--> `only` (strength 0.72)
-- `query` --depends_on--> `estorides` (strength 0.71)
-- `estorides` --depends_on--> `type` (strength 0.70)
-- `default` --depends_on--> `estorides` (strength 0.69)
-- `returns` --depends_on--> `not` (strength 0.69)
-- `run` --depends_on--> `not` (strength 0.69)
-- `run` --depends_on--> `single` (strength 0.69)
-- `estorides` --depends_on--> `same` (strength 0.68)
-- `run` --depends_on--> `source` (strength 0.68)
-- `can` --depends_on--> `estorides` (strength 0.67)
-- `estorides` --depends_on--> `never` (strength 0.67)
-- `when` --depends_on--> `not` (strength 0.67)
-- `when` --depends_on--> `source` (strength 0.67)
-- `not` --depends_on--> `source` (strength 0.66)
-- `returns` --depends_on--> `source` (strength 0.66)
+- `not` --depends_on--> `estorides` (strength 1.00)
+- `run` --depends_on--> `estorides` (strength 0.93)
+- `source` --depends_on--> `estorides` (strength 0.88)
+- `only` --depends_on--> `estorides` (strength 0.84)
+- `sources` --depends_on--> `estorides` (strength 0.84)
+- `every` --depends_on--> `estorides` (strength 0.80)
+- `estorides` --depends_on--> `one` (strength 0.78)
+- `one` --depends_on--> `estorides` (strength 0.78)
+- `not` --depends_on--> `one` (strength 0.76)
+- `spec` --depends_on--> `estorides` (strength 0.76)
+- `list` --depends_on--> `estorides` (strength 0.75)
+- `estorides` --depends_on--> `when` (strength 0.74)
+- `not` --depends_on--> `when` (strength 0.74)
+- `estorides` --depends_on--> `source` (strength 0.72)
+- `estorides` --depends_on--> `can` (strength 0.71)
+- `estorides` --depends_on--> `not` (strength 0.71)
+- `run` --depends_on--> `one` (strength 0.71)
+- `not` --depends_on--> `can` (strength 0.70)
+- `source` --depends_on--> `one` (strength 0.70)
+- `not` --depends_on--> `source` (strength 0.69)
+- `returns` --depends_on--> `estorides` (strength 0.69)
+- `when` --depends_on--> `estorides` (strength 0.69)
+- `estorides` --depends_on--> `every` (strength 0.67)
+- `estorides` --depends_on--> `never` (strength 0.66)
 - `run` --depends_on--> `can` (strength 0.66)
-- `not` --depends_on--> `can` (strength 0.65)
-- `returns` --depends_on--> `can` (strength 0.65)
-- `returns` --depends_on--> `return` (strength 0.65)
-- `run` --depends_on--> `list` (strength 0.65)
-- `run` --depends_on--> `one` (strength 0.65)
-- `set` --depends_on--> `estorides` (strength 0.65)
-- `error` --depends_on--> `estorides` (strength 0.64)
-- `never` --depends_on--> `estorides` (strength 0.64)
-- `not` --depends_on--> `return` (strength 0.64)
-- `not` --depends_on--> `single` (strength 0.64)
+- `run` --depends_on--> `when` (strength 0.66)
+- `source` --depends_on--> `when` (strength 0.66)
+- `sources` --depends_on--> `one` (strength 0.66)
+- `estorides` --depends_on--> `only` (strength 0.65)
+- `not` --depends_on--> `every` (strength 0.64)
+- `not` --depends_on--> `only` (strength 0.64)
+- `only` --depends_on--> `one` (strength 0.64)
+- `only` --depends_on--> `when` (strength 0.64)
+- `run` --depends_on--> `source` (strength 0.64)
+- `sources` --depends_on--> `when` (strength 0.64)
+- `every` --depends_on--> `one` (strength 0.63)
+- `not` --depends_on--> `never` (strength 0.63)
+- `run` --depends_on--> `every` (strength 0.63)
+- `never` --depends_on--> `estorides` (strength 0.62)
+- `run` --depends_on--> `never` (strength 0.62)
+- `type` --depends_on--> `estorides` (strength 0.62)
+- `every` --depends_on--> `when` (strength 0.61)
+- `run` --depends_on--> `not` (strength 0.61)
+- `source` --depends_on--> `can` (strength 0.61)
+- `sources` --depends_on--> `source` (strength 0.61)
+- `only` --depends_on--> `can` (strength 0.60)
+- `source` --depends_on--> `not` (strength 0.60)
+- `sources` --depends_on--> `every` (strength 0.60)
+- `source` --depends_on--> `never` (strength 0.59)
+- `sources` --depends_on--> `can` (strength 0.59)
 
 ## Dialectic
 
-- Thesis: `all` centralizes 44 files; Antithesis: `list` pulls 56 files with 24 shared (Jaccard 0.32); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `all` centralizes 44 files; Antithesis: `none` pulls 57 files with 28 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `all` centralizes 44 files; Antithesis: `not` pulls 74 files with 28 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `all` centralizes 44 files; Antithesis: `only` pulls 61 files with 25 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `all` centralizes 44 files; Antithesis: `return` pulls 46 files with 22 shared (Jaccard 0.32); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `all` centralizes 44 files; Antithesis: `source` pulls 69 files with 27 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `all` centralizes 44 files; Antithesis: `sources` pulls 48 files with 24 shared (Jaccard 0.35); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `all` centralizes 44 files; Antithesis: `value` pulls 46 files with 22 shared (Jaccard 0.32); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `all` centralizes 44 files; Antithesis: `when` pulls 78 files with 29 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `back` centralizes 37 files; Antithesis: `can` pulls 43 files with 19 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `all` centralizes 44 files; Antithesis: `none` pulls 62 files with 29 shared (Jaccard 0.38); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `all` centralizes 44 files; Antithesis: `return` pulls 46 files with 21 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `all` centralizes 44 files; Antithesis: `value` pulls 51 files with 22 shared (Jaccard 0.30); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `all` centralizes 44 files; Antithesis: `when` pulls 84 files with 31 shared (Jaccard 0.32); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `bdd` centralizes 67 files; Antithesis: `empty` pulls 63 files with 33 shared (Jaccard 0.34); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `bdd` centralizes 67 files; Antithesis: `spec` pulls 74 files with 42 shared (Jaccard 0.42); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `can` centralizes 53 files; Antithesis: `each` pulls 48 files with 24 shared (Jaccard 0.31); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `can` centralizes 53 files; Antithesis: `estorides` pulls 149 files with 50 shared (Jaccard 0.33); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `can` centralizes 53 files; Antithesis: `every` pulls 69 files with 36 shared (Jaccard 0.42); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `can` centralizes 53 files; Antithesis: `list` pulls 62 files with 31 shared (Jaccard 0.37); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?

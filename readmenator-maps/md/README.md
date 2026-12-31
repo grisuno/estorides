@@ -21,14 +21,14 @@ A pure open-source re-imagining of the original `fucklantir` /
 proper knowledge graph, structured parsers, and a multi-backend LLM
 analyst.
 
-No payloads. No active scanning. Just 99+ free public OSINT sources,
+No payloads. No active scanning unless you allow it. Just 170+ free public OSINT sources,
 fanned out in parallel, fused into a single intelligence picture.
 
 ```
                        +--------------------------+
    query "example.com" |  Estorides Orchestrator  |   -> STIX 2.1 bundle
 ---------------------> |  - async fanout          |   -> MISP event JSON
-                       |  - 99+ free sources      |   -> GraphML for Gephi
+                       |  - 170+ sources          |   -> GraphML for Gephi
                        |  - structured parsers    |   -> JSONL for training
                        |  - entity resolution     |
                        |  - knowledge graph       |
@@ -76,7 +76,7 @@ touching the central orchestrator. The five plug-in surfaces are:
 
 | Capability                              | Original    | Estorides |
 | --------------------------------------- | ----------- | --------- |
-| Number of free OSINT sources            | ~20         | **99**    |
+| Number of free OSINT sources            | ~20         | **180**   |
 | Intelligence categories                 | 6           | **12**    |
 | HTTP fanout model                       | sequential  | **async** |
 | Retries + backoff + circuit breaker     | basic       | **yes**   |
@@ -107,7 +107,7 @@ touching the central orchestrator. The five plug-in surfaces are:
 | Run persistence                         | JSONL append | **SQLite cases** with FK observations/entities |
 | Cross-feed entity resolver              | none       | **Wikidata + OFAC + IP-API + NVD** via `intel_resolver` |
 | Fuzzy entity clustering                 | exact dedup | **`difflib` SequenceMatcher**, 0.85 threshold, aliases surfaced |
-| Extra OSINT endpoints (keyless)         | 99 YAML sources | **+7** (BGP, MAC, phone, GitHub, leaks, CISA KEV, malware C2) |
+| Extra OSINT endpoints (keyless)         | 180 YAML sources | **+7** (BGP, MAC, phone, GitHub, leaks, CISA KEV, malware C2) |
 | Read-only Cypher endpoint               | none       | **`/api/intel/graph?q=...`** with write-keyword guard |
 | Case history UI                         | none       | **Cases tab** + full-entity inspector |
 
@@ -142,7 +142,7 @@ document.
                        +--------------------------+
    query "example.com" |  Estorides Orchestrator  |   -> STIX 2.1 / MISP / GraphML / JSON
 ---------------------> |  + async fanout          |
-                       |  + 99 free sources       |
+                       |  + 170+ sources          |
                        |  + 7 Osiris-style probes |
                        |  + SSRF guard + audit     |
                        |  + ontology engine       |
@@ -273,7 +273,7 @@ specific model with `ESTORIDES_OLLAMA_MODEL` (e.g. `qwen3.8:27b`).
 ### 2. CLI
 
 ```bash
-# 99 sources, 12 categories
+# 183 sources, 22 categories
 python3 estorides_cli.py status
 
 # run a query (free sources only)
@@ -286,10 +286,57 @@ python3 estorides_cli.py run user@example.com --include-paid
 python3 estorides_cli.py run example.com \
     --only-sources crt_sh_certificates,shodan_internetdb,ipapi_free
 
+# a ready-made investigation
+python3 estorides_cli.py profile list
+python3 estorides_cli.py run example.com --profile dominio_pasivo
+
+# your own sources, without programming
+python3 estorides_cli.py source new my_ports --tool nmap
+python3 estorides_cli.py source test my_ports 127.0.0.1
+
+# programs: what is installed, what is missing
+python3 estorides_cli.py tool doctor --check
+
 # export the latest run as STIX 2.1 or MISP
 python3 estorides_cli.py stix --out my_bundle.json
 python3 estorides_cli.py misp --out my_event.json
 ```
+
+### Vehicle plates (patentes) and the autonomous OSINT loop
+
+Estorides accepts a vehicle plate from Chile or another country, normalises it
+(`CL:BBBB11`, `bbbb-11`, `AR:AB123CD`, `ES:1234ABC`, `BR:ABC1D23`, ...) and
+runs the full recursive pivot: **plate → vehicle/owner → person → email /
+phone / username / web**, bounded by depth, steps, deadline and contact scope.
+
+```bash
+export ESTORIDES_SRC_PATENTESCHILE_KEY=pch_...   # free key, patenteschile.cl
+export ESTORIDES_SRC_BOOSTR_KEY=...              # optional, includes owner when plan allows
+
+# one-shot fanout (keyed sources are used automatically when their env var is set)
+python3 estorides_cli.py run BBBB11
+
+# autonomous loop (plate -> person -> phone/email/web) with JSON evidence
+python3 estorides_cli.py pivot BBBB11 --max-depth 3 --max-steps 60 --out-json pivot.json
+```
+
+In the web UI just type the plate (e.g. `BBBB11` or `CL:BBB010`) and press
+**Run**; the stream shows each pivot hop. Three shipped sources live in
+`sources/22_vehicle/` (`category: 22. Vehicles`): keyless
+`patenteschile_consulta`, keyed `patenteschile_vehicle` / `boostr_vehicle`,
+and the built-in keyless `patenteschile_publicacion` scraper of the public
+Registro Civil JSON (`/p/<prefix>.json`) filtered to the requested plate.
+Sites that require CAPTCHA (rrvv.fiscalizacion.cl), email+recaptcha
+(Autofact) or ClaveÚnica (Registrocivil) are not bypassed; `freedom` is
+registered as a tool (`tool_recipes/freedom.yaml`) for future pages that can
+be rendered without those gates. To add another country, drop a YAML with
+`applies_to: [plate]` and `parser: vehicle` (or a `parse:` block) into
+`~/.config/estorides/sources/`.
+
+From LazyOwn, `estorides_plate BBBB11` runs that same loop and feeds the
+result into the campaign intel graph plus the `osint` section (and hosts) of
+`sessions/world_model.json`; `estorides_intel --world-model` also imports the
+`plate/person/phone/...` nodes from a fresh Estorides export.
 
 ### 3. Web UI
 
@@ -350,27 +397,27 @@ rest of the platform is unaffected:
 export VT_API_KEY=...   # https://www.virustotal.com/gui/my-apikey
 ```
 
-## 99 sources, 12 categories
+## 183 sources, 22 categories
 
-01. DNS Intelligence       (9)  - Google DoH, Cloudflare DoH, HackerTarget,
+01. DNS Intelligence       (11) - Google DoH, Cloudflare DoH, HackerTarget,
                                  crt.sh, Cert Spotter, RDAP, DNS Dumpster, host search
-02. IP & Infrastructure    (13) - ip-api, ipinfo, ipapi.co, ipwho.is, Shodan InternetDB,
+02. IP & Infrastructure    (18) - ip-api, ipinfo, ipapi.co, ipwho.is, Shodan InternetDB,
                                  GreyNoise, ipwhois, Robtex, RDAP, AS lookup,
                                  AbuseIPDB, MAC OUI, RIPE Stat, BGPView IP/ASN
 03. Web Intelligence       (10) - urlscan, Wayback CDX, Wayback availability,
                                  HTTP headers, whois, geoip, traceroute, nping,
                                  Microlink, Google cache
-04. Social Media           (13) - GitHub, Reddit, Mastodon, Keybase,
+04. Social Media           (18) - GitHub, Reddit, Mastodon, Keybase,
                                  HackerNews, Telegram, Pinterest, WordPress,
                                  Medium, DEV.to
-05. Threat Intelligence    (13) - ThreatFox, URLhaus, payloads, PhishTank,
+05. Threat Intelligence    (15) - ThreatFox, URLhaus, payloads, PhishTank,
                                  OpenPhish, OTX (+passive domain/IP, no key),
                                  MalwareBazaar, Feodo, SSLBL,
                                  Emerging Threats, blocklist.de, CISA KEV
-06. Breach Intelligence    (6)  - HIBP breaches, HIBP pastes, Phonebook email,
+06. Breach Intelligence    (9)  - HIBP breaches, HIBP pastes, Phonebook email,
                                  Phonebook domain, DeHashed, IntelligenceX
-07. Geolocation            (5)  - Nominatim search + reverse, OpenWeather
-                                 geocoding, TimeZoneDB, Wikidata
+07. Geolocation            (5)  - Nominatim search and reverse, time zone, OpenWeather
+                                 geocoding, Wikidata
 08. Knowledge              (12) - Wikipedia, summary, DuckDuckGo IA, OpenAlex,
                                  Crossref, arXiv, GitHub advisories, NVD CVE,
                                  cve.circl, ExploitDB, Reddit subreddit search
@@ -379,22 +426,28 @@ export VT_API_KEY=...   # https://www.virustotal.com/gui/my-apikey
                                  Ethplorer, mempool.space
 11. Paste & Leaks          (4)  - psbdmp, GitHub gist search, TGStat, LeakCheck
 12. Visual                 (4)  - ScreenshotMachine, Microlink, TinEye, EXIF
-20. System Tools (Kali)    (19) - local OSINT CLI tools as first-class sources
-                                 (`kind: system_app`): theHarvester, amass,
-                                 dnsrecon, dnsenum, fierce, sublist3r, dmitry,
-                                 urlcrazy, sherlock, maigret, holehe, usufy,
-                                 mailfy, phonefy, searchfy, metagoofil, whatweb,
-                                 wafw00f, phoneinfoga — executed through the
-                                 tool_runner sandbox and fused into the same
-                                 aggregation pipeline as HTTP sources.
+13. Reputation             (3)  - mail, domain and address reputation
+14. Technology             (1)  - technologies of a website
+15. Cloud                  (1)  - public cloud storage
+16. People                 (2)  - people and their accounts
+17. Code Exposure          (1)  - secrets in public code
+18. Supply Chain           (1)  - mail, DNS and CDN providers
+19. Passive DNS            (2)  - past addresses of a name
+20. System Tools (Kali)    (39) - local programs, run in a sandbox: nmap, httpx,
+                                 nuclei, whatweb, wafw00f, sslscan, whois,
+                                 subfinder, dnstwist, theHarvester, sherlock,
+                                 searchsploit and more. `estorides tool list`.
+21. Aerospace              (14) - aircraft, satellites and launches
+22. Vehicles               (3)  - vehicle lookup by plate (Chile: PatentesChile free, Boostr)
 
 Sources are addons: one YAML file per source, organised into category
 subdirectories under `sources/` (lazyaddons-style). The loader recurses, so
 add a new source by dropping `sources/<NN_category>/<name>.yaml` — no central
-registry to edit. Grouped multi-document files still load if present. Point
+registry to edit. Your own go in `~/.config/estorides/sources/`, from the
+`/admin/sources` page or with `estorides source new`; the guide, in Spanish, is
+[`docs/crear_tu_fuente.md`](docs/crear_tu_fuente.md). Grouped multi-document files still load if present. Point
 `ESTORIDES_SOURCES_DIR` at another tree to use your own addon set. The schema
-is documented at the top of `estorides_core/source_loader.py` and the
-system_app schema in `spec/system_app_sources.md`:
+is in `spec/source_schema.md`:
 
 ```yaml
 # sources/20_system_tools/kali_sherlock.yaml — a Kali binary as a source
@@ -404,14 +457,18 @@ category: 20. System Tools (Kali)
 kind: system_app          # local binary vs remote HTTP API
 os: linux                 # platform gate; "any" allowed
 contact: none             # none|broker|active — feeds the passive-only guarantee
-parser: sherlock_text
+reliability: C            # how much to trust it, A to F
+source_type: tertiary
 entity_hints: [username, url]
 applies_to: [username]
 tool:
-  binary: sherlock        # must be in TOOL_ALLOWLIST and on the filesystem
+  binary: sherlock        # listed by `estorides tool list`, or trusted with `estorides tool trust`
   args: ["{query}", "--print-found", "--no-color", "--timeout", "30"]
-  output_format: text     # json | text | lines
   timeout: 300
+parse:                    # how to read the output, see spec/declarative_parser.md
+  format: lines           # lines, regex, json, jsonl, csv or xml
+  match: ^\[\+\]
+  strip: ["[+]"]
 ```
 
 ```
@@ -429,13 +486,13 @@ sources/
 ## Architecture
 
 ```
-sources/                  one YAML per addon, grouped by category dir (126 addons)
+sources/                  one YAML per addon, grouped by category dir
 estorides_core/
     config.py             every tunable (env-overridable)
     source_loader.py      registry, validation, lookup
     async_client.py       aiohttp + circuit breaker + SQLite cache
     parsers.py            50+ structured parsers (ipapi, dns_json, crtsh…)
-    system_app_sources.py Kali CLI tools as sources (tool_runner sandbox + parsers)
+    system_app_sources.py Kali CLI tools as sources (tool_runner sandbox)
     observation_models.py Strict Pydantic v2 data contracts for observations/entities
     entity_extraction.py  regex-based entity finder with dedup
     knowledge_graph.py    NetworkX MultiDiGraph + GraphML export
@@ -504,6 +561,10 @@ Every source declares how its traffic reaches the target:
 | `none` (default) | Only a third-party DB / resolver / CT log is hit; the target sees nothing | kept |
 | `broker` | A third party actively probes the target on your behalf (ping, traceroute, header fetch) | excluded |
 | `active` | The engine connects to the target's own infrastructure directly | excluded |
+
+From the web, `active` sources run only with **Active tools** ticked
+(`"active_consent": true` in the API), and only against the target you typed
+and its subdomains.
 
 An unknown/typo class is treated as `active`, so a passive-only run can
 never be silently widened. `--passive-only` is enforced even for an
@@ -588,7 +649,7 @@ blog.example.com
 | Encrypted report delivery | `age` (https://age-encryption.org) opt-in via `?key=age1…` on the export endpoint; graceful fallback to plaintext when `age` is missing | `estorides_export/encryption.py` |
 | Trusting X-Forwarded-For | Only honoured when `ESTORIDES_TRUST_PROXY=1` is set explicitly | `estorides_web.py` |
 | Target observing a recon probe | Per-source `contact` class; `--passive-only` (or `ESTORIDES_PASSIVE_ONLY=1`) keeps only `none` | `estorides_core/source_loader.py`, `orchestrator._select_sources` |
-| Broker tying lookups to operator IP | Egress proxy/Tor (`--proxy`/`--tor`, `ESTORIDES_HTTP_PROXY[_POOL]`); fail-closed on missing SOCKS lib | `estorides_core/async_client.py` |
+| Broker tying lookups to operator IP | Egress proxy/Tor (`--proxy`/`--tor`, `ESTORIDES_HTTP_PROXY[_POOL]`); fail-closed on missing SOCKS lib; local tools are left out of proxied runs | `estorides_core/async_client.py` |
 | DNS leak of investigated targets | Local resolution skipped when proxying (`ESTORIDES_PROXY_REMOTE_DNS=1`, default); literal-host guard still runs | `estorides_core/async_client.py` |
 
 ## Intelligence features
@@ -702,6 +763,16 @@ python3 _multi_test.sh                      # end-to-end: query types through th
 `pytest` is the single gate (also run by CI with `ruff`, `mypy --strict` and
 `bandit`). The old root-level `_validate.py` runner and its `_test_*.py`
 scripts were ported into `tests/` so every check runs under pytest/CI.
+
+## Star History
+
+<a href="https://www.star-history.com/#grisuno/estorides&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=grisuno/estorides&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=grisuno/estorides&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=grisuno/estorides&type=Date" />
+ </picture>
+</a>
 
 
 ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![Shell Script](https://img.shields.io/badge/shell_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white) [![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)

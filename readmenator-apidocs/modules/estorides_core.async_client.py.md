@@ -271,7 +271,7 @@ def __init__(self, *, timeout: float = HTTP_TIMEOUT, max_retries: int | None = N
 
 *Calls:* [`CircuitBreaker`](#circuitbreaker), [`ResponseCache.__init__`](#responsecache-__init__), [`effective_proxies`](estorides_core.config.py.md#effective_proxies)
 
-*Called by:* [`Orchestrator.run`](estorides_core.orchestrator.py.md#orchestrator-run)
+*Called by:* [`Orchestrator.fetch_one`](estorides_core.orchestrator.py.md#orchestrator-fetch_one), [`Orchestrator.run`](estorides_core.orchestrator.py.md#orchestrator-run)
 
 <a id="asyncclient-session"></a>
 

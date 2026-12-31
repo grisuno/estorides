@@ -1,6 +1,6 @@
 # `estorides_core.knowledge_graph`
 
-> Source: [estorides_core/knowledge_graph.py:1](../../estorides_core/knowledge_graph.py#L1) | language `py` | coverage 40.0% | [API index](../index.md)
+> Source: [estorides_core/knowledge_graph.py:1](../../estorides_core/knowledge_graph.py#L1) | language `py` | coverage 43.8% | [API index](../index.md)
 
 estorides_core.knowledge_graph ============================== Persistent in-memory knowledge graph backed by NetworkX.
 
@@ -41,7 +41,7 @@ flowchart LR
 
 ### `KnowledgeGraph`
 
-`class` | [estorides_core/knowledge_graph.py:90](../../estorides_core/knowledge_graph.py#L90)
+`class` | [estorides_core/knowledge_graph.py:92](../../estorides_core/knowledge_graph.py#L92)
 
 ```python
 class KnowledgeGraph
@@ -51,13 +51,14 @@ class KnowledgeGraph
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| [`LAZYOWN_TYPE_MAP`](#knowledgegraph-lazyown_type_map) | `Dict[str, str]` | `{'ipv4': 'host', 'ipv6': 'host', 'domain': 'domain', 'cve': 'finding', 'ghsa': 'finding', 'url': 'url', 'email': 'email', 'asn': 'asn', 'mac': 'mac'}` |  |
+| [`LAZYOWN_TYPE_MAP`](#knowledgegraph-lazyown_type_map) | `dict[str, str]` | `{'ipv4': 'host', 'ipv6': 'host', 'domain': 'domain', 'cve': 'finding', 'ghsa': 'finding', 'url': 'url', 'email': 'email', 'asn': 'asn', 'mac': 'mac', 'plate': 'vehicle', 'person': 'person', 'org': 'org', 'phone': 'phone', 'phone_e164': 'phone'}` |  |
 
 **Members**
 
 | Member | Kind | Summary |
 |---|---|---|
 | [`__init__`](#knowledgegraph-__init__) | constructor |  |
+| [`load`](#knowledgegraph-load) | classmethod | The graph saved by the last run. networkx reads a file without parallel edges as a plain DiGraph, so the type is restored here. |
 | [`add_entity`](#knowledgegraph-add_entity) | method | Insert an entity. |
 | [`add_observation`](#knowledgegraph-add_observation) | method | Add every entity + every co-occurrence edge within the same response. |
 | [`add_relationship`](#knowledgegraph-add_relationship) | method |  |
@@ -75,7 +76,7 @@ class KnowledgeGraph
 
 #### `KnowledgeGraph.__init__`
 
-`constructor` | [estorides_core/knowledge_graph.py:91](../../estorides_core/knowledge_graph.py#L91)
+`constructor` | [estorides_core/knowledge_graph.py:93](../../estorides_core/knowledge_graph.py#L93)
 
 ```python
 def __init__(self, name: str = 'estorides') -> None
@@ -87,13 +88,37 @@ def __init__(self, name: str = 'estorides') -> None
 |---|---|---|---|
 | `name` | `str` | `'estorides'` |  |
 
-*Called by:* [`cmd_export_misp`](estorides_cli.py.md#cmd_export_misp), [`cmd_export_stix`](estorides_cli.py.md#cmd_export_stix), [`cmd_graph_export`](estorides_cli.py.md#cmd_graph_export), [`KnowledgeGraph.ego_subgraph`](#knowledgegraph-ego_subgraph), [`Orchestrator.__init__`](estorides_core.orchestrator.py.md#orchestrator-__init__), [`create_app`](estorides_web.py.md#create_app)
+*Called by:* [`cmd_export_misp`](estorides_cli.py.md#cmd_export_misp), [`cmd_export_stix`](estorides_cli.py.md#cmd_export_stix), [`cmd_graph_export`](estorides_cli.py.md#cmd_graph_export), [`KnowledgeGraph.ego_subgraph`](#knowledgegraph-ego_subgraph), [`Orchestrator.__init__`](estorides_core.orchestrator.py.md#orchestrator-__init__)
+
+<a id="knowledgegraph-load"></a>
+
+#### `KnowledgeGraph.load`
+
+`classmethod` | [estorides_core/knowledge_graph.py:99](../../estorides_core/knowledge_graph.py#L99)
+
+Decorators: `@classmethod`
+
+```python
+def load(cls, path: Path) -> KnowledgeGraph
+```
+
+The graph saved by the last run. networkx reads a file without parallel edges as a plain DiGraph, so the type is restored here.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `path` | `Path` |  |  |
+
+**Returns:** `KnowledgeGraph`
+
+*Called by:* [`cmd_export_misp`](estorides_cli.py.md#cmd_export_misp), [`cmd_export_stix`](estorides_cli.py.md#cmd_export_stix), [`cmd_graph_export`](estorides_cli.py.md#cmd_graph_export), [`create_app`](estorides_web.py.md#create_app)
 
 <a id="knowledgegraph-add_entity"></a>
 
 #### `KnowledgeGraph.add_entity`
 
-`method` | [estorides_core/knowledge_graph.py:97](../../estorides_core/knowledge_graph.py#L97)
+`method` | [estorides_core/knowledge_graph.py:107](../../estorides_core/knowledge_graph.py#L107)
 
 ```python
 def add_entity(self, entity: Entity) -> str
@@ -117,10 +142,10 @@ Returns the node id used.
 
 #### `KnowledgeGraph.add_observation`
 
-`method` | [estorides_core/knowledge_graph.py:127](../../estorides_core/knowledge_graph.py#L127)
+`method` | [estorides_core/knowledge_graph.py:137](../../estorides_core/knowledge_graph.py#L137)
 
 ```python
-def add_observation(self, source: str, entities: List[Entity]) -> None
+def add_observation(self, source: str, entities: list[Entity]) -> None
 ```
 
 Add every entity + every co-occurrence edge within the same response.
@@ -130,7 +155,7 @@ Add every entity + every co-occurrence edge within the same response.
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `source` | `str` |  |  |
-| `entities` | `List[Entity]` |  |  |
+| `entities` | `list[Entity]` |  |  |
 
 *Calls:* [`KnowledgeGraph.add_entity`](#knowledgegraph-add_entity)
 
@@ -138,7 +163,7 @@ Add every entity + every co-occurrence edge within the same response.
 
 #### `KnowledgeGraph.add_relationship`
 
-`method` | [estorides_core/knowledge_graph.py:142](../../estorides_core/knowledge_graph.py#L142)
+`method` | [estorides_core/knowledge_graph.py:152](../../estorides_core/knowledge_graph.py#L152)
 
 ```python
 def add_relationship(self, src_type: str, src_value: str, rel: str, dst_type: str, dst_value: str, **attrs: Any) -> None
@@ -159,49 +184,49 @@ def add_relationship(self, src_type: str, src_value: str, rel: str, dst_type: st
 
 #### `KnowledgeGraph.export_graphml`
 
-`method` | [estorides_core/knowledge_graph.py:164](../../estorides_core/knowledge_graph.py#L164)
+`method` | [estorides_core/knowledge_graph.py:174](../../estorides_core/knowledge_graph.py#L174)
 
 ```python
-def export_graphml(self, path: Optional[Path] = None) -> Path
+def export_graphml(self, path: Path | None = None) -> Path
 ```
 
 **Parameters**
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `path` | `Optional[Path]` | `None` |  |
+| `path` | `Path \| None` | `None` |  |
 
 **Returns:** `Path`
 
-*Called by:* [`cmd_graph_export`](estorides_cli.py.md#cmd_graph_export), [`create_app`](estorides_web.py.md#create_app)
+*Called by:* [`cmd_graph_export`](estorides_cli.py.md#cmd_graph_export)
 
 <a id="knowledgegraph-export_json"></a>
 
 #### `KnowledgeGraph.export_json`
 
-`method` | [estorides_core/knowledge_graph.py:183](../../estorides_core/knowledge_graph.py#L183)
+`method` | [estorides_core/knowledge_graph.py:193](../../estorides_core/knowledge_graph.py#L193)
 
 ```python
-def export_json(self) -> Dict[str, Any]
+def export_json(self) -> dict[str, Any]
 ```
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
-*Called by:* [`cmd_graph_export`](estorides_cli.py.md#cmd_graph_export), [`create_app`](estorides_web.py.md#create_app)
+*Called by:* [`cmd_graph_export`](estorides_cli.py.md#cmd_graph_export)
 
 <a id="knowledgegraph-export_lazyown"></a>
 
 #### `KnowledgeGraph.export_lazyown`
 
-`method` | [estorides_core/knowledge_graph.py:207](../../estorides_core/knowledge_graph.py#L207)
+`method` | [estorides_core/knowledge_graph.py:219](../../estorides_core/knowledge_graph.py#L219)
 
 ```python
-def export_lazyown(self) -> Dict[str, Any]
+def export_lazyown(self) -> dict[str, Any]
 ```
 
 Emit the graph in LazyOwn intel vocabulary (JSON-serializable).
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Called by:* [`cmd_graph_export`](estorides_cli.py.md#cmd_graph_export)
 
@@ -209,24 +234,22 @@ Emit the graph in LazyOwn intel vocabulary (JSON-serializable).
 
 #### `KnowledgeGraph.summary`
 
-`method` | [estorides_core/knowledge_graph.py:243](../../estorides_core/knowledge_graph.py#L243)
+`method` | [estorides_core/knowledge_graph.py:255](../../estorides_core/knowledge_graph.py#L255)
 
 ```python
-def summary(self) -> Dict[str, Any]
+def summary(self) -> dict[str, Any]
 ```
 
-**Returns:** `Dict[str, Any]`
-
-*Called by:* [`create_app`](estorides_web.py.md#create_app)
+**Returns:** `dict[str, Any]`
 
 <a id="knowledgegraph-top_entities"></a>
 
 #### `KnowledgeGraph.top_entities`
 
-`method` | [estorides_core/knowledge_graph.py:261](../../estorides_core/knowledge_graph.py#L261)
+`method` | [estorides_core/knowledge_graph.py:273](../../estorides_core/knowledge_graph.py#L273)
 
 ```python
-def top_entities(self, n: int = 20, by: str = 'degree') -> List[Dict[str, Any]]
+def top_entities(self, n: int = 20, by: str = 'degree') -> list[dict[str, Any]]
 ```
 
 **Parameters**
@@ -236,18 +259,16 @@ def top_entities(self, n: int = 20, by: str = 'degree') -> List[Dict[str, Any]]
 | `n` | `int` | `20` |  |
 | `by` | `str` | `'degree'` |  |
 
-**Returns:** `List[Dict[str, Any]]`
-
-*Called by:* [`create_app`](estorides_web.py.md#create_app)
+**Returns:** `list[dict[str, Any]]`
 
 <a id="knowledgegraph-communities"></a>
 
 #### `KnowledgeGraph.communities`
 
-`method` | [estorides_core/knowledge_graph.py:281](../../estorides_core/knowledge_graph.py#L281)
+`method` | [estorides_core/knowledge_graph.py:293](../../estorides_core/knowledge_graph.py#L293)
 
 ```python
-def communities(self, nodes: Optional[Iterable[str]] = None) -> Dict[str, int]
+def communities(self, nodes: Iterable[str] | None = None) -> dict[str, int]
 ```
 
 Partition entity nodes into communities (clusters).
@@ -262,20 +283,18 @@ components when modularity cannot be computed (e.g. no edges).
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `nodes` | `Optional[Iterable[str]]` | `None` |  |
+| `nodes` | `Iterable[str] \| None` | `None` |  |
 
-**Returns:** `Dict[str, int]`
-
-*Called by:* [`create_app`](estorides_web.py.md#create_app)
+**Returns:** `dict[str, int]`
 
 <a id="knowledgegraph-intel_level"></a>
 
 #### `KnowledgeGraph.intel_level`
 
-`method` | [estorides_core/knowledge_graph.py:312](../../estorides_core/knowledge_graph.py#L312)
+`method` | [estorides_core/knowledge_graph.py:324](../../estorides_core/knowledge_graph.py#L324)
 
 ```python
-def intel_level(self, node_id: str, bridge_nodes: Optional[set] = None) -> str
+def intel_level(self, node_id: str, bridge_nodes: set[str] | None = None) -> str
 ```
 
 Classify a node into the intelligence pipeline tier.
@@ -293,20 +312,18 @@ an inter-cluster edge (computed once by the caller).
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `node_id` | `str` |  |  |
-| `bridge_nodes` | `Optional[set]` | `None` |  |
+| `bridge_nodes` | `set[str] \| None` | `None` |  |
 
 **Returns:** `str`
-
-*Called by:* [`create_app`](estorides_web.py.md#create_app)
 
 <a id="knowledgegraph-ego_subgraph"></a>
 
 #### `KnowledgeGraph.ego_subgraph`
 
-`method` | [estorides_core/knowledge_graph.py:357](../../estorides_core/knowledge_graph.py#L357)
+`method` | [estorides_core/knowledge_graph.py:369](../../estorides_core/knowledge_graph.py#L369)
 
 ```python
-def ego_subgraph(self, node_id: str, radius: int = 1) -> 'KnowledgeGraph'
+def ego_subgraph(self, node_id: str, radius: int = 1) -> KnowledgeGraph
 ```
 
 **Parameters**
@@ -316,7 +333,7 @@ def ego_subgraph(self, node_id: str, radius: int = 1) -> 'KnowledgeGraph'
 | `node_id` | `str` |  |  |
 | `radius` | `int` | `1` |  |
 
-**Returns:** `'KnowledgeGraph'`
+**Returns:** `KnowledgeGraph`
 
 **Raises**
 
@@ -328,10 +345,10 @@ def ego_subgraph(self, node_id: str, radius: int = 1) -> 'KnowledgeGraph'
 
 #### `KnowledgeGraph.neighbours`
 
-`method` | [estorides_core/knowledge_graph.py:368](../../estorides_core/knowledge_graph.py#L368)
+`method` | [estorides_core/knowledge_graph.py:380](../../estorides_core/knowledge_graph.py#L380)
 
 ```python
-def neighbours(self, node_id: str, relation: Optional[str] = None) -> List[Dict[str, Any]]
+def neighbours(self, node_id: str, relation: str | None = None) -> list[dict[str, Any]]
 ```
 
 **Parameters**
@@ -339,9 +356,9 @@ def neighbours(self, node_id: str, relation: Optional[str] = None) -> List[Dict[
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `node_id` | `str` |  |  |
-| `relation` | `Optional[str]` | `None` |  |
+| `relation` | `str \| None` | `None` |  |
 
-**Returns:** `List[Dict[str, Any]]`
+**Returns:** `list[dict[str, Any]]`
 
 ---
 
@@ -351,10 +368,10 @@ def neighbours(self, node_id: str, relation: Optional[str] = None) -> List[Dict[
 
 ### `NODE_KIND`
 
-`constant` | [estorides_core/knowledge_graph.py:36](../../estorides_core/knowledge_graph.py#L36)
+`constant` | [estorides_core/knowledge_graph.py:37](../../estorides_core/knowledge_graph.py#L37)
 
 ```python
-NODE_KIND: Dict[str, str]
+NODE_KIND: dict[str, str]
 ```
 
 ---
@@ -363,7 +380,7 @@ NODE_KIND: Dict[str, str]
 
 ### `CO_OCCUR_EDGE`
 
-`constant` | [estorides_core/knowledge_graph.py:47](../../estorides_core/knowledge_graph.py#L47)
+`constant` | [estorides_core/knowledge_graph.py:49](../../estorides_core/knowledge_graph.py#L49)
 
 ```python
 CO_OCCUR_EDGE = 'co_occurs'
@@ -375,10 +392,10 @@ CO_OCCUR_EDGE = 'co_occurs'
 
 ### `INTEL_LEVELS`
 
-`constant` | [estorides_core/knowledge_graph.py:51](../../estorides_core/knowledge_graph.py#L51)
+`constant` | [estorides_core/knowledge_graph.py:53](../../estorides_core/knowledge_graph.py#L53)
 
 ```python
-INTEL_LEVELS: Tuple[str, ...] = ('data', 'information', 'intelligence', 'counter_intelligence')
+INTEL_LEVELS: tuple[str, ...] = ('data', 'information', 'intelligence', 'counter_intelligence')
 ```
 
 ---
@@ -387,7 +404,7 @@ INTEL_LEVELS: Tuple[str, ...] = ('data', 'information', 'intelligence', 'counter
 
 ### `THREAT_SOURCES`
 
-`constant` | [estorides_core/knowledge_graph.py:57](../../estorides_core/knowledge_graph.py#L57)
+`constant` | [estorides_core/knowledge_graph.py:59](../../estorides_core/knowledge_graph.py#L59)
 
 ```python
 THREAT_SOURCES
@@ -399,7 +416,7 @@ THREAT_SOURCES
 
 ### `RESOLVER_RELATIONS`
 
-`constant` | [estorides_core/knowledge_graph.py:65](../../estorides_core/knowledge_graph.py#L65)
+`constant` | [estorides_core/knowledge_graph.py:67](../../estorides_core/knowledge_graph.py#L67)
 
 ```python
 RESOLVER_RELATIONS

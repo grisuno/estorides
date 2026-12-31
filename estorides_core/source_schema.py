@@ -62,8 +62,8 @@ _MAX_ITEMS = 64
 # the aliases that expand to them, and `any`.
 SELECTOR_TYPES: frozenset[str] = frozenset({
     "any", "asn", "btc", "btc_address", "cidr", "coordinates", "cve", "domain", "email", "eth", "eth_address",
-    "ghsa", "handle", "hash", "ip", "ipv4", "ipv6", "keyword", "mac", "md5", "phone",
-    "phone_e164", "sha1", "sha256", "url", "user_agent", "username",
+    "ghsa", "handle", "hash", "ip", "ipv4", "ipv6", "keyword", "mac", "md5", "org", "person", "phone",
+    "phone_e164", "plate", "sha1", "sha256", "url", "user_agent", "username",
 })
 
 _PLACEHOLDER_RE = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")

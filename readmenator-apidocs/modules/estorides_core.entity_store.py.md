@@ -64,7 +64,7 @@ flowchart LR
 
 ### `EntityStore`
 
-`class` | [estorides_core/entity_store.py:60](../../estorides_core/entity_store.py#L60)
+`class` | [estorides_core/entity_store.py:61](../../estorides_core/entity_store.py#L61)
 
 ```python
 class EntityStore(SqliteStore)
@@ -86,10 +86,10 @@ Thread-safe SQLite repository of canonical identities and aliases.
 
 #### `EntityStore.lookup`
 
-`method` | [estorides_core/entity_store.py:66](../../estorides_core/entity_store.py#L66)
+`method` | [estorides_core/entity_store.py:67](../../estorides_core/entity_store.py#L67)
 
 ```python
-def lookup(self, etype: str, normalized: str, aliases: Iterable[str]) -> Optional[str]
+def lookup(self, etype: str, normalized: str, aliases: Iterable[str]) -> str | None
 ```
 
 Return an existing canonical id for any known form, or None.
@@ -107,7 +107,7 @@ spelling of a known target still resolves to its prior identity.
 | `normalized` | `str` |  |  |
 | `aliases` | `Iterable[str]` |  |  |
 
-**Returns:** `Optional[str]`
+**Returns:** `str | None`
 
 *Calls:* [`normalize_value`](estorides_core.entity_resolution.py.md#normalize_value)
 
@@ -115,7 +115,7 @@ spelling of a known target still resolves to its prior identity.
 
 #### `EntityStore.upsert`
 
-`method` | [estorides_core/entity_store.py:104](../../estorides_core/entity_store.py#L104)
+`method` | [estorides_core/entity_store.py:105](../../estorides_core/entity_store.py#L105)
 
 ```python
 def upsert(self, entity: CanonicalEntity) -> None
@@ -141,15 +141,15 @@ this id.
 
 #### `EntityStore.stats`
 
-`method` | [estorides_core/entity_store.py:143](../../estorides_core/entity_store.py#L143)
+`method` | [estorides_core/entity_store.py:144](../../estorides_core/entity_store.py#L144)
 
 ```python
-def stats(self) -> dict
+def stats(self) -> dict[str, Any]
 ```
 
 Return a one-glance summary of store size.
 
-**Returns:** `dict`
+**Returns:** `dict[str, Any]`
 
 ---
 
@@ -159,10 +159,10 @@ Return a one-glance summary of store size.
 
 ### `open_store`
 
-`function` | [estorides_core/entity_store.py:155](../../estorides_core/entity_store.py#L155)
+`function` | [estorides_core/entity_store.py:156](../../estorides_core/entity_store.py#L156)
 
 ```python
-def open_store(path: Optional[Path] = None) -> Optional[EntityStore]
+def open_store(path: Path | None = None) -> EntityStore | None
 ```
 
 Open the store, returning None instead of raising on failure.
@@ -175,9 +175,9 @@ than aborting an investigation.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `path` | `Optional[Path]` | `None` |  |
+| `path` | `Path \| None` | `None` |  |
 
-**Returns:** `Optional[EntityStore]`
+**Returns:** `EntityStore | None`
 
 *Calls:* [`EntityStore`](#entitystore)
 

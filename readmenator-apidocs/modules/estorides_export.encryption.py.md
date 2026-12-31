@@ -55,7 +55,7 @@ flowchart LR
 
 ### `encrypt_file`
 
-`function` | [estorides_export/encryption.py:51](../../estorides_export/encryption.py#L51)
+`function` | [estorides_export/encryption.py:50](../../estorides_export/encryption.py#L50)
 
 ```python
 def encrypt_file(plaintext_path: Path, recipient_pubkey: str) -> Path
@@ -95,7 +95,7 @@ binary is an environment problem and surfaces as RuntimeError.
 
 ### `export_stix_encrypted`
 
-`function` | [estorides_export/encryption.py:100](../../estorides_export/encryption.py#L100)
+`function` | [estorides_export/encryption.py:99](../../estorides_export/encryption.py#L99)
 
 ```python
 def export_stix_encrypted(kg: KnowledgeGraph, recipient_pubkey: str, path: Path) -> Path
@@ -128,7 +128,7 @@ bundles — that was the disk-residue problem fixed for issue #8.
 
 ### `export_misp_encrypted`
 
-`function` | [estorides_export/encryption.py:128](../../estorides_export/encryption.py#L128)
+`function` | [estorides_export/encryption.py:127](../../estorides_export/encryption.py#L127)
 
 ```python
 def export_misp_encrypted(kg: KnowledgeGraph, recipient_pubkey: str, path: Path) -> Path

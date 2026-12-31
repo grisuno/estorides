@@ -34,6 +34,15 @@
   - `test_summary_consistency` (function, line 132) `def test_summary_consistency(before, after)`
 - Depends on: `estorides_core/change_detection.py`
 
+## tests/properties/test_contact_gate_properties.py
+- Doc: Property tests for contact_gate (spec/contact_gate.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_never_raises_and_is_never_active_without_consent` (function, line 18) `def test_never_raises_and_is_never_active_without_consent(body, seed, target)`
+  - `test_unrelated_host_is_never_in_scope` (function, line 29) `def test_unrelated_host_is_never_in_scope(seed)`
+- Depends on: `estorides_core/contact_gate.py`
+
 ## tests/properties/test_csp_safe_styles_properties.py
 - Doc: Property-based fuzz for `csp_safe_styles`.
 - Layer: testing
@@ -43,6 +52,15 @@
   - `test_template_never_gains_a_style_attribute` (function, line 105) `def test_template_never_gains_a_style_attribute(insertion)`
   - `test_csp_style_src_never_gains_unsafe_inline` (function, line 137) `def test_csp_style_src_never_gains_unsafe_inline(bad)`
 - Depends on: `estorides_core/web_security.py`
+
+## tests/properties/test_declarative_parser_properties.py
+- Doc: Property tests for declarative_parser: 1000 outputs per format.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_reading_never_raises` (function, line 33) `def test_reading_never_raises(fmt, output)`
+  - `test_a_spec_that_validates_can_run` (function, line 42) `def test_a_spec_that_validates_can_run(fmt, match, path, output)`
+- Depends on: `estorides_core/declarative_parser.py`
 
 ## tests/properties/test_graph_bundle_properties.py
 - Doc: Property-based invariants for estorides_core.graph_bundle.
@@ -94,6 +112,15 @@
 - Symbols:
   - `test_all_parsers_are_total` (function, line 35) `def test_all_parsers_are_total(payload)`
 - Depends on: `estorides_core/parsers.py`
+
+## tests/properties/test_plate_osint_properties.py
+- Doc: Property fuzzing for spec/plate_osint.md (doctrine §6).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_parse_plate_is_total_and_idempotent` (function, line 22) `def test_parse_plate_is_total_and_idempotent(text)`
+  - `test_structured_extraction_treats_plate_payloads_as_data` (function, line 42) `def test_structured_extraction_treats_plate_payloads_as_data(payload)`
+- Depends on: `estorides_core/entity_extraction.py`, `estorides_core/plate.py`
 
 ## tests/properties/test_recon_fusion_properties.py
 - Doc: Property-based fuzzing for recon_fusion module (doctrine section 6).
@@ -165,33 +192,63 @@
   - `test_dashboard_summary_counts_match` (function, line 112) `def test_dashboard_summary_counts_match(records)`
 - Depends on: `estorides_core/source_health_monitoring.py`
 
+## tests/properties/test_source_schema_properties.py
+- Doc: Property tests for source_schema (spec/source_schema.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_total_and_exclusive` (function, line 25) `def test_total_and_exclusive(raw)`
+  - `test_repair_never_lowers_contact_or_changes_the_binary` (function, line 33) `def test_repair_never_lowers_contact_or_changes_the_binary(contact, extra)`
+- Depends on: `estorides_core/source_schema.py`
+
+## tests/properties/test_source_trial_properties.py
+- Doc: Pasted samples are hostile input: reading one never raises.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_reading_never_raises_and_is_serialisable` (function, line 23) `def test_reading_never_raises_and_is_serialisable(parse, text)`
+- Depends on: `estorides_core/source_loader.py`, `estorides_core/source_schema.py`, `estorides_core/source_trial.py`
+
 ## tests/properties/test_system_app_sources_properties.py
 - Doc: Property-based invariants for estorides_core.system_app_sources.
 - Layer: testing
 - Language: py
 - Symbols:
-  - `test_tool_parsers_never_raise` (function, line 37) `def test_tool_parsers_never_raise(parser_name, blob)`
-  - `test_render_args_safe_inputs_no_metachars` (function, line 55) `def test_render_args_safe_inputs_no_metachars(args, query, outdir)`
-  - `test_render_args_substitution_is_verbatim` (function, line 70) `def test_render_args_substitution_is_verbatim(query, outdir)`
-  - `test_read_capped_respects_limit` (function, line 83) `def test_read_capped_respects_limit(blob, cap)`
-  - `test_parse_tool_output_never_raises` (function, line 110) `def test_parse_tool_output_never_raises(parser_name, data)`
-  - `test_adversarial_query_rejected_at_runner_boundary` (function, line 124) `def test_adversarial_query_rejected_at_runner_boundary(prefix, bad, suffix)`
-- Depends on: `estorides_core/parsers.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_runner.py`
+  - `_not_flag` (function, line 29) `def _not_flag(query)`
+  - `test_render_args_safe_inputs_no_metachars` (function, line 47) `def test_render_args_safe_inputs_no_metachars(args, query, outdir)`
+  - `test_render_args_substitution_is_verbatim` (function, line 62) `def test_render_args_substitution_is_verbatim(query, outdir)`
+  - `test_read_capped_respects_limit` (function, line 75) `def test_read_capped_respects_limit(blob, cap)`
+  - `test_parse_tool_output_never_raises` (function, line 98) `def test_parse_tool_output_never_raises(result, fails, text)`
+  - `test_adversarial_query_rejected_at_runner_boundary` (function, line 116) `def test_adversarial_query_rejected_at_runner_boundary(prefix, bad, suffix)`
+  - `test_flag_like_query_is_always_refused` (function, line 134) `def test_flag_like_query_is_always_refused(blank, rest, args)`
+  - `parser` (function, line 99) `def parser(_data)`
+- Depends on: `estorides_core/system_app_sources.py`, `estorides_core/tool_runner.py`
 
 ## tests/properties/test_target_management_properties.py
 - Layer: testing
 - Language: py
 - Symbols:
-  - `test_p1_add_target_never_raises` (function, line 21) `def test_p1_add_target_never_raises(etype, value)`
-  - `test_p2_validated_id_is_deterministic` (function, line 31) `def test_p2_validated_id_is_deterministic(etype, value)`
-  - `test_p3_make_target_id_stable_under_case` (function, line 40) `def test_p3_make_target_id_stable_under_case(etype, value)`
-  - `test_p4_valid_domains_validate` (function, line 56) `def test_p4_valid_domains_validate(d)`
-  - `test_p5_valid_ipv4_validate` (function, line 68) `def test_p5_valid_ipv4_validate(ip)`
-  - `test_p6_valid_emails_validate` (function, line 77) `def test_p6_valid_emails_validate(email)`
-  - `test_p7_auto_detect_never_fails` (function, line 83) `def test_p7_auto_detect_never_fails(value)`
-  - `test_p8_validate_target_never_raises` (function, line 89) `def test_p8_validate_target_never_raises(value)`
-  - `test_p9_batch_import_idempotent` (function, line 105) `def test_p9_batch_import_idempotent(targets)`
-  - `test_p10_batch_import_never_raises` (function, line 116) `def test_p10_batch_import_never_raises(text)`
+  - `test_p1_add_target_never_raises` (function, line 23) `def test_p1_add_target_never_raises(etype, value)`
+  - `test_p2_validated_id_is_deterministic` (function, line 33) `def test_p2_validated_id_is_deterministic(etype, value)`
+  - `test_p3_make_target_id_stable_under_case` (function, line 42) `def test_p3_make_target_id_stable_under_case(etype, value)`
+  - `test_p4_valid_domains_validate` (function, line 58) `def test_p4_valid_domains_validate(d)`
+  - `test_p5_valid_ipv4_validate` (function, line 70) `def test_p5_valid_ipv4_validate(ip)`
+  - `test_p6_valid_emails_validate` (function, line 79) `def test_p6_valid_emails_validate(email)`
+  - `test_p7_auto_detect_never_fails` (function, line 85) `def test_p7_auto_detect_never_fails(value)`
+  - `test_p8_validate_target_never_raises` (function, line 91) `def test_p8_validate_target_never_raises(value)`
+  - `test_p9_batch_import_idempotent` (function, line 107) `def test_p9_batch_import_idempotent(targets)`
+  - `test_p10_batch_import_never_raises` (function, line 118) `def test_p10_batch_import_never_raises(text)`
+
+## tests/properties/test_tool_catalog_properties.py
+- Doc: Property tests for tool_catalog (spec/tool_catalog.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_any_text_gets_an_answer` (function, line 15) `def test_any_text_gets_an_answer(arg)`
+  - `test_absolute_paths_never_pass` (function, line 23) `def test_absolute_paths_never_pass(before, path)`
+  - `test_abbreviations_never_pass` (function, line 29) `def test_abbreviations_never_pass(cut, value)`
+  - `test_grouped_letters_never_pass` (function, line 36) `def test_grouped_letters_never_pass(before, after)`
+- Depends on: `estorides_core/tool_catalog.py`
 
 ## tests/properties/test_tool_runner_properties.py
 - Doc: Property-based invariants for estorides_core.tool_runner.
@@ -202,3 +259,12 @@
   - `test_check_injection_detects_all_metacharacters` (function, line 46) `def test_check_injection_detects_all_metacharacters(prefix, bad, suffix)`
   - `test_run_tool_never_raises` (function, line 63) `def test_run_tool_never_raises(target)`
 - Depends on: `estorides_core/tool_runner.py`
+
+## tests/properties/test_user_catalog_properties.py
+- Doc: Property tests for user_catalog (spec/user_catalog.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_any_text_is_parsed_or_explained` (function, line 18) `def test_any_text_is_parsed_or_explained(text)`
+  - `test_folder_behaves_like_a_dict` (function, line 28) `def test_folder_behaves_like_a_dict(layout, steps)`
+- Depends on: `estorides_core/source_schema.py`, `estorides_core/user_catalog.py`

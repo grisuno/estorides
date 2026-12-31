@@ -2,53 +2,54 @@
  "schema_version": 1,
  "format": "jsonl",
  "meta": {
-  "modules": 104,
-  "entities": 2443,
+  "modules": 117,
+  "entities": 2586,
   "languages": {
    "js": 4,
-   "py": 99,
+   "py": 112,
    "sh": 1
   },
   "kinds": {
-   "attribute": 829,
-   "class": 174,
+   "attribute": 845,
+   "class": 181,
    "classmethod": 5,
-   "constant": 276,
-   "constructor": 33,
+   "constant": 289,
+   "constructor": 35,
    "enum": 5,
-   "exception": 11,
-   "function": 717,
-   "method": 270,
-   "module": 104,
+   "exception": 15,
+   "function": 797,
+   "method": 274,
+   "module": 117,
    "property": 13,
-   "protocol": 4,
-   "staticmethod": 2
+   "protocol": 5,
+   "staticmethod": 2,
+   "variable": 3
   },
   "truncated": false,
-  "skipped_files": 95,
+  "skipped_files": 111,
   "privacy_mode": false
  },
  "coverage": {
   "overall": {
-   "documented": 643,
-   "total": 1338,
-   "percent": 48.1
+   "documented": 731,
+   "total": 1449,
+   "percent": 50.4
   },
   "by_kind": {
    "class": {
-    "documented": 123,
-    "total": 174,
-    "percent": 70.7
+    "documented": 136,
+    "total": 181,
+    "percent": 75.1
    },
    "classmethod": {
-    "documented": 1,
+    "documented": 2,
     "total": 5,
-    "percent": 20.0
+    "percent": 40.0
    },
    "constructor": {
-    "documented": 1,
-    "total": 33,
-    "percent": 3.0
+    "documented": 2,
+    "total": 35,
+    "percent": 5.7
    },
    "enum": {
     "documented": 5,
@@ -56,24 +57,24 @@
     "percent": 100.0
    },
    "exception": {
-    "documented": 5,
-    "total": 11,
-    "percent": 45.5
+    "documented": 9,
+    "total": 15,
+    "percent": 60.0
    },
    "function": {
-    "documented": 299,
-    "total": 717,
-    "percent": 41.7
+    "documented": 341,
+    "total": 797,
+    "percent": 42.8
    },
    "method": {
-    "documented": 117,
-    "total": 270,
-    "percent": 43.3
+    "documented": 128,
+    "total": 274,
+    "percent": 46.7
    },
    "module": {
-    "documented": 82,
-    "total": 104,
-    "percent": 78.8
+    "documented": 97,
+    "total": 117,
+    "percent": 82.9
    },
    "property": {
     "documented": 5,
@@ -81,8 +82,8 @@
     "percent": 38.5
    },
    "protocol": {
-    "documented": 4,
-    "total": 4,
+    "documented": 5,
+    "total": 5,
     "percent": 100.0
    },
    "staticmethod": {
@@ -153,19 +154,24 @@
     "percent": 100.0
    },
    "estorides_cli.py": {
-    "documented": 9,
-    "total": 25,
-    "percent": 36.0
+    "documented": 11,
+    "total": 27,
+    "percent": 40.7
+   },
+   "estorides_cli_catalog.py": {
+    "documented": 3,
+    "total": 8,
+    "percent": 37.5
+   },
+   "estorides_cli_sources.py": {
+    "documented": 3,
+    "total": 6,
+    "percent": 50.0
    },
    "estorides_core/__init__.py": {
     "documented": 1,
     "total": 1,
     "percent": 100.0
-   },
-   "estorides_core/active_recon.py": {
-    "documented": 0,
-    "total": 21,
-    "percent": 0.0
    },
    "estorides_core/aerospace.py": {
     "documented": 17,
@@ -223,8 +229,18 @@
     "percent": 0.0
    },
    "estorides_core/config.py": {
-    "documented": 23,
-    "total": 23,
+    "documented": 24,
+    "total": 24,
+    "percent": 100.0
+   },
+   "estorides_core/contact_gate.py": {
+    "documented": 6,
+    "total": 6,
+    "percent": 100.0
+   },
+   "estorides_core/declarative_parser.py": {
+    "documented": 4,
+    "total": 4,
     "percent": 100.0
    },
    "estorides_core/discoverer.py": {
@@ -233,14 +249,14 @@
     "percent": 77.8
    },
    "estorides_core/entity_extraction.py": {
-    "documented": 7,
-    "total": 9,
-    "percent": 77.8
+    "documented": 8,
+    "total": 10,
+    "percent": 80.0
    },
    "estorides_core/entity_resolution.py": {
-    "documented": 15,
-    "total": 19,
-    "percent": 78.9
+    "documented": 16,
+    "total": 22,
+    "percent": 72.7
    },
    "estorides_core/entity_store.py": {
     "documented": 6,
@@ -308,9 +324,9 @@
     "percent": 66.7
    },
    "estorides_core/knowledge_graph.py": {
-    "documented": 6,
-    "total": 15,
-    "percent": 40.0
+    "documented": 7,
+    "total": 16,
+    "percent": 43.8
    },
    "estorides_core/lan_bundle.py": {
     "documented": 6,
@@ -373,9 +389,9 @@
     "percent": 100.0
    },
    "estorides_core/orchestrator.py": {
-    "documented": 3,
-    "total": 5,
-    "percent": 60.0
+    "documented": 5,
+    "total": 7,
+    "percent": 71.4
    },
    "estorides_core/osiris_sources.py": {
     "documented": 8,
@@ -388,9 +404,9 @@
     "percent": 62.5
    },
    "estorides_core/parsers.py": {
-    "documented": 30,
-    "total": 67,
-    "percent": 44.8
+    "documented": 31,
+    "total": 68,
+    "percent": 45.6
    },
    "estorides_core/pdns_monitor.py": {
     "documented": 0,
@@ -403,9 +419,24 @@
     "percent": 0.0
    },
    "estorides_core/pivot_engine.py": {
-    "documented": 14,
+    "documented": 15,
     "total": 20,
-    "percent": 70.0
+    "percent": 75.0
+   },
+   "estorides_core/plate.py": {
+    "documented": 5,
+    "total": 5,
+    "percent": 100.0
+   },
+   "estorides_core/plate_web.py": {
+    "documented": 4,
+    "total": 5,
+    "percent": 80.0
+   },
+   "estorides_core/profiles.py": {
+    "documented": 7,
+    "total": 8,
+    "percent": 87.5
    },
    "estorides_core/recon_fusion.py": {
     "documented": 7,
@@ -418,9 +449,9 @@
     "percent": 0.0
    },
    "estorides_core/relationship_inference.py": {
-    "documented": 4,
-    "total": 5,
-    "percent": 80.0
+    "documented": 5,
+    "total": 6,
+    "percent": 83.3
    },
    "estorides_core/reliability_scoring.py": {
     "documented": 12,
@@ -448,9 +479,19 @@
     "percent": 81.8
    },
    "estorides_core/source_loader.py": {
-    "documented": 7,
-    "total": 15,
-    "percent": 46.7
+    "documented": 13,
+    "total": 20,
+    "percent": 65.0
+   },
+   "estorides_core/source_schema.py": {
+    "documented": 12,
+    "total": 14,
+    "percent": 85.7
+   },
+   "estorides_core/source_trial.py": {
+    "documented": 4,
+    "total": 5,
+    "percent": 80.0
    },
    "estorides_core/sqlite_store.py": {
     "documented": 3,
@@ -468,24 +509,39 @@
     "percent": 0.0
    },
    "estorides_core/system_app_sources.py": {
-    "documented": 10,
-    "total": 27,
-    "percent": 37.0
+    "documented": 8,
+    "total": 9,
+    "percent": 88.9
    },
    "estorides_core/tech_fingerprint.py": {
     "documented": 0,
     "total": 6,
     "percent": 0.0
    },
+   "estorides_core/tool_catalog.py": {
+    "documented": 8,
+    "total": 8,
+    "percent": 100.0
+   },
+   "estorides_core/tool_doctor.py": {
+    "documented": 4,
+    "total": 4,
+    "percent": 100.0
+   },
    "estorides_core/tool_install.py": {
-    "documented": 13,
-    "total": 17,
-    "percent": 76.5
+    "documented": 11,
+    "total": 15,
+    "percent": 73.3
    },
    "estorides_core/tool_runner.py": {
-    "documented": 0,
-    "total": 12,
-    "percent": 0.0
+    "documented": 4,
+    "total": 13,
+    "percent": 30.8
+   },
+   "estorides_core/tool_trust.py": {
+    "documented": 3,
+    "total": 3,
+    "percent": 100.0
    },
    "estorides_core/transforms.py": {
     "documented": 5,
@@ -496,6 +552,11 @@
     "documented": 4,
     "total": 4,
     "percent": 100.0
+   },
+   "estorides_core/user_catalog.py": {
+    "documented": 7,
+    "total": 8,
+    "percent": 87.5
    },
    "estorides_core/validation.py": {
     "documented": 4,
@@ -562,10 +623,15 @@
     "total": 2,
     "percent": 50.0
    },
+   "estorides_web_sources.py": {
+    "documented": 7,
+    "total": 12,
+    "percent": 58.3
+   },
    "estorides_web_tools.py": {
-    "documented": 1,
-    "total": 5,
-    "percent": 20.0
+    "documented": 2,
+    "total": 7,
+    "percent": 28.6
    },
    "install.sh": {
     "documented": 2,
@@ -574,8 +640,8 @@
    },
    "static/js/estorides.js": {
     "documented": 47,
-    "total": 188,
-    "percent": 25.0
+    "total": 189,
+    "percent": 24.9
    },
    "static/js/graph_bundle.js": {
     "documented": 1,
@@ -588,9 +654,9 @@
     "percent": 7.8
    },
    "static/js/source_manager.js": {
-    "documented": 15,
-    "total": 20,
-    "percent": 75.0
+    "documented": 8,
+    "total": 55,
+    "percent": 14.5
    },
    "tools/split_sources.py": {
     "documented": 1,
@@ -678,17 +744,22 @@
   {
    "uid": "estorides_cli.py",
    "path": "modules/estorides_cli.py.jsonl",
-   "entities": 26
+   "entities": 28
+  },
+  {
+   "uid": "estorides_cli_catalog.py",
+   "path": "modules/estorides_cli_catalog.py.jsonl",
+   "entities": 8
+  },
+  {
+   "uid": "estorides_cli_sources.py",
+   "path": "modules/estorides_cli_sources.py.jsonl",
+   "entities": 6
   },
   {
    "uid": "estorides_core/__init__.py",
    "path": "modules/estorides_core.__init__.py.jsonl",
    "entities": 1
-  },
-  {
-   "uid": "estorides_core/active_recon.py",
-   "path": "modules/estorides_core.active_recon.py.jsonl",
-   "entities": 62
   },
   {
    "uid": "estorides_core/aerospace.py",
@@ -748,22 +819,32 @@
   {
    "uid": "estorides_core/config.py",
    "path": "modules/estorides_core.config.py.jsonl",
-   "entities": 150
+   "entities": 160
+  },
+  {
+   "uid": "estorides_core/contact_gate.py",
+   "path": "modules/estorides_core.contact_gate.py.jsonl",
+   "entities": 8
+  },
+  {
+   "uid": "estorides_core/declarative_parser.py",
+   "path": "modules/estorides_core.declarative_parser.py.jsonl",
+   "entities": 13
   },
   {
    "uid": "estorides_core/discoverer.py",
    "path": "modules/estorides_core.discoverer.py.jsonl",
-   "entities": 32
+   "entities": 33
   },
   {
    "uid": "estorides_core/entity_extraction.py",
    "path": "modules/estorides_core.entity_extraction.py.jsonl",
-   "entities": 17
+   "entities": 18
   },
   {
    "uid": "estorides_core/entity_resolution.py",
    "path": "modules/estorides_core.entity_resolution.py.jsonl",
-   "entities": 42
+   "entities": 45
   },
   {
    "uid": "estorides_core/entity_store.py",
@@ -833,7 +914,7 @@
   {
    "uid": "estorides_core/knowledge_graph.py",
    "path": "modules/estorides_core.knowledge_graph.py.jsonl",
-   "entities": 21
+   "entities": 22
   },
   {
    "uid": "estorides_core/lan_bundle.py",
@@ -898,7 +979,7 @@
   {
    "uid": "estorides_core/orchestrator.py",
    "path": "modules/estorides_core.orchestrator.py.jsonl",
-   "entities": 5
+   "entities": 10
   },
   {
    "uid": "estorides_core/osiris_sources.py",
@@ -913,7 +994,7 @@
   {
    "uid": "estorides_core/parsers.py",
    "path": "modules/estorides_core.parsers.py.jsonl",
-   "entities": 68
+   "entities": 69
   },
   {
    "uid": "estorides_core/pdns_monitor.py",
@@ -931,6 +1012,21 @@
    "entities": 40
   },
   {
+   "uid": "estorides_core/plate.py",
+   "path": "modules/estorides_core.plate.py.jsonl",
+   "entities": 10
+  },
+  {
+   "uid": "estorides_core/plate_web.py",
+   "path": "modules/estorides_core.plate_web.py.jsonl",
+   "entities": 6
+  },
+  {
+   "uid": "estorides_core/profiles.py",
+   "path": "modules/estorides_core.profiles.py.jsonl",
+   "entities": 18
+  },
+  {
    "uid": "estorides_core/recon_fusion.py",
    "path": "modules/estorides_core.recon_fusion.py.jsonl",
    "entities": 36
@@ -943,7 +1039,7 @@
   {
    "uid": "estorides_core/relationship_inference.py",
    "path": "modules/estorides_core.relationship_inference.py.jsonl",
-   "entities": 6
+   "entities": 7
   },
   {
    "uid": "estorides_core/reliability_scoring.py",
@@ -973,6 +1069,16 @@
   {
    "uid": "estorides_core/source_loader.py",
    "path": "modules/estorides_core.source_loader.py.jsonl",
+   "entities": 20
+  },
+  {
+   "uid": "estorides_core/source_schema.py",
+   "path": "modules/estorides_core.source_schema.py.jsonl",
+   "entities": 21
+  },
+  {
+   "uid": "estorides_core/source_trial.py",
+   "path": "modules/estorides_core.source_trial.py.jsonl",
    "entities": 15
   },
   {
@@ -993,7 +1099,7 @@
   {
    "uid": "estorides_core/system_app_sources.py",
    "path": "modules/estorides_core.system_app_sources.py.jsonl",
-   "entities": 44
+   "entities": 24
   },
   {
    "uid": "estorides_core/tech_fingerprint.py",
@@ -1001,14 +1107,29 @@
    "entities": 23
   },
   {
+   "uid": "estorides_core/tool_catalog.py",
+   "path": "modules/estorides_core.tool_catalog.py.jsonl",
+   "entities": 18
+  },
+  {
+   "uid": "estorides_core/tool_doctor.py",
+   "path": "modules/estorides_core.tool_doctor.py.jsonl",
+   "entities": 11
+  },
+  {
    "uid": "estorides_core/tool_install.py",
    "path": "modules/estorides_core.tool_install.py.jsonl",
-   "entities": 34
+   "entities": 28
   },
   {
    "uid": "estorides_core/tool_runner.py",
    "path": "modules/estorides_core.tool_runner.py.jsonl",
-   "entities": 29
+   "entities": 32
+  },
+  {
+   "uid": "estorides_core/tool_trust.py",
+   "path": "modules/estorides_core.tool_trust.py.jsonl",
+   "entities": 3
   },
   {
    "uid": "estorides_core/transforms.py",
@@ -1019,6 +1140,11 @@
    "uid": "estorides_core/transliteration.py",
    "path": "modules/estorides_core.transliteration.py.jsonl",
    "entities": 4
+  },
+  {
+   "uid": "estorides_core/user_catalog.py",
+   "path": "modules/estorides_core.user_catalog.py.jsonl",
+   "entities": 8
   },
   {
    "uid": "estorides_core/validation.py",
@@ -1086,9 +1212,14 @@
    "entities": 3
   },
   {
+   "uid": "estorides_web_sources.py",
+   "path": "modules/estorides_web_sources.py.jsonl",
+   "entities": 14
+  },
+  {
    "uid": "estorides_web_tools.py",
    "path": "modules/estorides_web_tools.py.jsonl",
-   "entities": 5
+   "entities": 8
   },
   {
    "uid": "install.sh",
@@ -1098,7 +1229,7 @@
   {
    "uid": "static/js/estorides.js",
    "path": "modules/static.js.estorides.js.jsonl",
-   "entities": 188
+   "entities": 189
   },
   {
    "uid": "static/js/graph_bundle.js",
@@ -1113,7 +1244,7 @@
   {
    "uid": "static/js/source_manager.js",
    "path": "modules/static.js.source_manager.js.jsonl",
-   "entities": 20
+   "entities": 55
   },
   {
    "uid": "tools/split_sources.py",
@@ -1138,7 +1269,7 @@
  ],
  "warnings": {
   "path": "warnings.jsonl",
-  "total": 676
+  "total": 698
  },
  "usage": [
   "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",

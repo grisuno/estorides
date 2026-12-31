@@ -33,10 +33,10 @@ Design choices
 
 ### `render_markdown_report`
 
-`function` | [estorides_export/report.py:196](../../estorides_export/report.py#L196)
+`function` | [estorides_export/report.py:197](../../estorides_export/report.py#L197)
 
 ```python
-def render_markdown_report(case: Dict[str, Any], entities: Optional[List[Dict[str, Any]]] = None, sources_queried: int = 0, sources_succeeded: int = 0, diff: Optional[Dict[str, Any]] = None) -> str
+def render_markdown_report(case: dict[str, Any], entities: list[dict[str, Any]] | None = None, sources_queried: int = 0, sources_succeeded: int = 0, diff: dict[str, Any] | None = None) -> str
 ```
 
 Build a Markdown report for `case`.
@@ -45,11 +45,11 @@ Build a Markdown report for `case`.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `case` | `Dict[str, Any]` |  | The case row, as returned by [`CaseStore.get_case`](estorides_core.cases.py.md#casestore-get_case). `analysis_json` is optional; if present it is embedded verbatim. |
-| `entities` | `Optional[List[Dict[str, Any]]]` | `None` | The full entity list. If omitted, only the counts in the case row are used (TL;DR still works, IOC section is empty). |
+| `case` | `dict[str, Any]` |  | The case row, as returned by [`CaseStore.get_case`](estorides_core.cases.py.md#casestore-get_case). `analysis_json` is optional; if present it is embedded verbatim. |
+| `entities` | `list[dict[str, Any]] \| None` | `None` | The full entity list. If omitted, only the counts in the case row are used (TL;DR still works, IOC section is empty). |
 | `sources_queried` | `int` | `0` |  |
 | `sources_succeeded` | `int` | `0` |  |
-| `diff` | `Optional[Dict[str, Any]]` | `None` | Optional output of `CaseStore.diff_entities(a, b)`. When given, a "what's new" section is appended before the analysis. |
+| `diff` | `dict[str, Any] \| None` | `None` | Optional output of `CaseStore.diff_entities(a, b)`. When given, a "what's new" section is appended before the analysis. |
 
 **Returns:** `str` - The full Markdown document. UTF-8, LF newlines, no trailing
 newline (callers add their own if writing to a file).

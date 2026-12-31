@@ -1,6 +1,6 @@
 # `estorides_core.tool_install`
 
-> Source: [estorides_core/tool_install.py:1](../../estorides_core/tool_install.py#L1) | language `py` | coverage 76.5% | [API index](../index.md)
+> Source: [estorides_core/tool_install.py:1](../../estorides_core/tool_install.py#L1) | language `py` | coverage 73.3% | [API index](../index.md)
 
 estorides_core.tool_install =========================== One-click installation for missing Kali/OSINT CLI tools, modelled on the LazyOwn lazyaddon mechanism (`lazyaddons/*.yaml`) and wired into the GUI's results section: when a source fails with ``TOOL_NOT_FOUND`` the UI offers an "Install tool" button that calls this module.
 
@@ -11,17 +11,20 @@ the same shape as a LazyOwn lazyaddon:
     description: ...
     os: any
     apt: sherlock            # optional: Debian/Kali package name
-    git:                     # optional: git + install_command fallback
-      repo_url: https://github.com/sherlock-project/sherlock.git
-      install_path: sherlock
-      install_command: pip install -r requirements.txt
+    pipx: sherlock-project   # optional: PyPI package, installed per user
+    git:                     # optional: git + install_command, for real builds
+      repo_url: https://github.com/org/tool.git
+      install_path: tool
+      install_command: make build
 
 Install methods (tried in order when the binary is still missing):
 
   * `[`apt`](#installrecipe-apt)` — ``run0 apt-get update`` + ``run0 apt-get install -y <pkg>``.
+  * `[`pipx`](#installrecipe-pipx)` — ``pipx install <package>`` as the operator, never elevated.
   * ``git`` — ``git clone <repo_url> <install_path>`` (as the operator, no
     elevation) then ``<install_command>`` inside the clone (elevated only
-    when it performs a system-wide install, e.g. ``pip install``).
+    when it performs a system-wide install, e.g. ``make install``).
+    ``pip`` is refused there: third-party packages never run as root.
 
 Privilege elevation
 -------------------
@@ -39,8 +42,8 @@ every run is time-boxed.
 
 ## Contents
 
-- **Classes:** [`InstallRecipe`](#installrecipe), [`InstallResult`](#installresult), [`ToolStatus`](#toolstatus)
-- **Functions:** [`is_valid_recipe_name`](#is_valid_recipe_name), [`is_valid_binary`](#is_valid_binary), [`load_recipe`](#load_recipe), [`recipe_available`](#recipe_available), [`tool_available`](#tool_available), [`list_recipes`](#list_recipes), [`doctor`](#doctor), [`install_tool`](#install_tool), [`main`](#main)
+- **Classes:** [`InstallRecipe`](#installrecipe), [`InstallResult`](#installresult)
+- **Functions:** [`is_valid_recipe_name`](#is_valid_recipe_name), [`is_valid_binary`](#is_valid_binary), [`load_recipe`](#load_recipe), [`recipe_available`](#recipe_available), [`tool_available`](#tool_available), [`list_recipes`](#list_recipes), [`install_tool`](#install_tool), [`main`](#main)
 
 ## Type Diagram
 
@@ -50,11 +53,13 @@ classDiagram
     class InstallRecipe
     InstallRecipe : str name
     InstallRecipe : str  None apt
+    InstallRecipe : str  None pipx
     InstallRecipe : str  None repo_url
     InstallRecipe : str  None install_path
     InstallRecipe : str  None install_command
     InstallRecipe : str description
     InstallRecipe : has_apt()
+    InstallRecipe : has_pipx()
     InstallRecipe : has_git()
     class InstallResult
     InstallResult : str tool_name
@@ -64,13 +69,6 @@ classDiagram
     InstallResult : str  None error
     InstallResult : float duration_s
     InstallResult : to_dict()
-    class ToolStatus
-    ToolStatus : str name
-    ToolStatus : bool available
-    ToolStatus : bool recipe
-    ToolStatus : tuple[str, ] sources
-    ToolStatus : bool installable
-    ToolStatus : to_dict()
 ```
 
 ## Call Graph
@@ -83,28 +81,24 @@ flowchart LR
     n_estorides_core_tool_install_py__InstallRecipe(["InstallRecipe"])
     n_estorides_core_tool_install_py__InstallRecipe_has_apt(["InstallRecipe.has_apt"])
     n_estorides_core_tool_install_py__InstallRecipe_has_git(["InstallRecipe.has_git"])
+    n_estorides_core_tool_install_py__InstallRecipe_has_pipx(["InstallRecipe.has_pipx"])
     n_estorides_core_tool_install_py__list_recipes(["list_recipes"])
     n_estorides_core_tool_install_py__recipe_available(["recipe_available"])
     n_estorides_core_tool_install_py__tool_available(["tool_available"])
     n_estorides_core_tool_install_py__is_valid_binary(["is_valid_binary"])
-    n_estorides_core_tool_install_py__doctor(["doctor"])
-    n_estorides_core_tool_install_py__ToolStatus(["ToolStatus"])
-    n_estorides_core_tool_install_py__ToolStatus_to_dict(["ToolStatus.to_dict"])
     n_estorides_core_tool_install_py__install_tool(["install_tool"])
     n_estorides_core_tool_install_py__InstallResult(["InstallResult"])
     n_estorides_core_tool_install_py__is_valid_recipe_name(["is_valid_recipe_name"])
     n_estorides_core_tool_install_py__main(["main"])
+    n_estorides_core_tool_catalog_py__find_tool["tool_catalog.find_tool"]
     n_static_js_graph_force_js__fn["graph_force.fn"]
     n_estorides_core_tool_install_py__load_recipe --> n_estorides_core_tool_install_py__InstallRecipe
     n_estorides_core_tool_install_py__load_recipe --> n_estorides_core_tool_install_py__InstallRecipe_has_apt
     n_estorides_core_tool_install_py__load_recipe --> n_estorides_core_tool_install_py__InstallRecipe_has_git
+    n_estorides_core_tool_install_py__load_recipe --> n_estorides_core_tool_install_py__InstallRecipe_has_pipx
     n_estorides_core_tool_install_py__load_recipe --> n_estorides_core_tool_install_py__list_recipes
     n_estorides_core_tool_install_py__recipe_available --> n_estorides_core_tool_install_py__load_recipe
     n_estorides_core_tool_install_py__tool_available --> n_estorides_core_tool_install_py__is_valid_binary
-    n_estorides_core_tool_install_py__doctor --> n_estorides_core_tool_install_py__ToolStatus
-    n_estorides_core_tool_install_py__doctor --> n_estorides_core_tool_install_py__ToolStatus_to_dict
-    n_estorides_core_tool_install_py__doctor --> n_estorides_core_tool_install_py__list_recipes
-    n_estorides_core_tool_install_py__doctor --> n_estorides_core_tool_install_py__tool_available
     n_estorides_core_tool_install_py__install_tool --> n_estorides_core_tool_install_py__InstallResult
     n_estorides_core_tool_install_py__install_tool --> n_estorides_core_tool_install_py__is_valid_binary
     n_estorides_core_tool_install_py__install_tool --> n_estorides_core_tool_install_py__is_valid_recipe_name
@@ -112,6 +106,7 @@ flowchart LR
     n_estorides_core_tool_install_py__install_tool --> n_estorides_core_tool_install_py__load_recipe
     n_estorides_core_tool_install_py__main --> n_estorides_core_tool_install_py__install_tool
     n_estorides_core_tool_install_py__main --> n_estorides_core_tool_install_py__list_recipes
+    n_estorides_core_tool_install_py__install_tool -.-> n_estorides_core_tool_catalog_py__find_tool
     n_estorides_core_tool_install_py__install_tool -.-> n_static_js_graph_force_js__fn
 ```
 
@@ -121,7 +116,7 @@ flowchart LR
 
 ### `InstallRecipe`
 
-`class` `dataclass` | [estorides_core/tool_install.py:81](../../estorides_core/tool_install.py#L81)
+`class` `dataclass` | [estorides_core/tool_install.py:93](../../estorides_core/tool_install.py#L93)
 
 Decorators: `@dataclass(frozen=True)`
 
@@ -131,8 +126,8 @@ class InstallRecipe
 
 One tool's install recipe, loaded from ``tool_recipes/<name>.yaml``.
 
-Mirrors the LazyOwn lazyaddon ``tool`` block. `[`apt`](#installrecipe-apt)` is tried first;
-``git`` is the fallback. At least one of the two must be present.
+Mirrors the LazyOwn lazyaddon ``tool`` block. Methods are tried in the
+order `[`apt`](#installrecipe-apt)`, `[`pipx`](#installrecipe-pipx)`, ``git``; at least one must be present.
 
 **Attributes**
 
@@ -140,6 +135,7 @@ Mirrors the LazyOwn lazyaddon ``tool`` block. `[`apt`](#installrecipe-apt)` is t
 |---|---|---|---|
 | [`name`](#installrecipe-name) | `str` |  |  |
 | [`apt`](#installrecipe-apt) | `str \| None` | `None` |  |
+| [`pipx`](#installrecipe-pipx) | `str \| None` | `None` |  |
 | [`repo_url`](#installrecipe-repo_url) | `str \| None` | `None` |  |
 | [`install_path`](#installrecipe-install_path) | `str \| None` | `None` |  |
 | [`install_command`](#installrecipe-install_command) | `str \| None` | `None` |  |
@@ -150,16 +146,31 @@ Mirrors the LazyOwn lazyaddon ``tool`` block. `[`apt`](#installrecipe-apt)` is t
 | Member | Kind | Summary |
 |---|---|---|
 | [`has_apt`](#installrecipe-has_apt) | method |  |
+| [`has_pipx`](#installrecipe-has_pipx) | method |  |
 | [`has_git`](#installrecipe-has_git) | method |  |
 
 <a id="installrecipe-has_apt"></a>
 
 #### `InstallRecipe.has_apt`
 
-`method` | [estorides_core/tool_install.py:95](../../estorides_core/tool_install.py#L95)
+`method` | [estorides_core/tool_install.py:108](../../estorides_core/tool_install.py#L108)
 
 ```python
 def has_apt(self) -> bool
+```
+
+**Returns:** `bool`
+
+*Called by:* [`load_recipe`](#load_recipe)
+
+<a id="installrecipe-has_pipx"></a>
+
+#### `InstallRecipe.has_pipx`
+
+`method` | [estorides_core/tool_install.py:111](../../estorides_core/tool_install.py#L111)
+
+```python
+def has_pipx(self) -> bool
 ```
 
 **Returns:** `bool`
@@ -170,7 +181,7 @@ def has_apt(self) -> bool
 
 #### `InstallRecipe.has_git`
 
-`method` | [estorides_core/tool_install.py:98](../../estorides_core/tool_install.py#L98)
+`method` | [estorides_core/tool_install.py:114](../../estorides_core/tool_install.py#L114)
 
 ```python
 def has_git(self) -> bool
@@ -186,7 +197,7 @@ def has_git(self) -> bool
 
 ### `InstallResult`
 
-`class` `dataclass` | [estorides_core/tool_install.py:103](../../estorides_core/tool_install.py#L103)
+`class` `dataclass` | [estorides_core/tool_install.py:119](../../estorides_core/tool_install.py#L119)
 
 Decorators: `@dataclass(frozen=True)`
 
@@ -219,59 +230,13 @@ Failures are values.
 
 #### `InstallResult.to_dict`
 
-`method` | [estorides_core/tool_install.py:113](../../estorides_core/tool_install.py#L113)
+`method` | [estorides_core/tool_install.py:129](../../estorides_core/tool_install.py#L129)
 
 ```python
 def to_dict(self) -> dict[str, Any]
 ```
 
 **Returns:** `dict[str, Any]`
-
----
-
-<a id="toolstatus"></a>
-
-### `ToolStatus`
-
-`class` `dataclass` | [estorides_core/tool_install.py:278](../../estorides_core/tool_install.py#L278)
-
-Decorators: `@dataclass(frozen=True)`
-
-```python
-class ToolStatus
-```
-
-One binary's install/readiness state for the doctor report.
-
-**Attributes**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| [`name`](#toolstatus-name) | `str` |  |  |
-| [`available`](#toolstatus-available) | `bool` |  |  |
-| [`recipe`](#toolstatus-recipe) | `bool` |  |  |
-| [`sources`](#toolstatus-sources) | `tuple[str, ...]` | `()` |  |
-| [`installable`](#toolstatus-installable) | `bool` | `False` |  |
-
-**Members**
-
-| Member | Kind | Summary |
-|---|---|---|
-| [`to_dict`](#toolstatus-to_dict) | method |  |
-
-<a id="toolstatus-to_dict"></a>
-
-#### `ToolStatus.to_dict`
-
-`method` | [estorides_core/tool_install.py:287](../../estorides_core/tool_install.py#L287)
-
-```python
-def to_dict(self) -> dict[str, Any]
-```
-
-**Returns:** `dict[str, Any]`
-
-*Called by:* [`doctor`](#doctor)
 
 ---
 
@@ -281,7 +246,7 @@ def to_dict(self) -> dict[str, Any]
 
 ### `is_valid_recipe_name`
 
-`function` | [estorides_core/tool_install.py:169](../../estorides_core/tool_install.py#L169)
+`function` | [estorides_core/tool_install.py:187](../../estorides_core/tool_install.py#L187)
 
 ```python
 def is_valid_recipe_name(name: object) -> bool
@@ -305,7 +270,7 @@ True when `[`name`](#installrecipe-name)` is a safe recipe/tool identifier (no s
 
 ### `is_valid_binary`
 
-`function` | [estorides_core/tool_install.py:174](../../estorides_core/tool_install.py#L174)
+`function` | [estorides_core/tool_install.py:192](../../estorides_core/tool_install.py#L192)
 
 ```python
 def is_valid_binary(name: object) -> bool
@@ -329,7 +294,7 @@ True when `[`name`](#installrecipe-name)` is a plausible bare binary name (no pa
 
 ### `load_recipe`
 
-`function` | [estorides_core/tool_install.py:210](../../estorides_core/tool_install.py#L210)
+`function` | [estorides_core/tool_install.py:241](../../estorides_core/tool_install.py#L241)
 
 ```python
 def load_recipe(name: str) -> InstallRecipe | None
@@ -353,7 +318,7 @@ filesystem.
 
 **Returns:** `InstallRecipe | None`
 
-*Calls:* [`InstallRecipe`](#installrecipe), [`InstallRecipe.has_apt`](#installrecipe-has_apt), [`InstallRecipe.has_git`](#installrecipe-has_git), [`list_recipes`](#list_recipes)
+*Calls:* [`InstallRecipe`](#installrecipe), [`InstallRecipe.has_apt`](#installrecipe-has_apt), [`InstallRecipe.has_git`](#installrecipe-has_git), [`InstallRecipe.has_pipx`](#installrecipe-has_pipx), [`list_recipes`](#list_recipes)
 
 *Called by:* [`install_tool`](#install_tool), [`recipe_available`](#recipe_available)
 
@@ -363,7 +328,7 @@ filesystem.
 
 ### `recipe_available`
 
-`function` | [estorides_core/tool_install.py:254](../../estorides_core/tool_install.py#L254)
+`function` | [estorides_core/tool_install.py:291](../../estorides_core/tool_install.py#L291)
 
 ```python
 def recipe_available(name: str) -> bool
@@ -381,7 +346,7 @@ True when a recipe exists for `[`name`](#installrecipe-name)` (the UI gates the 
 
 *Calls:* [`load_recipe`](#load_recipe)
 
-*Called by:* [`api_tool_install`](estorides_web_tools.py.md#api_tool_install)
+*Called by:* [`doctor`](estorides_core.tool_doctor.py.md#doctor), [`api_tool_install`](estorides_web_tools.py.md#api_tool_install), [`api_tools_catalog`](estorides_web_tools.py.md#api_tools_catalog)
 
 ---
 
@@ -389,7 +354,7 @@ True when a recipe exists for `[`name`](#installrecipe-name)` (the UI gates the 
 
 ### `tool_available`
 
-`function` | [estorides_core/tool_install.py:259](../../estorides_core/tool_install.py#L259)
+`function` | [estorides_core/tool_install.py:296](../../estorides_core/tool_install.py#L296)
 
 ```python
 def tool_available(binary: str) -> bool
@@ -407,7 +372,7 @@ True when the binary resolves on PATH (mirrors system_app_sources).
 
 *Calls:* [`is_valid_binary`](#is_valid_binary)
 
-*Called by:* [`doctor`](#doctor), [`api_tools_list`](estorides_web_tools.py.md#api_tools_list)
+*Called by:* [`doctor`](estorides_core.tool_doctor.py.md#doctor), [`api_tool_help`](estorides_web_tools.py.md#api_tool_help), [`api_tools_catalog`](estorides_web_tools.py.md#api_tools_catalog), [`api_tools_list`](estorides_web_tools.py.md#api_tools_list)
 
 ---
 
@@ -415,46 +380,17 @@ True when the binary resolves on PATH (mirrors system_app_sources).
 
 ### `list_recipes`
 
-`function` | [estorides_core/tool_install.py:270](../../estorides_core/tool_install.py#L270)
+`function` | [estorides_core/tool_install.py:307](../../estorides_core/tool_install.py#L307)
 
 ```python
 def list_recipes() -> list[str]
 ```
 
-Names of all tool recipe files in ``tool_recipes/`` (sorted).
+Names of all tool recipe files, the operator's included (sorted).
 
 **Returns:** `list[str]`
 
-*Called by:* [`doctor`](#doctor), [`install_tool`](#install_tool), [`load_recipe`](#load_recipe), [`main`](#main), [`api_tools_list`](estorides_web_tools.py.md#api_tools_list)
-
----
-
-<a id="doctor"></a>
-
-### `doctor`
-
-`function` | [estorides_core/tool_install.py:321](../../estorides_core/tool_install.py#L321)
-
-```python
-def doctor(sources_dir: Path | None = None) -> dict[str, Any]
-```
-
-Read-only readiness report over system_app binaries + recipes.
-
-Never installs, never elevates, never raises on malformed YAML:
-every failure mode degrades to an entry, not an exception.
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `sources_dir` | `Path \| None` | `None` |  |
-
-**Returns:** `dict[str, Any]`
-
-*Calls:* [`ToolStatus`](#toolstatus), [`ToolStatus.to_dict`](#toolstatus-to_dict), [`list_recipes`](#list_recipes), [`tool_available`](#tool_available)
-
-*Called by:* [`api_tools_doctor`](estorides_web_tools.py.md#api_tools_doctor)
+*Called by:* [`install_tool`](#install_tool), [`load_recipe`](#load_recipe), [`main`](#main), [`api_tools_list`](estorides_web_tools.py.md#api_tools_list)
 
 ---
 
@@ -462,7 +398,7 @@ every failure mode degrades to an entry, not an exception.
 
 ### `install_tool`
 
-`function` | [estorides_core/tool_install.py:414](../../estorides_core/tool_install.py#L414)
+`function` | [estorides_core/tool_install.py:378](../../estorides_core/tool_install.py#L378)
 
 ```python
 def install_tool(tool_name: str, *, binary: str | None = None, force: bool = False) -> InstallResult
@@ -470,7 +406,7 @@ def install_tool(tool_name: str, *, binary: str | None = None, force: bool = Fal
 
 Install a missing tool from its recipe (if any).
 
-If ``binary`` is given (the executable name from ``meta.tool_binary``),
+If `[`binary`](estorides_core.tool_catalog.py.md#toolspec-binary)` is given (the executable name from ``meta.tool_binary``),
 the install is skipped when it already resolves on PATH unless ``force``.
 
 **Parameters**
@@ -483,9 +419,9 @@ the install is skipped when it already resolves on PATH unless ``force``.
 
 **Returns:** `InstallResult`
 
-*Calls:* [`InstallResult`](#installresult), [`is_valid_binary`](#is_valid_binary), [`is_valid_recipe_name`](#is_valid_recipe_name), [`list_recipes`](#list_recipes), [`load_recipe`](#load_recipe), [`fn`](static.js.graph_force.js.md#fn)
+*Calls:* [`find_tool`](estorides_core.tool_catalog.py.md#find_tool), [`InstallResult`](#installresult), [`is_valid_binary`](#is_valid_binary), [`is_valid_recipe_name`](#is_valid_recipe_name), [`list_recipes`](#list_recipes), [`load_recipe`](#load_recipe), [`fn`](static.js.graph_force.js.md#fn)
 
-*Called by:* [`main`](#main), [`api_tool_install`](estorides_web_tools.py.md#api_tool_install)
+*Called by:* [`cmd_tool_install`](estorides_cli_catalog.py.md#cmd_tool_install), [`main`](#main), [`api_tool_install`](estorides_web_tools.py.md#api_tool_install)
 
 ---
 
@@ -493,7 +429,7 @@ the install is skipped when it already resolves on PATH unless ``force``.
 
 ### `main`
 
-`function` | [estorides_core/tool_install.py:516](../../estorides_core/tool_install.py#L516)
+`function` | [estorides_core/tool_install.py:482](../../estorides_core/tool_install.py#L482)
 
 ```python
 def main(argv: list[str] | None = None) -> int
