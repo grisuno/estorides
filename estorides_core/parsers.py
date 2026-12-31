@@ -1227,6 +1227,62 @@ def parse_hexdb_route(payload: Any) -> dict[str, Any]:
     return normalize_hexdb_route(payload)
 
 
+def parse_vehicle(payload: Any) -> dict[str, Any]:
+    """Vehicle lookup response (Boostr ``data`` / PatentesChile flat JSON).
+
+    Returns a flat dict of scalar vehicle/owner fields plus any nested
+    ``owner``/``propietario`` block so structured extraction can read the
+    owner name and contacts by key. Total: any input returns a dict.
+    """
+    if isinstance(payload, dict):
+        root = payload
+    elif isinstance(payload, list):
+        root = _first_dict(payload)
+    else:
+        return {}
+    container: dict[str, Any] = {}
+    for key_name in ("data", "vehiculo", "vehicle", "result"):
+        candidate = root.get(key_name)
+        if isinstance(candidate, dict):
+            container = candidate
+            break
+    out: dict[str, Any] = {}
+
+    def copy_scalars(node: dict[str, Any], *, allow_nested: bool) -> None:
+        for index, (raw_key, value) in enumerate(node.items()):
+            if index >= 64 or len(out) >= 128:
+                break
+            key = str(raw_key)[:80]
+            if isinstance(value, bool):
+                out[key] = value
+            elif isinstance(value, (int, float)):
+                out[key] = value
+            elif isinstance(value, str):
+                out[key] = value[:500]
+            elif allow_nested and isinstance(value, dict) and key.lower() in {
+                "owner", "propietario", "titular", "owner_info",
+            }:
+                flat: dict[str, Any] = {}
+                for index2, (raw_inner, inner) in enumerate(value.items()):
+                    if index2 >= 32:
+                        break
+                    if isinstance(inner, (str, int, float, bool)):
+                        flat[str(raw_inner)[:80]] = inner[:500] if isinstance(inner, str) else inner
+                if flat:
+                    out[key] = flat
+
+    copy_scalars(root, allow_nested=True)
+    if container:
+        copy_scalars(container, allow_nested=True)
+    # Envelope fields may name the plate (patente/ppu) while the nested
+    # vehicle lacks it; structured extraction turns either spelling into a
+    # normalised `plate` entity.
+    plate_value = out.get("patente") or out.get("plate") or out.get("ppu")
+    if isinstance(plate_value, str) and plate_value.strip():
+        out.setdefault("plate", plate_value.strip().upper())
+    return out
+
+
 # ------------------------------------------------------------- registry ----
 PARSERS: dict[str, ParserSpec] = {
     "dns_json": parse_dns_json,
@@ -1317,6 +1373,7 @@ PARSERS: dict[str, ParserSpec] = {
     "launch_library": parse_launch_library,
     "hexdb_aircraft": parse_hexdb_aircraft,
     "hexdb_route": parse_hexdb_route,
+    "vehicle": parse_vehicle,
 }
 
 

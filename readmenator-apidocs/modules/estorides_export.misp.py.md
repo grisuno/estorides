@@ -34,7 +34,7 @@ flowchart LR
 `function` | [estorides_export/misp.py:36](../../estorides_export/misp.py#L36)
 
 ```python
-def event_from_graph(kg: KnowledgeGraph, *, name: str = 'Estorides Run') -> Dict[str, Any]
+def event_from_graph(kg: KnowledgeGraph, *, name: str = 'Estorides Run') -> dict[str, Any]
 ```
 
 **Parameters**
@@ -44,7 +44,7 @@ def event_from_graph(kg: KnowledgeGraph, *, name: str = 'Estorides Run') -> Dict
 | `kg` | `KnowledgeGraph` |  |  |
 | `name` | `str` | `'Estorides Run'` |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Called by:* [`export`](#export)
 

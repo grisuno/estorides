@@ -92,14 +92,14 @@ being dramatically faster at cross-run joins.
 `constructor` | [estorides_core/graph_kuzu.py:205](../../estorides_core/graph_kuzu.py#L205)
 
 ```python
-def __init__(self, path: Optional[Path] = None) -> None
+def __init__(self, path: Path | None = None) -> None
 ```
 
 **Parameters**
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `path` | `Optional[Path]` | `None` |  |
+| `path` | `Path \| None` | `None` |  |
 
 <a id="kuzugraphbackend-upsert_entity"></a>
 
@@ -108,7 +108,7 @@ def __init__(self, path: Optional[Path] = None) -> None
 `method` | [estorides_core/graph_kuzu.py:245](../../estorides_core/graph_kuzu.py#L245)
 
 ```python
-def upsert_entity(self, ent_type: str, value: str, source: Optional[str] = None, **attrs: Any) -> str
+def upsert_entity(self, ent_type: str, value: str, source: str | None = None, **attrs: Any) -> str
 ```
 
 Insert (or merge) an entity.
@@ -124,7 +124,7 @@ can later ask "which sources saw this entity?".
 |---|---|---|---|
 | `ent_type` | `str` |  |  |
 | `value` | `str` |  |  |
-| `source` | `Optional[str]` | `None` |  |
+| `source` | `str \| None` | `None` |  |
 | `**attrs` | `Any` |  |  |
 
 **Returns:** `str`
@@ -162,7 +162,7 @@ that matters is mapped in _RELATION_TO_EDGE.
 `method` | [estorides_core/graph_kuzu.py:346](../../estorides_core/graph_kuzu.py#L346)
 
 ```python
-def neighbors(self, node_id: str, hops: int = 1, relation: Optional[str] = None, limit: int = 100) -> List[Dict[str, Any]]
+def neighbors(self, node_id: str, hops: int = 1, relation: str | None = None, limit: int = 100) -> list[dict[str, Any]]
 ```
 
 Return nodes reachable from `node_id` within `hops` edges.
@@ -176,10 +176,10 @@ Returns a list of dicts with whatever columns the query names.
 |---|---|---|---|
 | `node_id` | `str` |  |  |
 | `hops` | `int` | `1` |  |
-| `relation` | `Optional[str]` | `None` |  |
+| `relation` | `str \| None` | `None` |  |
 | `limit` | `int` | `100` |  |
 
-**Returns:** `List[Dict[str, Any]]`
+**Returns:** `list[dict[str, Any]]`
 
 **Raises**
 
@@ -194,7 +194,7 @@ Returns a list of dicts with whatever columns the query names.
 `method` | [estorides_core/graph_kuzu.py:379](../../estorides_core/graph_kuzu.py#L379)
 
 ```python
-def cypher(self, query: str, params: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]
+def cypher(self, query: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]
 ```
 
 Run a Cypher query and return rows as a list of dicts.
@@ -208,9 +208,9 @@ back as None so callers don't have to special-case.
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `query` | `str` |  |  |
-| `params` | `Optional[Dict[str, Any]]` | `None` |  |
+| `params` | `dict[str, Any] \| None` | `None` |  |
 
-**Returns:** `List[Dict[str, Any]]`
+**Returns:** `list[dict[str, Any]]`
 
 *Called by:* [`KuzuGraphBackend.neighbors`](#kuzugraphbackend-neighbors)
 
@@ -221,12 +221,12 @@ back as None so callers don't have to special-case.
 `method` | [estorides_core/graph_kuzu.py:406](../../estorides_core/graph_kuzu.py#L406)
 
 ```python
-def stats(self) -> Dict[str, Any]
+def stats(self) -> dict[str, Any]
 ```
 
 Return counts of every node label and edge rel type.
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 <a id="kuzugraphbackend-close"></a>
 
@@ -246,7 +246,7 @@ def close(self) -> None
 
 ### `KUZU_PATH`
 
-`constant` | [estorides_core/graph_kuzu.py:57](../../estorides_core/graph_kuzu.py#L57)
+`constant` | [estorides_core/graph_kuzu.py:56](../../estorides_core/graph_kuzu.py#L56)
 
 ```python
 KUZU_PATH: Path

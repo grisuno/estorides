@@ -1,78 +1,253 @@
-# Symbols (page 4 of 8)
+# Symbols (page 4 of 9)
 Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `renderGraphSummary` | function | `static/js/estorides.js:2512` | `` |
-| `renderLanResults` | function | `static/js/estorides.js:767` | `` |
-| `renderMarkdownInto` | function | `static/js/estorides.js:1292` | `` |
-| `renderResult` | function | `static/js/estorides.js:1197` | `` |
-| `renderTieredResults` | function | `static/js/estorides.js:2239` | `` |
-| `renderTimeline` | function | `static/js/estorides.js:2549` | `` |
-| `replotStreamData` | function | `static/js/estorides.js:734` | `` |
-| `requestToolInstall` | function | `static/js/estorides.js:270` | `` |
-| `resolverTypeFor` | function | `static/js/estorides.js:1611` | `` |
-| `restoreCaseToWorkspace` | function | `static/js/estorides.js:2770` | `` |
-| `rows` | function | `static/js/estorides.js:2962` | `` |
-| `runQuery` | function | `static/js/estorides.js:901` | `` |
-| `runQueryBlocking` | function | `static/js/estorides.js:989` | `` |
-| `runTransform` | function | `static/js/estorides.js:1870` | `` |
-| `runTransformStream` | function | `static/js/estorides.js:1891` | `` |
-| `safe` | function | `static/js/estorides.js:60` | `` |
-| `safeColor` | function | `static/js/estorides.js:1645` | `` |
-| `saveLevelOverrides` | function | `static/js/estorides.js:1627` | `` |
-| `saveSidebarCollapsed` | function | `static/js/estorides.js:3232` | `` |
-| `saveSidebarWidth` | function | `static/js/estorides.js:3221` | `` |
-| `saved` | function | `static/js/estorides.js:2813` | `` |
-| `scheduleRender` | function | `static/js/estorides.js:1362` | `` |
-| `scope` | function | `static/js/estorides.js:837` | `` |
-| `searchEntity` | function | `static/js/estorides.js:1023` | `` |
-| `selectNode` | function | `static/js/estorides.js:1986` | `` |
-| `set` | function | `static/js/estorides.js:105` | `` |
-| `setDiscoverProgress` | function | `static/js/estorides.js:3506` | `` |
-| `setNodeLevel` | function | `static/js/estorides.js:1839` | `` |
-| `setRunProgress` | function | `static/js/estorides.js:159` | `` |
-| `setSanitizedHTML` | function | `static/js/estorides.js:1692` | `` |
-| `setStatus` | function | `static/js/estorides.js:1191` | `` |
-| `setStatus` | function | `static/js/estorides.js:3499` | `` |
-| `setStatusDot` | function | `static/js/estorides.js:2215` | `` |
-| `setThinkingVisible` | function | `static/js/estorides.js:1307` | `` |
-| `setTimeout` | method | `static/js/estorides.js:3158` | `` |
+| `api_watch_delete` | function | `estorides_web.py:1132` | `def api_watch_delete(watch_id)` |
+| `api_watch_disable` | function | `estorides_web.py:1156` | `def api_watch_disable(watch_id)` |
+| `api_watch_enable` | function | `estorides_web.py:1143` | `def api_watch_enable(watch_id)` |
+| `api_watch_get` | function | `estorides_web.py:1120` | `def api_watch_get(watch_id)` |
+| `api_watch_history` | function | `estorides_web.py:1168` | `def api_watch_history(watch_id)` |
+| `api_watch_list` | function | `estorides_web.py:1077` | `def api_watch_list()` |
+| `create_app` | function | `estorides_web.py:258` | `def create_app()` |
+| `deco` | function | `estorides_web.py:92` | `def deco(view)` |
+| `deco` | function | `estorides_web.py:201` | `def deco(view)` |
+| `done` | method | `estorides_web.py:179` | `def done(self)` |
+| `gen` | function | `estorides_web.py:1479` | `def gen()` |
+| `gen` | function | `estorides_web.py:1626` | `def gen()` |
+| `gen` | function | `estorides_web.py:1702` | `def gen()` |
+| `healthz` | function | `estorides_web.py:297` | `def healthz()` |
+| `index` | function | `estorides_web.py:334` | `def index()` |
+| `metrics` | function | `estorides_web.py:322` | `def metrics()` |
+| `openapi_doc` | function | `estorides_web.py:329` | `def openapi_doc()` |
+| `readyz` | function | `estorides_web.py:308` | `def readyz()` |
+| `should_stop` | method | `estorides_web.py:171` | `def should_stop(self)` |
+| `status` | method | `estorides_web.py:175` | `def status(self)` |
+| `stop` | method | `estorides_web.py:168` | `def stop(self)` |
+| `wrapper` | function | `estorides_web.py:94` | `def wrapper()` |
+| `wrapper` | function | `estorides_web.py:203` | `def wrapper()` |
+| `_audit` | function | `estorides_web_sources.py:63` | `def _audit(action, name)` |
+| `_body` | function | `estorides_web_sources.py:46` | `def _body()` |
+| `_checked` | function | `estorides_web_sources.py:163` | `def _checked(body)` |
+| `_field` | function | `estorides_web_sources.py:171` | `def _field(body, name)` |
+| `_invalid` | function | `estorides_web_sources.py:69` | `def _invalid(exc)` |
+| `_json_body` | function | `estorides_web_sources.py:178` | `def _json_body()` |
+| `_registry` | function | `estorides_web_sources.py:41` | `def _registry()` |
+| `_source_in` | function | `estorides_web_sources.py:51` | `def _source_in(body)` |
+| `_unknown` | function | `estorides_web_sources.py:74` | `def _unknown(_exc)` |
+| `admin_sources` | function | `estorides_web_sources.py:80` | `def admin_sources()` |
+| `api_sources_preview` | function | `estorides_web_sources.py:186` | `def api_sources_preview()` |
+| `api_sources_schema` | function | `estorides_web_sources.py:216` | `def api_sources_schema()` |
+| `api_sources_test` | function | `estorides_web_sources.py:195` | `def api_sources_test()` |
+| `api_sources_validate` | function | `estorides_web_sources.py:152` | `def api_sources_validate()` |
+| `api_sources_yaml_create` | function | `estorides_web_sources.py:102` | `def api_sources_yaml_create()` |
+| `api_sources_yaml_delete` | function | `estorides_web_sources.py:121` | `def api_sources_yaml_delete(name)` |
+| `api_sources_yaml_enabled` | function | `estorides_web_sources.py:130` | `def api_sources_yaml_enabled(name)` |
+| `api_sources_yaml_export` | function | `estorides_web_sources.py:143` | `def api_sources_yaml_export(name)` |
+| `api_sources_yaml_list` | function | `estorides_web_sources.py:92` | `def api_sources_yaml_list()` |
+| `api_sources_yaml_update` | function | `estorides_web_sources.py:111` | `def api_sources_yaml_update(name)` |
+| `_worker` | function | `estorides_web_tools.py:119` | `def _worker()` |
+| `api_tool_help` | function | `estorides_web_tools.py:93` | `def api_tool_help(name)` |
+| `api_tool_install` | function | `estorides_web_tools.py:103` | `def api_tool_install(name)` |
+| `api_tool_install_status` | function | `estorides_web_tools.py:148` | `def api_tool_install_status(name)` |
+| `api_tools_catalog` | function | `estorides_web_tools.py:80` | `def api_tools_catalog()` |
+| `api_tools_doctor` | function | `estorides_web_tools.py:71` | `def api_tools_doctor()` |
+| `api_tools_list` | function | `estorides_web_tools.py:52` | `def api_tools_list()` |
+| `install_full` | function | `install.sh:51` | `` |
+| `install_minimal` | function | `install.sh:55` | `` |
+| `CLUSTER_PALETTE` | function | `static/js/estorides.js:1623` | `` |
+| `TELEMETRY` | function | `static/js/estorides.js:119` | `` |
+| `_installErrMsg` | function | `static/js/estorides.js:324` | `` |
+| `_redrawGraph` | function | `static/js/estorides.js:2228` | `` |
+| `_sanitizeInput` | function | `static/js/estorides.js:3089` | `` |
+| `_sseAuthToken` | function | `static/js/estorides.js:3503` | `` |
+| `_sseUrl` | function | `static/js/estorides.js:3508` | `` |
+| `actions` | function | `static/js/estorides.js:3098` | `` |
+| `add` | function | `static/js/estorides.js:2016` | `` |
+| `addDiscoverEntityToTab` | function | `static/js/estorides.js:3696` | `` |
+| `addText` | function | `static/js/estorides.js:2022` | `` |
+| `aeroBboxParam` | function | `static/js/estorides.js:516` | `` |
+| `aeroEnabledSet` | function | `static/js/estorides.js:484` | `` |
+| `aeroPersist` | function | `static/js/estorides.js:496` | `` |
+| `aeroPopup` | function | `static/js/estorides.js:533` | `` |
+| `aeroRenderLayer` | function | `static/js/estorides.js:587` | `` |
+| `aeroStatus` | function | `static/js/estorides.js:504` | `` |
+| `analyseEntity` | function | `static/js/estorides.js:1428` | `` |
+| `appendStreamEntity` | function | `static/js/estorides.js:1153` | `` |
+| `appendStreamObservation` | function | `static/js/estorides.js:1131` | `` |
+| `applyLevelStyles` | function | `static/js/estorides.js:1867` | `` |
+| `applyResultFilters` | function | `static/js/estorides.js:340` | `` |
+| `attribute` | class | `static/js/estorides.js:3443` | `` |
+| `barH` | function | `static/js/estorides.js:1879` | `` |
+| `barH` | function | `static/js/estorides.js:2128` | `` |
+| `bindResultFilters` | function | `static/js/estorides.js:361` | `` |
+| `boxQ` | function | `static/js/estorides.js:1357` | `` |
+| `buildCaseMapCoords` | function | `static/js/estorides.js:2824` | `` |
+| `buildMapCoords` | function | `static/js/estorides.js:2360` | `` |
+| `buildResultCard` | function | `static/js/estorides.js:219` | `` |
+| `c` | function | `static/js/estorides.js:1656` | `` |
+| `c` | function | `static/js/estorides.js:1739` | `` |
+| `caseActionDiff` | function | `static/js/estorides.js:2967` | `` |
+| `caseActionReport` | function | `static/js/estorides.js:3028` | `` |
+| `caseActionSave` | function | `static/js/estorides.js:2946` | `` |
+| `cat` | function | `static/js/estorides.js:342` | `` |
+| `check` | function | `static/js/estorides.js:3754` | `` |
+| `cid` | function | `static/js/estorides.js:1676` | `` |
+| `clearAll` | function | `static/js/estorides.js:1182` | `` |
+| `clearMap` | function | `static/js/estorides.js:417` | `` |
+| `close` | function | `static/js/estorides.js:3112` | `` |
+| `clusterColor` | function | `static/js/estorides.js:1654` | `` |
+| `colorFor` | function | `static/js/estorides.js:2460` | `` |
+| `colorForKind` | function | `static/js/estorides.js:2560` | `` |
+| `confirmModal` | function | `static/js/estorides.js:3151` | `` |
+| `debounce` | function | `static/js/estorides.js:2868` | `` |
+| `deriveClusters` | function | `static/js/estorides.js:1673` | `` |
+| `detectQueryTypeLocal` | function | `static/js/estorides.js:133` | `` |
+| `doSearch` | function | `static/js/estorides.js:3397` | `` |
+| `done` | function | `static/js/estorides.js:75` | `` |
+| `drawGraph` | function | `static/js/estorides.js:2678` | `` |
+| `drawGraphWithExtras` | function | `static/js/estorides.js:1555` | `` |
+| `drawHulls` | function | `static/js/estorides.js:2197` | `` |
+| `ensureLanConsent` | function | `static/js/estorides.js:51` | `` |
+| `entities` | function | `static/js/estorides.js:2749` | `` |
+| `escapeAttr` | function | `static/js/estorides.js:2324` | `` |
+| `escapeHTML` | function | `static/js/estorides.js:2918` | `` |
+| `escapeHtml` | function | `static/js/estorides.js:3724` | `` |
+| `expandNode` | function | `static/js/estorides.js:1461` | `` |
+| `fetch` | method | `static/js/estorides.js:3575` | `` |
+| `filterTimeline` | function | `static/js/estorides.js:2629` | `` |
+| `flush` | function | `static/js/estorides.js:1386` | `` |
+| `flush` | function | `static/js/estorides.js:1916` | `` |
+| `flushDiscoverEntities` | function | `static/js/estorides.js:3736` | `` |
+| `fmtTime` | function | `static/js/estorides.js:2618` | `` |
+| `focusGraphNodeByValue` | function | `static/js/estorides.js:382` | `` |
+| `focusNode` | function | `static/js/estorides.js:1875` | `` |
+| `frac` | function | `static/js/estorides.js:2605` | `` |
+| `handleDiscoverEvent` | function | `static/js/estorides.js:3657` | `` |
+| `handleRunStreamEvent` | function | `static/js/estorides.js:1093` | `` |
+| `hideContextMenu` | function | `static/js/estorides.js:1730` | `` |
+| `hideDiscoverProgress` | function | `static/js/estorides.js:3551` | `` |
+| `hideTooltip` | function | `static/js/estorides.js:1686` | `` |
+| `hideWorkingIndicator` | function | `static/js/estorides.js:2245` | `` |
+| `initAerospaceLayers` | function | `static/js/estorides.js:643` | `` |
+| `is3DActive` | function | `static/js/estorides.js:1602` | `` |
+| `isLanQueryLocal` | function | `static/js/estorides.js:24` | `` |
+| `k` | function | `static/js/estorides.js:1505` | `` |
+| `k` | function | `static/js/estorides.js:1983` | `` |
+| `labelFor` | function | `static/js/estorides.js:1738` | `` |
+| `lanRunFields` | function | `static/js/estorides.js:33` | `` |
+| `levelOf` | function | `static/js/estorides.js:1650` | `` |
+| `loadAeroFeeds` | function | `static/js/estorides.js:611` | `` |
+| `loadAnalysisModels` | function | `static/js/estorides.js:1264` | `` |
+| `loadCases` | function | `static/js/estorides.js:2722` | `` |
+| `loadFusionEntityDetail` | function | `static/js/estorides.js:3435` | `` |
+| `loadFusionSearch` | function | `static/js/estorides.js:3390` | `` |
+| `loadFusionStats` | function | `static/js/estorides.js:3342` | `` |
+| `loadFusionTab` | function | `static/js/estorides.js:3336` | `` |
+| `loadFusionTopChanged` | function | `static/js/estorides.js:3361` | `` |
+| `loadProfiles` | function | `static/js/estorides.js:2709` | `` |
+| `loadSidebarCollapsed` | function | `static/js/estorides.js:3257` | `` |
+| `loadSidebarWidth` | function | `static/js/estorides.js:3243` | `` |
+| `makeModelPill` | function | `static/js/estorides.js:1283` | `` |
+| `maybePlotDiscoverEntity` | function | `static/js/estorides.js:3729` | `` |
+| `mergeExpansionIntoGraph` | function | `static/js/estorides.js:1491` | `` |
+| `msg` | function | `static/js/estorides.js:886` | `` |
+| `names` | class | `static/js/estorides.js:468` | `` |
+| `obs` | function | `static/js/estorides.js:2572` | `` |
+| `obs` | function | `static/js/estorides.js:2750` | `` |
+| `on` | class | `static/js/estorides.js:2413` | `` |
+| `onNo` | function | `static/js/estorides.js:83` | `` |
+| `onYes` | function | `static/js/estorides.js:82` | `` |
+| `openCaseDetail` | function | `static/js/estorides.js:2748` | `` |
+| `openModal` | function | `static/js/estorides.js:3092` | `` |
+| `out` | function | `static/js/estorides.js:327` | `` |
+| `plotPoints` | function | `static/js/estorides.js:422` | `` |
+| `points` | function | `static/js/estorides.js:632` | `` |
+| `pollToolInstall` | function | `static/js/estorides.js:301` | `` |
+| `populateCategoryFilter` | function | `static/js/estorides.js:334` | `` |
+| `promptModal` | function | `static/js/estorides.js:3127` | `` |
+| `pump` | function | `static/js/estorides.js:1407` | `` |
+| `purifyHTML` | function | `static/js/estorides.js:1700` | `` |
+| `pushLink` | function | `static/js/estorides.js:1579` | `` |
+| `q` | function | `static/js/estorides.js:2723` | `` |
+| `reanalyze` | function | `static/js/estorides.js:1338` | `` |
+| `removed` | function | `static/js/estorides.js:2998` | `` |
+| `renderAnalysis` | function | `static/js/estorides.js:1296` | `` |
+| `renderAnalysisModels` | function | `static/js/estorides.js:1271` | `` |
+| `renderCaseDiffPanel` | function | `static/js/estorides.js:2987` | `` |
+| `renderCaseItem` | function | `static/js/estorides.js:2842` | `` |
+| `renderEntities` | function | `static/js/estorides.js:2479` | `` |
+| `renderGraphCore` | function | `static/js/estorides.js:2109` | `` |
+| `renderGraphSummary` | function | `static/js/estorides.js:2531` | `` |
+| `renderLanResults` | function | `static/js/estorides.js:775` | `` |
+| `renderMarkdownInto` | function | `static/js/estorides.js:1311` | `` |
+| `renderResult` | function | `static/js/estorides.js:1216` | `` |
+| `renderTieredResults` | function | `static/js/estorides.js:2258` | `` |
+| `renderTimeline` | function | `static/js/estorides.js:2568` | `` |
+| `replotStreamData` | function | `static/js/estorides.js:742` | `` |
+| `requestToolInstall` | function | `static/js/estorides.js:278` | `` |
+| `resolverTypeFor` | function | `static/js/estorides.js:1630` | `` |
+| `restoreCaseToWorkspace` | function | `static/js/estorides.js:2803` | `` |
+| `rows` | function | `static/js/estorides.js:2995` | `` |
+| `runQuery` | function | `static/js/estorides.js:909` | `` |
+| `runQueryBlocking` | function | `static/js/estorides.js:1008` | `` |
+| `runTransform` | function | `static/js/estorides.js:1889` | `` |
+| `runTransformStream` | function | `static/js/estorides.js:1910` | `` |
+| `safe` | function | `static/js/estorides.js:65` | `` |
+| `safeColor` | function | `static/js/estorides.js:1664` | `` |
+| `saveLevelOverrides` | function | `static/js/estorides.js:1646` | `` |
+| `saveSidebarCollapsed` | function | `static/js/estorides.js:3265` | `` |
+| `saveSidebarWidth` | function | `static/js/estorides.js:3254` | `` |
+| `saved` | function | `static/js/estorides.js:2846` | `` |
+| `scheduleRender` | function | `static/js/estorides.js:1381` | `` |
+| `scope` | function | `static/js/estorides.js:845` | `` |
+| `searchEntity` | function | `static/js/estorides.js:1042` | `` |
+| `selectNode` | function | `static/js/estorides.js:2005` | `` |
+| `set` | function | `static/js/estorides.js:110` | `` |
+| `setDiscoverProgress` | function | `static/js/estorides.js:3539` | `` |
+| `setNodeLevel` | function | `static/js/estorides.js:1858` | `` |
+| `setRunProgress` | function | `static/js/estorides.js:167` | `` |
+| `setSanitizedHTML` | function | `static/js/estorides.js:1711` | `` |
+| `setStatus` | function | `static/js/estorides.js:1210` | `` |
+| `setStatus` | function | `static/js/estorides.js:3532` | `` |
+| `setStatusDot` | function | `static/js/estorides.js:2234` | `` |
+| `setThinkingVisible` | function | `static/js/estorides.js:1326` | `` |
+| `setTimeout` | method | `static/js/estorides.js:3191` | `` |
 | `setVisible` | function | `static/js/estorides.js:12` | `` |
-| `showBridgeTooltip` | function | `static/js/estorides.js:1716` | `` |
-| `showContextMenu` | function | `static/js/estorides.js:1764` | `` |
-| `showEmptyState` | function | `static/js/estorides.js:180` | `` |
-| `showFriendlyError` | function | `static/js/estorides.js:361` | `` |
-| `showNodeTooltip` | function | `static/js/estorides.js:1745` | `` |
-| `showReportModal` | function | `static/js/estorides.js:3031` | `` |
-| `showToast` | function | `static/js/estorides.js:139` | `` |
-| `showTooltipAt` | function | `static/js/estorides.js:1701` | `` |
-| `showWorkingIndicator` | function | `static/js/estorides.js:2221` | `` |
-| `sig` | function | `static/js/estorides.js:1136` | `` |
-| `sig` | function | `static/js/estorides.js:3667` | `` |
-| `startDiscover` | function | `static/js/estorides.js:3523` | `` |
-| `startLanScan` | function | `static/js/estorides.js:836` | `` |
-| `status` | function | `static/js/estorides.js:221` | `` |
-| `status` | function | `static/js/estorides.js:335` | `` |
-| `stopDiscover` | function | `static/js/estorides.js:3607` | `` |
-| `stopRunStream` | function | `static/js/estorides.js:746` | `` |
-| `summariseObservation` | function | `static/js/estorides.js:186` | `` |
-| `switchCanvasTab` | function | `static/js/estorides.js:387` | `` |
-| `switchSidebarTab` | function | `static/js/estorides.js:383` | `` |
-| `switchSidebarTab` | function | `static/js/estorides.js:3290` | `` |
+| `showBridgeTooltip` | function | `static/js/estorides.js:1735` | `` |
+| `showContextMenu` | function | `static/js/estorides.js:1783` | `` |
+| `showEmptyState` | function | `static/js/estorides.js:188` | `` |
+| `showFriendlyError` | function | `static/js/estorides.js:369` | `` |
+| `showNodeTooltip` | function | `static/js/estorides.js:1764` | `` |
+| `showReportModal` | function | `static/js/estorides.js:3064` | `` |
+| `showToast` | function | `static/js/estorides.js:147` | `` |
+| `showTooltipAt` | function | `static/js/estorides.js:1720` | `` |
+| `showWorkingIndicator` | function | `static/js/estorides.js:2240` | `` |
+| `sig` | function | `static/js/estorides.js:1155` | `` |
+| `sig` | function | `static/js/estorides.js:3700` | `` |
+| `startDiscover` | function | `static/js/estorides.js:3556` | `` |
+| `startLanScan` | function | `static/js/estorides.js:844` | `` |
+| `status` | function | `static/js/estorides.js:229` | `` |
+| `status` | function | `static/js/estorides.js:343` | `` |
+| `stopDiscover` | function | `static/js/estorides.js:3640` | `` |
+| `stopRunStream` | function | `static/js/estorides.js:754` | `` |
+| `summariseObservation` | function | `static/js/estorides.js:194` | `` |
+| `switchCanvasTab` | function | `static/js/estorides.js:395` | `` |
+| `switchSidebarTab` | function | `static/js/estorides.js:391` | `` |
+| `switchSidebarTab` | function | `static/js/estorides.js:3323` | `` |
 | `t` | function | `static/js/estorides.js:25` | `` |
-| `tag` | function | `static/js/estorides.js:3180` | `` |
-| `text` | function | `static/js/estorides.js:333` | `` |
-| `to` | class | `static/js/estorides.js:690` | `` |
-| `toggleThinking` | function | `static/js/estorides.js:1314` | `` |
-| `toggleTierSection` | function | `static/js/estorides.js:2231` | `` |
-| `toolBinary` | function | `static/js/estorides.js:215` | `` |
-| `tr` | function | `static/js/estorides.js:1814` | `` |
-| `tr` | function | `static/js/estorides.js:2054` | `` |
-| `truncate` | function | `static/js/estorides.js:2890` | `` |
-| `undoGraph` | function | `static/js/estorides.js:1951` | `` |
-| `updateQueryChip` | function | `static/js/estorides.js:149` | `` |
-| `validCoord` | function | `static/js/estorides.js:2437` | `` |
+| `tag` | function | `static/js/estorides.js:3213` | `` |
+| `text` | function | `static/js/estorides.js:341` | `` |
+| `to` | class | `static/js/estorides.js:698` | `` |
+| `toggleThinking` | function | `static/js/estorides.js:1333` | `` |
+| `toggleTierSection` | function | `static/js/estorides.js:2250` | `` |
+| `toolBinary` | function | `static/js/estorides.js:223` | `` |
+| `tr` | function | `static/js/estorides.js:1833` | `` |
+| `tr` | function | `static/js/estorides.js:2073` | `` |
+| `truncate` | function | `static/js/estorides.js:2923` | `` |
+| `undoGraph` | function | `static/js/estorides.js:1970` | `` |
+| `updateQueryChip` | function | `static/js/estorides.js:157` | `` |
+| `validCoord` | function | `static/js/estorides.js:2456` | `` |
 | `add` | function | `static/js/graph_bundle.js:411` | `` |
 | `add` | method | `static/js/graph_bundle.js:415` | `` |
 | `aimAt` | function | `static/js/graph_bundle.js:662` | `` |
@@ -254,25 +429,60 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 | `visiblePayload` | function | `static/js/graph_force.js:226` | `` |
 | `wireToolbar` | function | `static/js/graph_force.js:1398` | `` |
 | `writeHash` | function | `static/js/graph_force.js:1386` | `` |
-| `apiFetch` | function | `static/js/source_manager.js:15` | `` |
-| `authHeaders` | function | `static/js/source_manager.js:7` | `` |
-| `clearEditor` | function | `static/js/source_manager.js:251` | `` |
-| `deleteSource` | function | `static/js/source_manager.js:304` | `` |
-| `escAttr` | function | `static/js/source_manager.js:224` | `` |
-| `escHtml` | function | `static/js/source_manager.js:223` | `` |
-| `from` | class | `static/js/source_manager.js:255` | `` |
-| `getCheckedTags` | function | `static/js/source_manager.js:67` | `` |
-| `loadSources` | function | `static/js/source_manager.js:236` | `` |
-| `newSource` | function | `static/js/source_manager.js:334` | `` |
-| `readForm` | function | `static/js/source_manager.js:84` | `` |
-| `renderList` | function | `static/js/source_manager.js:193` | `` |
-| `saveSource` | function | `static/js/source_manager.js:273` | `` |
-| `selectSource` | function | `static/js/source_manager.js:261` | `` |
-| `setCheckedTags` | function | `static/js/source_manager.js:74` | `` |
-| `setTimeout` | method | `static/js/source_manager.js:232` | `` |
-| `toast` | function | `static/js/source_manager.js:227` | `` |
-| `updateYamlPreview` | function | `static/js/source_manager.js:183` | `` |
-| `writeForm` | function | `static/js/source_manager.js:120` | `` |
+| `api` | function | `static/js/source_manager.js:55` | `` |
+| `area` | function | `static/js/source_manager.js:280` | `` |
+| `basics` | function | `static/js/source_manager.js:298` | `` |
+| `block` | function | `static/js/source_manager.js:366` | `` |
+| `cell` | function | `static/js/source_manager.js:593` | `` |
+| `changed` | function | `static/js/source_manager.js:207` | `` |
+| `check` | function | `static/js/source_manager.js:216` | `` |
+| `choose` | function | `static/js/source_manager.js:284` | `` |
+| `create` | function | `static/js/source_manager.js:171` | `` |
+| `drawForm` | function | `static/js/source_manager.js:292` | `` |
+| `drawHead` | function | `static/js/source_manager.js:198` | `` |
+| `drawIssues` | function | `static/js/source_manager.js:249` | `` |
+| `drawList` | function | `static/js/source_manager.js:127` | `` |
+| `drawTrial` | function | `static/js/source_manager.js:567` | `` |
+| `el` | function | `static/js/source_manager.js:44` | `` |
+| `exportYaml` | function | `static/js/source_manager.js:514` | `` |
+| `field` | function | `static/js/source_manager.js:270` | `` |
+| `fromLines` | function | `static/js/source_manager.js:99` | `` |
+| `guarded` | function | `static/js/source_manager.js:467` | `` |
+| `importYaml` | function | `static/js/source_manager.js:524` | `` |
+| `input` | function | `static/js/source_manager.js:274` | `` |
+| `install` | function | `static/js/source_manager.js:612` | `` |
+| `isLocal` | function | `static/js/source_manager.js:77` | `` |
+| `key` | function | `static/js/source_manager.js:103` | `` |
+| `leave` | function | `static/js/source_manager.js:156` | `` |
+| `listFrom` | function | `static/js/source_manager.js:109` | `` |
+| `loadList` | function | `static/js/source_manager.js:112` | `` |
+| `loadTools` | function | `static/js/source_manager.js:630` | `` |
+| `open` | function | `static/js/source_manager.js:158` | `` |
+| `outgoing` | function | `static/js/source_manager.js:236` | `` |
+| `preview` | function | `static/js/source_manager.js:561` | `` |
+| `program` | function | `static/js/source_manager.js:319` | `` |
+| `prune` | function | `static/js/source_manager.js:79` | `` |
+| `put` | function | `static/js/source_manager.js:458` | `` |
+| `readValue` | function | `static/js/source_manager.js:95` | `` |
+| `reading` | function | `static/js/source_manager.js:415` | `` |
+| `remove` | function | `static/js/source_manager.js:503` | `` |
+| `reopen` | function | `static/js/source_manager.js:476` | `` |
+| `save` | function | `static/js/source_manager.js:486` | `` |
+| `say` | function | `static/js/source_manager.js:69` | `` |
+| `section` | function | `static/js/source_manager.js:290` | `` |
+| `sentence` | function | `static/js/source_manager.js:76` | `` |
+| `showHelp` | function | `static/js/source_manager.js:602` | `` |
+| `start` | function | `static/js/source_manager.js:182` | `` |
+| `strip` | function | `static/js/source_manager.js:165` | `` |
+| `table` | function | `static/js/source_manager.js:590` | `` |
+| `target` | function | `static/js/source_manager.js:391` | `` |
+| `test` | function | `static/js/source_manager.js:540` | `` |
+| `toLines` | function | `static/js/source_manager.js:89` | `` |
+| `toggle` | function | `static/js/source_manager.js:494` | `` |
+| `trust` | function | `static/js/source_manager.js:457` | `` |
+| `url` | function | `static/js/source_manager.js:484` | `` |
+| `waiting` | function | `static/js/source_manager.js:536` | `` |
+| `website` | function | `static/js/source_manager.js:365` | `` |
 | `_coordinates_are_valid` | function | `tests/properties/test_aerospace_properties.py:41` | `def _coordinates_are_valid(record)` |
 | `test_adsblol_coordinates_stay_in_bounds` | function | `tests/properties/test_aerospace_properties.py:71` | `def test_adsblol_coordinates_stay_in_bounds(lat, lon)` |
 | `test_catalog_field_never_raises` | function | `tests/properties/test_aerospace_properties.py:88` | `def test_catalog_field_never_raises(field)` |
@@ -286,215 +496,5 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 | `test_id_is_16_char_hex` | function | `tests/properties/test_change_detection_properties.py:86` | `def test_id_is_16_char_hex(before, after)` |
 | `test_idempotent` | function | `tests/properties/test_change_detection_properties.py:95` | `def test_idempotent(before, after)` |
 | `test_max_changes_respected` | function | `tests/properties/test_change_detection_properties.py:77` | `def test_max_changes_respected(before, after)` |
-| `test_scores_always_bounded` | function | `tests/properties/test_change_detection_properties.py:69` | `def test_scores_always_bounded(before, after)` |
-| `test_summary_consistency` | function | `tests/properties/test_change_detection_properties.py:132` | `def test_summary_consistency(before, after)` |
-| `test_csp_style_src_never_gains_unsafe_inline` | function | `tests/properties/test_csp_safe_styles_properties.py:137` | `def test_csp_style_src_never_gains_unsafe_inline(bad)` |
-| `test_js_never_gains_a_style_attribute_in_template_literal` | function | `tests/properties/test_csp_safe_styles_properties.py:58` | `def test_js_never_gains_a_style_attribute_in_template_literal(insertion)` |
-| `test_template_never_gains_a_style_attribute` | function | `tests/properties/test_csp_safe_styles_properties.py:105` | `def test_template_never_gains_a_style_attribute(insertion)` |
-| `_assert_consistent` | function | `tests/properties/test_graph_bundle_properties.py:82` | `def _assert_consistent(out, raw)` |
-| `force_strategy` | function | `tests/properties/test_graph_bundle_properties.py:32` | `def force_strategy(draw)` |
-| `test_p1_total_and_consistent` | function | `tests/properties/test_graph_bundle_properties.py:104` | `def test_p1_total_and_consistent(payload)` |
-| `test_p2_deterministic` | function | `tests/properties/test_graph_bundle_properties.py:115` | `def test_p2_deterministic(payload)` |
-| `test_p3_empty_never_raises` | function | `tests/properties/test_graph_bundle_properties.py:131` | `def test_p3_empty_never_raises(payloads)` |
-| `test_p4_settings_bounded` | function | `tests/properties/test_graph_bundle_properties.py:141` | `def test_p4_settings_bounded(data)` |
-| `test_claim_length_under_cap` | function | `tests/properties/test_hypothesis_engine_properties.py:66` | `def test_claim_length_under_cap(observations, entities)` |
-| `test_hostile_observation_does_not_crash` | function | `tests/properties/test_hypothesis_engine_properties.py:147` | `def test_hostile_observation_does_not_crash(observations, entities)` |
-| `test_id_is_deterministic_hex` | function | `tests/properties/test_hypothesis_engine_properties.py:99` | `def test_id_is_deterministic_hex(observations, entities)` |
-| `test_idempotent` | function | `tests/properties/test_hypothesis_engine_properties.py:112` | `def test_idempotent(observations, entities)` |
-| `test_max_hypotheses_caps_output` | function | `tests/properties/test_hypothesis_engine_properties.py:123` | `def test_max_hypotheses_caps_output(observations, entities)` |
-| `test_min_score_filters` | function | `tests/properties/test_hypothesis_engine_properties.py:134` | `def test_min_score_filters(observations, entities)` |
-| `test_reasoning_length_under_cap` | function | `tests/properties/test_hypothesis_engine_properties.py:77` | `def test_reasoning_length_under_cap(observations, entities)` |
-| `test_scores_always_bounded` | function | `tests/properties/test_hypothesis_engine_properties.py:54` | `def test_scores_always_bounded(observations, entities)` |
-| `test_sources_sorted_unique` | function | `tests/properties/test_hypothesis_engine_properties.py:88` | `def test_sources_sorted_unique(observations, entities)` |
-| `entity_strategy` | function | `tests/properties/test_observation_models_properties.py:76` | `def entity_strategy(draw)` |
-| `meta_strategy` | function | `tests/properties/test_observation_models_properties.py:45` | `def meta_strategy(draw)` |
-| `obs_strategy` | function | `tests/properties/test_observation_models_properties.py:60` | `def obs_strategy(draw)` |
-| `test_entity_round_trip_and_bounds` | function | `tests/properties/test_observation_models_properties.py:115` | `def test_entity_round_trip_and_bounds(payload)` |
-| `test_meta_never_echoes_unbounded_url` | function | `tests/properties/test_observation_models_properties.py:128` | `def test_meta_never_echoes_unbounded_url(metas)` |
-| `test_observation_bounded_fields` | function | `tests/properties/test_observation_models_properties.py:103` | `def test_observation_bounded_fields(payload)` |
-| `test_observation_round_trip_stability` | function | `tests/properties/test_observation_models_properties.py:90` | `def test_observation_round_trip_stability(payload)` |
-| `test_all_parsers_are_total` | function | `tests/properties/test_parsers_properties.py:35` | `def test_all_parsers_are_total(payload)` |
-| `TestPropertyDeterminism` | class | `tests/properties/test_recon_fusion_properties.py:114` | `class TestPropertyDeterminism` |
-| `TestPropertyEmptyQueryRejected` | class | `tests/properties/test_recon_fusion_properties.py:176` | `class TestPropertyEmptyQueryRejected` |
-| `TestPropertyNoDuplicates` | class | `tests/properties/test_recon_fusion_properties.py:135` | `class TestPropertyNoDuplicates` |
-| `TestPropertySafeWithBadInputs` | class | `tests/properties/test_recon_fusion_properties.py:196` | `class TestPropertySafeWithBadInputs` |
-| `TestPropertyScoreBounds` | class | `tests/properties/test_recon_fusion_properties.py:48` | `class TestPropertyScoreBounds` |
-| `TestPropertyTierKeysOrder` | class | `tests/properties/test_recon_fusion_properties.py:155` | `class TestPropertyTierKeysOrder` |
-| `TestPropertyTierSumMatches` | class | `tests/properties/test_recon_fusion_properties.py:93` | `class TestPropertyTierSumMatches` |
-| `TestPropertyTotalCounts` | class | `tests/properties/test_recon_fusion_properties.py:68` | `class TestPropertyTotalCounts` |
-| `test_all_scores_in_unit_interval` | method | `tests/properties/test_recon_fusion_properties.py:58` | `def test_all_scores_in_unit_interval(self, query, query_type, observations, entities)` |
-| `test_counts_match_input` | method | `tests/properties/test_recon_fusion_properties.py:78` | `def test_counts_match_input(self, query, query_type, n_obs, n_ents)` |
-| `test_deterministic_output` | method | `tests/properties/test_recon_fusion_properties.py:124` | `def test_deterministic_output(self, query, query_type, observations, entities)` |
-| `test_empty_query_raises` | method | `tests/properties/test_recon_fusion_properties.py:185` | `def test_empty_query_raises(self, query_type, observations, entities)` |
-| `test_entities_none_is_safe` | method | `tests/properties/test_recon_fusion_properties.py:214` | `def test_entities_none_is_safe(self, query, query_type, observations)` |
-| `test_no_duplicate_ids_in_tier` | method | `tests/properties/test_recon_fusion_properties.py:145` | `def test_no_duplicate_ids_in_tier(self, query, query_type, observations, entities)` |
-| `test_none_inputs_safe` | method | `tests/properties/test_recon_fusion_properties.py:201` | `def test_none_inputs_safe(self, query, query_type)` |
-| `test_tier_keys_in_canonical_order` | method | `tests/properties/test_recon_fusion_properties.py:165` | `def test_tier_keys_in_canonical_order(self, query, query_type, observations, entities)` |
-| `test_tier_summary_matches` | method | `tests/properties/test_recon_fusion_properties.py:103` | `def test_tier_summary_matches(self, query, query_type, observations, entities)` |
-| `test_corroboration_is_monotone_in_count` | function | `tests/properties/test_reliability_scoring_properties.py:159` | `def test_corroboration_is_monotone_in_count(n1, n2)` |
-| `test_corroboration_weight_in_unit_interval` | function | `tests/properties/test_reliability_scoring_properties.py:73` | `def test_corroboration_weight_in_unit_interval(n)` |
-| `test_credibility_weight_set_is_curated` | function | `tests/properties/test_reliability_scoring_properties.py:146` | `def test_credibility_weight_set_is_curated()` |
-| `test_freshness_monotone_in_age` | function | `tests/properties/test_reliability_scoring_properties.py:87` | `def test_freshness_monotone_in_age(age1, age2)` |
-| `test_higher_reliability_dominates` | function | `tests/properties/test_reliability_scoring_properties.py:184` | `def test_higher_reliability_dominates(rel1, rel2)` |
-| `test_merge_confidence_bounded` | function | `tests/properties/test_reliability_scoring_properties.py:126` | `def test_merge_confidence_bounded(existing, new_obs, new_rel, new_cred, cor, age)` |
-| `test_reliability_from_name_never_raises` | function | `tests/properties/test_reliability_scoring_properties.py:110` | `def test_reliability_from_name_never_raises(name)` |
-| `test_reliability_weight_set_is_curated` | function | `tests/properties/test_reliability_scoring_properties.py:141` | `def test_reliability_weight_set_is_curated()` |
-| `test_score_always_bounded` | function | `tests/properties/test_reliability_scoring_properties.py:56` | `def test_score_always_bounded(reliability, credibility, corroboration, age, base, half_life)` |
-| `test_source_type_from_name_never_raises` | function | `tests/properties/test_reliability_scoring_properties.py:202` | `def test_source_type_from_name_never_raises(name)` |
-| `test_source_type_weight_always_curated` | function | `tests/properties/test_reliability_scoring_properties.py:219` | `def test_source_type_weight_always_curated(reliability, credibility, source_type, corroboration, age, base, half_life)` |
-| `test_source_type_weight_set_is_curated` | function | `tests/properties/test_reliability_scoring_properties.py:241` | `def test_source_type_weight_set_is_curated()` |
-| `test_brand_predicate_flags_embedded_brand` | function | `tests/properties/test_search_telemetry_properties.py:84` | `def test_brand_predicate_flags_embedded_brand(prefix, suffix)` |
-| `test_brand_predicate_is_total` | function | `tests/properties/test_search_telemetry_properties.py:56` | `def test_brand_predicate_is_total(text)` |
-| `test_emoji_predicate_is_total` | function | `tests/properties/test_search_telemetry_properties.py:65` | `def test_emoji_predicate_is_total(text)` |
-| `test_percent_encoded_emoji_predicate_is_total` | function | `tests/properties/test_search_telemetry_properties.py:74` | `def test_percent_encoded_emoji_predicate_is_total(text)` |
-| `test_progress_invariants_hold` | function | `tests/properties/test_search_telemetry_properties.py:32` | `def test_progress_invariants_hold(completed, total, phase_key)` |
-| `test_progress_rejects_unknown_phase` | function | `tests/properties/test_search_telemetry_properties.py:46` | `def test_progress_rejects_unknown_phase(phase_key)` |
-| `_valid_input` | function | `tests/properties/test_source_health_monitoring_properties.py:21` | `def _valid_input(fetch, ok, latency, last_seen, now)` |
-| `test_dashboard_summary_counts_match` | function | `tests/properties/test_source_health_monitoring_properties.py:112` | `def test_dashboard_summary_counts_match(records)` |
-| `test_health_score_always_bounded` | function | `tests/properties/test_source_health_monitoring_properties.py:49` | `def test_health_score_always_bounded(fetch, ok, latency, last_seen, now)` |
-| `test_status_always_valid_enum` | function | `tests/properties/test_source_health_monitoring_properties.py:63` | `def test_status_always_valid_enum(fetch, ok, latency, last_seen, now)` |
-| `test_success_rate_bounds` | function | `tests/properties/test_source_health_monitoring_properties.py:78` | `def test_success_rate_bounds(fetch, ok, latency, last_seen, now)` |
-| `test_unknown_when_below_min_fetches` | function | `tests/properties/test_source_health_monitoring_properties.py:89` | `def test_unknown_when_below_min_fetches(fetch, config_min)` |
-| `valid_health_inputs` | function | `tests/properties/test_source_health_monitoring_properties.py:97` | `def valid_health_inputs(draw)` |
-| `test_adversarial_query_rejected_at_runner_boundary` | function | `tests/properties/test_system_app_sources_properties.py:124` | `def test_adversarial_query_rejected_at_runner_boundary(prefix, bad, suffix)` |
-| `test_parse_tool_output_never_raises` | function | `tests/properties/test_system_app_sources_properties.py:110` | `def test_parse_tool_output_never_raises(parser_name, data)` |
-| `test_read_capped_respects_limit` | function | `tests/properties/test_system_app_sources_properties.py:83` | `def test_read_capped_respects_limit(blob, cap)` |
-| `test_render_args_safe_inputs_no_metachars` | function | `tests/properties/test_system_app_sources_properties.py:55` | `def test_render_args_safe_inputs_no_metachars(args, query, outdir)` |
-| `test_render_args_substitution_is_verbatim` | function | `tests/properties/test_system_app_sources_properties.py:70` | `def test_render_args_substitution_is_verbatim(query, outdir)` |
-| `test_tool_parsers_never_raise` | function | `tests/properties/test_system_app_sources_properties.py:37` | `def test_tool_parsers_never_raise(parser_name, blob)` |
-| `test_p10_batch_import_never_raises` | function | `tests/properties/test_target_management_properties.py:116` | `def test_p10_batch_import_never_raises(text)` |
-| `test_p1_add_target_never_raises` | function | `tests/properties/test_target_management_properties.py:21` | `def test_p1_add_target_never_raises(etype, value)` |
-| `test_p2_validated_id_is_deterministic` | function | `tests/properties/test_target_management_properties.py:31` | `def test_p2_validated_id_is_deterministic(etype, value)` |
-| `test_p3_make_target_id_stable_under_case` | function | `tests/properties/test_target_management_properties.py:40` | `def test_p3_make_target_id_stable_under_case(etype, value)` |
-| `test_p4_valid_domains_validate` | function | `tests/properties/test_target_management_properties.py:56` | `def test_p4_valid_domains_validate(d)` |
-| `test_p5_valid_ipv4_validate` | function | `tests/properties/test_target_management_properties.py:68` | `def test_p5_valid_ipv4_validate(ip)` |
-| `test_p6_valid_emails_validate` | function | `tests/properties/test_target_management_properties.py:77` | `def test_p6_valid_emails_validate(email)` |
-| `test_p7_auto_detect_never_fails` | function | `tests/properties/test_target_management_properties.py:83` | `def test_p7_auto_detect_never_fails(value)` |
-| `test_p8_validate_target_never_raises` | function | `tests/properties/test_target_management_properties.py:89` | `def test_p8_validate_target_never_raises(value)` |
-| `test_p9_batch_import_idempotent` | function | `tests/properties/test_target_management_properties.py:105` | `def test_p9_batch_import_idempotent(targets)` |
-| `test_check_injection_detects_all_metacharacters` | function | `tests/properties/test_tool_runner_properties.py:46` | `def test_check_injection_detects_all_metacharacters(prefix, bad, suffix)` |
-| `test_check_injection_safe_strings_silent` | function | `tests/properties/test_tool_runner_properties.py:35` | `def test_check_injection_safe_strings_silent(args)` |
-| `test_run_tool_never_raises` | function | `tests/properties/test_tool_runner_properties.py:63` | `def test_run_tool_never_raises(target)` |
-| `TestDnsreconResult` | class | `tests/test_active_recon.py:71` | `class TestDnsreconResult` |
-| `TestErrorResultsFlowThrough` | class | `tests/test_active_recon.py:135` | `class TestErrorResultsFlowThrough` |
-| `TestNiktoResult` | class | `tests/test_active_recon.py:45` | `class TestNiktoResult` |
-| `TestNmapResult` | class | `tests/test_active_recon.py:24` | `class TestNmapResult` |
-| `TestResultTypes` | class | `tests/test_active_recon.py:97` | `class TestResultTypes` |
-| `TestSqlmapResult` | class | `tests/test_active_recon.py:58` | `class TestSqlmapResult` |
-| `TestTheHarvesterResult` | class | `tests/test_active_recon.py:84` | `class TestTheHarvesterResult` |
-| `test_dnsrecon_result_has_to_dict` | method | `tests/test_active_recon.py:76` | `def test_dnsrecon_result_has_to_dict(self)` |
-| `test_dnsrecon_result_is_dataclass` | method | `tests/test_active_recon.py:120` | `def test_dnsrecon_result_is_dataclass(self)` |
-| `test_harvester_result_has_to_dict` | method | `tests/test_active_recon.py:89` | `def test_harvester_result_has_to_dict(self)` |
-| `test_harvester_result_is_dataclass` | method | `tests/test_active_recon.py:127` | `def test_harvester_result_is_dataclass(self)` |
-| `test_nikto_result_has_to_dict` | method | `tests/test_active_recon.py:50` | `def test_nikto_result_has_to_dict(self)` |
-| `test_nikto_result_is_dataclass` | method | `tests/test_active_recon.py:106` | `def test_nikto_result_is_dataclass(self)` |
-| `test_nmap_error_result_has_empty_entities` | method | `tests/test_active_recon.py:136` | `def test_nmap_error_result_has_empty_entities(self)` |
-| `test_nmap_result_has_to_dict` | method | `tests/test_active_recon.py:29` | `def test_nmap_result_has_to_dict(self)` |
-| `test_nmap_result_is_dataclass` | method | `tests/test_active_recon.py:98` | `def test_nmap_result_is_dataclass(self)` |
-| `test_nmap_result_to_entities_is_list` | method | `tests/test_active_recon.py:38` | `def test_nmap_result_to_entities_is_list(self)` |
-| `test_run_dnsrecon_returns_result` | method | `tests/test_active_recon.py:72` | `def test_run_dnsrecon_returns_result(self)` |
-| `test_run_nikto_returns_result` | method | `tests/test_active_recon.py:46` | `def test_run_nikto_returns_result(self)` |
-| `test_run_nmap_returns_result` | method | `tests/test_active_recon.py:25` | `def test_run_nmap_returns_result(self)` |
-| `test_run_sqlmap_returns_result` | method | `tests/test_active_recon.py:59` | `def test_run_sqlmap_returns_result(self)` |
-| `test_run_theHarvester_returns_result` | method | `tests/test_active_recon.py:85` | `def test_run_theHarvester_returns_result(self)` |
-| `test_sqlmap_result_has_to_dict` | method | `tests/test_active_recon.py:63` | `def test_sqlmap_result_has_to_dict(self)` |
-| `test_sqlmap_result_is_dataclass` | method | `tests/test_active_recon.py:113` | `def test_sqlmap_result_is_dataclass(self)` |
-| `TestA10AircraftFeed` | class | `tests/test_aerospace.py:304` | `class TestA10AircraftFeed` |
-| `TestA11SatellitesFeed` | class | `tests/test_aerospace.py:333` | `class TestA11SatellitesFeed` |
-| `TestA12LaunchesFeed` | class | `tests/test_aerospace.py:363` | `class TestA12LaunchesFeed` |
-| `TestA13FeedSelection` | class | `tests/test_aerospace.py:506` | `class TestA13FeedSelection` |
-| `TestA14Branding` | class | `tests/test_aerospace.py:523` | `class TestA14Branding` |
-| `TestA15RegionalAircraftFetch` | class | `tests/test_aerospace.py:840` | `class TestA15RegionalAircraftFetch` |
-| `TestA16EmergencyFeed` | class | `tests/test_aerospace.py:907` | `class TestA16EmergencyFeed` |
-| `TestA17AirportEnrichment` | class | `tests/test_aerospace.py:969` | `class TestA17AirportEnrichment` |
-| `TestA1TleParsing` | class | `tests/test_aerospace.py:37` | `class TestA1TleParsing` |
-| `TestA2AlphaFive` | class | `tests/test_aerospace.py:59` | `class TestA2AlphaFive` |
-| `TestA3SubsatellitePoint` | class | `tests/test_aerospace.py:75` | `class TestA3SubsatellitePoint` |
-| `TestA4Sgp4Agreement` | class | `tests/test_aerospace.py:100` | `class TestA4Sgp4Agreement` |
-| `TestA5OpenSky` | class | `tests/test_aerospace.py:150` | `class TestA5OpenSky` |
-| `TestA6AdsbLol` | class | `tests/test_aerospace.py:174` | `class TestA6AdsbLol` |
-| `TestA7Adsbdb` | class | `tests/test_aerospace.py:201` | `class TestA7Adsbdb` |
-| `TestA8LaunchLibrary` | class | `tests/test_aerospace.py:227` | `class TestA8LaunchLibrary` |
-| `TestA9TotalContract` | class | `tests/test_aerospace.py:254` | `class TestA9TotalContract` |
-| `TestAerospaceParsers` | class | `tests/test_aerospace.py:466` | `class TestAerospaceParsers` |
-| `TestAerospaceSources` | class | `tests/test_aerospace.py:434` | `class TestAerospaceSources` |
-| `TestExactRecords` | class | `tests/test_aerospace.py:664` | `class TestExactRecords` |
-| `TestFeedRegistry` | class | `tests/test_aerospace.py:382` | `class TestFeedRegistry` |
-| `TestGoldenMath` | class | `tests/test_aerospace.py:538` | `class TestGoldenMath` |
-| `TestPrivateHelpers` | class | `tests/test_aerospace.py:612` | `class TestPrivateHelpers` |
-| `TestTleElements` | class | `tests/test_aerospace.py:115` | `class TestTleElements` |
-| `_Broken` | class | `tests/test_aerospace.py:597` | `class _Broken` |
-| `_FakeResponse` | class | `tests/test_aerospace.py:276` | `class _FakeResponse` |
-| `_Satrec` | class | `tests/test_aerospace.py:601` | `class _Satrec` |
-| `_Stub` | class | `tests/test_aerospace.py:397` | `class _Stub` |
-| `__init__` | method | `tests/test_aerospace.py:277` | `def __init__(self, payload, text, status)` |
-| `__init__` | method | `tests/test_aerospace.py:398` | `def __init__(self, name)` |
-| `_client` | method | `tests/test_aerospace.py:507` | `def _client(self)` |
-| `_index` | method | `tests/test_aerospace.py:979` | `def _index(self)` |
-| `_iss_epoch` | function | `tests/test_aerospace.py:31` | `def _iss_epoch()` |
-| `_opensky_payload` | function | `tests/test_aerospace.py:132` | `def _opensky_payload()` |
-| `_patch_requests` | function | `tests/test_aerospace.py:290` | `def _patch_requests(monkeypatch, by_url)` |
-| `_points` | method | `tests/test_aerospace.py:984` | `def _points(self)` |
-| `_registry` | method | `tests/test_aerospace.py:435` | `def _registry(self)` |
-| `fake_get` | function | `tests/test_aerospace.py:293` | `def fake_get(url)` |
-| `fake_get` | function | `tests/test_aerospace.py:356` | `def fake_get(url)` |
-| `fetch` | method | `tests/test_aerospace.py:403` | `def fetch(self)` |
-| `json` | method | `tests/test_aerospace.py:282` | `def json(self)` |
-| `raise_for_status` | method | `tests/test_aerospace.py:285` | `def raise_for_status(self)` |
-| `sgp4` | method | `tests/test_aerospace.py:598` | `def sgp4(self, jd, fr)` |
-| `test_adsb_unknown_shape` | method | `tests/test_aerospace.py:739` | `def test_adsb_unknown_shape(self)` |
-| `test_adsbdb_aircraft_full_record` | method | `tests/test_aerospace.py:743` | `def test_adsbdb_aircraft_full_record(self)` |
-| `test_adsbdb_and_launch_parsers` | method | `tests/test_aerospace.py:486` | `def test_adsbdb_and_launch_parsers(self)` |
-| `test_adsbdb_flightroute_full_record` | method | `tests/test_aerospace.py:762` | `def test_adsbdb_flightroute_full_record(self)` |
-| `test_adsblol_full_record` | method | `tests/test_aerospace.py:705` | `def test_adsblol_full_record(self)` |
-| `test_adsblol_now_units` | method | `tests/test_aerospace.py:648` | `def test_adsblol_now_units(self)` |
-| `test_aircraft_record_rejects_missing_identifier_or_position` | method | `tests/test_aerospace.py:829` | `def test_aircraft_record_rejects_missing_identifier_or_position(self)` |
-| `test_aircraft_shape` | method | `tests/test_aerospace.py:202` | `def test_aircraft_shape(self)` |
-| `test_all_aerospace_feeds_registered` | method | `tests/test_aerospace.py:383` | `def test_all_aerospace_feeds_registered(self)` |
-| `test_alpha5_decoding` | method | `tests/test_aerospace.py:60` | `def test_alpha5_decoding(self)` |
-| `test_alpha5_rejects_i_o_and_bad_shapes` | method | `tests/test_aerospace.py:65` | `def test_alpha5_rejects_i_o_and_bad_shapes(self)` |
-| `test_annotates_when_enabled` | method | `tests/test_aerospace.py:995` | `def test_annotates_when_enabled(self, monkeypatch)` |
-| `test_attribution_is_exposed` | method | `tests/test_aerospace.py:387` | `def test_attribution_is_exposed(self)` |
-| `test_bad_elements_return_none` | method | `tests/test_aerospace.py:128` | `def test_bad_elements_return_none(self)` |
-| `test_bbox_cache_is_namespaced` | method | `tests/test_aerospace.py:879` | `def test_bbox_cache_is_namespaced(self)` |
-| `test_bbox_cache_is_pruned` | method | `tests/test_aerospace.py:1017` | `def test_bbox_cache_is_pruned(self, monkeypatch, tmp_path)` |
-| `test_cap_is_honoured` | method | `tests/test_aerospace.py:325` | `def test_cap_is_honoured(self, monkeypatch)` |
-| `test_cap_is_honoured` | method | `tests/test_aerospace.py:951` | `def test_cap_is_honoured(self, monkeypatch)` |
-| `test_cap_records` | method | `tests/test_aerospace.py:267` | `def test_cap_records(self)` |
-| `test_catalog_number_reads_columns_three_to_seven` | method | `tests/test_aerospace.py:69` | `def test_catalog_number_reads_columns_three_to_seven(self)` |
-| `test_category_directory_matches_label` | method | `tests/test_aerospace.py:452` | `def test_category_directory_matches_label(self)` |
-| `test_celestrak_parser` | method | `tests/test_aerospace.py:467` | `def test_celestrak_parser(self)` |
-| `test_deduplicates_and_survives_bad_tle` | method | `tests/test_aerospace.py:334` | `def test_deduplicates_and_survives_bad_tle(self, monkeypatch)` |
-| `test_disabled_by_default` | method | `tests/test_aerospace.py:990` | `def test_disabled_by_default(self, monkeypatch)` |
-| `test_eci_to_geodetic_golden` | method | `tests/test_aerospace.py:547` | `def test_eci_to_geodetic_golden(self)` |
-| `test_emitter_category_mapping` | method | `tests/test_aerospace.py:640` | `def test_emitter_category_mapping(self)` |
-| `test_epoch_decodes_two_digit_year` | method | `tests/test_aerospace.py:123` | `def test_epoch_decodes_two_digit_year(self)` |
-| `test_every_parser_is_registered` | method | `tests/test_aerospace.py:458` | `def test_every_parser_is_registered(self)` |
-| `test_every_source_loads_with_expected_contract` | method | `tests/test_aerospace.py:442` | `def test_every_source_loads_with_expected_contract(self)` |
-| `test_feed_is_registered_and_listed` | method | `tests/test_aerospace.py:963` | `def test_feed_is_registered_and_listed(self)` |
-| `test_fetch_all_names_filter` | method | `tests/test_aerospace.py:394` | `def test_fetch_all_names_filter(self, monkeypatch)` |
-| `test_finite_rejects_bool_and_junk` | method | `tests/test_aerospace.py:613` | `def test_finite_rejects_bool_and_junk(self)` |
-| `test_flightroute_shape` | method | `tests/test_aerospace.py:213` | `def test_flightroute_shape(self)` |
-| `test_global_only_feed_keeps_one_cache_file` | method | `tests/test_aerospace.py:1036` | `def test_global_only_feed_keeps_one_cache_file(self)` |
-| `test_gmst_golden` | method | `tests/test_aerospace.py:541` | `def test_gmst_golden(self)` |
-| `test_ground_state_has_no_barometric_altitude` | method | `tests/test_aerospace.py:192` | `def test_ground_state_has_no_barometric_altitude(self)` |
-| `test_invalid_inputs_return_none` | method | `tests/test_aerospace.py:93` | `def test_invalid_inputs_return_none(self)` |
-| `test_iss_point_is_physical` | method | `tests/test_aerospace.py:76` | `def test_iss_point_is_physical(self)` |
-| `test_kepler_fallback_returns_a_point` | method | `tests/test_aerospace.py:86` | `def test_kepler_fallback_returns_a_point(self)` |
-| `test_kepler_golden` | method | `tests/test_aerospace.py:554` | `def test_kepler_golden(self)` |
-| `test_launch_full_record` | method | `tests/test_aerospace.py:803` | `def test_launch_full_record(self)` |
-| `test_malformed_set_is_skipped` | method | `tests/test_aerospace.py:38` | `def test_malformed_set_is_skipped(self)` |
-| `test_mean_elements` | method | `tests/test_aerospace.py:116` | `def test_mean_elements(self)` |
-| `test_merges_and_deduplicates` | method | `tests/test_aerospace.py:910` | `def test_merges_and_deduplicates(self, monkeypatch)` |
-| `test_missing_catalogue_is_survivable` | method | `tests/test_aerospace.py:1011` | `def test_missing_catalogue_is_survivable(self, monkeypatch)` |
-| `test_missing_pad_keeps_schedule_entry` | method | `tests/test_aerospace.py:247` | `def test_missing_pad_keeps_schedule_entry(self)` |
-| `test_missing_trailing_set_returns_empty` | method | `tests/test_aerospace.py:55` | `def test_missing_trailing_set_returns_empty(self)` |
-| `test_new_parsers_are_total` | method | `tests/test_aerospace.py:499` | `def test_new_parsers_are_total(self, payload)` |
-| `test_no_upstream_project_branding` | method | `tests/test_aerospace.py:524` | `def test_no_upstream_project_branding(self)` |
-| `test_normalisers_are_total` | method | `tests/test_aerospace.py:259` | `def test_normalisers_are_total(self, payload)` |
-| `test_one_failing_code_does_not_kill_the_layer` | method | `tests/test_aerospace.py:939` | `def test_one_failing_code_does_not_kill_the_layer(self, monkeypatch)` |
-| `test_one_failing_group_does_not_kill_the_layer` | method | `tests/test_aerospace.py:351` | `def test_one_failing_group_does_not_kill_the_layer(self, monkeypatch)` |
-| `test_only_located_launches_become_points` | method | `tests/test_aerospace.py:364` | `def test_only_located_launches_become_points(self, monkeypatch)` |
-| `test_only_valid_and_unique_vectors_survive` | method | `tests/test_aerospace.py:151` | `def test_only_valid_and_unique_vectors_survive(self)` |
 
 Next: [SYMBOLS_p5.md](SYMBOLS_p5.md)

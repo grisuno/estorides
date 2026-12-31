@@ -1,64 +1,63 @@
-# Symbols (page 1 of 8)
-Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md](SYMBOLS_p3.md), [SYMBOLS_p4.md](SYMBOLS_p4.md), [SYMBOLS_p5.md](SYMBOLS_p5.md), [SYMBOLS_p6.md](SYMBOLS_p6.md), [SYMBOLS_p7.md](SYMBOLS_p7.md), [SYMBOLS_p8.md](SYMBOLS_p8.md)
+# Symbols (page 1 of 9)
+Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md](SYMBOLS_p3.md), [SYMBOLS_p4.md](SYMBOLS_p4.md), [SYMBOLS_p5.md](SYMBOLS_p5.md), [SYMBOLS_p6.md](SYMBOLS_p6.md), [SYMBOLS_p7.md](SYMBOLS_p7.md), [SYMBOLS_p8.md](SYMBOLS_p8.md), [SYMBOLS_p9.md](SYMBOLS_p9.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `_add_opsec_flags` | function | `estorides_cli.py:75` | `def _add_opsec_flags(parser)` |
-| `_collect_selectors` | function | `estorides_cli.py:46` | `def _collect_selectors(events, types)` |
-| `_on_done` | function | `estorides_cli.py:222` | `def _on_done(source_name, ok, status, elapsed_ms)` |
-| `_resolve_proxy` | function | `estorides_cli.py:62` | `def _resolve_proxy(args)` |
-| `_run` | function | `estorides_cli.py:546` | `def _run(watch)` |
-| `_setup_logging` | function | `estorides_cli.py:39` | `def _setup_logging(verbose)` |
-| `_watch_runner_factory` | function | `estorides_cli.py:538` | `def _watch_runner_factory(proxy, passive_only)` |
-| `build_parser` | function | `estorides_cli.py:707` | `def build_parser()` |
-| `cmd_alerts_channels` | function | `estorides_cli.py:650` | `def cmd_alerts_channels(args)` |
-| `cmd_alerts_test` | function | `estorides_cli.py:638` | `def cmd_alerts_test(args)` |
-| `cmd_diff` | function | `estorides_cli.py:418` | `def cmd_diff(args)` |
-| `cmd_discover` | function | `estorides_cli.py:93` | `def cmd_discover(args)` |
-| `cmd_export_misp` | function | `estorides_cli.py:367` | `def cmd_export_misp(args)` |
-| `cmd_export_stix` | function | `estorides_cli.py:357` | `def cmd_export_stix(args)` |
-| `cmd_fusion` | function | `estorides_cli.py:453` | `def cmd_fusion(args)` |
-| `cmd_graph_export` | function | `estorides_cli.py:328` | `def cmd_graph_export(args)` |
-| `cmd_report` | function | `estorides_cli.py:377` | `def cmd_report(args)` |
-| `cmd_run` | function | `estorides_cli.py:205` | `def cmd_run(args)` |
-| `cmd_scheduler_start` | function | `estorides_cli.py:662` | `def cmd_scheduler_start(args)` |
-| `cmd_scheduler_status` | function | `estorides_cli.py:682` | `def cmd_scheduler_status(args)` |
-| `cmd_scheduler_stop` | function | `estorides_cli.py:672` | `def cmd_scheduler_stop(args)` |
-| `cmd_scope` | function | `estorides_cli.py:282` | `def cmd_scope(args)` |
-| `cmd_serve` | function | `estorides_cli.py:690` | `def cmd_serve(args)` |
-| `cmd_status` | function | `estorides_cli.py:446` | `def cmd_status(_)` |
-| `cmd_watch_add` | function | `estorides_cli.py:496` | `def cmd_watch_add(args)` |
-| `cmd_watch_disable` | function | `estorides_cli.py:605` | `def cmd_watch_disable(args)` |
-| `cmd_watch_enable` | function | `estorides_cli.py:592` | `def cmd_watch_enable(args)` |
-| `cmd_watch_history` | function | `estorides_cli.py:617` | `def cmd_watch_history(args)` |
-| `cmd_watch_list` | function | `estorides_cli.py:560` | `def cmd_watch_list(args)` |
-| `cmd_watch_remove` | function | `estorides_cli.py:580` | `def cmd_watch_remove(args)` |
-| `main` | function | `estorides_cli.py:863` | `def main(argv)` |
-| `DnsreconResult` | class | `estorides_core/active_recon.py:66` | `class DnsreconResult` |
-| `NiktoResult` | class | `estorides_core/active_recon.py:32` | `class NiktoResult` |
-| `NmapResult` | class | `estorides_core/active_recon.py:13` | `class NmapResult` |
-| `SqlmapResult` | class | `estorides_core/active_recon.py:49` | `class SqlmapResult` |
-| `TheHarvesterResult` | class | `estorides_core/active_recon.py:85` | `class TheHarvesterResult` |
-| `_parse_dnsrecon_stdout` | function | `estorides_core/active_recon.py:171` | `def _parse_dnsrecon_stdout(stdout, tool_name)` |
-| `_parse_harvester_stdout` | function | `estorides_core/active_recon.py:188` | `def _parse_harvester_stdout(stdout, tool_name)` |
-| `_parse_nikto_stdout` | function | `estorides_core/active_recon.py:125` | `def _parse_nikto_stdout(stdout, tool_name)` |
-| `_parse_nmap_stdout` | function | `estorides_core/active_recon.py:102` | `def _parse_nmap_stdout(stdout, tool_name)` |
-| `_parse_sqlmap_stdout` | function | `estorides_core/active_recon.py:144` | `def _parse_sqlmap_stdout(stdout, tool_name)` |
-| `run_dnsrecon` | function | `estorides_core/active_recon.py:295` | `def run_dnsrecon(target, args)` |
-| `run_nikto` | function | `estorides_core/active_recon.py:243` | `def run_nikto(target, args)` |
-| `run_nmap` | function | `estorides_core/active_recon.py:213` | `def run_nmap(target, args)` |
-| `run_sqlmap` | function | `estorides_core/active_recon.py:269` | `def run_sqlmap(target, args)` |
-| `run_theHarvester` | function | `estorides_core/active_recon.py:325` | `def run_theHarvester(target, args)` |
-| `to_dict` | method | `estorides_core/active_recon.py:24` | `def to_dict(self)` |
-| `to_dict` | method | `estorides_core/active_recon.py:41` | `def to_dict(self)` |
-| `to_dict` | method | `estorides_core/active_recon.py:58` | `def to_dict(self)` |
-| `to_dict` | method | `estorides_core/active_recon.py:77` | `def to_dict(self)` |
-| `to_dict` | method | `estorides_core/active_recon.py:95` | `def to_dict(self)` |
-| `to_entities` | method | `estorides_core/active_recon.py:27` | `def to_entities(self)` |
-| `to_entities` | method | `estorides_core/active_recon.py:44` | `def to_entities(self)` |
-| `to_entities` | method | `estorides_core/active_recon.py:61` | `def to_entities(self)` |
-| `to_entities` | method | `estorides_core/active_recon.py:80` | `def to_entities(self)` |
-| `to_entities` | method | `estorides_core/active_recon.py:98` | `def to_entities(self)` |
+| `_PivotPrintSink` | class | `estorides_cli.py:217` | `class _PivotPrintSink` |
+| `__init__` | method | `estorides_cli.py:220` | `def __init__(self)` |
+| `_add_opsec_flags` | function | `estorides_cli.py:84` | `def _add_opsec_flags(parser)` |
+| `_collect_selectors` | function | `estorides_cli.py:55` | `def _collect_selectors(events, types)` |
+| `_on_done` | function | `estorides_cli.py:326` | `def _on_done(source_name, ok, status, elapsed_ms)` |
+| `_resolve_proxy` | function | `estorides_cli.py:71` | `def _resolve_proxy(args)` |
+| `_run` | function | `estorides_cli.py:649` | `def _run(watch)` |
+| `_setup_logging` | function | `estorides_cli.py:48` | `def _setup_logging(verbose, command)` |
+| `_watch_runner_factory` | function | `estorides_cli.py:641` | `def _watch_runner_factory(proxy, passive_only)` |
+| `build_parser` | function | `estorides_cli.py:810` | `def build_parser()` |
+| `cmd_alerts_channels` | function | `estorides_cli.py:753` | `def cmd_alerts_channels(args)` |
+| `cmd_alerts_test` | function | `estorides_cli.py:741` | `def cmd_alerts_test(args)` |
+| `cmd_diff` | function | `estorides_cli.py:521` | `def cmd_diff(args)` |
+| `cmd_discover` | function | `estorides_cli.py:102` | `def cmd_discover(args)` |
+| `cmd_export_misp` | function | `estorides_cli.py:471` | `def cmd_export_misp(args)` |
+| `cmd_export_stix` | function | `estorides_cli.py:462` | `def cmd_export_stix(args)` |
+| `cmd_fusion` | function | `estorides_cli.py:556` | `def cmd_fusion(args)` |
+| `cmd_graph_export` | function | `estorides_cli.py:434` | `def cmd_graph_export(args)` |
+| `cmd_pivot` | function | `estorides_cli.py:234` | `def cmd_pivot(args)` |
+| `cmd_report` | function | `estorides_cli.py:480` | `def cmd_report(args)` |
+| `cmd_run` | function | `estorides_cli.py:306` | `def cmd_run(args)` |
+| `cmd_scheduler_start` | function | `estorides_cli.py:765` | `def cmd_scheduler_start(args)` |
+| `cmd_scheduler_status` | function | `estorides_cli.py:785` | `def cmd_scheduler_status(args)` |
+| `cmd_scheduler_stop` | function | `estorides_cli.py:775` | `def cmd_scheduler_stop(args)` |
+| `cmd_scope` | function | `estorides_cli.py:388` | `def cmd_scope(args)` |
+| `cmd_serve` | function | `estorides_cli.py:793` | `def cmd_serve(args)` |
+| `cmd_status` | function | `estorides_cli.py:549` | `def cmd_status(_)` |
+| `cmd_watch_add` | function | `estorides_cli.py:599` | `def cmd_watch_add(args)` |
+| `cmd_watch_disable` | function | `estorides_cli.py:708` | `def cmd_watch_disable(args)` |
+| `cmd_watch_enable` | function | `estorides_cli.py:695` | `def cmd_watch_enable(args)` |
+| `cmd_watch_history` | function | `estorides_cli.py:720` | `def cmd_watch_history(args)` |
+| `cmd_watch_list` | function | `estorides_cli.py:663` | `def cmd_watch_list(args)` |
+| `cmd_watch_remove` | function | `estorides_cli.py:683` | `def cmd_watch_remove(args)` |
+| `emit` | method | `estorides_cli.py:223` | `def emit(self, event)` |
+| `ev_pivoted` | function | `estorides_cli.py:295` | `def ev_pivoted(events, entity)` |
+| `main` | function | `estorides_cli.py:990` | `def main(argv)` |
+| `_PrintSink` | class | `estorides_cli_catalog.py:71` | `class _PrintSink` |
+| `__init__` | method | `estorides_cli_catalog.py:74` | `def __init__(self)` |
+| `_registry` | function | `estorides_cli_catalog.py:44` | `def _registry()` |
+| `add_parsers` | function | `estorides_cli_catalog.py:124` | `def add_parsers(sub)` |
+| `cmd_profile_list` | function | `estorides_cli_catalog.py:114` | `def cmd_profile_list(_args)` |
+| `cmd_tool_doctor` | function | `estorides_cli_catalog.py:50` | `def cmd_tool_doctor(args)` |
+| `cmd_tool_install` | function | `estorides_cli_catalog.py:65` | `def cmd_tool_install(args)` |
+| `cmd_tool_list` | function | `estorides_cli_catalog.py:28` | `def cmd_tool_list(_args)` |
+| `cmd_tool_trust` | function | `estorides_cli_catalog.py:34` | `def cmd_tool_trust(args)` |
+| `emit` | method | `estorides_cli_catalog.py:77` | `def emit(self, event)` |
+| `run_profile` | function | `estorides_cli_catalog.py:88` | `def run_profile(args, query_type, proxy)` |
+| `_find` | function | `estorides_cli_sources.py:135` | `def _find(registry, name)` |
+| `_print_issues` | function | `estorides_cli_sources.py:70` | `def _print_issues(where, issues)` |
+| `_registry` | function | `estorides_cli_sources.py:64` | `def _registry()` |
+| `add_parsers` | function | `estorides_cli_sources.py:181` | `def add_parsers(sub)` |
+| `cmd_list` | function | `estorides_cli_sources.py:75` | `def cmd_list(args)` |
+| `cmd_new` | function | `estorides_cli_sources.py:111` | `def cmd_new(args)` |
+| `cmd_test` | function | `estorides_cli_sources.py:151` | `def cmd_test(args)` |
+| `cmd_validate` | function | `estorides_cli_sources.py:87` | `def cmd_validate(args)` |
 | `_adsblol_now` | function | `estorides_core/aerospace.py:531` | `def _adsblol_now(payload)` |
 | `_aircraft_record` | function | `estorides_core/aerospace.py:413` | `def _aircraft_record()` |
 | `_as_dict` | function | `estorides_core/aerospace.py:95` | `def _as_dict(value)` |
@@ -168,27 +167,27 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `crypto_status` | function | `estorides_core/case_crypto.py:36` | `def crypto_status()` |
 | `decrypt_text` | function | `estorides_core/case_crypto.py:65` | `def decrypt_text(token)` |
 | `encrypt_text` | function | `estorides_core/case_crypto.py:50` | `def encrypt_text(plain)` |
-| `CaseStore` | class | `estorides_core/cases.py:112` | `class CaseStore(SqliteStore)` |
-| `_init_schema` | method | `estorides_core/cases.py:136` | `def _init_schema(self)` |
-| `_per_type` | function | `estorides_core/cases.py:363` | `def _per_type(pairs)` |
-| `_row_to_case` | method | `estorides_core/cases.py:455` | `def _row_to_case(self, row)` |
-| `_safe_json` | method | `estorides_core/cases.py:481` | `def _safe_json(text)` |
-| `_serialise` | function | `estorides_core/cases.py:369` | `def _serialise(pairs)` |
-| `add_entities` | method | `estorides_core/cases.py:223` | `def add_entities(self, case_id, entities)` |
-| `add_observation` | method | `estorides_core/cases.py:189` | `def add_observation(self, case_id, observation)` |
-| `create_case` | method | `estorides_core/cases.py:173` | `def create_case(self, query, query_type, notes)` |
-| `delete_case` | method | `estorides_core/cases.py:276` | `def delete_case(self, case_id)` |
-| `diff_entities` | method | `estorides_core/cases.py:342` | `def diff_entities(self, case_a, case_b)` |
-| `finalise` | method | `estorides_core/cases.py:246` | `def finalise(self, case_id, analysis, kg_path, mitre, source_count, obs_count, entity_count, status)` |
-| `fts_available` | method | `estorides_core/cases.py:147` | `def fts_available(self)` |
-| `get_case` | method | `estorides_core/cases.py:291` | `def get_case(self, case_id)` |
-| `list_entities` | method | `estorides_core/cases.py:327` | `def list_entities(self, case_id)` |
-| `list_observations` | method | `estorides_core/cases.py:304` | `def list_observations(self, case_id)` |
-| `search_by_entity` | method | `estorides_core/cases.py:419` | `def search_by_entity(self, ent_type, value, limit)` |
-| `search_cases` | method | `estorides_core/cases.py:389` | `def search_cases(self, query_substring, limit, query_type)` |
-| `search_observations_fts` | method | `estorides_core/cases.py:151` | `def search_observations_fts(self, query, limit)` |
-| `set_notes` | method | `estorides_core/cases.py:280` | `def set_notes(self, case_id, notes)` |
-| `stats` | method | `estorides_core/cases.py:447` | `def stats(self)` |
+| `CaseStore` | class | `estorides_core/cases.py:113` | `class CaseStore(SqliteStore)` |
+| `_init_schema` | method | `estorides_core/cases.py:137` | `def _init_schema(self)` |
+| `_per_type` | function | `estorides_core/cases.py:364` | `def _per_type(pairs)` |
+| `_row_to_case` | method | `estorides_core/cases.py:456` | `def _row_to_case(self, row)` |
+| `_safe_json` | method | `estorides_core/cases.py:482` | `def _safe_json(text)` |
+| `_serialise` | function | `estorides_core/cases.py:370` | `def _serialise(pairs)` |
+| `add_entities` | method | `estorides_core/cases.py:224` | `def add_entities(self, case_id, entities)` |
+| `add_observation` | method | `estorides_core/cases.py:190` | `def add_observation(self, case_id, observation)` |
+| `create_case` | method | `estorides_core/cases.py:174` | `def create_case(self, query, query_type, notes)` |
+| `delete_case` | method | `estorides_core/cases.py:277` | `def delete_case(self, case_id)` |
+| `diff_entities` | method | `estorides_core/cases.py:343` | `def diff_entities(self, case_a, case_b)` |
+| `finalise` | method | `estorides_core/cases.py:247` | `def finalise(self, case_id, analysis, kg_path, mitre, source_count, obs_count, entity_count, status)` |
+| `fts_available` | method | `estorides_core/cases.py:148` | `def fts_available(self)` |
+| `get_case` | method | `estorides_core/cases.py:292` | `def get_case(self, case_id)` |
+| `list_entities` | method | `estorides_core/cases.py:328` | `def list_entities(self, case_id)` |
+| `list_observations` | method | `estorides_core/cases.py:305` | `def list_observations(self, case_id)` |
+| `search_by_entity` | method | `estorides_core/cases.py:420` | `def search_by_entity(self, ent_type, value, limit)` |
+| `search_cases` | method | `estorides_core/cases.py:390` | `def search_cases(self, query_substring, limit, query_type)` |
+| `search_observations_fts` | method | `estorides_core/cases.py:152` | `def search_observations_fts(self, query, limit)` |
+| `set_notes` | method | `estorides_core/cases.py:281` | `def set_notes(self, case_id, notes)` |
+| `stats` | method | `estorides_core/cases.py:448` | `def stats(self)` |
 | `Change` | class | `estorides_core/change_detection.py:135` | `class Change` |
 | `ChangeConfig` | class | `estorides_core/change_detection.py:105` | `class ChangeConfig` |
 | `ChangeReport` | class | `estorides_core/change_detection.py:169` | `class ChangeReport` |
@@ -226,117 +225,154 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `to_dict` | method | `estorides_core/code_exposure.py:69` | `def to_dict(self)` |
 | `to_dict` | method | `estorides_core/code_exposure.py:81` | `def to_dict(self)` |
 | `validate_aws_key` | function | `estorides_core/code_exposure.py:91` | `def validate_aws_key(key)` |
-| `CacheConfig` | class | `estorides_core/config.py:407` | `class CacheConfig` |
-| `PivotConfig` | class | `estorides_core/config.py:445` | `class PivotConfig` |
-| `PivotPolicyConfig` | class | `estorides_core/config.py:420` | `class PivotPolicyConfig` |
-| `ReconFusionConfig` | class | `estorides_core/config.py:502` | `class ReconFusionConfig` |
-| `RetryConfig` | class | `estorides_core/config.py:576` | `class RetryConfig` |
-| `SchemaConfig` | class | `estorides_core/config.py:534` | `class SchemaConfig` |
-| `StreamConfig` | class | `estorides_core/config.py:490` | `class StreamConfig` |
-| `WebConfig` | class | `estorides_core/config.py:561` | `class WebConfig` |
-| `__post_init__` | method | `estorides_core/config.py:523` | `def __post_init__(self)` |
-| `_csv_frozenset` | function | `estorides_core/config.py:608` | `def _csv_frozenset(name, default)` |
-| `_env_tool_allowlist` | function | `estorides_core/config.py:169` | `def _env_tool_allowlist()` |
+| `CacheConfig` | class | `estorides_core/config.py:423` | `class CacheConfig` |
+| `PivotConfig` | class | `estorides_core/config.py:461` | `class PivotConfig` |
+| `PivotPolicyConfig` | class | `estorides_core/config.py:436` | `class PivotPolicyConfig` |
+| `ReconFusionConfig` | class | `estorides_core/config.py:518` | `class ReconFusionConfig` |
+| `RetryConfig` | class | `estorides_core/config.py:592` | `class RetryConfig` |
+| `SchemaConfig` | class | `estorides_core/config.py:550` | `class SchemaConfig` |
+| `StreamConfig` | class | `estorides_core/config.py:506` | `class StreamConfig` |
+| `WebConfig` | class | `estorides_core/config.py:577` | `class WebConfig` |
+| `__post_init__` | method | `estorides_core/config.py:539` | `def __post_init__(self)` |
+| `_csv_frozenset` | function | `estorides_core/config.py:630` | `def _csv_frozenset(name, default)` |
 | `_installed_share` | function | `estorides_core/config.py:42` | `def _installed_share()` |
-| `_pivot_weight_map` | function | `estorides_core/config.py:591` | `def _pivot_weight_map()` |
+| `_pivot_weight_map` | function | `estorides_core/config.py:607` | `def _pivot_weight_map()` |
 | `_resolve_dir` | function | `estorides_core/config.py:47` | `def _resolve_dir(env_key, dirname)` |
 | `_resolve_writable_dir` | function | `estorides_core/config.py:63` | `def _resolve_writable_dir(env_key, dirname)` |
-| `clamp_deadline` | method | `estorides_core/config.py:484` | `def clamp_deadline(self, value)` |
-| `clamp_depth` | method | `estorides_core/config.py:468` | `def clamp_depth(self, value)` |
-| `clamp_entities` | method | `estorides_core/config.py:476` | `def clamp_entities(self, value)` |
-| `clamp_parallel` | method | `estorides_core/config.py:480` | `def clamp_parallel(self, value)` |
-| `clamp_steps` | method | `estorides_core/config.py:472` | `def clamp_steps(self, value)` |
-| `contact_level` | function | `estorides_core/config.py:247` | `def contact_level(contact)` |
-| `delay` | method | `estorides_core/config.py:584` | `def delay(self, attempt)` |
-| `effective_proxies` | function | `estorides_core/config.py:273` | `def effective_proxies(explicit)` |
-| `ensure_data_dirs` | function | `estorides_core/config.py:101` | `def ensure_data_dirs()` |
-| `ensure_reports_dir` | function | `estorides_core/config.py:112` | `def ensure_reports_dir()` |
-| `is_active` | method | `estorides_core/config.py:414` | `def is_active(self)` |
-| `is_pivotable` | method | `estorides_core/config.py:434` | `def is_pivotable(self, entity_type)` |
-| `lead_score` | method | `estorides_core/config.py:438` | `def lead_score(self, entity_type, depth, parent_score)` |
-| `retry_delay` | function | `estorides_core/config.py:713` | `def retry_delay(attempt)` |
-| `DiscoverJob` | class | `estorides_core/discoverer.py:50` | `class DiscoverJob` |
-| `_DiscoverJobSink` | class | `estorides_core/discoverer.py:95` | `class _DiscoverJobSink` |
-| `__init__` | method | `estorides_core/discoverer.py:103` | `def __init__(self, job)` |
-| `_new_job_id` | function | `estorides_core/discoverer.py:189` | `def _new_job_id()` |
-| `_on_entity` | method | `estorides_core/discoverer.py:126` | `def _on_entity(self, data)` |
-| `_on_fatal` | method | `estorides_core/discoverer.py:174` | `def _on_fatal(self, data)` |
-| `_on_finished` | method | `estorides_core/discoverer.py:163` | `def _on_finished(self, data)` |
-| `_on_started` | method | `estorides_core/discoverer.py:113` | `def _on_started(self, data)` |
-| `_on_stopping` | method | `estorides_core/discoverer.py:160` | `def _on_stopping(self, data)` |
-| `_on_target_done` | method | `estorides_core/discoverer.py:141` | `def _on_target_done(self, data)` |
-| `_on_target_error` | method | `estorides_core/discoverer.py:153` | `def _on_target_error(self, data)` |
-| `_on_target_start` | method | `estorides_core/discoverer.py:116` | `def _on_target_start(self, data)` |
-| `_run_discoverer` | function | `estorides_core/discoverer.py:319` | `def _run_discoverer(job)` |
-| `create_discover_job` | function | `estorides_core/discoverer.py:194` | `def create_discover_job(seed_type, seed_value)` |
-| `emit` | method | `estorides_core/discoverer.py:106` | `def emit(self, event)` |
-| `list_jobs` | function | `estorides_core/discoverer.py:349` | `def list_jobs(limit)` |
-| `push_event` | method | `estorides_core/discoverer.py:84` | `def push_event(self, ev)` |
-| `should_stop` | method | `estorides_core/discoverer.py:81` | `def should_stop(self)` |
-| `start_discover` | function | `estorides_core/discoverer.py:252` | `def start_discover(seed_type, seed_value)` |
-| `start_discover_threadsafe` | function | `estorides_core/discoverer.py:285` | `def start_discover_threadsafe(loop, seed_type, seed_value)` |
-| `stop` | method | `estorides_core/discoverer.py:78` | `def stop(self)` |
-| `Entity` | class | `estorides_core/entity_extraction.py:22` | `class Entity` |
-| `_classify_keyed_value` | function | `estorides_core/entity_extraction.py:306` | `def _classify_keyed_value(key, value)` |
-| `_clean_scalar` | function | `estorides_core/entity_extraction.py:278` | `def _clean_scalar(value)` |
-| `_context` | function | `estorides_core/entity_extraction.py:140` | `def _context(text, start, end, window)` |
-| `_fuzzy_cluster` | function | `estorides_core/entity_extraction.py:476` | `def _fuzzy_cluster(entities)` |
-| `_ip_in_textual_context` | function | `estorides_core/entity_extraction.py:200` | `def _ip_in_textual_context(text, idx)` |
-| `_is_valid_domain` | function | `estorides_core/entity_extraction.py:127` | `def _is_valid_domain(candidate)` |
-| `_looks_like_person` | function | `estorides_core/entity_extraction.py:288` | `def _looks_like_person(value)` |
-| `_looks_like_phone` | function | `estorides_core/entity_extraction.py:49` | `def _looks_like_phone(query)` |
-| `_looks_like_username` | function | `estorides_core/entity_extraction.py:299` | `def _looks_like_username(value)` |
-| `detect_query_type` | function | `estorides_core/entity_extraction.py:100` | `def detect_query_type(query)` |
-| `extract_from_json` | function | `estorides_core/entity_extraction.py:210` | `def extract_from_json(payload, source)` |
-| `extract_from_text` | function | `estorides_core/entity_extraction.py:146` | `def extract_from_text(text, source)` |
-| `extract_structured` | function | `estorides_core/entity_extraction.py:330` | `def extract_structured(payload, source)` |
-| `find` | function | `estorides_core/entity_extraction.py:499` | `def find(x, parent)` |
-| `merge` | function | `estorides_core/entity_extraction.py:382` | `def merge()` |
-| `norm` | function | `estorides_core/entity_extraction.py:510` | `def norm(v)` |
-| `normalize_query` | function | `estorides_core/entity_extraction.py:57` | `def normalize_query(query)` |
-| `to_dict` | method | `estorides_core/entity_extraction.py:34` | `def to_dict(self)` |
-| `union` | function | `estorides_core/entity_extraction.py:505` | `def union(a, b, parent)` |
-| `visit` | function | `estorides_core/entity_extraction.py:344` | `def visit(node, key)` |
-| `CanonicalEntity` | class | `estorides_core/entity_resolution.py:341` | `class CanonicalEntity` |
-| `EntityResolver` | class | `estorides_core/entity_resolution.py:454` | `class EntityResolver` |
-| `MatchScore` | class | `estorides_core/entity_resolution.py:295` | `class MatchScore` |
-| `ResolutionResult` | class | `estorides_core/entity_resolution.py:419` | `class ResolutionResult` |
-| `SameAsLink` | class | `estorides_core/entity_resolution.py:401` | `class SameAsLink` |
-| `_UnionFind` | class | `estorides_core/entity_resolution.py:432` | `class _UnionFind` |
-| `__init__` | method | `estorides_core/entity_resolution.py:435` | `def __init__(self, n)` |
-| `__init__` | method | `estorides_core/entity_resolution.py:469` | `def __init__(self)` |
-| `_best_internal_match` | method | `estorides_core/entity_resolution.py:679` | `def _best_internal_match(members)` |
-| `_build_links` | method | `estorides_core/entity_resolution.py:566` | `def _build_links(candidates, uf, root_to_cid)` |
-| `_build_records` | method | `estorides_core/entity_resolution.py:498` | `def _build_records(self, entities)` |
-| `_exact_merge` | method | `estorides_core/entity_resolution.py:513` | `def _exact_merge(records, uf)` |
-| `_fuzzy_merge` | method | `estorides_core/entity_resolution.py:525` | `def _fuzzy_merge(self, records, uf)` |
-| `_materialise` | method | `estorides_core/entity_resolution.py:594` | `def _materialise(self, records, uf)` |
-| `_normalize_domain` | function | `estorides_core/entity_resolution.py:178` | `def _normalize_domain(value)` |
-| `_normalize_name` | function | `estorides_core/entity_resolution.py:187` | `def _normalize_name(value)` |
-| `_reconcile_with_store` | method | `estorides_core/entity_resolution.py:705` | `def _reconcile_with_store(self, canonicals)` |
-| `_representative` | method | `estorides_core/entity_resolution.py:661` | `def _representative(members)` |
-| `_script_of` | function | `estorides_core/entity_resolution.py:450` | `def _script_of(value)` |
-| `_soundex` | function | `estorides_core/entity_resolution.py:146` | `def _soundex(token)` |
-| `blocking_keys` | function | `estorides_core/entity_resolution.py:257` | `def blocking_keys(etype, normalized, value)` |
-| `canonical_id` | function | `estorides_core/entity_resolution.py:246` | `def canonical_id(etype, normalized)` |
-| `find` | method | `estorides_core/entity_resolution.py:438` | `def find(self, x)` |
-| `jaro` | function | `estorides_core/entity_resolution.py:83` | `def jaro(s1, s2)` |
-| `jaro_winkler` | function | `estorides_core/entity_resolution.py:126` | `def jaro_winkler(s1, s2, prefix_weight)` |
-| `normalize_value` | function | `estorides_core/entity_resolution.py:206` | `def normalize_value(etype, value)` |
-| `rank` | function | `estorides_core/entity_resolution.py:670` | `def rank(rec)` |
-| `resolve` | method | `estorides_core/entity_resolution.py:482` | `def resolve(self, entities)` |
-| `resolve_entities` | function | `estorides_core/entity_resolution.py:727` | `def resolve_entities(entities)` |
-| `score_pair` | function | `estorides_core/entity_resolution.py:302` | `def score_pair(etype, a_value, b_value, a_norm, b_norm)` |
-| `to_dict` | method | `estorides_core/entity_resolution.py:357` | `def to_dict(self)` |
-| `to_dict` | method | `estorides_core/entity_resolution.py:409` | `def to_dict(self)` |
-| `to_dict` | method | `estorides_core/entity_resolution.py:425` | `def to_dict(self)` |
-| `to_entity` | method | `estorides_core/entity_resolution.py:373` | `def to_entity(self)` |
-| `union` | method | `estorides_core/entity_resolution.py:444` | `def union(self, a, b)` |
-| `EntityStore` | class | `estorides_core/entity_store.py:60` | `class EntityStore(SqliteStore)` |
-| `lookup` | method | `estorides_core/entity_store.py:66` | `def lookup(self, etype, normalized, aliases)` |
-| `open_store` | function | `estorides_core/entity_store.py:155` | `def open_store(path)` |
-| `stats` | method | `estorides_core/entity_store.py:143` | `def stats(self)` |
-| `upsert` | method | `estorides_core/entity_store.py:104` | `def upsert(self, entity)` |
+| `clamp_deadline` | method | `estorides_core/config.py:500` | `def clamp_deadline(self, value)` |
+| `clamp_depth` | method | `estorides_core/config.py:484` | `def clamp_depth(self, value)` |
+| `clamp_entities` | method | `estorides_core/config.py:492` | `def clamp_entities(self, value)` |
+| `clamp_parallel` | method | `estorides_core/config.py:496` | `def clamp_parallel(self, value)` |
+| `clamp_steps` | method | `estorides_core/config.py:488` | `def clamp_steps(self, value)` |
+| `contact_level` | function | `estorides_core/config.py:263` | `def contact_level(contact)` |
+| `delay` | method | `estorides_core/config.py:600` | `def delay(self, attempt)` |
+| `effective_proxies` | function | `estorides_core/config.py:289` | `def effective_proxies(explicit)` |
+| `ensure_data_dirs` | function | `estorides_core/config.py:112` | `def ensure_data_dirs()` |
+| `ensure_reports_dir` | function | `estorides_core/config.py:123` | `def ensure_reports_dir()` |
+| `is_active` | method | `estorides_core/config.py:430` | `def is_active(self)` |
+| `is_allowed_key_env` | function | `estorides_core/config.py:210` | `def is_allowed_key_env(name)` |
+| `is_pivotable` | method | `estorides_core/config.py:450` | `def is_pivotable(self, entity_type)` |
+| `lead_score` | method | `estorides_core/config.py:454` | `def lead_score(self, entity_type, depth, parent_score)` |
+| `retry_delay` | function | `estorides_core/config.py:738` | `def retry_delay(attempt)` |
+| `ContactGrant` | class | `estorides_core/contact_gate.py:43` | `class ContactGrant` |
+| `ceiling_for` | method | `estorides_core/contact_gate.py:49` | `def ceiling_for(self, target)` |
+| `grant_for_seed` | function | `estorides_core/contact_gate.py:56` | `def grant_for_seed(seed, allowed)` |
+| `grant_from_request` | function | `estorides_core/contact_gate.py:63` | `def grant_from_request(body, seed, lan_ceiling)` |
+| `seed_scope` | function | `estorides_core/contact_gate.py:23` | `def seed_scope(seed)` |
+| `ParseSpec` | class | `estorides_core/declarative_parser.py:73` | `class ParseSpec(BaseModel)` |
+| `_bad` | function | `estorides_core/declarative_parser.py:55` | `def _bad(problem, fix)` |
+| `_belongs_to_the_format` | method | `estorides_core/declarative_parser.py:93` | `def _belongs_to_the_format(cls, value, info)` |
+| `_check_xpath` | function | `estorides_core/declarative_parser.py:65` | `def _check_xpath(path)` |
+| `_each_path` | method | `estorides_core/declarative_parser.py:115` | `def _each_path(cls, value, info)` |
+| `_field_paths` | method | `estorides_core/declarative_parser.py:122` | `def _field_paths(cls, value, info)` |
+| `_is_complete` | function | `estorides_core/declarative_parser.py:265` | `def _is_complete(record, require)` |
+| `_is_empty` | function | `estorides_core/declarative_parser.py:269` | `def _is_empty(record)` |
+| `_json_records` | function | `estorides_core/declarative_parser.py:212` | `def _json_records(spec, data)` |
+| `_lines` | function | `estorides_core/declarative_parser.py:154` | `def _lines(payload)` |
+| `_load_json` | function | `estorides_core/declarative_parser.py:174` | `def _load_json(text)` |
+| `_one_or_many` | function | `estorides_core/declarative_parser.py:207` | `def _one_or_many(values)` |
+| `_pattern` | method | `estorides_core/declarative_parser.py:102` | `def _pattern(cls, value, info)` |
+| `_read_csv` | function | `estorides_core/declarative_parser.py:234` | `def _read_csv(spec, payload)` |
+| `_read_json` | function | `estorides_core/declarative_parser.py:222` | `def _read_json(spec, payload)` |
+| `_read_jsonl` | function | `estorides_core/declarative_parser.py:227` | `def _read_jsonl(spec, payload)` |
+| `_read_lines` | function | `estorides_core/declarative_parser.py:158` | `def _read_lines(spec, payload)` |
+| `_read_regex` | function | `estorides_core/declarative_parser.py:169` | `def _read_regex(spec, payload)` |
+| `_read_xml` | function | `estorides_core/declarative_parser.py:250` | `def _read_xml(spec, payload)` |
+| `_searches` | function | `estorides_core/declarative_parser.py:136` | `def _searches(pattern, lines)` |
+| `_split_attribute` | function | `estorides_core/declarative_parser.py:59` | `def _split_attribute(path)` |
+| `_text` | function | `estorides_core/declarative_parser.py:130` | `def _text(payload)` |
+| `_walk` | function | `estorides_core/declarative_parser.py:189` | `def _walk(node, path, key)` |
+| `_xml_values` | function | `estorides_core/declarative_parser.py:244` | `def _xml_values(node, path)` |
+| `parse` | function | `estorides_core/declarative_parser.py:275` | `def parse(spec, payload)` |
+| `parser_for` | function | `estorides_core/declarative_parser.py:288` | `def parser_for(source)` |
+| `DiscoverJob` | class | `estorides_core/discoverer.py:51` | `class DiscoverJob` |
+| `_DiscoverJobSink` | class | `estorides_core/discoverer.py:97` | `class _DiscoverJobSink` |
+| `__init__` | method | `estorides_core/discoverer.py:105` | `def __init__(self, job)` |
+| `_new_job_id` | function | `estorides_core/discoverer.py:196` | `def _new_job_id()` |
+| `_on_entity` | method | `estorides_core/discoverer.py:128` | `def _on_entity(self, data)` |
+| `_on_fatal` | method | `estorides_core/discoverer.py:176` | `def _on_fatal(self, data)` |
+| `_on_finished` | method | `estorides_core/discoverer.py:165` | `def _on_finished(self, data)` |
+| `_on_started` | method | `estorides_core/discoverer.py:115` | `def _on_started(self, data)` |
+| `_on_stopping` | method | `estorides_core/discoverer.py:162` | `def _on_stopping(self, data)` |
+| `_on_target_done` | method | `estorides_core/discoverer.py:143` | `def _on_target_done(self, data)` |
+| `_on_target_error` | method | `estorides_core/discoverer.py:155` | `def _on_target_error(self, data)` |
+| `_on_target_start` | method | `estorides_core/discoverer.py:118` | `def _on_target_start(self, data)` |
+| `_run_discoverer` | function | `estorides_core/discoverer.py:334` | `def _run_discoverer(job)` |
+| `create_discover_job` | function | `estorides_core/discoverer.py:201` | `def create_discover_job(seed_type, seed_value)` |
+| `emit` | method | `estorides_core/discoverer.py:108` | `def emit(self, event)` |
+| `list_jobs` | function | `estorides_core/discoverer.py:365` | `def list_jobs(limit)` |
+| `push_event` | method | `estorides_core/discoverer.py:86` | `def push_event(self, ev)` |
+| `should_stop` | method | `estorides_core/discoverer.py:83` | `def should_stop(self)` |
+| `start_discover` | function | `estorides_core/discoverer.py:261` | `def start_discover(seed_type, seed_value)` |
+| `start_discover_threadsafe` | function | `estorides_core/discoverer.py:298` | `def start_discover_threadsafe(loop, seed_type, seed_value)` |
+| `stop` | method | `estorides_core/discoverer.py:80` | `def stop(self)` |
+| `Entity` | class | `estorides_core/entity_extraction.py:25` | `class Entity` |
+| `_classify_keyed_value` | function | `estorides_core/entity_extraction.py:360` | `def _classify_keyed_value(key, value)` |
+| `_clean_scalar` | function | `estorides_core/entity_extraction.py:332` | `def _clean_scalar(value)` |
+| `_context` | function | `estorides_core/entity_extraction.py:182` | `def _context(text, start, end, window)` |
+| `_fuzzy_cluster` | function | `estorides_core/entity_extraction.py:536` | `def _fuzzy_cluster(entities)` |
+| `_ip_in_textual_context` | function | `estorides_core/entity_extraction.py:242` | `def _ip_in_textual_context(text, idx)` |
+| `_is_network` | function | `estorides_core/entity_extraction.py:119` | `def _is_network(text)` |
+| `_is_valid_domain` | function | `estorides_core/entity_extraction.py:169` | `def _is_valid_domain(candidate)` |
+| `_looks_like_person` | function | `estorides_core/entity_extraction.py:342` | `def _looks_like_person(value)` |
+| `_looks_like_phone` | function | `estorides_core/entity_extraction.py:54` | `def _looks_like_phone(query)` |
+| `_looks_like_username` | function | `estorides_core/entity_extraction.py:353` | `def _looks_like_username(value)` |
+| `coordinates` | function | `estorides_core/entity_extraction.py:111` | `def coordinates(text)` |
+| `detect_query_type` | function | `estorides_core/entity_extraction.py:130` | `def detect_query_type(query)` |
+| `extract_from_json` | function | `estorides_core/entity_extraction.py:252` | `def extract_from_json(payload, source)` |
+| `extract_from_text` | function | `estorides_core/entity_extraction.py:188` | `def extract_from_text(text, source)` |
+| `extract_structured` | function | `estorides_core/entity_extraction.py:386` | `def extract_structured(payload, source)` |
+| `find` | function | `estorides_core/entity_extraction.py:559` | `def find(x, parent)` |
+| `merge` | function | `estorides_core/entity_extraction.py:443` | `def merge()` |
+| `norm` | function | `estorides_core/entity_extraction.py:570` | `def norm(v)` |
+| `normalize_query` | function | `estorides_core/entity_extraction.py:62` | `def normalize_query(query)` |
+| `to_dict` | method | `estorides_core/entity_extraction.py:37` | `def to_dict(self)` |
+| `union` | function | `estorides_core/entity_extraction.py:565` | `def union(a, b, parent)` |
+| `visit` | function | `estorides_core/entity_extraction.py:400` | `def visit(node, key)` |
+| `CanonicalEntity` | class | `estorides_core/entity_resolution.py:348` | `class CanonicalEntity` |
+| `EntityResolver` | class | `estorides_core/entity_resolution.py:479` | `class EntityResolver` |
+| `IdentityStore` | class | `estorides_core/entity_resolution.py:471` | `class IdentityStore(Protocol)` |
+| `MatchScore` | class | `estorides_core/entity_resolution.py:302` | `class MatchScore` |
+| `ResolutionResult` | class | `estorides_core/entity_resolution.py:426` | `class ResolutionResult` |
+| `SameAsLink` | class | `estorides_core/entity_resolution.py:408` | `class SameAsLink` |
+| `_Record` | class | `estorides_core/entity_resolution.py:461` | `class _Record(TypedDict)` |
+| `_UnionFind` | class | `estorides_core/entity_resolution.py:439` | `class _UnionFind` |
+| `__init__` | method | `estorides_core/entity_resolution.py:442` | `def __init__(self, n)` |
+| `__init__` | method | `estorides_core/entity_resolution.py:494` | `def __init__(self)` |
+| `_best_internal_match` | method | `estorides_core/entity_resolution.py:704` | `def _best_internal_match(members)` |
+| `_build_links` | method | `estorides_core/entity_resolution.py:591` | `def _build_links(candidates, uf, root_to_cid)` |
+| `_build_records` | method | `estorides_core/entity_resolution.py:523` | `def _build_records(self, entities)` |
+| `_exact_merge` | method | `estorides_core/entity_resolution.py:538` | `def _exact_merge(records, uf)` |
+| `_fuzzy_merge` | method | `estorides_core/entity_resolution.py:550` | `def _fuzzy_merge(self, records, uf)` |
+| `_materialise` | method | `estorides_core/entity_resolution.py:619` | `def _materialise(self, records, uf)` |
+| `_normalize_domain` | function | `estorides_core/entity_resolution.py:181` | `def _normalize_domain(value)` |
+| `_normalize_name` | function | `estorides_core/entity_resolution.py:190` | `def _normalize_name(value)` |
+| `_reconcile_with_store` | method | `estorides_core/entity_resolution.py:730` | `def _reconcile_with_store(self, canonicals)` |
+| `_representative` | method | `estorides_core/entity_resolution.py:686` | `def _representative(members)` |
+| `_script_of` | function | `estorides_core/entity_resolution.py:457` | `def _script_of(value)` |
+| `_soundex` | function | `estorides_core/entity_resolution.py:149` | `def _soundex(token)` |
+| `blocking_keys` | function | `estorides_core/entity_resolution.py:264` | `def blocking_keys(etype, normalized, value)` |
+| `canonical_id` | function | `estorides_core/entity_resolution.py:253` | `def canonical_id(etype, normalized)` |
+| `find` | method | `estorides_core/entity_resolution.py:445` | `def find(self, x)` |
+| `jaro` | function | `estorides_core/entity_resolution.py:86` | `def jaro(s1, s2)` |
+| `jaro_winkler` | function | `estorides_core/entity_resolution.py:129` | `def jaro_winkler(s1, s2, prefix_weight)` |
+| `lookup` | method | `estorides_core/entity_resolution.py:474` | `def lookup(self, etype, normalized, aliases)` |
+| `normalize_value` | function | `estorides_core/entity_resolution.py:209` | `def normalize_value(etype, value)` |
+| `rank` | function | `estorides_core/entity_resolution.py:695` | `def rank(rec)` |
+| `resolve` | method | `estorides_core/entity_resolution.py:507` | `def resolve(self, entities)` |
+| `resolve_entities` | function | `estorides_core/entity_resolution.py:754` | `def resolve_entities(entities)` |
+| `score_pair` | function | `estorides_core/entity_resolution.py:309` | `def score_pair(etype, a_value, b_value, a_norm, b_norm)` |
+| `to_dict` | method | `estorides_core/entity_resolution.py:364` | `def to_dict(self)` |
+| `to_dict` | method | `estorides_core/entity_resolution.py:416` | `def to_dict(self)` |
+| `to_dict` | method | `estorides_core/entity_resolution.py:432` | `def to_dict(self)` |
+| `to_entity` | method | `estorides_core/entity_resolution.py:380` | `def to_entity(self)` |
+| `union` | method | `estorides_core/entity_resolution.py:451` | `def union(self, a, b)` |
+| `upsert` | method | `estorides_core/entity_resolution.py:476` | `def upsert(self, entity)` |
+| `EntityStore` | class | `estorides_core/entity_store.py:61` | `class EntityStore(SqliteStore)` |
+| `lookup` | method | `estorides_core/entity_store.py:67` | `def lookup(self, etype, normalized, aliases)` |
+| `open_store` | function | `estorides_core/entity_store.py:156` | `def open_store(path)` |
+| `stats` | method | `estorides_core/entity_store.py:144` | `def stats(self)` |
+| `upsert` | method | `estorides_core/entity_store.py:105` | `def upsert(self, entity)` |
 | `EventBus` | class | `estorides_core/event_bus.py:24` | `class EventBus` |
 | `__init__` | method | `estorides_core/event_bus.py:27` | `def __init__(self)` |
 | `_check_event` | method | `estorides_core/event_bus.py:76` | `def _check_event(self, event)` |
@@ -402,24 +438,24 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `source_corroboration_matrix` | method | `estorides_core/fusion_analytics.py:477` | `def source_corroboration_matrix(self, limit)` |
 | `source_stats` | method | `estorides_core/fusion_analytics.py:213` | `def source_stats(self, source_name)` |
 | `top_changed` | method | `estorides_core/fusion_analytics.py:432` | `def top_changed(self, days, limit)` |
-| `FusionStore` | class | `estorides_core/fusion_store.py:190` | `class FusionStore(SqliteStore)` |
-| `_count` | function | `estorides_core/fusion_store.py:695` | `def _count(table)` |
-| `_ensure_entity_stub` | method | `estorides_core/fusion_store.py:202` | `def _ensure_entity_stub(conn, etype, value)` |
-| `add_observation` | method | `estorides_core/fusion_store.py:259` | `def add_observation(self, observation)` |
-| `corroborated_properties` | method | `estorides_core/fusion_store.py:657` | `def corroborated_properties(self, eid, min_sources)` |
-| `entity_id` | function | `estorides_core/fusion_store.py:177` | `def entity_id(etype, value, normalized)` |
-| `fuse_entities` | method | `estorides_core/fusion_store.py:403` | `def fuse_entities(self, entities)` |
-| `fuse_entity` | method | `estorides_core/fusion_store.py:300` | `def fuse_entity(self, entity)` |
-| `fuse_graph` | method | `estorides_core/fusion_store.py:532` | `def fuse_graph(self, kg)` |
-| `fuse_properties` | method | `estorides_core/fusion_store.py:416` | `def fuse_properties(self, eid, parsed, source)` |
-| `fuse_relationship` | method | `estorides_core/fusion_store.py:462` | `def fuse_relationship(self, src_type, src_value, relation, dst_type, dst_value)` |
-| `get_entity` | method | `estorides_core/fusion_store.py:568` | `def get_entity(self, eid)` |
-| `list_sources` | method | `estorides_core/fusion_store.py:674` | `def list_sources(self, limit)` |
-| `normalize_value` | function | `estorides_core/fusion_store.py:73` | `def normalize_value(etype, value)` |
-| `open_store` | function | `estorides_core/fusion_store.py:723` | `def open_store(path)` |
-| `register_sources` | method | `estorides_core/fusion_store.py:222` | `def register_sources(self, sources)` |
-| `search_entities` | method | `estorides_core/fusion_store.py:614` | `def search_entities(self, term, etype)` |
-| `stats` | method | `estorides_core/fusion_store.py:692` | `def stats(self)` |
+| `FusionStore` | class | `estorides_core/fusion_store.py:191` | `class FusionStore(SqliteStore)` |
+| `_count` | function | `estorides_core/fusion_store.py:696` | `def _count(table)` |
+| `_ensure_entity_stub` | method | `estorides_core/fusion_store.py:203` | `def _ensure_entity_stub(conn, etype, value)` |
+| `add_observation` | method | `estorides_core/fusion_store.py:260` | `def add_observation(self, observation)` |
+| `corroborated_properties` | method | `estorides_core/fusion_store.py:658` | `def corroborated_properties(self, eid, min_sources)` |
+| `entity_id` | function | `estorides_core/fusion_store.py:178` | `def entity_id(etype, value, normalized)` |
+| `fuse_entities` | method | `estorides_core/fusion_store.py:404` | `def fuse_entities(self, entities)` |
+| `fuse_entity` | method | `estorides_core/fusion_store.py:301` | `def fuse_entity(self, entity)` |
+| `fuse_graph` | method | `estorides_core/fusion_store.py:533` | `def fuse_graph(self, kg)` |
+| `fuse_properties` | method | `estorides_core/fusion_store.py:417` | `def fuse_properties(self, eid, parsed, source)` |
+| `fuse_relationship` | method | `estorides_core/fusion_store.py:463` | `def fuse_relationship(self, src_type, src_value, relation, dst_type, dst_value)` |
+| `get_entity` | method | `estorides_core/fusion_store.py:569` | `def get_entity(self, eid)` |
+| `list_sources` | method | `estorides_core/fusion_store.py:675` | `def list_sources(self, limit)` |
+| `normalize_value` | function | `estorides_core/fusion_store.py:74` | `def normalize_value(etype, value)` |
+| `open_store` | function | `estorides_core/fusion_store.py:724` | `def open_store(path)` |
+| `register_sources` | method | `estorides_core/fusion_store.py:223` | `def register_sources(self, sources)` |
+| `search_entities` | method | `estorides_core/fusion_store.py:615` | `def search_entities(self, term, etype)` |
+| `stats` | method | `estorides_core/fusion_store.py:693` | `def stats(self)` |
 | `BundleLayout` | class | `estorides_core/graph_bundle.py:37` | `class BundleLayout` |
 | `SphereBundleLayout` | class | `estorides_core/graph_bundle.py:49` | `class SphereBundleLayout` |
 | `_bspline` | function | `estorides_core/graph_bundle.py:102` | `def _bspline(control, samples)` |
@@ -460,41 +496,5 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `neighbors` | method | `estorides_core/graph_kuzu.py:346` | `def neighbors(self, node_id, hops, relation, limit)` |
 | `stats` | method | `estorides_core/graph_kuzu.py:406` | `def stats(self)` |
 | `upsert_entity` | method | `estorides_core/graph_kuzu.py:245` | `def upsert_entity(self, ent_type, value, source)` |
-| `upsert_relationship` | method | `estorides_core/graph_kuzu.py:295` | `def upsert_relationship(self, src_type, src_value, rel, dst_type, dst_value)` |
-| `Bm25Index` | class | `estorides_core/graph_rag_search.py:112` | `class Bm25Index` |
-| `GraphRagConfig` | class | `estorides_core/graph_rag_search.py:53` | `class GraphRagConfig` |
-| `GraphRagIndex` | class | `estorides_core/graph_rag_search.py:317` | `class GraphRagIndex` |
-| `GraphRagSearcher` | class | `estorides_core/graph_rag_search.py:593` | `class GraphRagSearcher` |
-| `RagCommunity` | class | `estorides_core/graph_rag_search.py:289` | `class RagCommunity` |
-| `RagContext` | class | `estorides_core/graph_rag_search.py:305` | `class RagContext` |
-| `RagEntity` | class | `estorides_core/graph_rag_search.py:260` | `class RagEntity` |
-| `RagRelation` | class | `estorides_core/graph_rag_search.py:271` | `class RagRelation` |
-| `RagTextUnit` | class | `estorides_core/graph_rag_search.py:281` | `class RagTextUnit` |
-| `__init__` | method | `estorides_core/graph_rag_search.py:115` | `def __init__(self, documents, k1, b)` |
-| `__init__` | method | `estorides_core/graph_rag_search.py:596` | `def __init__(self, config, index)` |
-| `_budget_chars` | method | `estorides_core/graph_rag_search.py:652` | `def _budget_chars(self, budget_tokens)` |
-| `_entity_doc` | method | `estorides_core/graph_rag_search.py:624` | `def _entity_doc(self, entity)` |
-| `_md_safe` | function | `estorides_core/graph_rag_search.py:250` | `def _md_safe(text, limit)` |
-| `_opt_int` | function | `estorides_core/graph_rag_search.py:368` | `def _opt_int(item, key, default)` |
-| `_opt_str` | function | `estorides_core/graph_rag_search.py:363` | `def _opt_str(item, key, default)` |
-| `_pack` | method | `estorides_core/graph_rag_search.py:804` | `def _pack(self, header, sections, budget_tokens, shares)` |
-| `_pack_with` | method | `estorides_core/graph_rag_search.py:823` | `def _pack_with(self, header, sections, shares, budget)` |
-| `_rel_weight` | function | `estorides_core/graph_rag_search.py:378` | `def _rel_weight(relation)` |
-| `_report_block` | method | `estorides_core/graph_rag_search.py:794` | `def _report_block(report)` |
-| `_reports` | function | `estorides_core/graph_rag_search.py:491` | `def _reports(nodes, degree, rank, top_mass, weighted, cluster_label, cfg)` |
-| `_req_str` | function | `estorides_core/graph_rag_search.py:354` | `def _req_str(item, key, default, what)` |
-| `_scalar_detail` | function | `estorides_core/graph_rag_search.py:872` | `def _scalar_detail(attrs)` |
-| `_stochastic` | function | `estorides_core/graph_rag_search.py:153` | `def _stochastic(ids, edges)` |
-| `_symmetric_edges` | method | `estorides_core/graph_rag_search.py:628` | `def _symmetric_edges(self)` |
-| `_tok` | method | `estorides_core/graph_rag_search.py:621` | `def _tok(self, text)` |
-| `_unit_block` | method | `estorides_core/graph_rag_search.py:801` | `def _unit_block(unit)` |
-| `ask_context` | function | `estorides_core/graph_rag_search.py:857` | `def ask_context(query, nodes, edges, clusters, budget_tokens, mode, config)` |
-| `build_index` | function | `estorides_core/graph_rag_search.py:382` | `def build_index(nodes, edges, clusters, config)` |
-| `choose_mode` | method | `estorides_core/graph_rag_search.py:635` | `def choose_mode(self, query)` |
-| `from_dict` | method | `estorides_core/graph_rag_search.py:334` | `def from_dict(cls, data)` |
-| `global_search` | method | `estorides_core/graph_rag_search.py:754` | `def global_search(self, query, budget_tokens)` |
-| `graph_context_block` | function | `estorides_core/graph_rag_search.py:886` | `def graph_context_block(query, nx_graph, cluster_of, budget_tokens, mode, config)` |
-| `graph_rag_config_from_env` | function | `estorides_core/graph_rag_search.py:75` | `def graph_rag_config_from_env()` |
-| `local_search` | method | `estorides_core/graph_rag_search.py:658` | `def local_search(self, query, budget_tokens)` |
 
 Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)

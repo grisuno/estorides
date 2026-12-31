@@ -1,73 +1,44 @@
 # Changelog
 
-## Unreleased
+### Features
 
-### Changed (behaviour)
-- Web runs no longer launch sources that connect to the target
-  (`contact: active`: whatweb, wafw00f, dnsrecon, dnsenum, fierce,
-  metagoofil) unless **Active tools** is ticked. API clients send
-  `"active_consent": true`. CLI `run` is unchanged.
-- Pivots (web and CLI `discover`) run active sources only against the seed
-  and its subdomains, never against third parties found on the way.
-- CLI tools no longer inherit the whole environment. Name extra variables in
-  `ESTORIDES_TOOL_ENV` (comma-separated).
-- A source `key_env` must be one the shipped catalog uses or start with
-  `ESTORIDES_SRC_`.
-- Install recipes use `pipx` instead of `pip install` on cloned repos.
-- Source YAMLs are validated against one schema. Saving one with a mistake is
-  refused, naming the field and the fix; files on disk are repaired to the
-  safest value and listed in `/api/status` (`problems`).
-- Sources created or edited from the web live in `~/.config/estorides/sources`
-  (`ESTORIDES_USER_DIR`) and override the shipped ones, which are no longer
-  written. `DELETE` on an edited shipped source restores it; on an untouched
-  one it answers 400 (disable it instead). `PUT` with another `name` renames.
-- A personal source may use a shipped API key only with the site the shipped
-  catalog already sends it to.
-- Allowed tools come from `tool_recipes/*.yaml`. A source cannot claim to be
-  less exposing than its tool, use an option that runs commands, or name
-  files outside its private folder. `estorides tool trust <program>` adds a
-  program; `estorides tool list` shows them. `pyinstaller` was dropped.
-- Sources describe their output with `parse:` and rate themselves with
-  `reliability` and `source_type`. The per-tool parsers (`sherlock_text` and
-  the like) and `tool.output_format` are gone.
-- New dependency: `regex`.
-- `kali_amass` ships disabled: amass 5 prints no results and leaves an engine
-  running in the background.
-- Kali sources: nmap, nbtscan, snmpwalk, onesixtyone, enum4linux, ike-scan,
-  httpx, sslscan, sslyze, nuclei, nikto, gobuster, whois, searchsploit,
-  subfinder and dnstwist. Network ranges and MAC addresses are valid queries.
-- `estorides tool doctor [--check]` and `estorides tool install`.
-- A run through a proxy or Tor leaves local tools out and lists them in
-  `skipped_tools`: they ignore the proxy and would reveal the real address.
-- Removed `estorides_core/active_recon.py`, which nothing used.
-- Profiles: `estorides run <target> --profile dominio_pasivo`, `estorides profile
-  list`, and `profile` in `/api/run/stream/start`.
-- CLI `run` waits for local tools up to `--deadline` and then kills them, keeping
-  what they printed. Before, the process hung until they ended and lost it.
-- Stopping a web run also stops its local tools.
-- `on_request: true` marks sources that run only when named: nuclei, nikto,
-  gobuster, nmap services, enum4linux and sslyze.
-- **Source editor** at `/admin/sources`: local programs and websites, the real YAML, problems next to each field, try before saving, import, export, turn off and restore.
-- **`estorides source new|validate|test|list`**, and a profile selector on the main page.
-- **Guide** in Spanish to write your own sources: `docs/crear_tu_fuente.md`. Its examples are tested.
+  * feat: amass and spiderfoot work, ports reach the graph, map points as targets (c5b3401) by grisun0
+  * feat(ui): source editor, trials and profile selector (M8) (d44a3cd) by grisun0
+  * feat(profiles): ready-made investigations in YAML (M7) (873b3b3) by grisun0
+  * feat(sources): Kali pack, network ranges and tool doctor (M6) (5511297) by grisun0
+  * feat(sources): declarative output parsing and ratings in YAML (M5) (e76d862) by grisun0
+  * feat(tools): tool catalog in YAML with contact floors and argument limits (M4) (42407bc) by grisun0
+  * feat(sources): operator catalog layered over the shipped one (M3) (e0e8bee) by grisun0
+  * feat(sources): one validated schema for source YAMLs (M2) (76f5280) by grisun0
+  * feat(security): consent-gated active sources and isolated CLI tools (M1) (5d00d1d) by grisun0
 
-### Fixed
-- Queries such as `--script=evil.example.com` reached the tool as options.
-- Saving a source with an unknown `contact` stored it as passive.
-- Public IPs (`8.8.8.8`) were refused by the web as LAN scans.
-- Tools: output was capped only after being loaded in memory, children
-  survived a timeout, and interactive tools hung until the timeout.
-- The usufy, mailfy, phonefy and searchfy recipes installed sherlock; they
-  now install `osrframework`.
-- Six sources used a parser that never existed; three sent an unreplaced
-  placeholder such as `{bucket}` to the remote service.
-- Duplicate `hunter_email` and the never-working `nominatim_reverse` and
-  `timezoneapi` sources removed.
-- Disabled sources vanished from the manager, renaming kept the old one,
-  deleting could remove a whole multi-source file, and reloading left the
-  catalog empty for an instant.
-- The maigret and phoneinfoga sources could not read the output of their tool.
-- A tool that found nothing no longer reports the addresses in its own banner.
-- `Node.js` and `index.html` are no longer taken for domains.
-- An IPv4 address of seven or more digits, such as `192.168.1.10`, was detected as a phone number, so no IP source ran on it.
-- The bundle view failed with an error before the first graph.
+### Bug Fixes
+
+  * fix: lint and strict types are clean across the project (3d19a89) by grisun0
+
+### Documentation
+
+  * docs: user guide, skill and README match the catalog (M9) (41fe64d) by grisun0
+
+### Chores
+
+  * Merge M9 into dev (c044604) by grisun0
+  * Merge M8 into dev (be69cdd) by grisun0
+  * Merge M7 into dev (c545061) by grisun0
+  * Merge M6 into dev (cedd9b6) by grisun0
+  * Merge M5 into dev (693b2ac) by grisun0
+  * Merge M4 into dev (0c583d7) by grisun0
+  * Merge M3 into dev (e0721ca) by grisun0
+  * Merge M2 into dev (27b959f) by grisun0
+  * Merge M1: tool hardening and contact gate into dev (ee7cbfd) by grisun0
+  * Update README.md (5d4e2c9) by Grisuno
+  * Merge pull request #126 from grisuno/dependabot/github_actions/actions/upload-pages-artifact-5 (aa73991) by Grisuno
+  * Merge pull request #125 from grisuno/dependabot/github_actions/actions/configure-pages-6 (13a24c6) by Grisuno
+  * Merge pull request #127 from grisuno/dependabot/github_actions/actions/checkout-7 (5d685fd) by Grisuno
+  * pyproy (ba1d1f2) by grisun0
+  * chore(deps): bump actions/checkout from 4 to 7 (2b240f1) by dependabot[bot]
+  * chore(deps): bump actions/upload-pages-artifact from 3 to 5 (6f23851) by dependabot[bot]
+  * chore(deps): bump actions/configure-pages from 5 to 6 (5572e81) by dependabot[bot]
+
+
+_Generated by [deploynator](https://github.com/grisuno/deploynator)_

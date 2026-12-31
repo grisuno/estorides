@@ -97,7 +97,7 @@ def __init__(self) -> None
 `method` | [estorides_core/intel_resolver.py:174](../../estorides_core/intel_resolver.py#L174)
 
 ```python
-def resolve(self, ent_type: str, ent_id: str) -> Dict[str, Any]
+def resolve(self, ent_type: str, ent_id: str) -> dict[str, Any]
 ```
 
 **Parameters**
@@ -107,7 +107,7 @@ def resolve(self, ent_type: str, ent_id: str) -> Dict[str, Any]
 | `ent_type` | `str` |  |  |
 | `ent_id` | `str` |  |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 ---
 
@@ -117,7 +117,7 @@ def resolve(self, ent_type: str, ent_id: str) -> Dict[str, Any]
 
 ### `WIKIDATA_ENDPOINT`
 
-`constant` | [estorides_core/intel_resolver.py:70](../../estorides_core/intel_resolver.py#L70)
+`constant` | [estorides_core/intel_resolver.py:69](../../estorides_core/intel_resolver.py#L69)
 
 ```python
 WIKIDATA_ENDPOINT = 'https://query.wikidata.org/sparql'
@@ -129,7 +129,7 @@ WIKIDATA_ENDPOINT = 'https://query.wikidata.org/sparql'
 
 ### `WIKIDATA_UA`
 
-`constant` | [estorides_core/intel_resolver.py:71](../../estorides_core/intel_resolver.py#L71)
+`constant` | [estorides_core/intel_resolver.py:70](../../estorides_core/intel_resolver.py#L70)
 
 ```python
 WIKIDATA_UA = 'Estorides/1.0 (+open-source OSINT platform; cross-feed resolver)'
@@ -141,7 +141,7 @@ WIKIDATA_UA = 'Estorides/1.0 (+open-source OSINT platform; cross-feed resolver)'
 
 ### `IP_API_URL`
 
-`constant` | [estorides_core/intel_resolver.py:72](../../estorides_core/intel_resolver.py#L72)
+`constant` | [estorides_core/intel_resolver.py:71](../../estorides_core/intel_resolver.py#L71)
 
 ```python
 IP_API_URL = 'https://ip-api.com/json/{ip}'
@@ -153,7 +153,7 @@ IP_API_URL = 'https://ip-api.com/json/{ip}'
 
 ### `RIPE_STAT_URL`
 
-`constant` | [estorides_core/intel_resolver.py:73](../../estorides_core/intel_resolver.py#L73)
+`constant` | [estorides_core/intel_resolver.py:72](../../estorides_core/intel_resolver.py#L72)
 
 ```python
 RIPE_STAT_URL = 'https://stat.ripe.net/data/whois/data.json?resource={ip}'
@@ -165,7 +165,7 @@ RIPE_STAT_URL = 'https://stat.ripe.net/data/whois/data.json?resource={ip}'
 
 ### `VT_API_BASE`
 
-`constant` | [estorides_core/intel_resolver.py:74](../../estorides_core/intel_resolver.py#L74)
+`constant` | [estorides_core/intel_resolver.py:73](../../estorides_core/intel_resolver.py#L73)
 
 ```python
 VT_API_BASE = 'https://www.virustotal.com/api/v3'
@@ -177,7 +177,7 @@ VT_API_BASE = 'https://www.virustotal.com/api/v3'
 
 ### `VT_KEY_ENV`
 
-`constant` | [estorides_core/intel_resolver.py:75](../../estorides_core/intel_resolver.py#L75)
+`constant` | [estorides_core/intel_resolver.py:74](../../estorides_core/intel_resolver.py#L74)
 
 ```python
 VT_KEY_ENV = 'VT_API_KEY'
@@ -189,7 +189,7 @@ VT_KEY_ENV = 'VT_API_KEY'
 
 ### `CACHE_TTL`
 
-`constant` | [estorides_core/intel_resolver.py:77](../../estorides_core/intel_resolver.py#L77)
+`constant` | [estorides_core/intel_resolver.py:76](../../estorides_core/intel_resolver.py#L76)
 
 ```python
 CACHE_TTL = 24 * 60 * 60
@@ -201,7 +201,7 @@ CACHE_TTL = 24 * 60 * 60
 
 ### `CACHE_MAX`
 
-`constant` | [estorides_core/intel_resolver.py:78](../../estorides_core/intel_resolver.py#L78)
+`constant` | [estorides_core/intel_resolver.py:77](../../estorides_core/intel_resolver.py#L77)
 
 ```python
 CACHE_MAX = 5000

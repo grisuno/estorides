@@ -4,23 +4,23 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 ## Suggested
 
-### Q: What does config.py depend on, and what depends on it? (43 connections)
+### Q: What does config.py depend on, and what depends on it? (59 connections)
 
 - Status: unanswered
 
-### Q: What does estorides_web.py depend on, and what depends on it? (38 connections)
+### Q: What does estorides_web.py depend on, and what depends on it? (47 connections)
 
 - Status: unanswered
 
-### Q: What does orchestrator.py depend on, and what depends on it? (28 connections)
+### Q: What does orchestrator.py depend on, and what depends on it? (40 connections)
 
 - Status: unanswered
 
-### Q: How are the 25 files in 'estorides_core: estorides_web' related to each other?
+### Q: How are the 32 files in 'estorides_core: config' related to each other?
 
 - Status: unanswered
 
-### Q: Why are lan_inventory.py and test_change_detection_properties.py connected through 7 hops across 4 communities?
+### Q: Why are test_change_detection_properties.py and test_graph_bundle_properties.py connected through 7 hops across 3 communities?
 
 - Status: unanswered
 

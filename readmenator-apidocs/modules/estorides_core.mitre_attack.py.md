@@ -41,10 +41,10 @@ flowchart LR
 
 ### `map_observation`
 
-`function` | [estorides_core/mitre_attack.py:170](../../estorides_core/mitre_attack.py#L170)
+`function` | [estorides_core/mitre_attack.py:167](../../estorides_core/mitre_attack.py#L167)
 
 ```python
-def map_observation(observation: Dict[str, Any]) -> Dict[str, Any]
+def map_observation(observation: dict[str, Any]) -> dict[str, Any]
 ```
 
 Return ATT&CK techniques associated with an observation.
@@ -62,9 +62,9 @@ Output:
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `observation` | `Dict[str, Any]` |  |  |
+| `observation` | `dict[str, Any]` |  |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Called by:* [`map_observations`](#map_observations)
 
@@ -74,10 +74,10 @@ Output:
 
 ### `map_observations`
 
-`function` | [estorides_core/mitre_attack.py:213](../../estorides_core/mitre_attack.py#L213)
+`function` | [estorides_core/mitre_attack.py:210](../../estorides_core/mitre_attack.py#L210)
 
 ```python
-def map_observations(observations: List[Dict[str, Any]]) -> List[Dict[str, Any]]
+def map_observations(observations: list[dict[str, Any]]) -> list[dict[str, Any]]
 ```
 
 Bulk mapper.
@@ -92,9 +92,9 @@ pre-mapping list, so a side effect is safe.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `observations` | `List[Dict[str, Any]]` |  |  |
+| `observations` | `list[dict[str, Any]]` |  |  |
 
-**Returns:** `List[Dict[str, Any]]`
+**Returns:** `list[dict[str, Any]]`
 
 *Calls:* [`map_observation`](#map_observation)
 
@@ -106,10 +106,10 @@ pre-mapping list, so a side effect is safe.
 
 ### `all_techniques_for`
 
-`function` | [estorides_core/mitre_attack.py:229](../../estorides_core/mitre_attack.py#L229)
+`function` | [estorides_core/mitre_attack.py:226](../../estorides_core/mitre_attack.py#L226)
 
 ```python
-def all_techniques_for(observations: List[Dict[str, Any]]) -> List[Dict[str, str]]
+def all_techniques_for(observations: list[dict[str, Any]]) -> list[dict[str, str]]
 ```
 
 Aggregate: unique techniques across all observations, sorted by id.
@@ -118,9 +118,9 @@ Aggregate: unique techniques across all observations, sorted by id.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `observations` | `List[Dict[str, Any]]` |  |  |
+| `observations` | `list[dict[str, Any]]` |  |  |
 
-**Returns:** `List[Dict[str, str]]`
+**Returns:** `list[dict[str, str]]`
 
 *Called by:* [`Orchestrator.run`](estorides_core.orchestrator.py.md#orchestrator-run)
 

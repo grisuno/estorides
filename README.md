@@ -273,7 +273,7 @@ specific model with `ESTORIDES_OLLAMA_MODEL` (e.g. `qwen3.8:27b`).
 ### 2. CLI
 
 ```bash
-# 180 sources, 21 categories
+# 183 sources, 22 categories
 python3 estorides_cli.py status
 
 # run a query (free sources only)
@@ -301,6 +301,42 @@ python3 estorides_cli.py tool doctor --check
 python3 estorides_cli.py stix --out my_bundle.json
 python3 estorides_cli.py misp --out my_event.json
 ```
+
+### Vehicle plates (patentes) and the autonomous OSINT loop
+
+Estorides accepts a vehicle plate from Chile or another country, normalises it
+(`CL:BBBB11`, `bbbb-11`, `AR:AB123CD`, `ES:1234ABC`, `BR:ABC1D23`, ...) and
+runs the full recursive pivot: **plate → vehicle/owner → person → email /
+phone / username / web**, bounded by depth, steps, deadline and contact scope.
+
+```bash
+export ESTORIDES_SRC_PATENTESCHILE_KEY=pch_...   # free key, patenteschile.cl
+export ESTORIDES_SRC_BOOSTR_KEY=...              # optional, includes owner when plan allows
+
+# one-shot fanout (keyed sources are used automatically when their env var is set)
+python3 estorides_cli.py run BBBB11
+
+# autonomous loop (plate -> person -> phone/email/web) with JSON evidence
+python3 estorides_cli.py pivot BBBB11 --max-depth 3 --max-steps 60 --out-json pivot.json
+```
+
+In the web UI just type the plate (e.g. `BBBB11` or `CL:BBB010`) and press
+**Run**; the stream shows each pivot hop. Three shipped sources live in
+`sources/22_vehicle/` (`category: 22. Vehicles`): keyless
+`patenteschile_consulta`, keyed `patenteschile_vehicle` / `boostr_vehicle`,
+and the built-in keyless `patenteschile_publicacion` scraper of the public
+Registro Civil JSON (`/p/<prefix>.json`) filtered to the requested plate.
+Sites that require CAPTCHA (rrvv.fiscalizacion.cl), email+recaptcha
+(Autofact) or ClaveÚnica (Registrocivil) are not bypassed; `freedom` is
+registered as a tool (`tool_recipes/freedom.yaml`) for future pages that can
+be rendered without those gates. To add another country, drop a YAML with
+`applies_to: [plate]` and `parser: vehicle` (or a `parse:` block) into
+`~/.config/estorides/sources/`.
+
+From LazyOwn, `estorides_plate BBBB11` runs that same loop and feeds the
+result into the campaign intel graph plus the `osint` section (and hosts) of
+`sessions/world_model.json`; `estorides_intel --world-model` also imports the
+`plate/person/phone/...` nodes from a fresh Estorides export.
 
 ### 3. Web UI
 
@@ -361,7 +397,7 @@ rest of the platform is unaffected:
 export VT_API_KEY=...   # https://www.virustotal.com/gui/my-apikey
 ```
 
-## 180 sources, 21 categories
+## 183 sources, 22 categories
 
 01. DNS Intelligence       (11) - Google DoH, Cloudflare DoH, HackerTarget,
                                  crt.sh, Cert Spotter, RDAP, DNS Dumpster, host search
@@ -402,6 +438,7 @@ export VT_API_KEY=...   # https://www.virustotal.com/gui/my-apikey
                                  subfinder, dnstwist, theHarvester, sherlock,
                                  searchsploit and more. `estorides tool list`.
 21. Aerospace              (14) - aircraft, satellites and launches
+22. Vehicles               (3)  - vehicle lookup by plate (Chile: PatentesChile free, Boostr)
 
 Sources are addons: one YAML file per source, organised into category
 subdirectories under `sources/` (lazyaddons-style). The loader recurses, so

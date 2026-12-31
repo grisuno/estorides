@@ -1,6 +1,6 @@
 # `estorides_core.entity_extraction`
 
-> Source: [estorides_core/entity_extraction.py:1](../../estorides_core/entity_extraction.py#L1) | language `py` | coverage 77.8% | [API index](../index.md)
+> Source: [estorides_core/entity_extraction.py:1](../../estorides_core/entity_extraction.py#L1) | language `py` | coverage 80.0% | [API index](../index.md)
 
 estorides_core.entity_extraction ================================ Single source of truth for finding entities (IPs, domains, emails, CVEs, crypto addresses, etc.) anywhere in any JSON / text response.
 
@@ -10,7 +10,7 @@ the knowledge graph can wire up.
 ## Contents
 
 - **Classes:** [`Entity`](#entity)
-- **Functions:** [`normalize_query`](#normalize_query), [`detect_query_type`](#detect_query_type), [`extract_from_text`](#extract_from_text), [`extract_from_json`](#extract_from_json), [`extract_structured`](#extract_structured), [`merge`](#merge)
+- **Functions:** [`normalize_query`](#normalize_query), [`coordinates`](#coordinates), [`detect_query_type`](#detect_query_type), [`extract_from_text`](#extract_from_text), [`extract_from_json`](#extract_from_json), [`extract_structured`](#extract_structured), [`merge`](#merge)
 - **Constants:** [`FUZZY_THRESHOLD`](#fuzzy_threshold)
 
 ## Call Graph
@@ -19,15 +19,23 @@ Solid arrows stay in this module, dashed arrows leave it.
 
 ```mermaid
 flowchart LR
+    n_estorides_core_entity_extraction_py__detect_query_type(["detect_query_type"])
+    n_estorides_core_entity_extraction_py__coordinates(["coordinates"])
     n_estorides_core_entity_extraction_py__extract_from_text(["extract_from_text"])
     n_estorides_core_entity_extraction_py__Entity(["Entity"])
     n_estorides_core_entity_extraction_py__extract_from_json(["extract_from_json"])
     n_estorides_core_entity_extraction_py__extract_structured(["extract_structured"])
     n_estorides_core_entity_extraction_py__merge(["merge"])
+    n_estorides_core_entity_extraction_py__normalize_query(["normalize_query"])
+    n_estorides_core_plate_py__parse_plate["plate.parse_plate"]
+    n_estorides_core_entity_extraction_py__detect_query_type --> n_estorides_core_entity_extraction_py__coordinates
     n_estorides_core_entity_extraction_py__extract_from_text --> n_estorides_core_entity_extraction_py__Entity
     n_estorides_core_entity_extraction_py__extract_from_json --> n_estorides_core_entity_extraction_py__extract_from_text
     n_estorides_core_entity_extraction_py__extract_structured --> n_estorides_core_entity_extraction_py__Entity
     n_estorides_core_entity_extraction_py__merge --> n_estorides_core_entity_extraction_py__Entity
+    n_estorides_core_entity_extraction_py__normalize_query -.-> n_estorides_core_plate_py__parse_plate
+    n_estorides_core_entity_extraction_py__detect_query_type -.-> n_estorides_core_plate_py__parse_plate
+    n_estorides_core_entity_extraction_py__extract_structured -.-> n_estorides_core_plate_py__parse_plate
 ```
 
 ## Classes
@@ -36,7 +44,7 @@ flowchart LR
 
 ### `Entity`
 
-`class` `dataclass` | [estorides_core/entity_extraction.py:22](../../estorides_core/entity_extraction.py#L22)
+`class` `dataclass` | [estorides_core/entity_extraction.py:25](../../estorides_core/entity_extraction.py#L25)
 
 Decorators: `@dataclass`
 
@@ -53,8 +61,8 @@ class Entity
 | [`source`](#entity-source) | `str` |  |  |
 | [`context`](#entity-context) | `str` | `''` |  |
 | [`confidence`](#entity-confidence) | `float` | `1.0` |  |
-| [`attributes`](#entity-attributes) | `Dict[str, Any]` | `field(default_factory=dict)` |  |
-| [`sources`](#entity-sources) | `List[str]` | `field(default_factory=list)` |  |
+| [`attributes`](#entity-attributes) | `dict[str, Any]` | `field(default_factory=dict)` |  |
+| [`sources`](#entity-sources) | `list[str]` | `field(default_factory=list)` |  |
 
 **Members**
 
@@ -66,13 +74,13 @@ class Entity
 
 #### `Entity.to_dict`
 
-`method` | [estorides_core/entity_extraction.py:34](../../estorides_core/entity_extraction.py#L34)
+`method` | [estorides_core/entity_extraction.py:37](../../estorides_core/entity_extraction.py#L37)
 
 ```python
-def to_dict(self) -> Dict[str, Any]
+def to_dict(self) -> dict[str, Any]
 ```
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 ---
 
@@ -82,7 +90,7 @@ def to_dict(self) -> Dict[str, Any]
 
 ### `normalize_query`
 
-`function` | [estorides_core/entity_extraction.py:57](../../estorides_core/entity_extraction.py#L57)
+`function` | [estorides_core/entity_extraction.py:62](../../estorides_core/entity_extraction.py#L62)
 
 ```python
 def normalize_query(query: str) -> str
@@ -102,13 +110,39 @@ everything else is trimmed verbatim.
 
 **Returns:** `str`
 
+*Calls:* [`parse_plate`](estorides_core.plate.py.md#parse_plate)
+
+---
+
+<a id="coordinates"></a>
+
+### `coordinates`
+
+`function` | [estorides_core/entity_extraction.py:111](../../estorides_core/entity_extraction.py#L111)
+
+```python
+def coordinates(text: str) -> tuple[str, str] | None
+```
+
+Latitude and longitude of a point such as `48.8584, 2.2945`.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `text` | `str` |  |  |
+
+**Returns:** `tuple[str, str] | None`
+
+*Called by:* [`detect_query_type`](#detect_query_type)
+
 ---
 
 <a id="detect_query_type"></a>
 
 ### `detect_query_type`
 
-`function` | [estorides_core/entity_extraction.py:100](../../estorides_core/entity_extraction.py#L100)
+`function` | [estorides_core/entity_extraction.py:130](../../estorides_core/entity_extraction.py#L130)
 
 ```python
 def detect_query_type(query: str) -> str
@@ -127,7 +161,9 @@ Falls back to 'domain' for anything that looks like a hostname
 
 **Returns:** `str`
 
-*Called by:* [`cmd_discover`](estorides_cli.py.md#cmd_discover), [`cmd_watch_add`](estorides_cli.py.md#cmd_watch_add), [`Orchestrator.run`](estorides_core.orchestrator.py.md#orchestrator-run), [`validate_query`](estorides_core.validation.py.md#validate_query), [`create_app`](estorides_web.py.md#create_app)
+*Calls:* [`coordinates`](#coordinates), [`parse_plate`](estorides_core.plate.py.md#parse_plate)
+
+*Called by:* [`cmd_discover`](estorides_cli.py.md#cmd_discover), [`cmd_watch_add`](estorides_cli.py.md#cmd_watch_add), [`Orchestrator.run`](estorides_core.orchestrator.py.md#orchestrator-run), [`try_source`](estorides_core.source_trial.py.md#try_source), [`validate_query`](estorides_core.validation.py.md#validate_query), [`create_app`](estorides_web.py.md#create_app)
 
 ---
 
@@ -135,10 +171,10 @@ Falls back to 'domain' for anything that looks like a hostname
 
 ### `extract_from_text`
 
-`function` | [estorides_core/entity_extraction.py:146](../../estorides_core/entity_extraction.py#L146)
+`function` | [estorides_core/entity_extraction.py:188](../../estorides_core/entity_extraction.py#L188)
 
 ```python
-def extract_from_text(text: str, source: str, *, types: Optional[List[str]] = None) -> List[Entity]
+def extract_from_text(text: str, source: str, *, types: list[str] | None = None) -> list[Entity]
 ```
 
 Find every recognised entity in a raw text blob.
@@ -151,9 +187,9 @@ Find every recognised entity in a raw text blob.
 |---|---|---|---|
 | `text` | `str` |  |  |
 | `source` | `str` |  |  |
-| `types` | `Optional[List[str]]` | `None` |  |
+| `types` | `list[str] \| None` | `None` |  |
 
-**Returns:** `List[Entity]`
+**Returns:** `list[Entity]`
 
 *Calls:* [`Entity`](#entity)
 
@@ -165,10 +201,10 @@ Find every recognised entity in a raw text blob.
 
 ### `extract_from_json`
 
-`function` | [estorides_core/entity_extraction.py:210](../../estorides_core/entity_extraction.py#L210)
+`function` | [estorides_core/entity_extraction.py:252](../../estorides_core/entity_extraction.py#L252)
 
 ```python
-def extract_from_json(payload: Any, source: str, *, types: Optional[List[str]] = None) -> List[Entity]
+def extract_from_json(payload: Any, source: str, *, types: list[str] | None = None) -> list[Entity]
 ```
 
 Pull entities out of a JSON-like structure.
@@ -185,9 +221,9 @@ just as well, and the cost is bounded by [`extract_from_text`](#extract_from_tex
 |---|---|---|---|
 | `payload` | `Any` |  |  |
 | `source` | `str` |  |  |
-| `types` | `Optional[List[str]]` | `None` |  |
+| `types` | `list[str] \| None` | `None` |  |
 
-**Returns:** `List[Entity]`
+**Returns:** `list[Entity]`
 
 *Calls:* [`extract_from_text`](#extract_from_text)
 
@@ -199,10 +235,10 @@ just as well, and the cost is bounded by [`extract_from_text`](#extract_from_tex
 
 ### `extract_structured`
 
-`function` | [estorides_core/entity_extraction.py:330](../../estorides_core/entity_extraction.py#L330)
+`function` | [estorides_core/entity_extraction.py:386](../../estorides_core/entity_extraction.py#L386)
 
 ```python
-def extract_structured(payload: Any, source: str) -> List[Entity]
+def extract_structured(payload: Any, source: str) -> list[Entity]
 ```
 
 Extract human selectors (email, username, person, org, phone) by key.
@@ -220,9 +256,9 @@ response cannot turn this into a CPU stall.
 | `payload` | `Any` |  |  |
 | `source` | `str` |  |  |
 
-**Returns:** `List[Entity]`
+**Returns:** `list[Entity]`
 
-*Calls:* [`Entity`](#entity)
+*Calls:* [`Entity`](#entity), [`parse_plate`](estorides_core.plate.py.md#parse_plate)
 
 *Called by:* [`Orchestrator.run`](estorides_core.orchestrator.py.md#orchestrator-run)
 
@@ -232,10 +268,10 @@ response cannot turn this into a CPU stall.
 
 ### `merge`
 
-`function` | [estorides_core/entity_extraction.py:382](../../estorides_core/entity_extraction.py#L382)
+`function` | [estorides_core/entity_extraction.py:443](../../estorides_core/entity_extraction.py#L443)
 
 ```python
-def merge(*entity_lists: Iterable[Entity], fuzzy: bool = True) -> List[Entity]
+def merge(*entity_lists: Iterable[Entity], fuzzy: bool = True) -> list[Entity]
 ```
 
 Deduplicate by (type, value) and merge sources / contexts.
@@ -273,7 +309,7 @@ resolver intends to keep separate and merely *link*.
 | `*entity_lists` | `Iterable[Entity]` |  |  |
 | `fuzzy` | `bool` | `True` |  |
 
-**Returns:** `List[Entity]`
+**Returns:** `list[Entity]`
 
 *Calls:* [`Entity`](#entity)
 
@@ -287,7 +323,7 @@ resolver intends to keep separate and merely *link*.
 
 ### `FUZZY_THRESHOLD`
 
-`constant` | [estorides_core/entity_extraction.py:473](../../estorides_core/entity_extraction.py#L473)
+`constant` | [estorides_core/entity_extraction.py:533](../../estorides_core/entity_extraction.py#L533)
 
 ```python
 FUZZY_THRESHOLD: float = 0.85

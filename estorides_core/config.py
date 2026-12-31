@@ -610,12 +610,18 @@ def _pivot_weight_map() -> Mapping[str, float]:
     Strong, single-owner selectors rank above shared infrastructure.
     """
     return {
+        "plate": _env_float("ESTORIDES_PIVOT_W_PLATE", 1.0),
+        "person": _env_float("ESTORIDES_PIVOT_W_PERSON", 0.95),
         "email": _env_float("ESTORIDES_PIVOT_W_EMAIL", 1.0),
         "btc_address": _env_float("ESTORIDES_PIVOT_W_BTC", 0.95),
         "eth_address": _env_float("ESTORIDES_PIVOT_W_ETH", 0.95),
         "username": _env_float("ESTORIDES_PIVOT_W_USERNAME", 0.9),
+        "url": _env_float("ESTORIDES_PIVOT_W_URL", 0.85),
         "domain": _env_float("ESTORIDES_PIVOT_W_DOMAIN", 0.85),
+        "phone": _env_float("ESTORIDES_PIVOT_W_PHONE", 0.85),
+        "phone_e164": _env_float("ESTORIDES_PIVOT_W_PHONE", 0.85),
         "asn": _env_float("ESTORIDES_PIVOT_W_ASN", 0.7),
+        "org": _env_float("ESTORIDES_PIVOT_W_ORG", 0.7),
         "ipv4": _env_float("ESTORIDES_PIVOT_W_IPV4", 0.65),
         "ipv6": _env_float("ESTORIDES_PIVOT_W_IPV6", 0.6),
     }
@@ -639,7 +645,10 @@ HTTP_CACHE: CacheConfig = CacheConfig(
 PIVOT_POLICY_FULL: PivotPolicyConfig = PivotPolicyConfig(
     pivotable_types=_csv_frozenset(
         "ESTORIDES_PIVOT_TYPES_FULL",
-        frozenset({"domain", "ipv4", "ipv6", "email", "username", "asn", "btc_address", "eth_address"}),
+        frozenset({
+            "domain", "ipv4", "ipv6", "email", "username", "asn", "btc_address",
+            "eth_address", "plate", "person", "org", "phone", "phone_e164", "url",
+        }),
     ),
     type_weights=_pivot_weight_map(),
     default_weight=_env_float("ESTORIDES_PIVOT_W_DEFAULT", 0.5),

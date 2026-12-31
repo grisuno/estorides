@@ -6,31 +6,31 @@ Previous: [KB_estorides_core_p2.md](KB_estorides_core_p2.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `SanctionEntry` (class, line 70) `class SanctionEntry`
-  - `_normalise_name` (function, line 84) `def _normalise_name(s)`
-  - `SanctionsIndex` (class, line 96) `class SanctionsIndex`
-  - `WikidataCache` (class, line 268) `class WikidataCache`
-  - `OntologyEngine` (class, line 314) `class OntologyEngine`
-  - `to_dict` (method, line 79) `def to_dict(self)`
-  - `__init__` (method, line 115) `def __init__(self)`
-  - `is_ready` (method, line 131) `def is_ready(self)`
-  - `entries` (method, line 134) `def entries(self)`
-  - `lookup` (method, line 141) `def lookup(self, name)`
-  - `lookup_crypto` (method, line 151) `def lookup_crypto(self, address)`
-  - `size` (method, line 168) `def size(self)`
-  - `_refresh` (method, line 172) `def _refresh(self)`
-  - `_download` (method, line 201) `def _download(self)`
-  - `_persist` (method, line 213) `def _persist(self, text)`
-  - `_parse` (method, line 226) `def _parse(self, text)`
-  - `_index` (method, line 255) `def _index(self, entries)`
-  - `__init__` (method, line 276) `def __init__(self)`
-  - `get` (method, line 282) `def get(self, kind, value)`
-  - `put` (method, line 296) `def put(self, kind, value, payload)`
-  - `stats` (method, line 304) `def stats(self)`
-  - `clear` (method, line 308) `def clear(self)`
-  - `__init__` (method, line 317) `def __init__(self)`
-  - `check_observation` (method, line 321) `def check_observation(self, observation)`
-  - `_candidate_fields` (method, line 359) `def _candidate_fields(source, parsed)`
+  - `SanctionEntry` (class, line 68) `class SanctionEntry`
+  - `_normalise_name` (function, line 82) `def _normalise_name(s)`
+  - `SanctionsIndex` (class, line 94) `class SanctionsIndex`
+  - `WikidataCache` (class, line 263) `class WikidataCache`
+  - `OntologyEngine` (class, line 309) `class OntologyEngine`
+  - `to_dict` (method, line 77) `def to_dict(self)`
+  - `__init__` (method, line 113) `def __init__(self)`
+  - `is_ready` (method, line 129) `def is_ready(self)`
+  - `entries` (method, line 132) `def entries(self)`
+  - `lookup` (method, line 138) `def lookup(self, name)`
+  - `lookup_crypto` (method, line 146) `def lookup_crypto(self, address)`
+  - `size` (method, line 163) `def size(self)`
+  - `_refresh` (method, line 167) `def _refresh(self)`
+  - `_download` (method, line 196) `def _download(self)`
+  - `_persist` (method, line 208) `def _persist(self, text)`
+  - `_parse` (method, line 221) `def _parse(self, text)`
+  - `_index` (method, line 250) `def _index(self, entries)`
+  - `__init__` (method, line 271) `def __init__(self)`
+  - `get` (method, line 277) `def get(self, kind, value)`
+  - `put` (method, line 291) `def put(self, kind, value, payload)`
+  - `stats` (method, line 299) `def stats(self)`
+  - `clear` (method, line 303) `def clear(self)`
+  - `__init__` (method, line 312) `def __init__(self)`
+  - `check_observation` (method, line 316) `def check_observation(self, observation)`
+  - `_candidate_fields` (method, line 354) `def _candidate_fields(source, parsed)`
 - Depends on: `estorides_core/config.py`, `estorides_core/ssrf_guard.py`
 - Imported by: `estorides_core/intel_resolver.py`, `estorides_core/orchestrator.py`
 
@@ -65,40 +65,46 @@ Previous: [KB_estorides_core_p2.md](KB_estorides_core_p2.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `pending_system_app_tasks` (function, line 56) `def pending_system_app_tasks()`
-  - `_safe_format` (function, line 115) `def _safe_format(template)`
-  - `_resolve_auth` (function, line 127) `def _resolve_auth(source)`
-  - `_expand_query_type` (function, line 152) `def _expand_query_type(query_type)`
-  - `_domain_from_query` (function, line 158) `def _domain_from_query(q)`
-  - `Orchestrator` (class, line 168) `class Orchestrator`
-  - `repl` (function, line 122) `def repl(m)`
-  - `__init__` (method, line 169) `def __init__(self, registry, llm, kg)`
-  - `run` (method, line 190) `def run(self, query)`
-  - `_select_sources` (method, line 671) `def _select_sources(self, names)`
-  - `_execute_source` (method, line 707) `def _execute_source(self, client, source, query, on_done, on_result)`
-  - `_normalise_results` (method, line 724) `def _normalise_results(self, raw_results, targets)`
-  - `_source_of` (method, line 764) `def _source_of(item, fallback, raw)`
-  - `_run_system_app` (method, line 774) `def _run_system_app(self, source, query, on_done, on_result)`
-  - `_run_http_source` (method, line 841) `def _run_http_source(self, client, source, query, on_done, on_result)`
-  - `_extract_cursor` (method, line 953) `def _extract_cursor(data, cfg)`
-  - `_infer_relationships` (method, line 958) `def _infer_relationships(self, observations, query)`
-  - `_write_dataset` (method, line 971) `def _write_dataset(self, query, observations, entities, analysis)`
-- Depends on: `estorides_core/async_client.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/event_bus.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_kuzu.py`, `estorides_core/intel_resolver.py`, `estorides_core/knowledge_graph.py`, `estorides_core/mitre_attack.py`, `estorides_core/ontology.py`, `estorides_core/pagination.py`, `estorides_core/parsers.py`, `estorides_core/recon_fusion.py`, `estorides_core/relationship_inference.py`, `estorides_core/source_loader.py`, `estorides_core/system_app_sources.py`, `estorides_llm/__init__.py`
-- Imported by: `estorides_cli.py`, `estorides_core/discoverer.py`, `estorides_web.py`, `tests/test_central_config.py`, `tests/test_keyless_sources.py`, `tests/test_opsec_contact.py`, `tests/test_source_routing.py`, `tests/test_system_app_sources.py`
+  - `pending_system_app_tasks` (function, line 83) `def pending_system_app_tasks()`
+  - `_notify` (function, line 144) `def _notify(subscriber)`
+  - `_result_event` (function, line 154) `def _result_event(source, parsed, meta)`
+  - `_safe_format` (function, line 166) `def _safe_format(template)`
+  - `_resolve_auth` (function, line 178) `def _resolve_auth(source)`
+  - `_expand_query_type` (function, line 217) `def _expand_query_type(query_type)`
+  - `accepts` (function, line 223) `def accepts(source, query_type)`
+  - `_domain_from_query` (function, line 231) `def _domain_from_query(q)`
+  - `_has_key` (function, line 241) `def _has_key(source)`
+  - `Orchestrator` (class, line 249) `class Orchestrator`
+  - `repl` (function, line 173) `def repl(m)`
+  - `__init__` (method, line 250) `def __init__(self, registry, llm, kg)`
+  - `run` (method, line 271) `def run(self, query)`
+  - `_select_sources` (method, line 805) `def _select_sources(self, names)`
+  - `_normalise_results` (method, line 837) `def _normalise_results(self, raw_results, targets)`
+  - `_source_of` (method, line 877) `def _source_of(item, fallback, raw)`
+  - `fetch_one` (method, line 887) `def fetch_one(self, source, query, limits)`
+  - `_run_plate_publication` (method, line 904) `def _run_plate_publication(self, client, query, on_done, on_result)`
+  - `_run_system_app` (method, line 927) `def _run_system_app(self, source, query, on_done, on_result, end, should_stop)`
+  - `_run_http_source` (method, line 979) `def _run_http_source(self, client, source, query, on_done, on_result)`
+  - `_extract_cursor` (method, line 1076) `def _extract_cursor(data, cfg)`
+  - `_infer_relationships` (method, line 1081) `def _infer_relationships(self, observations, query)`
+  - `_write_dataset` (method, line 1094) `def _write_dataset(self, query, observations, entities, analysis)`
+  - `work` (function, line 946) `def work()`
+- Depends on: `estorides_core/async_client.py`, `estorides_core/cases.py`, `estorides_core/config.py`, `estorides_core/declarative_parser.py`, `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/entity_store.py`, `estorides_core/event_bus.py`, `estorides_core/fusion_store.py`, `estorides_core/graph_kuzu.py`, `estorides_core/intel_resolver.py`, `estorides_core/knowledge_graph.py`, `estorides_core/mitre_attack.py`, `estorides_core/ontology.py`, `estorides_core/pagination.py`, `estorides_core/plate.py`, `estorides_core/plate_web.py`, `estorides_core/recon_fusion.py`, `estorides_core/relationship_inference.py`, `estorides_core/source_loader.py`, `estorides_core/system_app_sources.py`, `estorides_core/tool_runner.py`, `estorides_llm/__init__.py`
+- Imported by: `estorides_cli.py`, `estorides_cli_catalog.py`, `estorides_cli_sources.py`, `estorides_core/discoverer.py`, `estorides_core/source_trial.py`, `estorides_web.py`, `tests/test_central_config.py`, `tests/test_contact_gate.py`, `tests/test_kali_pack.py`, `tests/test_keyless_sources.py`, `tests/test_opsec_contact.py`, `tests/test_plate_osint.py`, `tests/test_profiles.py`, `tests/test_security_remediation.py`, `tests/test_source_routing.py`, `tests/test_source_schema.py`, `tests/test_system_app_sources.py`
 
 ## estorides_core/osiris_sources.py
 - Doc: estorides_core.osiris_sources
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_cached_get` (function, line 81) `def _cached_get(url)`
-  - `fetch_bgp` (function, line 119) `def fetch_bgp(query)`
-  - `fetch_mac` (function, line 185) `def fetch_mac(mac)`
-  - `fetch_phone` (function, line 233) `def fetch_phone(number)`
-  - `fetch_github_user` (function, line 302) `def fetch_github_user(username)`
-  - `fetch_leaks` (function, line 356) `def fetch_leaks(email)`
-  - `fetch_cisa_kev` (function, line 400) `def fetch_cisa_kev(limit, days)`
-  - `fetch_malware_c2` (function, line 452) `def fetch_malware_c2(limit)`
+  - `_cached_get` (function, line 79) `def _cached_get(url)`
+  - `fetch_bgp` (function, line 117) `def fetch_bgp(query)`
+  - `fetch_mac` (function, line 183) `def fetch_mac(mac)`
+  - `fetch_phone` (function, line 231) `def fetch_phone(number)`
+  - `fetch_github_user` (function, line 300) `def fetch_github_user(username)`
+  - `fetch_leaks` (function, line 354) `def fetch_leaks(email)`
+  - `fetch_cisa_kev` (function, line 398) `def fetch_cisa_kev(limit, days)`
+  - `fetch_malware_c2` (function, line 450) `def fetch_malware_c2(limit)`
 - Depends on: `estorides_core/config.py`, `estorides_core/ssrf_guard.py`
 
 ## estorides_core/pagination.py
@@ -181,20 +187,22 @@ Previous: [KB_estorides_core_p2.md](KB_estorides_core_p2.md)
   - `parse_twitch_user` (function, line 1099) `def parse_twitch_user(payload)`
   - `parse_discord_discovery` (function, line 1132) `def parse_discord_discovery(payload)`
   - `_normalise_discord_server` (function, line 1152) `def _normalise_discord_server(raw)`
-  - `parse_celestrak_tle` (function, line 1168) `def parse_celestrak_tle(payload)`
-  - `parse_opensky_states` (function, line 1176) `def parse_opensky_states(payload)`
-  - `parse_adsblol_aircraft` (function, line 1184) `def parse_adsblol_aircraft(payload)`
-  - `parse_opensky_track` (function, line 1192) `def parse_opensky_track(payload)`
-  - `parse_adsbdb` (function, line 1199) `def parse_adsbdb(payload)`
-  - `parse_launch_library` (function, line 1206) `def parse_launch_library(payload)`
-  - `parse_hexdb_aircraft` (function, line 1214) `def parse_hexdb_aircraft(payload)`
-  - `parse_hexdb_route` (function, line 1222) `def parse_hexdb_route(payload)`
-  - `get_parser` (function, line 1322) `def get_parser(name)`
-  - `register_parser` (function, line 1335) `def register_parser(name, description)`
-  - `list_parsers` (function, line 1351) `def list_parsers()`
-  - `deco` (function, line 1343) `def deco(func)`
+  - `parse_celestrak_tle` (function, line 1169) `def parse_celestrak_tle(payload)`
+  - `parse_opensky_states` (function, line 1177) `def parse_opensky_states(payload)`
+  - `parse_adsblol_aircraft` (function, line 1185) `def parse_adsblol_aircraft(payload)`
+  - `parse_opensky_track` (function, line 1193) `def parse_opensky_track(payload)`
+  - `parse_adsbdb` (function, line 1200) `def parse_adsbdb(payload)`
+  - `parse_launch_library` (function, line 1207) `def parse_launch_library(payload)`
+  - `parse_hexdb_aircraft` (function, line 1215) `def parse_hexdb_aircraft(payload)`
+  - `parse_hexdb_route` (function, line 1223) `def parse_hexdb_route(payload)`
+  - `parse_vehicle` (function, line 1230) `def parse_vehicle(payload)`
+  - `get_parser` (function, line 1380) `def get_parser(name)`
+  - `register_parser` (function, line 1394) `def register_parser(name, description)`
+  - `list_parsers` (function, line 1410) `def list_parsers()`
+  - `copy_scalars` (function, line 1251) `def copy_scalars(node)`
+  - `deco` (function, line 1402) `def deco(func)`
 - Depends on: `estorides_core/aerospace.py`, `estorides_core/aviation.py`
-- Imported by: `estorides_core/orchestrator.py`, `estorides_core/system_app_sources.py`, `tests/properties/test_parsers_properties.py`, `tests/properties/test_system_app_sources_properties.py`, `tests/test_aerospace.py`, `tests/test_keyless_sources.py`, `tests/test_socmint.py`
+- Imported by: `estorides_core/declarative_parser.py`, `estorides_core/source_schema.py`, `estorides_web_sources.py`, `tests/properties/test_parsers_properties.py`, `tests/test_aerospace.py`, `tests/test_keyless_sources.py`, `tests/test_plate_osint.py`, `tests/test_socmint.py`
 
 ## estorides_core/pdns_monitor.py
 - Layer: utility
@@ -237,33 +245,80 @@ Previous: [KB_estorides_core_p2.md](KB_estorides_core_p2.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `PivotEvent` (class, line 47) `class PivotEvent`
-  - `EventSink` (class, line 59) `class EventSink(Protocol)`
-  - `ListEventSink` (class, line 67) `class ListEventSink`
-  - `BufferedEventSink` (class, line 77) `class BufferedEventSink`
-  - `EntityRunner` (class, line 113) `class EntityRunner(Protocol)`
-  - `PivotBudget` (class, line 139) `class PivotBudget`
-  - `PivotLead` (class, line 172) `class PivotLead`
-  - `PivotResult` (class, line 184) `class PivotResult`
-  - `PivotEngine` (class, line 195) `class PivotEngine`
-  - `emit` (method, line 62) `def emit(self, event)`
-  - `__init__` (method, line 70) `def __init__(self)`
-  - `emit` (method, line 73) `def emit(self, event)`
-  - `__init__` (method, line 87) `def __init__(self, capacity)`
-  - `emit` (method, line 94) `def emit(self, event)`
-  - `run` (method, line 120) `def run(self, query)`
-  - `time_left` (method, line 155) `def time_left(self)`
-  - `exhausted` (method, line 159) `def exhausted(self)`
-  - `__init__` (method, line 198) `def __init__(self, runner, sink)`
-  - `_emit` (method, line 246) `def _emit(self, event_type)`
-  - `_heap_push` (method, line 255) `def _heap_push(heap, counter, lead)`
-  - `run` (method, line 264) `def run(self, seed_type, seed_value)`
-  - `_expand_lead` (method, line 341) `def _expand_lead(self, lead, frontier, budget)`
-  - `_ingest_children` (method, line 411) `def _ingest_children(self, parent, result, frontier, budget)`
-  - `_on_source_done` (function, line 356) `def _on_source_done(name, ok, status, elapsed_ms)`
-  - `_on_source_result` (function, line 366) `def _on_source_result(observation)`
-- Depends on: `estorides_core/config.py`
-- Imported by: `estorides_core/discoverer.py`, `estorides_web.py`, `tests/test_structured_extraction.py`
+  - `PivotEvent` (class, line 49) `class PivotEvent`
+  - `EventSink` (class, line 61) `class EventSink(Protocol)`
+  - `ListEventSink` (class, line 69) `class ListEventSink`
+  - `BufferedEventSink` (class, line 79) `class BufferedEventSink`
+  - `EntityRunner` (class, line 115) `class EntityRunner(Protocol)`
+  - `PivotBudget` (class, line 145) `class PivotBudget`
+  - `PivotLead` (class, line 178) `class PivotLead`
+  - `PivotResult` (class, line 190) `class PivotResult`
+  - `PivotEngine` (class, line 201) `class PivotEngine`
+  - `emit` (method, line 64) `def emit(self, event)`
+  - `__init__` (method, line 72) `def __init__(self)`
+  - `emit` (method, line 75) `def emit(self, event)`
+  - `__init__` (method, line 89) `def __init__(self, capacity)`
+  - `emit` (method, line 96) `def emit(self, event)`
+  - `run` (method, line 122) `def run(self, query)`
+  - `time_left` (method, line 161) `def time_left(self)`
+  - `exhausted` (method, line 165) `def exhausted(self)`
+  - `__init__` (method, line 204) `def __init__(self, runner, sink)`
+  - `_emit` (method, line 262) `def _emit(self, event_type)`
+  - `_heap_push` (method, line 271) `def _heap_push(heap, counter, lead)`
+  - `run` (method, line 280) `def run(self, seed_type, seed_value)`
+  - `_expand_lead` (method, line 357) `def _expand_lead(self, lead, frontier, budget)`
+  - `_ingest_children` (method, line 432) `def _ingest_children(self, parent, result, frontier, budget)`
+  - `_on_source_done` (function, line 372) `def _on_source_done(name, ok, status, elapsed_ms)`
+  - `_on_source_result` (function, line 382) `def _on_source_result(observation)`
+- Depends on: `estorides_core/config.py`, `estorides_core/contact_gate.py`, `estorides_core/tool_runner.py`
+- Imported by: `estorides_cli.py`, `estorides_cli_catalog.py`, `estorides_core/discoverer.py`, `estorides_web.py`, `tests/test_contact_gate.py`, `tests/test_plate_osint.py`, `tests/test_profiles.py`, `tests/test_structured_extraction.py`
+
+## estorides_core/plate.py
+- Doc: Vehicle plate (patente) normalisation and multi-country detection.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_rx` (function, line 20) `def _rx(pattern)`
+  - `PlateInfo` (class, line 106) `class PlateInfo`
+  - `_clean` (function, line 115) `def _clean(raw)`
+  - `_has_digit` (function, line 130) `def _has_digit(value)`
+  - `_match_country` (function, line 134) `def _match_country(country, cleaned)`
+  - `_auto_match` (function, line 141) `def _auto_match(cleaned)`
+  - `parse_plate` (function, line 156) `def parse_plate(text)`
+  - `detect_plate` (function, line 197) `def detect_plate(text)`
+  - `normalize_plate` (function, line 202) `def normalize_plate(text)`
+- Imported by: `estorides_core/entity_extraction.py`, `estorides_core/entity_resolution.py`, `estorides_core/orchestrator.py`, `estorides_core/plate_web.py`, `estorides_core/validation.py`, `tests/properties/test_plate_osint_properties.py`, `tests/test_plate_osint.py`
+
+## estorides_core/plate_web.py
+- Doc: Public Chilean plate publication lookup (PatentesChile public data).
+- Layer: utility
+- Language: py
+- Symbols:
+  - `_clean` (function, line 34) `def _clean(plate)`
+  - `publication_key` (function, line 41) `def publication_key(plate)`
+  - `publication_url` (function, line 53) `def publication_url(plate)`
+  - `_at` (function, line 63) `def _at(values, index)`
+  - `parse_publication` (function, line 72) `def parse_publication(data, plate, key)`
+  - `fetch_publication` (function, line 94) `def fetch_publication(client, plate)`
+- Depends on: `estorides_core/plate.py`
+- Imported by: `estorides_core/orchestrator.py`, `tests/test_plate_osint.py`
+
+## estorides_core/profiles.py
+- Doc: estorides_core.profiles
+- Layer: utility
+- Language: py
+- Symbols:
+  - `Profile` (class, line 42) `class Profile(EntryModel)`
+  - `ProfileSet` (class, line 62) `class ProfileSet(NamedTuple)`
+  - `ProfileUnusable` (class, line 69) `class ProfileUnusable(ValueError)`
+  - `_read` (function, line 73) `def _read(raw)`
+  - `_doubts` (function, line 82) `def _doubts(profile, registry)`
+  - `load_profiles` (function, line 100) `def load_profiles(registry, shipped, user)`
+  - `choose` (function, line 123) `def choose(name, query_type, registry)`
+  - `engine_options` (function, line 135) `def engine_options(profile)`
+  - `accepts` (method, line 58) `def accepts(self, query_type)`
+- Depends on: `estorides_core/config.py`, `estorides_core/source_loader.py`, `estorides_core/source_schema.py`, `estorides_core/user_catalog.py`
+- Imported by: `estorides_cli_catalog.py`, `estorides_web.py`, `tests/test_profiles.py`, `tests/test_user_guide.py`
 
 ## estorides_core/recon_fusion.py
 - Doc: estorides_core.recon_fusion
@@ -296,7 +351,7 @@ Previous: [KB_estorides_core_p2.md](KB_estorides_core_p2.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `run_passive_recon` (function, line 22) `def run_passive_recon(query, headers, html, cookies, employees, code_findings, third_parties, pdns_subdomains...`
+  - `run_passive_recon` (function, line 21) `def run_passive_recon(query, headers, html, cookies, employees, code_findings, third_parties, pdns_subdomains...`
 - Depends on: `estorides_core/cloud_asset_discovery.py`, `estorides_core/code_exposure.py`, `estorides_core/pdns_monitor.py`, `estorides_core/people_intel.py`, `estorides_core/supply_chain.py`, `estorides_core/tech_fingerprint.py`, `estorides_core/vuln_correlation.py`
 
 ## estorides_core/relationship_inference.py
@@ -304,23 +359,25 @@ Previous: [KB_estorides_core_p2.md](KB_estorides_core_p2.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `RelationshipInferer` (class, line 36) `class RelationshipInferer(Protocol)`
-  - `register_inferer` (function, line 63) `def register_inferer(source_name)`
-  - `infer_relationship` (function, line 78) `def infer_relationship(observation, query, kg)`
-  - `_infer_dns` (function, line 105) `def _infer_dns(observation, query, kg)`
-  - `_infer_crtsh` (function, line 114) `def _infer_crtsh(observation, query, kg)`
-  - `_infer_shodan` (function, line 122) `def _infer_shodan(observation, query, kg)`
-  - `_infer_greynoise` (function, line 134) `def _infer_greynoise(observation, query, kg)`
-  - `_infer_abuseipdb` (function, line 143) `def _infer_abuseipdb(observation, query, kg)`
-  - `_infer_whois` (function, line 152) `def _infer_whois(observation, query, kg)`
-  - `_infer_urlscan` (function, line 163) `def _infer_urlscan(observation, query, kg)`
-  - `_infer_phonebook` (function, line 175) `def _infer_phonebook(observation, query, kg)`
-  - `_infer_ipapi` (function, line 186) `def _infer_ipapi(observation, query, kg)`
-  - `_infer_otx` (function, line 195) `def _infer_otx(observation, query, kg)`
-  - `_infer_nvd` (function, line 208) `def _infer_nvd(observation, query, kg)`
-  - `__call__` (method, line 51) `def __call__(self, observation, query, kg)`
-  - `deco` (function, line 70) `def deco(func)`
-- Imported by: `estorides_core/orchestrator.py`
+  - `RelationshipInferer` (class, line 41) `class RelationshipInferer(Protocol)`
+  - `register_inferer` (function, line 68) `def register_inferer(source_name)`
+  - `_values` (function, line 87) `def _values(record)`
+  - `record_links` (function, line 97) `def record_links(parsed)`
+  - `infer_relationship` (function, line 123) `def infer_relationship(observation, query, kg)`
+  - `_infer_dns` (function, line 152) `def _infer_dns(observation, query, kg)`
+  - `_infer_crtsh` (function, line 161) `def _infer_crtsh(observation, query, kg)`
+  - `_infer_shodan` (function, line 169) `def _infer_shodan(observation, query, kg)`
+  - `_infer_greynoise` (function, line 181) `def _infer_greynoise(observation, query, kg)`
+  - `_infer_abuseipdb` (function, line 190) `def _infer_abuseipdb(observation, query, kg)`
+  - `_infer_whois` (function, line 199) `def _infer_whois(observation, query, kg)`
+  - `_infer_urlscan` (function, line 210) `def _infer_urlscan(observation, query, kg)`
+  - `_infer_phonebook` (function, line 222) `def _infer_phonebook(observation, query, kg)`
+  - `_infer_ipapi` (function, line 233) `def _infer_ipapi(observation, query, kg)`
+  - `_infer_otx` (function, line 242) `def _infer_otx(observation, query, kg)`
+  - `_infer_nvd` (function, line 255) `def _infer_nvd(observation, query, kg)`
+  - `__call__` (method, line 56) `def __call__(self, observation, query, kg)`
+  - `deco` (function, line 75) `def deco(func)`
+- Imported by: `estorides_core/orchestrator.py`, `estorides_core/source_trial.py`, `tests/test_relationship_inference.py`
 
 ## estorides_core/reliability_scoring.py
 - Doc: estorides_core.reliability_scoring
@@ -330,20 +387,21 @@ Previous: [KB_estorides_core_p2.md](KB_estorides_core_p2.md)
   - `SourceReliability` (class, line 37) `class SourceReliability(str, Enum)`
   - `Credibility` (class, line 48) `class Credibility(int, Enum)`
   - `SourceType` (class, line 59) `class SourceType(str, Enum)`
-  - `ConfidenceInput` (class, line 243) `class ConfidenceInput`
-  - `ConfidenceResult` (class, line 263) `class ConfidenceResult`
-  - `_corroboration_weight` (function, line 280) `def _corroboration_weight(n)`
-  - `_freshness_weight` (function, line 287) `def _freshness_weight(age_seconds, half_life_days)`
-  - `_validate_score` (function, line 297) `def _validate_score(value, field_name)`
-  - `_clamp01` (function, line 302) `def _clamp01(value)`
-  - `compute_confidence` (function, line 312) `def compute_confidence(inp)`
-  - `merge_confidence` (function, line 350) `def merge_confidence(existing, new_observation)`
-  - `reliability_from_name` (function, line 400) `def reliability_from_name(source_name)`
-  - `source_type_from_name` (function, line 415) `def source_type_from_name(source_name)`
-  - `reliability_weight` (function, line 430) `def reliability_weight(source_name, overrides)`
-  - `reliability_weight_for_letter` (function, line 452) `def reliability_weight_for_letter(letter)`
-  - `__post_init__` (method, line 253) `def __post_init__(self)`
-- Imported by: `estorides_core/change_detection.py`, `estorides_core/fusion_store.py`, `estorides_core/hypothesis_engine.py`, `estorides_core/recon_fusion.py`, `tests/properties/test_reliability_scoring_properties.py`, `tests/test_change_detection.py`, `tests/test_hypothesis_engine.py`, `tests/test_reliability_scoring.py`
+  - `declare_source` (function, line 203) `def declare_source(name, reliability, source_type)`
+  - `ConfidenceInput` (class, line 213) `class ConfidenceInput`
+  - `ConfidenceResult` (class, line 233) `class ConfidenceResult`
+  - `_corroboration_weight` (function, line 250) `def _corroboration_weight(n)`
+  - `_freshness_weight` (function, line 257) `def _freshness_weight(age_seconds, half_life_days)`
+  - `_validate_score` (function, line 267) `def _validate_score(value, field_name)`
+  - `_clamp01` (function, line 272) `def _clamp01(value)`
+  - `compute_confidence` (function, line 282) `def compute_confidence(inp)`
+  - `merge_confidence` (function, line 320) `def merge_confidence(existing, new_observation)`
+  - `reliability_from_name` (function, line 370) `def reliability_from_name(source_name)`
+  - `source_type_from_name` (function, line 385) `def source_type_from_name(source_name)`
+  - `reliability_weight` (function, line 400) `def reliability_weight(source_name, overrides)`
+  - `reliability_weight_for_letter` (function, line 422) `def reliability_weight_for_letter(letter)`
+  - `__post_init__` (method, line 223) `def __post_init__(self)`
+- Imported by: `estorides_core/change_detection.py`, `estorides_core/fusion_store.py`, `estorides_core/hypothesis_engine.py`, `estorides_core/recon_fusion.py`, `estorides_core/source_loader.py`, `tests/properties/test_reliability_scoring_properties.py`, `tests/test_change_detection.py`, `tests/test_declarative_parser.py`, `tests/test_hypothesis_engine.py`, `tests/test_reliability_scoring.py`
 
 ## estorides_core/scope.py
 - Doc: estorides_core.scope
@@ -389,7 +447,7 @@ Previous: [KB_estorides_core_p2.md](KB_estorides_core_p2.md)
   - `hosts` (method, line 352) `def hosts(self)`
   - `ips` (method, line 357) `def ips(self)`
   - `to_dict` (method, line 361) `def to_dict(self)`
-- Imported by: `estorides_cli.py`, `static/js/estorides.js`, `tests/test_scope.py`
+- Imported by: `estorides_cli.py`, `estorides_core/contact_gate.py`, `static/js/estorides.js`, `tests/test_scope.py`
 
 ## estorides_core/search_telemetry.py
 - Doc: estorides.search_telemetry.
@@ -420,74 +478,6 @@ Previous: [KB_estorides_core_p2.md](KB_estorides_core_p2.md)
   - `context` (method, line 288) `def context(self)`
 - Depends on: `estorides_core/config.py`
 - Imported by: `estorides_web.py`, `tests/properties/test_search_telemetry_properties.py`, `tests/test_csp_safe_styles.py`, `tests/test_search_telemetry.py`, `tests/test_ui_professional.py`
-
-## estorides_core/socmint.py
-- Doc: estorides_core.socmint
-- Layer: utility
-- Language: py
-- Symbols:
-  - `PlatformInfo` (class, line 32) `class PlatformInfo`
-  - `ProfileMatch` (class, line 81) `class ProfileMatch`
-  - `SocialMediaProfile` (class, line 105) `class SocialMediaProfile`
-  - `_extract_profile_urls` (function, line 164) `def _extract_profile_urls(text)`
-  - `_confidence_for_platform_matches` (function, line 185) `def _confidence_for_platform_matches(platform_count, has_verified, has_keybase)`
-  - `SocialMediaInferer` (class, line 203) `class SocialMediaInferer`
-  - `to_dict` (method, line 92) `def to_dict(self)`
-  - `to_dict` (method, line 119) `def to_dict(self)`
-  - `__init__` (method, line 214) `def __init__(self)`
-  - `resolve` (method, line 218) `def resolve(self, username, platforms)`
-  - `discover_from_text` (method, line 311) `def discover_from_text(self, text)`
-  - `platform_list` (method, line 344) `def platform_list(self)`
-- Imported by: `estorides_web.py`, `tests/test_socmint.py`
-
-## estorides_core/source_health_monitoring.py
-- Doc: estorides_core.source_health_monitoring
-- Layer: utility
-- Language: py
-- Symbols:
-  - `SourceHealthStatus` (class, line 31) `class SourceHealthStatus(str, Enum)`
-  - `SourceHealthConfig` (class, line 42) `class SourceHealthConfig`
-  - `SourceHealthInput` (class, line 98) `class SourceHealthInput`
-  - `SourceHealthResult` (class, line 134) `class SourceHealthResult`
-  - `DashboardSummary` (class, line 160) `class DashboardSummary`
-  - `HealthDashboard` (class, line 173) `class HealthDashboard`
-  - `_clamp01` (function, line 202) `def _clamp01(value)`
-  - `_classify` (function, line 210) `def _classify(success_rate, avg_latency_ms, freshness_hours, fetch_count, config)`
-  - `compute_health` (function, line 235) `def compute_health(inp, config)`
-  - `build_dashboard` (function, line 295) `def build_dashboard(records, config)`
-  - `__post_init__` (method, line 58) `def __post_init__(self)`
-  - `__post_init__` (method, line 112) `def __post_init__(self)`
-  - `to_dict` (method, line 146) `def to_dict(self)`
-  - `to_dict` (method, line 184) `def to_dict(self)`
-- Imported by: `tests/properties/test_source_health_monitoring_properties.py`, `tests/test_source_health_monitoring.py`
-
-## estorides_core/source_loader.py
-- Doc: estorides_core.source_loader
-- Layer: utility
-- Language: py
-- Symbols:
-  - `Source` (class, line 22) `class Source(dict)`
-  - `SourceRegistry` (class, line 38) `class SourceRegistry`
-  - `__init__` (method, line 28) `def __init__(self, data)`
-  - `__getattr__` (method, line 31) `def __getattr__(self, key)`
-  - `__init__` (method, line 41) `def __init__(self, sources_dir)`
-  - `load` (method, line 47) `def load(self)`
-  - `_load_file` (method, line 71) `def _load_file(self, path)`
-  - `_normalise` (method, line 111) `def _normalise(self, raw)`
-  - `get` (method, line 200) `def get(self, name)`
-  - `all` (method, line 203) `def all(self)`
-  - `by_category` (method, line 206) `def by_category(self, category)`
-  - `categories` (method, line 209) `def categories(self)`
-  - `names` (method, line 212) `def names(self)`
-  - `filter` (method, line 215) `def filter(self)`
-  - `_category_dir_name` (method, line 237) `def _category_dir_name(self, category)`
-  - `_source_path` (method, line 253) `def _source_path(self, name, category)`
-  - `_find_source_file` (method, line 259) `def _find_source_file(self, name)`
-  - `write_source_file` (method, line 272) `def write_source_file(self, data)`
-  - `delete_source_file` (method, line 342) `def delete_source_file(self, name)`
-  - `summary` (method, line 351) `def summary(self)`
-- Depends on: `estorides_core/config.py`
-- Imported by: `estorides_core/orchestrator.py`, `tests/test_aerospace.py`, `tests/test_monitoring.py`, `tests/test_opsec_contact.py`, `tests/test_socmint.py`, `tests/test_source_loader.py`, `tests/test_system_app_sources.py`
 
 
 Next: [KB_estorides_core_p4.md](KB_estorides_core_p4.md)

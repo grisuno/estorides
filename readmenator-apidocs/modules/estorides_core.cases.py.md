@@ -90,7 +90,7 @@ flowchart LR
 
 ### `CaseStore`
 
-`class` | [estorides_core/cases.py:112](../../estorides_core/cases.py#L112)
+`class` | [estorides_core/cases.py:113](../../estorides_core/cases.py#L113)
 
 ```python
 class CaseStore(SqliteStore)
@@ -130,7 +130,7 @@ next to it.
 
 #### `CaseStore.fts_available`
 
-`method` | [estorides_core/cases.py:147](../../estorides_core/cases.py#L147)
+`method` | [estorides_core/cases.py:148](../../estorides_core/cases.py#L148)
 
 ```python
 def fts_available(self) -> bool
@@ -146,7 +146,7 @@ True when the FTS5 index exists and answers queries.
 
 #### `CaseStore.search_observations_fts`
 
-`method` | [estorides_core/cases.py:151](../../estorides_core/cases.py#L151)
+`method` | [estorides_core/cases.py:152](../../estorides_core/cases.py#L152)
 
 ```python
 def search_observations_fts(self, query: str, limit: int = 20) -> list[dict[str, object]]
@@ -169,7 +169,7 @@ Full text search over observations ordered by rank.
 
 #### `CaseStore.create_case`
 
-`method` | [estorides_core/cases.py:173](../../estorides_core/cases.py#L173)
+`method` | [estorides_core/cases.py:174](../../estorides_core/cases.py#L174)
 
 ```python
 def create_case(self, query: str, query_type: str = '', notes: str = '') -> str
@@ -193,10 +193,10 @@ Open a new case and return its id (8-char slug).
 
 #### `CaseStore.add_observation`
 
-`method` | [estorides_core/cases.py:189](../../estorides_core/cases.py#L189)
+`method` | [estorides_core/cases.py:190](../../estorides_core/cases.py#L190)
 
 ```python
-def add_observation(self, case_id: str, observation: Dict[str, Any]) -> None
+def add_observation(self, case_id: str, observation: dict[str, Any]) -> None
 ```
 
 Persist a single observation row.
@@ -209,16 +209,16 @@ reconstruct the run later without re-running the source.
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `case_id` | `str` |  |  |
-| `observation` | `Dict[str, Any]` |  |  |
+| `observation` | `dict[str, Any]` |  |  |
 
 <a id="casestore-add_entities"></a>
 
 #### `CaseStore.add_entities`
 
-`method` | [estorides_core/cases.py:223](../../estorides_core/cases.py#L223)
+`method` | [estorides_core/cases.py:224](../../estorides_core/cases.py#L224)
 
 ```python
-def add_entities(self, case_id: str, entities: Iterable[Dict[str, Any]]) -> None
+def add_entities(self, case_id: str, entities: Iterable[dict[str, Any]]) -> None
 ```
 
 Persist the merged entity list.
@@ -230,16 +230,16 @@ Duplicate (type, value) rows for the same case are silently ignored — the PK i
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `case_id` | `str` |  |  |
-| `entities` | `Iterable[Dict[str, Any]]` |  |  |
+| `entities` | `Iterable[dict[str, Any]]` |  |  |
 
 <a id="casestore-finalise"></a>
 
 #### `CaseStore.finalise`
 
-`method` | [estorides_core/cases.py:246](../../estorides_core/cases.py#L246)
+`method` | [estorides_core/cases.py:247](../../estorides_core/cases.py#L247)
 
 ```python
-def finalise(self, case_id: str, analysis: Optional[Dict[str, Any]] = None, kg_path: Optional[str] = None, mitre: Optional[Dict[str, Any]] = None, source_count: int = 0, obs_count: int = 0, entity_count: int = 0, status: str = 'ok') -> None
+def finalise(self, case_id: str, analysis: dict[str, Any] | None = None, kg_path: str | None = None, mitre: dict[str, Any] | None = None, source_count: int = 0, obs_count: int = 0, entity_count: int = 0, status: str = 'ok') -> None
 ```
 
 **Parameters**
@@ -247,9 +247,9 @@ def finalise(self, case_id: str, analysis: Optional[Dict[str, Any]] = None, kg_p
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `case_id` | `str` |  |  |
-| `analysis` | `Optional[Dict[str, Any]]` | `None` |  |
-| `kg_path` | `Optional[str]` | `None` |  |
-| `mitre` | `Optional[Dict[str, Any]]` | `None` |  |
+| `analysis` | `dict[str, Any] \| None` | `None` |  |
+| `kg_path` | `str \| None` | `None` |  |
+| `mitre` | `dict[str, Any] \| None` | `None` |  |
 | `source_count` | `int` | `0` |  |
 | `obs_count` | `int` | `0` |  |
 | `entity_count` | `int` | `0` |  |
@@ -261,7 +261,7 @@ def finalise(self, case_id: str, analysis: Optional[Dict[str, Any]] = None, kg_p
 
 #### `CaseStore.delete_case`
 
-`method` | [estorides_core/cases.py:276](../../estorides_core/cases.py#L276)
+`method` | [estorides_core/cases.py:277](../../estorides_core/cases.py#L277)
 
 ```python
 def delete_case(self, case_id: str) -> None
@@ -277,7 +277,7 @@ def delete_case(self, case_id: str) -> None
 
 #### `CaseStore.set_notes`
 
-`method` | [estorides_core/cases.py:280](../../estorides_core/cases.py#L280)
+`method` | [estorides_core/cases.py:281](../../estorides_core/cases.py#L281)
 
 ```python
 def set_notes(self, case_id: str, notes: str) -> None
@@ -302,10 +302,10 @@ its own transaction boundary.
 
 #### `CaseStore.get_case`
 
-`method` | [estorides_core/cases.py:291](../../estorides_core/cases.py#L291)
+`method` | [estorides_core/cases.py:292](../../estorides_core/cases.py#L292)
 
 ```python
-def get_case(self, case_id: str) -> Optional[Dict[str, Any]]
+def get_case(self, case_id: str) -> dict[str, Any] | None
 ```
 
 **Parameters**
@@ -314,16 +314,16 @@ def get_case(self, case_id: str) -> Optional[Dict[str, Any]]
 |---|---|---|---|
 | `case_id` | `str` |  |  |
 
-**Returns:** `Optional[Dict[str, Any]]`
+**Returns:** `dict[str, Any] | None`
 
 <a id="casestore-list_observations"></a>
 
 #### `CaseStore.list_observations`
 
-`method` | [estorides_core/cases.py:304](../../estorides_core/cases.py#L304)
+`method` | [estorides_core/cases.py:305](../../estorides_core/cases.py#L305)
 
 ```python
-def list_observations(self, case_id: str) -> List[Dict[str, Any]]
+def list_observations(self, case_id: str) -> list[dict[str, Any]]
 ```
 
 **Parameters**
@@ -332,16 +332,16 @@ def list_observations(self, case_id: str) -> List[Dict[str, Any]]
 |---|---|---|---|
 | `case_id` | `str` |  |  |
 
-**Returns:** `List[Dict[str, Any]]`
+**Returns:** `list[dict[str, Any]]`
 
 <a id="casestore-list_entities"></a>
 
 #### `CaseStore.list_entities`
 
-`method` | [estorides_core/cases.py:327](../../estorides_core/cases.py#L327)
+`method` | [estorides_core/cases.py:328](../../estorides_core/cases.py#L328)
 
 ```python
-def list_entities(self, case_id: str) -> List[Dict[str, Any]]
+def list_entities(self, case_id: str) -> list[dict[str, Any]]
 ```
 
 **Parameters**
@@ -350,7 +350,7 @@ def list_entities(self, case_id: str) -> List[Dict[str, Any]]
 |---|---|---|---|
 | `case_id` | `str` |  |  |
 
-**Returns:** `List[Dict[str, Any]]`
+**Returns:** `list[dict[str, Any]]`
 
 *Called by:* [`CaseStore.diff_entities`](#casestore-diff_entities)
 
@@ -358,10 +358,10 @@ def list_entities(self, case_id: str) -> List[Dict[str, Any]]
 
 #### `CaseStore.diff_entities`
 
-`method` | [estorides_core/cases.py:342](../../estorides_core/cases.py#L342)
+`method` | [estorides_core/cases.py:343](../../estorides_core/cases.py#L343)
 
 ```python
-def diff_entities(self, case_a: str, case_b: str) -> Dict[str, Any]
+def diff_entities(self, case_a: str, case_b: str) -> dict[str, Any]
 ```
 
 Compare two cases by entity (type, value) keys.
@@ -383,7 +383,7 @@ to concurrently.
 | `case_a` | `str` |  |  |
 | `case_b` | `str` |  |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Calls:* [`CaseStore.list_entities`](#casestore-list_entities)
 
@@ -391,10 +391,10 @@ to concurrently.
 
 #### `CaseStore.search_cases`
 
-`method` | [estorides_core/cases.py:389](../../estorides_core/cases.py#L389)
+`method` | [estorides_core/cases.py:390](../../estorides_core/cases.py#L390)
 
 ```python
-def search_cases(self, query_substring: str = '', limit: int = 20, query_type: str = '') -> List[Dict[str, Any]]
+def search_cases(self, query_substring: str = '', limit: int = 20, query_type: str = '') -> list[dict[str, Any]]
 ```
 
 Lightweight case search.
@@ -409,16 +409,16 @@ LIKE on `query` (not indexed, but acceptable for the OSINT scale of a few thousa
 | `limit` | `int` | `20` |  |
 | `query_type` | `str` | `''` |  |
 
-**Returns:** `List[Dict[str, Any]]`
+**Returns:** `list[dict[str, Any]]`
 
 <a id="casestore-search_by_entity"></a>
 
 #### `CaseStore.search_by_entity`
 
-`method` | [estorides_core/cases.py:419](../../estorides_core/cases.py#L419)
+`method` | [estorides_core/cases.py:420](../../estorides_core/cases.py#L420)
 
 ```python
-def search_by_entity(self, ent_type: str, value: str, limit: int = 20) -> List[Dict[str, Any]]
+def search_by_entity(self, ent_type: str, value: str, limit: int = 20) -> list[dict[str, Any]]
 ```
 
 Find every case that observed a given entity.
@@ -434,19 +434,19 @@ seen this before?".
 | `value` | `str` |  |  |
 | `limit` | `int` | `20` |  |
 
-**Returns:** `List[Dict[str, Any]]`
+**Returns:** `list[dict[str, Any]]`
 
 <a id="casestore-stats"></a>
 
 #### `CaseStore.stats`
 
-`method` | [estorides_core/cases.py:447](../../estorides_core/cases.py#L447)
+`method` | [estorides_core/cases.py:448](../../estorides_core/cases.py#L448)
 
 ```python
-def stats(self) -> Dict[str, Any]
+def stats(self) -> dict[str, Any]
 ```
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 ---
 
@@ -456,7 +456,7 @@ def stats(self) -> Dict[str, Any]
 
 ### `DB_PATH`
 
-`constant` | [estorides_core/cases.py:53](../../estorides_core/cases.py#L53)
+`constant` | [estorides_core/cases.py:54](../../estorides_core/cases.py#L54)
 
 ```python
 DB_PATH: Path

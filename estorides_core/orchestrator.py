@@ -64,6 +64,7 @@ from .event_bus import get_bus
 from .knowledge_graph import KnowledgeGraph
 from .mitre_attack import all_techniques_for, map_observations
 from .ontology import ontology
+from .plate import parse_plate
 from .recon_fusion import ReconFusionEngine
 from .relationship_inference import infer_relationship
 from .source_loader import Source, SourceRegistry
@@ -199,12 +200,18 @@ _QUERY_TYPE_EXPANSION: dict[str, frozenset[str]] = {
     "phone": frozenset({"phone", "phone_e164"}),
     "phone_e164": frozenset({"phone", "phone_e164"}),
     "handle": frozenset({"handle", "username"}),
+    "plate": frozenset({"plate"}),
+    "person": frozenset({"person"}),
+    "org": frozenset({"org"}),
 }
 
 
 # Types that `any` does not cover: no general source understands them, and a
-# private range is nobody else's business.
-_ONLY_WHEN_NAMED: frozenset[str] = frozenset({"cidr", "coordinates", "mac"})
+# private range is nobody else's business. Plates/people are also excluded so
+# a lookup never spills into generic threat feeds.
+_ONLY_WHEN_NAMED: frozenset[str] = frozenset({
+    "cidr", "coordinates", "mac", "plate", "person", "org",
+})
 
 
 def _expand_query_type(query_type: str) -> frozenset[str]:
@@ -229,6 +236,14 @@ def _domain_from_query(q: str) -> str | None:
     if re.match(r"^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$", q):
         return q.lower()
     return None
+
+
+def _has_key(source: Source) -> bool:
+    """True when a keyed source has its allowed env variable set."""
+    if not source.get("requires_key"):
+        return True
+    env_name = source.get("key_env")
+    return bool(env_name and is_allowed_key_env(env_name) and os.environ.get(env_name, "").strip())
 
 
 class Orchestrator:
@@ -270,6 +285,7 @@ class Orchestrator:
         proxy: str | None = None,
         max_contact: str | None = None,
         tool_limits: ToolLimits | None = None,
+        query_type: str | None = None,
     ) -> dict[str, Any]:
         """Run a full intelligence cycle. Returns a structured result.
 
@@ -308,7 +324,11 @@ class Orchestrator:
             return {"error": "query required", "results": []}
         query = query.strip()
 
-        query_type = detect_query_type(query)
+        query_type = query_type or detect_query_type(query)
+        if query_type == "plate":
+            info = parse_plate(query)
+            if info is not None:
+                query = info.normalized
         # ESTORIDES_PASSIVE_ONLY=1 is an operator-wide policy: it forces the
         # passive ceiling on even when a caller forgets the flag (the README
         # documents it as equivalent to --passive-only).
@@ -376,6 +396,20 @@ class Orchestrator:
                 )
                 for s in http_sources
             ]
+            plate_task: asyncio.Task[Any] | None = None
+            if query_type == "plate" and (
+                source_names is None or "patenteschile_publicacion" in source_names
+            ):
+                from .plate_web import PUBLICATION_SOURCE
+
+                if source_names is not None or not any(
+                    s["name"] == PUBLICATION_SOURCE["name"] for s in targets
+                ):
+                    plate_task = asyncio.ensure_future(
+                        self._run_plate_publication(
+                            client, query, on_source_done, on_source_result
+                        )
+                    )
             raw_results: list[Any]
             try:
                 raw_results = await asyncio.wait_for(
@@ -429,6 +463,20 @@ class Orchestrator:
             for t in bg_tasks:
                 if t.done() and not t.cancelled() and t.exception() is None:
                     raw_results.append(t.result())
+
+            # Keyless public-plate publication scraper (Patentes Chile JSON).
+            if plate_task is not None:
+                try:
+                    extra = await asyncio.wait_for(
+                        plate_task, timeout=max(1.0, min(timeout, deadline))
+                    )
+                    if extra is not None:
+                        raw_results.append(extra)
+                except (asyncio.TimeoutError, asyncio.CancelledError):
+                    plate_task.cancel()
+                    log.warning("plate publication lookup exceeded its budget")
+                except Exception as exc:
+                    log.warning("plate publication lookup failed: %s", exc)
 
 
         # ----- post-process -----
@@ -726,10 +774,14 @@ class Orchestrator:
             bus.publish("run_finished", {"query": query, "sources": len(observations)})
         except Exception as exc:
             log.debug("event bus failed: %s", exc)
+        builtin_queried = sum(
+            1 for _, _, _, meta in normalised
+            if meta.get("source") == "patenteschile_publicacion"
+        )
         return {
             "query": query,
             "generated_at": time.time(),
-            "sources_queried": len(targets),
+            "sources_queried": len(targets) + builtin_queried,
             "sources_succeeded": len(observations),
             "observations": observations,
             "entities": [e.to_dict() for e in merged],
@@ -763,7 +815,7 @@ class Orchestrator:
         else:
             chosen = [s for s in self.registry.all() if not s["on_request"]]
         if not include_paid:
-            chosen = [s for s in chosen if not s["requires_key"]]
+            chosen = [s for s in chosen if _has_key(s)]
         if query_type:
             # Alias-aware routing (M2): a url query also matches domain
             # sources, hash matches md5/sha1/sha256, etc. `any` matches all.
@@ -848,6 +900,29 @@ class Orchestrator:
             _, parsed, raw, meta = await asyncio.wait_for(
                 self._run_http_source(client, source, query), timeout=wait)
         return parsed, raw, meta
+
+    async def _run_plate_publication(
+        self,
+        client: AsyncClient,
+        query: str,
+        on_done: Any | None = None,
+        on_result: Any | None = None,
+    ) -> tuple[Source, Any, Any, dict[str, Any]] | None:
+        """Keyless current Registro Civil publication via PatentesChile."""
+        from .plate_web import fetch_publication
+
+        t0 = time.monotonic()
+        found = await fetch_publication(client, query)
+        if found is None:
+            return None
+        raw_source, parsed, raw, meta = found
+        source = Source(raw_source)
+        if on_result is not None:
+            _notify(on_result, _result_event(source, parsed, meta))
+        error = meta.get("error")
+        _notify(on_done, source["name"], not error, error or "ok",
+                (time.monotonic() - t0) * 1000.0)
+        return source, parsed, raw, meta
 
     async def _run_system_app(
         self,

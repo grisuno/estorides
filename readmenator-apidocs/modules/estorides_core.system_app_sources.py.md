@@ -1,6 +1,6 @@
 # `estorides_core.system_app_sources`
 
-> Source: [estorides_core/system_app_sources.py:1](../../estorides_core/system_app_sources.py#L1) | language `py` | coverage 37.0% | [API index](../index.md)
+> Source: [estorides_core/system_app_sources.py:1](../../estorides_core/system_app_sources.py#L1) | language `py` | coverage 88.9% | [API index](../index.md)
 
 estorides_core.system_app_sources ================================= Kali OSINT CLI tools as first-class sources (`kind: system_app`).
 
@@ -23,13 +23,37 @@ Public surface:
     render_args            {query}/{outdir} template substitution, pure
     parse_tool_output      parser dispatch with never-raise contract
     execute                full run: sandbox + parse + audit metadata
-    TOOL_PARSER_NAMES      registered tool-output parsers (for fuzzing)
 
 ## Contents
 
 - **Classes:** [`SystemAppResult`](#systemappresult)
-- **Functions:** [`is_system_app`](#is_system_app), [`tool_available`](#tool_available), [`render_args`](#render_args), [`parse_amass_json`](#parse_amass_json), [`parse_maigret_json`](#parse_maigret_json), [`parse_phoneinfoga_json`](#parse_phoneinfoga_json), [`parse_sherlock_text`](#parse_sherlock_text), [`parse_holehe_text`](#parse_holehe_text), [`parse_wafw00f_text`](#parse_wafw00f_text), [`parse_sublist3r_lines`](#parse_sublist3r_lines), [`parse_dnsrecon_text`](#parse_dnsrecon_text), [`parse_dnsenum_text`](#parse_dnsenum_text), [`parse_fierce_text`](#parse_fierce_text), [`parse_dmitry_text`](#parse_dmitry_text), [`parse_urlcrazy_text`](#parse_urlcrazy_text), [`parse_metagoofil_text`](#parse_metagoofil_text), [`parse_whatweb_text`](#parse_whatweb_text), [`parse_theharvester_text`](#parse_theharvester_text), [`parse_usufy_text`](#parse_usufy_text), [`parse_mailfy_text`](#parse_mailfy_text), [`parse_phonefy_text`](#parse_phonefy_text), [`parse_searchfy_text`](#parse_searchfy_text), [`parse_tool_output`](#parse_tool_output), [`execute`](#execute)
-- **Constants:** [`KIND_SYSTEM_APP`](#kind_system_app), [`KIND_HTTP_API`](#kind_http_api), [`VALID_KINDS`](#valid_kinds), [`VALID_OUTPUT_FORMATS`](#valid_output_formats), [`TOOL_PARSER_NAMES`](#tool_parser_names)
+- **Exceptions:** [`OptionInjectionError`](#optioninjectionerror)
+- **Functions:** [`is_system_app`](#is_system_app), [`tool_available`](#tool_available), [`render_args`](#render_args), [`parse_tool_output`](#parse_tool_output), [`execute`](#execute)
+- **Constants:** [`KIND_SYSTEM_APP`](#kind_system_app), [`KIND_HTTP_API`](#kind_http_api)
+
+## Type Diagram
+
+```mermaid
+classDiagram
+    direction LR
+    class OptionInjectionError
+    <<exception>> OptionInjectionError
+    class SystemAppResult
+    SystemAppResult : str source_name
+    SystemAppResult : str tool_name
+    SystemAppResult : bool success
+    SystemAppResult : int exit_code
+    SystemAppResult : str stdout
+    SystemAppResult : str stderr
+    SystemAppResult : float duration_s
+    SystemAppResult : Any parsed
+    SystemAppResult : str answer
+    SystemAppResult : str raw_output_sha1
+    SystemAppResult : bool truncated
+    SystemAppResult : str  None error_code
+    SystemAppResult : str  None error_message
+    SystemAppResult : to_dict()
+```
 
 ## Call Graph
 
@@ -37,18 +61,22 @@ Solid arrows stay in this module, dashed arrows leave it.
 
 ```mermaid
 flowchart LR
+    n_estorides_core_system_app_sources_py__render_args(["render_args"])
+    n_estorides_core_system_app_sources_py__OptionInjectionError(["OptionInjectionError"])
     n_estorides_core_system_app_sources_py__execute(["execute"])
     n_estorides_core_system_app_sources_py__SystemAppResult(["SystemAppResult"])
     n_estorides_core_system_app_sources_py__parse_tool_output(["parse_tool_output"])
-    n_estorides_core_system_app_sources_py__render_args(["render_args"])
     n_estorides_core_system_app_sources_py__tool_available(["tool_available"])
-    n_estorides_core_parsers_py__get_parser["parsers.get_parser"]
+    n_estorides_core_declarative_parser_py__parser_for["declarative_parser.parser_for"]
+    n_estorides_core_tool_catalog_py__find_tool["tool_catalog.find_tool"]
     n_static_js_graph_force_js__fail["graph_force.fail"]
+    n_estorides_core_system_app_sources_py__render_args --> n_estorides_core_system_app_sources_py__OptionInjectionError
     n_estorides_core_system_app_sources_py__execute --> n_estorides_core_system_app_sources_py__SystemAppResult
     n_estorides_core_system_app_sources_py__execute --> n_estorides_core_system_app_sources_py__parse_tool_output
     n_estorides_core_system_app_sources_py__execute --> n_estorides_core_system_app_sources_py__render_args
     n_estorides_core_system_app_sources_py__execute --> n_estorides_core_system_app_sources_py__tool_available
-    n_estorides_core_system_app_sources_py__parse_tool_output -.-> n_estorides_core_parsers_py__get_parser
+    n_estorides_core_system_app_sources_py__execute -.-> n_estorides_core_declarative_parser_py__parser_for
+    n_estorides_core_system_app_sources_py__execute -.-> n_estorides_core_tool_catalog_py__find_tool
     n_estorides_core_system_app_sources_py__execute -.-> n_static_js_graph_force_js__fail
 ```
 
@@ -58,7 +86,7 @@ flowchart LR
 
 ### `SystemAppResult`
 
-`class` `dataclass` | [estorides_core/system_app_sources.py:57](../../estorides_core/system_app_sources.py#L57)
+`class` `dataclass` | [estorides_core/system_app_sources.py:61](../../estorides_core/system_app_sources.py#L61)
 
 Decorators: `@dataclass(frozen=True)`
 
@@ -83,6 +111,7 @@ values, never exceptions.
 | [`stderr`](#systemappresult-stderr) | `str` |  |  |
 | [`duration_s`](#systemappresult-duration_s) | `float` |  |  |
 | [`parsed`](#systemappresult-parsed) | `Any` | `None` |  |
+| [`answer`](#systemappresult-answer) | `str` | `''` |  |
 | [`raw_output_sha1`](#systemappresult-raw_output_sha1) | `str` | `''` |  |
 | [`truncated`](#systemappresult-truncated) | `bool` | `False` |  |
 | [`error_code`](#systemappresult-error_code) | `str \| None` | `None` |  |
@@ -98,7 +127,7 @@ values, never exceptions.
 
 #### `SystemAppResult.to_dict`
 
-`method` | [estorides_core/system_app_sources.py:76](../../estorides_core/system_app_sources.py#L76)
+`method` | [estorides_core/system_app_sources.py:82](../../estorides_core/system_app_sources.py#L82)
 
 ```python
 def to_dict(self) -> dict[str, Any]
@@ -108,13 +137,31 @@ def to_dict(self) -> dict[str, Any]
 
 ---
 
+## Exceptions
+
+<a id="optioninjectionerror"></a>
+
+### `OptionInjectionError`
+
+`exception` | [estorides_core/system_app_sources.py:55](../../estorides_core/system_app_sources.py#L55)
+
+```python
+class OptionInjectionError(ValueError)
+```
+
+Bases: `ValueError`
+
+The query would be read by the tool as a command-line option.
+
+---
+
 ## Functions
 
 <a id="is_system_app"></a>
 
 ### `is_system_app`
 
-`function` | [estorides_core/system_app_sources.py:81](../../estorides_core/system_app_sources.py#L81)
+`function` | [estorides_core/system_app_sources.py:87](../../estorides_core/system_app_sources.py#L87)
 
 ```python
 def is_system_app(source: Any) -> bool
@@ -130,7 +177,7 @@ True when a source dict is a system_app (or has a binary tool).
 
 **Returns:** `bool`
 
-*Called by:* [`Orchestrator.run`](estorides_core.orchestrator.py.md#orchestrator-run)
+*Called by:* [`Orchestrator.fetch_one`](estorides_core.orchestrator.py.md#orchestrator-fetch_one), [`Orchestrator.run`](estorides_core.orchestrator.py.md#orchestrator-run), [`read_sample`](estorides_core.source_trial.py.md#read_sample), [`try_source`](estorides_core.source_trial.py.md#try_source)
 
 ---
 
@@ -138,7 +185,7 @@ True when a source dict is a system_app (or has a binary tool).
 
 ### `tool_available`
 
-`function` | [estorides_core/system_app_sources.py:91](../../estorides_core/system_app_sources.py#L91)
+`function` | [estorides_core/system_app_sources.py:97](../../estorides_core/system_app_sources.py#L97)
 
 ```python
 def tool_available(binary: str) -> bool
@@ -162,7 +209,7 @@ Resolve a binary on the filesystem (shutil.which).
 
 ### `render_args`
 
-`function` | [estorides_core/system_app_sources.py:96](../../estorides_core/system_app_sources.py#L96)
+`function` | [estorides_core/system_app_sources.py:102](../../estorides_core/system_app_sources.py#L102)
 
 ```python
 def render_args(args: list[Any], query: str, outdir: str) -> list[str]
@@ -174,6 +221,9 @@ Unknown placeholders are left verbatim (same contract as the HTTP
 ``_safe_format``). Non-string template elements are programmer error
 and raise ``ValueError`` — a silently stringified int is a typo that
 must be caught at source-authoring time, not at exec time.
+
+A query starting with ``-`` raises [`OptionInjectionError`](#optioninjectionerror): no
+selector looks like that, and the tool would obey it as a flag.
 
 **Parameters**
 
@@ -187,433 +237,12 @@ must be caught at source-authoring time, not at exec time.
 
 **Raises**
 
+- [`OptionInjectionError`](#optioninjectionerror): (raised in the body, not documented)
 - `ValueError`: (raised in the body, not documented)
 
+*Calls:* [`OptionInjectionError`](#optioninjectionerror)
+
 *Called by:* [`execute`](#execute)
-
----
-
-<a id="parse_amass_json"></a>
-
-### `parse_amass_json`
-
-`function` | [estorides_core/system_app_sources.py:193](../../estorides_core/system_app_sources.py#L193)
-
-Decorators: `@register_parser('amass_json')`
-
-```python
-def parse_amass_json(payload: Any) -> list[dict[str, Any]]
-```
-
-amass ``-json`` output: one JSON object per line (DNS + infra).
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[dict[str, Any]]`
-
----
-
-<a id="parse_maigret_json"></a>
-
-### `parse_maigret_json`
-
-`function` | [estorides_core/system_app_sources.py:225](../../estorides_core/system_app_sources.py#L225)
-
-Decorators: `@register_parser('maigret_json')`
-
-```python
-def parse_maigret_json(payload: Any) -> list[dict[str, Any]]
-```
-
-maigret ``--json simple``: one object keyed by site name.
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[dict[str, Any]]`
-
----
-
-<a id="parse_phoneinfoga_json"></a>
-
-### `parse_phoneinfoga_json`
-
-`function` | [estorides_core/system_app_sources.py:247](../../estorides_core/system_app_sources.py#L247)
-
-Decorators: `@register_parser('phoneinfoga_json')`
-
-```python
-def parse_phoneinfoga_json(payload: Any) -> list[Any]
-```
-
-phoneinfoga v2 `[`scan`](estorides_core.lan_runner.py.md#scan)`: a single JSON object (possibly after logs).
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[Any]`
-
----
-
-<a id="parse_sherlock_text"></a>
-
-### `parse_sherlock_text`
-
-`function` | [estorides_core/system_app_sources.py:260](../../estorides_core/system_app_sources.py#L260)
-
-Decorators: `@register_parser('sherlock_text')`
-
-```python
-def parse_sherlock_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_holehe_text"></a>
-
-### `parse_holehe_text`
-
-`function` | [estorides_core/system_app_sources.py:265](../../estorides_core/system_app_sources.py#L265)
-
-Decorators: `@register_parser('holehe_text')`
-
-```python
-def parse_holehe_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_wafw00f_text"></a>
-
-### `parse_wafw00f_text`
-
-`function` | [estorides_core/system_app_sources.py:270](../../estorides_core/system_app_sources.py#L270)
-
-Decorators: `@register_parser('wafw00f_text')`
-
-```python
-def parse_wafw00f_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_sublist3r_lines"></a>
-
-### `parse_sublist3r_lines`
-
-`function` | [estorides_core/system_app_sources.py:275](../../estorides_core/system_app_sources.py#L275)
-
-Decorators: `@register_parser('sublist3r_lines')`
-
-```python
-def parse_sublist3r_lines(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_dnsrecon_text"></a>
-
-### `parse_dnsrecon_text`
-
-`function` | [estorides_core/system_app_sources.py:280](../../estorides_core/system_app_sources.py#L280)
-
-Decorators: `@register_parser('dnsrecon_text')`
-
-```python
-def parse_dnsrecon_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_dnsenum_text"></a>
-
-### `parse_dnsenum_text`
-
-`function` | [estorides_core/system_app_sources.py:285](../../estorides_core/system_app_sources.py#L285)
-
-Decorators: `@register_parser('dnsenum_text')`
-
-```python
-def parse_dnsenum_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_fierce_text"></a>
-
-### `parse_fierce_text`
-
-`function` | [estorides_core/system_app_sources.py:292](../../estorides_core/system_app_sources.py#L292)
-
-Decorators: `@register_parser('fierce_text')`
-
-```python
-def parse_fierce_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_dmitry_text"></a>
-
-### `parse_dmitry_text`
-
-`function` | [estorides_core/system_app_sources.py:297](../../estorides_core/system_app_sources.py#L297)
-
-Decorators: `@register_parser('dmitry_text')`
-
-```python
-def parse_dmitry_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_urlcrazy_text"></a>
-
-### `parse_urlcrazy_text`
-
-`function` | [estorides_core/system_app_sources.py:302](../../estorides_core/system_app_sources.py#L302)
-
-Decorators: `@register_parser('urlcrazy_text')`
-
-```python
-def parse_urlcrazy_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_metagoofil_text"></a>
-
-### `parse_metagoofil_text`
-
-`function` | [estorides_core/system_app_sources.py:307](../../estorides_core/system_app_sources.py#L307)
-
-Decorators: `@register_parser('metagoofil_text')`
-
-```python
-def parse_metagoofil_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_whatweb_text"></a>
-
-### `parse_whatweb_text`
-
-`function` | [estorides_core/system_app_sources.py:312](../../estorides_core/system_app_sources.py#L312)
-
-Decorators: `@register_parser('whatweb_text')`
-
-```python
-def parse_whatweb_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_theharvester_text"></a>
-
-### `parse_theharvester_text`
-
-`function` | [estorides_core/system_app_sources.py:317](../../estorides_core/system_app_sources.py#L317)
-
-Decorators: `@register_parser('theharvester_text')`
-
-```python
-def parse_theharvester_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_usufy_text"></a>
-
-### `parse_usufy_text`
-
-`function` | [estorides_core/system_app_sources.py:322](../../estorides_core/system_app_sources.py#L322)
-
-Decorators: `@register_parser('usufy_text')`
-
-```python
-def parse_usufy_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_mailfy_text"></a>
-
-### `parse_mailfy_text`
-
-`function` | [estorides_core/system_app_sources.py:327](../../estorides_core/system_app_sources.py#L327)
-
-Decorators: `@register_parser('mailfy_text')`
-
-```python
-def parse_mailfy_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_phonefy_text"></a>
-
-### `parse_phonefy_text`
-
-`function` | [estorides_core/system_app_sources.py:332](../../estorides_core/system_app_sources.py#L332)
-
-Decorators: `@register_parser('phonefy_text')`
-
-```python
-def parse_phonefy_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
-
----
-
-<a id="parse_searchfy_text"></a>
-
-### `parse_searchfy_text`
-
-`function` | [estorides_core/system_app_sources.py:337](../../estorides_core/system_app_sources.py#L337)
-
-Decorators: `@register_parser('searchfy_text')`
-
-```python
-def parse_searchfy_text(payload: Any) -> list[str]
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `payload` | `Any` |  |  |
-
-**Returns:** `list[str]`
 
 ---
 
@@ -621,10 +250,10 @@ def parse_searchfy_text(payload: Any) -> list[str]
 
 ### `parse_tool_output`
 
-`function` | [estorides_core/system_app_sources.py:365](../../estorides_core/system_app_sources.py#L365)
+`function` | [estorides_core/system_app_sources.py:151](../../estorides_core/system_app_sources.py#L151)
 
 ```python
-def parse_tool_output(source_name: str, parser_name: str | None, data: Any, *, fallback_text: str = '') -> list[Any]
+def parse_tool_output(source_name: str, parser: Callable[[Any], Any], data: Any, *, fallback_text: str = '') -> list[Any]
 ```
 
 Parse tool output with the declared parser; never raises.
@@ -638,13 +267,11 @@ broken/unknown parser still yields entities.
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `source_name` | `str` |  |  |
-| `parser_name` | `str \| None` |  |  |
+| `parser` | `Callable[[Any], Any]` |  |  |
 | `data` | `Any` |  |  |
 | `fallback_text` | `str` | `''` |  |
 
 **Returns:** `list[Any]`
-
-*Calls:* [`get_parser`](estorides_core.parsers.py.md#get_parser)
 
 *Called by:* [`execute`](#execute)
 
@@ -654,7 +281,7 @@ broken/unknown parser still yields entities.
 
 ### `execute`
 
-`function` | [estorides_core/system_app_sources.py:396](../../estorides_core/system_app_sources.py#L396)
+`function` | [estorides_core/system_app_sources.py:181](../../estorides_core/system_app_sources.py#L181)
 
 ```python
 def execute(source: dict[str, Any], query: str, *, timeout: int | None = None, max_output_bytes: int = TOOL_MAX_OUTPUT_BYTES, _runner: Callable[..., Any] = run_tool) -> SystemAppResult
@@ -679,7 +306,7 @@ removed after parsing.
 
 **Returns:** `SystemAppResult`
 
-*Calls:* [`SystemAppResult`](#systemappresult), [`parse_tool_output`](#parse_tool_output), [`render_args`](#render_args), [`tool_available`](#tool_available), [`fail`](static.js.graph_force.js.md#fail)
+*Calls:* [`parser_for`](estorides_core.declarative_parser.py.md#parser_for), [`SystemAppResult`](#systemappresult), [`parse_tool_output`](#parse_tool_output), [`render_args`](#render_args), [`tool_available`](#tool_available), [`find_tool`](estorides_core.tool_catalog.py.md#find_tool), [`fail`](static.js.graph_force.js.md#fail)
 
 ---
 
@@ -689,7 +316,7 @@ removed after parsing.
 
 ### `KIND_SYSTEM_APP`
 
-`constant` | [estorides_core/system_app_sources.py:47](../../estorides_core/system_app_sources.py#L47)
+`constant` | [estorides_core/system_app_sources.py:46](../../estorides_core/system_app_sources.py#L46)
 
 ```python
 KIND_SYSTEM_APP: str = 'system_app'
@@ -701,46 +328,10 @@ KIND_SYSTEM_APP: str = 'system_app'
 
 ### `KIND_HTTP_API`
 
-`constant` | [estorides_core/system_app_sources.py:48](../../estorides_core/system_app_sources.py#L48)
+`constant` | [estorides_core/system_app_sources.py:47](../../estorides_core/system_app_sources.py#L47)
 
 ```python
 KIND_HTTP_API: str = 'http_api'
-```
-
----
-
-<a id="valid_kinds"></a>
-
-### `VALID_KINDS`
-
-`constant` | [estorides_core/system_app_sources.py:49](../../estorides_core/system_app_sources.py#L49)
-
-```python
-VALID_KINDS: frozenset[str] = frozenset({KIND_SYSTEM_APP, KIND_HTTP_API})
-```
-
----
-
-<a id="valid_output_formats"></a>
-
-### `VALID_OUTPUT_FORMATS`
-
-`constant` | [estorides_core/system_app_sources.py:50](../../estorides_core/system_app_sources.py#L50)
-
-```python
-VALID_OUTPUT_FORMATS: frozenset[str] = frozenset({'json', 'text', 'lines'})
-```
-
----
-
-<a id="tool_parser_names"></a>
-
-### `TOOL_PARSER_NAMES`
-
-`constant` | [estorides_core/system_app_sources.py:341](../../estorides_core/system_app_sources.py#L341)
-
-```python
-TOOL_PARSER_NAMES: tuple[str, ...]
 ```
 
 ---

@@ -77,8 +77,8 @@ import time.
 |---|---|---|
 | [`__init__`](#boundedjobregistry-__init__) | constructor |  |
 | [`register`](#boundedjobregistry-register) | method | Insert (or replace) a job, evicting expired and overflow entries. |
-| [`get`](#boundedjobregistry-get) | method | Return the value for [`key`](estorides_core.search_telemetry.py.md#searchphase-key) or None. |
-| [`pop`](#boundedjobregistry-pop) | method | Remove and return the value for [`key`](estorides_core.search_telemetry.py.md#searchphase-key), or None. |
+| [`get`](#boundedjobregistry-get) | method | Return the value for [`key`](static.js.source_manager.js.md#key) or None. |
+| [`pop`](#boundedjobregistry-pop) | method | Remove and return the value for [`key`](static.js.source_manager.js.md#key), or None. |
 | [`keys`](#boundedjobregistry-keys) | method |  |
 | [`values`](#boundedjobregistry-values) | method |  |
 | [`evict_expired`](#boundedjobregistry-evict_expired) | method | Sweep and drop TTL-expired entries. |
@@ -138,7 +138,7 @@ Returns the value so the caller can use it inline:
 def get(self, key: str) -> V | None
 ```
 
-Return the value for [`key`](estorides_core.search_telemetry.py.md#searchphase-key) or None.
+Return the value for [`key`](static.js.source_manager.js.md#key) or None.
 
 Refreshes the LRU order.
 
@@ -160,7 +160,7 @@ Refreshes the LRU order.
 def pop(self, key: str) -> V | None
 ```
 
-Remove and return the value for [`key`](estorides_core.search_telemetry.py.md#searchphase-key), or None.
+Remove and return the value for [`key`](static.js.source_manager.js.md#key), or None.
 
 **Parameters**
 

@@ -12,6 +12,8 @@ entity_hints:
 - organization
 applies_to:
 - keyword
+- person
+- org
 tool:
   method: GET
   url: https://en.wikipedia.org/w/api.php

@@ -1,6 +1,6 @@
 # `estorides_core.relationship_inference`
 
-> Source: [estorides_core/relationship_inference.py:1](../../estorides_core/relationship_inference.py#L1) | language `py` | coverage 80.0% | [API index](../index.md)
+> Source: [estorides_core/relationship_inference.py:1](../../estorides_core/relationship_inference.py#L1) | language `py` | coverage 83.3% | [API index](../index.md)
 
 estorides_core.relationship_inference ===================================== Strategy registry for deriving higher-level knowledge-graph edges from raw observations.
 
@@ -26,7 +26,7 @@ and skip.
 ## Contents
 
 - **Protocols:** [`RelationshipInferer`](#relationshipinferer)
-- **Functions:** [`register_inferer`](#register_inferer), [`infer_relationship`](#infer_relationship)
+- **Functions:** [`register_inferer`](#register_inferer), [`record_links`](#record_links), [`infer_relationship`](#infer_relationship)
 - **Constants:** [`INFERERS`](#inferers)
 
 ## Type Diagram
@@ -46,7 +46,9 @@ Solid arrows stay in this module, dashed arrows leave it.
 ```mermaid
 flowchart LR
     n_estorides_core_relationship_inference_py__infer_relationship(["infer_relationship"])
+    n_estorides_core_relationship_inference_py__record_links(["record_links"])
     n_static_js_graph_force_js__fn["graph_force.fn"]
+    n_estorides_core_relationship_inference_py__infer_relationship --> n_estorides_core_relationship_inference_py__record_links
     n_estorides_core_relationship_inference_py__infer_relationship -.-> n_static_js_graph_force_js__fn
 ```
 
@@ -56,7 +58,7 @@ flowchart LR
 
 ### `RelationshipInferer`
 
-`protocol` | [estorides_core/relationship_inference.py:36](../../estorides_core/relationship_inference.py#L36)
+`protocol` | [estorides_core/relationship_inference.py:41](../../estorides_core/relationship_inference.py#L41)
 
 Decorators: `@runtime_checkable`
 
@@ -88,17 +90,17 @@ Translate a single observation into one or more knowledge-graph edges.
 
 #### `RelationshipInferer.__call__`
 
-`method` | [estorides_core/relationship_inference.py:51](../../estorides_core/relationship_inference.py#L51)
+`method` | [estorides_core/relationship_inference.py:56](../../estorides_core/relationship_inference.py#L56)
 
 ```python
-def __call__(self, observation: Dict[str, Any], query: str, kg: Any) -> None
+def __call__(self, observation: dict[str, Any], query: str, kg: Any) -> None
 ```
 
 **Parameters**
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `observation` | `Dict[str, Any]` |  |  |
+| `observation` | `dict[str, Any]` |  |  |
 | `query` | `str` |  |  |
 | `kg` | `Any` |  |  |
 
@@ -110,7 +112,7 @@ def __call__(self, observation: Dict[str, Any], query: str, kg: Any) -> None
 
 ### `register_inferer`
 
-`function` | [estorides_core/relationship_inference.py:63](../../estorides_core/relationship_inference.py#L63)
+`function` | [estorides_core/relationship_inference.py:68](../../estorides_core/relationship_inference.py#L68)
 
 ```python
 def register_inferer(source_name: str) -> Callable[[RelationshipInferer], RelationshipInferer]
@@ -132,14 +134,40 @@ can monkey-patch an inferer without monkey-patching the source.
 
 ---
 
+<a id="record_links"></a>
+
+### `record_links`
+
+`function` | [estorides_core/relationship_inference.py:97](../../estorides_core/relationship_inference.py#L97)
+
+```python
+def record_links(parsed: Any) -> list[Link]
+```
+
+What the named columns of a record say about its host: open ports, flaws and hardware address.
+
+This is what a `parse:` source gets without any code.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `parsed` | `Any` |  |  |
+
+**Returns:** `list[Link]`
+
+*Called by:* [`infer_relationship`](#infer_relationship)
+
+---
+
 <a id="infer_relationship"></a>
 
 ### `infer_relationship`
 
-`function` | [estorides_core/relationship_inference.py:78](../../estorides_core/relationship_inference.py#L78)
+`function` | [estorides_core/relationship_inference.py:123](../../estorides_core/relationship_inference.py#L123)
 
 ```python
-def infer_relationship(observation: Dict[str, Any], query: str, kg: Any) -> bool
+def infer_relationship(observation: dict[str, Any], query: str, kg: Any) -> bool
 ```
 
 Dispatch an observation to its inferer (if any).
@@ -152,13 +180,13 @@ keeps going so one bad source doesn't poison the whole run.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `observation` | `Dict[str, Any]` |  |  |
+| `observation` | `dict[str, Any]` |  |  |
 | `query` | `str` |  |  |
 | `kg` | `Any` |  |  |
 
 **Returns:** `bool`
 
-*Calls:* [`fn`](static.js.graph_force.js.md#fn)
+*Calls:* [`record_links`](#record_links), [`fn`](static.js.graph_force.js.md#fn)
 
 ---
 
@@ -168,10 +196,10 @@ keeps going so one bad source doesn't poison the whole run.
 
 ### `INFERERS`
 
-`constant` | [estorides_core/relationship_inference.py:60](../../estorides_core/relationship_inference.py#L60)
+`constant` | [estorides_core/relationship_inference.py:65](../../estorides_core/relationship_inference.py#L65)
 
 ```python
-INFERERS: Dict[str, RelationshipInferer] = {}
+INFERERS: dict[str, RelationshipInferer] = {}
 ```
 
 ---

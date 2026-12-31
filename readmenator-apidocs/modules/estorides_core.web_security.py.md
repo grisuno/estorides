@@ -171,7 +171,7 @@ CORS is opt-in; this is the runtime check used by the after_request hook.
 
 ### `AuthGate`
 
-`class` `dataclass` | [estorides_core/web_security.py:341](../../estorides_core/web_security.py#L341)
+`class` `dataclass` | [estorides_core/web_security.py:342](../../estorides_core/web_security.py#L342)
 
 Decorators: `@dataclass`
 
@@ -203,7 +203,7 @@ Bearer-token gate applied to sensitive routes.
 
 #### `AuthGate.enabled`
 
-`property` | [estorides_core/web_security.py:351](../../estorides_core/web_security.py#L351)
+`property` | [estorides_core/web_security.py:352](../../estorides_core/web_security.py#L352)
 
 Decorators: `@property`
 
@@ -217,7 +217,7 @@ def enabled(self) -> bool
 
 #### `AuthGate.check`
 
-`method` | [estorides_core/web_security.py:354](../../estorides_core/web_security.py#L354)
+`method` | [estorides_core/web_security.py:355](../../estorides_core/web_security.py#L355)
 
 ```python
 def check(self) -> bool
@@ -231,7 +231,7 @@ def check(self) -> bool
 
 #### `AuthGate.auth_meta_for_index`
 
-`method` | [estorides_core/web_security.py:362](../../estorides_core/web_security.py#L362)
+`method` | [estorides_core/web_security.py:363](../../estorides_core/web_security.py#L363)
 
 ```python
 def auth_meta_for_index(self) -> str | None
@@ -249,7 +249,7 @@ local-trust default).
 
 #### `AuthGate.issue_session_cookie_kwargs`
 
-`method` | [estorides_core/web_security.py:371](../../estorides_core/web_security.py#L371)
+`method` | [estorides_core/web_security.py:372](../../estorides_core/web_security.py#L372)
 
 ```python
 def issue_session_cookie_kwargs(self) -> dict[str, Any]
@@ -366,7 +366,7 @@ the caller can echo it in a startup banner.
 
 ### `make_auth_gate`
 
-`function` | [estorides_core/web_security.py:321](../../estorides_core/web_security.py#L321)
+`function` | [estorides_core/web_security.py:322](../../estorides_core/web_security.py#L322)
 
 ```python
 def make_auth_gate() -> AuthGate
@@ -393,7 +393,7 @@ enrolment.
 
 ### `require_auth`
 
-`function` | [estorides_core/web_security.py:388](../../estorides_core/web_security.py#L388)
+`function` | [estorides_core/web_security.py:389](../../estorides_core/web_security.py#L389)
 
 ```python
 def require_auth(view: Callable[..., Any]) -> Callable[..., Any]
@@ -427,7 +427,7 @@ osiris/*, graph, status.
 
 ### `install_auth_gate`
 
-`function` | [estorides_core/web_security.py:421](../../estorides_core/web_security.py#L421)
+`function` | [estorides_core/web_security.py:422](../../estorides_core/web_security.py#L422)
 
 ```python
 def install_auth_gate(app: Flask, gate: AuthGate) -> AuthGate
@@ -457,7 +457,7 @@ token embedded for the UI to pick up).
 
 ### `auto_generated_token`
 
-`function` | [estorides_core/web_security.py:444](../../estorides_core/web_security.py#L444)
+`function` | [estorides_core/web_security.py:445](../../estorides_core/web_security.py#L445)
 
 ```python
 def auto_generated_token() -> str | None
@@ -477,7 +477,7 @@ Return the auto-generated token (None if user set ESTORIDES_AUTH_TOKEN manually)
 
 ### `AUTH_HEADER`
 
-`constant` | [estorides_core/web_security.py:280](../../estorides_core/web_security.py#L280)
+`constant` | [estorides_core/web_security.py:281](../../estorides_core/web_security.py#L281)
 
 ```python
 AUTH_HEADER = 'Authorization'
@@ -489,7 +489,7 @@ AUTH_HEADER = 'Authorization'
 
 ### `AUTH_COOKIE`
 
-`constant` | [estorides_core/web_security.py:281](../../estorides_core/web_security.py#L281)
+`constant` | [estorides_core/web_security.py:282](../../estorides_core/web_security.py#L282)
 
 ```python
 AUTH_COOKIE = 'estorides_session'
@@ -501,7 +501,7 @@ AUTH_COOKIE = 'estorides_session'
 
 ### `AUTH_META`
 
-`constant` | [estorides_core/web_security.py:282](../../estorides_core/web_security.py#L282)
+`constant` | [estorides_core/web_security.py:283](../../estorides_core/web_security.py#L283)
 
 ```python
 AUTH_META = 'estorides-auth-token'
@@ -513,7 +513,7 @@ AUTH_META = 'estorides-auth-token'
 
 ### `AUTH_HEADER_ALT`
 
-`constant` | [estorides_core/web_security.py:283](../../estorides_core/web_security.py#L283)
+`constant` | [estorides_core/web_security.py:284](../../estorides_core/web_security.py#L284)
 
 ```python
 AUTH_HEADER_ALT = 'X-Estorides-Token'
@@ -525,7 +525,7 @@ AUTH_HEADER_ALT = 'X-Estorides-Token'
 
 ### `AUTO_GENERATED_TOKEN`
 
-`constant` | [estorides_core/web_security.py:318](../../estorides_core/web_security.py#L318)
+`constant` | [estorides_core/web_security.py:319](../../estorides_core/web_security.py#L319)
 
 ```python
 AUTO_GENERATED_TOKEN: str | None = None

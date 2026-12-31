@@ -1,0 +1,29 @@
+name: boostr_vehicle
+enabled: true
+category: 22. Vehicles
+description: "Boostr Chile — vehicle lookup by plate, owner included when the plan allows"
+os: any
+requires_key: true
+key_env: ESTORIDES_SRC_BOOSTR_KEY
+contact: none
+logs_queries: false
+reliability: C
+source_type: secondary
+parser: vehicle
+entity_hints:
+  - plate
+  - vehicle
+  - person
+  - owner
+  - make
+  - model
+applies_to:
+  - plate
+tool:
+  method: GET
+  url: https://api.boostr.cl/vehicle/{query}.json
+  headers:
+    x-api-key: '{api_key}'
+    accept: application/json
+  params:
+    include: owner

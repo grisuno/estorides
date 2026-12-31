@@ -52,7 +52,7 @@ classDiagram
     ExactHostRule : matches()
     ExactHostRule : describe()
     class CidrRule
-    CidrRule : ipaddress_BaseNetwork network
+    CidrRule : ipaddressIPv4Network  ipaddressIPv6Netwo network
     CidrRule : matches()
     CidrRule : describe()
     class RegexRule
@@ -66,9 +66,9 @@ classDiagram
     ScopeMatcher : classify()
     ScopeMatcher : partition()
     class ScopeReport
-    ScopeReport : List[str] in_scope
-    ScopeReport : List[str] out_of_scope
-    ScopeReport : List[str] unknown
+    ScopeReport : list[str] in_scope
+    ScopeReport : list[str] out_of_scope
+    ScopeReport : list[str] unknown
     ScopeReport : hosts()
     ScopeReport : ips()
     ScopeReport : to_dict()
@@ -343,7 +343,7 @@ An IPv4/IPv6 network; matches any address inside it.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| [`network`](#cidrrule-network) | `ipaddress._BaseNetwork` |  |  |
+| [`network`](#cidrrule-network) | `ipaddress.IPv4Network \| ipaddress.IPv6Network` |  |  |
 
 **Members**
 
@@ -414,7 +414,7 @@ A compiled regex matched against the raw normalised asset.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| [`pattern`](#regexrule-pattern) | `'re.Pattern[str]'` |  |  |
+| [`pattern`](#regexrule-pattern) | `re.Pattern[str]` |  |  |
 
 **Members**
 
@@ -506,7 +506,7 @@ def __init__(self, in_scope: Sequence[ScopeRule], out_of_scope: Sequence[ScopeRu
 | `in_scope` | `Sequence[ScopeRule]` |  |  |
 | `out_of_scope` | `Sequence[ScopeRule]` | `()` |  |
 
-*Called by:* [`load_rules_file`](#load_rules_file)
+*Called by:* [`seed_scope`](estorides_core.contact_gate.py.md#seed_scope), [`load_rules_file`](#load_rules_file)
 
 <a id="scopematcher-in_rules"></a>
 
@@ -517,10 +517,10 @@ def __init__(self, in_scope: Sequence[ScopeRule], out_of_scope: Sequence[ScopeRu
 Decorators: `@property`
 
 ```python
-def in_rules(self) -> List[ScopeRule]
+def in_rules(self) -> list[ScopeRule]
 ```
 
-**Returns:** `List[ScopeRule]`
+**Returns:** `list[ScopeRule]`
 
 <a id="scopematcher-out_rules"></a>
 
@@ -531,10 +531,10 @@ def in_rules(self) -> List[ScopeRule]
 Decorators: `@property`
 
 ```python
-def out_rules(self) -> List[ScopeRule]
+def out_rules(self) -> list[ScopeRule]
 ```
 
-**Returns:** `List[ScopeRule]`
+**Returns:** `list[ScopeRule]`
 
 <a id="scopematcher-classify"></a>
 
@@ -558,7 +558,7 @@ Return IN_SCOPE, OUT_OF_SCOPE or UNKNOWN for a single asset.
 
 *Calls:* [`normalise_asset`](#normalise_asset)
 
-*Called by:* [`ScopeMatcher.partition`](#scopematcher-partition)
+*Called by:* [`ContactGrant.ceiling_for`](estorides_core.contact_gate.py.md#contactgrant-ceiling_for), [`ScopeMatcher.partition`](#scopematcher-partition)
 
 <a id="scopematcher-partition"></a>
 
@@ -567,7 +567,7 @@ Return IN_SCOPE, OUT_OF_SCOPE or UNKNOWN for a single asset.
 `method` | [estorides_core/scope.py:269](../../estorides_core/scope.py#L269)
 
 ```python
-def partition(self, assets: Iterable[str]) -> Dict[str, List[str]]
+def partition(self, assets: Iterable[str]) -> dict[str, list[str]]
 ```
 
 Bucket many assets, returning sorted, de-duplicated lists.
@@ -582,7 +582,7 @@ collapse to one entry.
 |---|---|---|---|
 | `assets` | `Iterable[str]` |  |  |
 
-**Returns:** `Dict[str, List[str]]`
+**Returns:** `dict[str, list[str]]`
 
 *Calls:* [`ScopeMatcher.classify`](#scopematcher-classify), [`normalise_asset`](#normalise_asset)
 
@@ -608,9 +608,9 @@ Classified assets plus the flat lists an operator pipes onward.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| [`in_scope`](#scopereport-in_scope) | `List[str]` |  |  |
-| [`out_of_scope`](#scopereport-out_of_scope) | `List[str]` |  |  |
-| [`unknown`](#scopereport-unknown) | `List[str]` |  |  |
+| [`in_scope`](#scopereport-in_scope) | `list[str]` |  |  |
+| [`out_of_scope`](#scopereport-out_of_scope) | `list[str]` |  |  |
+| [`unknown`](#scopereport-unknown) | `list[str]` |  |  |
 
 **Members**
 
@@ -629,12 +629,12 @@ Classified assets plus the flat lists an operator pipes onward.
 Decorators: `@property`
 
 ```python
-def hosts(self) -> List[str]
+def hosts(self) -> list[str]
 ```
 
 In-scope hostnames (everything in-scope that is not an IP).
 
-**Returns:** `List[str]`
+**Returns:** `list[str]`
 
 *Calls:* [`is_ip`](#is_ip)
 
@@ -647,12 +647,12 @@ In-scope hostnames (everything in-scope that is not an IP).
 Decorators: `@property`
 
 ```python
-def ips(self) -> List[str]
+def ips(self) -> list[str]
 ```
 
 In-scope bare IP addresses.
 
-**Returns:** `List[str]`
+**Returns:** `list[str]`
 
 *Calls:* [`is_ip`](#is_ip)
 
@@ -663,10 +663,10 @@ In-scope bare IP addresses.
 `method` | [estorides_core/scope.py:361](../../estorides_core/scope.py#L361)
 
 ```python
-def to_dict(self) -> Dict[str, List[str]]
+def to_dict(self) -> dict[str, list[str]]
 ```
 
-**Returns:** `Dict[str, List[str]]`
+**Returns:** `dict[str, list[str]]`
 
 ---
 
@@ -696,7 +696,7 @@ is already a bare host or IP passes through unchanged (bar casing).
 
 **Returns:** `str`
 
-*Called by:* [`ScopeMatcher.classify`](#scopematcher-classify), [`ScopeMatcher.partition`](#scopematcher-partition)
+*Called by:* [`seed_scope`](estorides_core.contact_gate.py.md#seed_scope), [`ScopeMatcher.classify`](#scopematcher-classify), [`ScopeMatcher.partition`](#scopematcher-partition)
 
 ---
 
@@ -731,7 +731,7 @@ True when `asset` parses as a bare IPv4 or IPv6 address.
 `function` | [estorides_core/scope.py:211](../../estorides_core/scope.py#L211)
 
 ```python
-def parse_rule(line: str) -> Optional[ScopeRule]
+def parse_rule(line: str) -> ScopeRule | None
 ```
 
 Parse one rule line into a ScopeRule, or None for blank/comment/invalid.
@@ -742,7 +742,7 @@ Parse one rule line into a ScopeRule, or None for blank/comment/invalid.
 |---|---|---|---|
 | `line` | `str` |  |  |
 
-**Returns:** `Optional[ScopeRule]`
+**Returns:** `ScopeRule | None`
 
 *Called by:* [`parse_rules`](#parse_rules)
 
@@ -755,7 +755,7 @@ Parse one rule line into a ScopeRule, or None for blank/comment/invalid.
 `function` | [estorides_core/scope.py:223](../../estorides_core/scope.py#L223)
 
 ```python
-def parse_rules(lines: Iterable[str]) -> List[ScopeRule]
+def parse_rules(lines: Iterable[str]) -> list[ScopeRule]
 ```
 
 Parse many rule lines, skipping blanks, comments and invalid entries.
@@ -766,7 +766,7 @@ Parse many rule lines, skipping blanks, comments and invalid entries.
 |---|---|---|---|
 | `lines` | `Iterable[str]` |  |  |
 
-**Returns:** `List[ScopeRule]`
+**Returns:** `list[ScopeRule]`
 
 *Calls:* [`parse_rule`](#parse_rule)
 
@@ -811,7 +811,7 @@ in-scope.
 `function` | [estorides_core/scope.py:303](../../estorides_core/scope.py#L303)
 
 ```python
-def load_assets(path: Path) -> List[str]
+def load_assets(path: Path) -> list[str]
 ```
 
 Read assets from a file: a discover surface JSON or a flat host list.
@@ -826,7 +826,7 @@ as one asset per line.
 |---|---|---|---|
 | `path` | `Path` |  |  |
 
-**Returns:** `List[str]`
+**Returns:** `list[str]`
 
 *Called by:* [`cmd_scope`](estorides_cli.py.md#cmd_scope)
 
@@ -866,7 +866,7 @@ Classify [`assets`](estorides_core.cloud_asset_discovery.py.md#cloudassetdiscove
 `function` | [estorides_core/scope.py:381](../../estorides_core/scope.py#L381)
 
 ```python
-def write_flat_lists(report: ScopeReport, out_dir: Path) -> Dict[str, Path]
+def write_flat_lists(report: ScopeReport, out_dir: Path) -> dict[str, Path]
 ```
 
 Write newline-delimited flat lists for piping into active tooling.
@@ -881,7 +881,7 @@ under `out_dir`. Returns the map of label to written path.
 | `report` | `ScopeReport` |  |  |
 | `out_dir` | `Path` |  |  |
 
-**Returns:** `Dict[str, Path]`
+**Returns:** `dict[str, Path]`
 
 *Called by:* [`cmd_scope`](estorides_cli.py.md#cmd_scope)
 

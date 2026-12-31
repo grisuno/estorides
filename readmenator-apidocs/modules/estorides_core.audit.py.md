@@ -52,7 +52,7 @@ classDiagram
     AuditEvent : int observations
     AuditEvent : str status
     AuditEvent : float runtime_ms
-    AuditEvent : Dict[str, Any] extra
+    AuditEvent : dict[str, Any] extra
     AuditEvent : to_jsonl()
     class AuditLog
     AuditLog : __init__()
@@ -107,7 +107,7 @@ class AuditEvent
 | [`observations`](#auditevent-observations) | `int` | `0` |  |
 | [`status`](#auditevent-status) | `str` | `'ok'` |  |
 | [`runtime_ms`](#auditevent-runtime_ms) | `float` | `0.0` |  |
-| [`extra`](#auditevent-extra) | `Dict[str, Any]` | `field(default_factory=dict)` |  |
+| [`extra`](#auditevent-extra) | `dict[str, Any]` | `field(default_factory=dict)` |  |
 
 **Members**
 
@@ -251,7 +251,7 @@ own counter and the effective rate limit is `N_workers * limit`.
 For a multi-worker deployment there are two safe options:
 
 1.  Set `ESTORIDES_RATE_LIMIT = ceil(desired_total / N_workers)`,
-    so the per-worker cap × worker count approximates the
+    so the per-worker cap x worker count approximates the
     documented limit. This is the recommended shape for a
     single-tenant deployment behind a reverse proxy that does
     not share state.
@@ -291,7 +291,7 @@ def __init__(self, *, max_requests: int = 120, window_seconds: int = 60) -> None
 `method` | [estorides_core/audit.py:214](../../estorides_core/audit.py#L214)
 
 ```python
-def allow(self, key: str) -> Tuple[bool, int]
+def allow(self, key: str) -> tuple[bool, int]
 ```
 
 Return (allowed, retry_after_seconds).
@@ -310,7 +310,7 @@ lifetime, which is fine for our deployment shape.)
 |---|---|---|---|
 | `key` | `str` |  |  |
 
-**Returns:** `Tuple[bool, int]`
+**Returns:** `tuple[bool, int]`
 
 <a id="ratelimiter-reset"></a>
 
@@ -319,14 +319,14 @@ lifetime, which is fine for our deployment shape.)
 `method` | [estorides_core/audit.py:238](../../estorides_core/audit.py#L238)
 
 ```python
-def reset(self, key: Optional[str] = None) -> None
+def reset(self, key: str | None = None) -> None
 ```
 
 **Parameters**
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `key` | `Optional[str]` | `None` |  |
+| `key` | `str \| None` | `None` |  |
 
 ---
 

@@ -1,0 +1,334 @@
+# Subsystem: tests (page 6 of 6)
+Previous: [KB_tests_p5.md](KB_tests_p5.md)
+
+## tests/test_tool_install.py
+- Doc: Tests for estorides_core.tool_install (lazyaddon-style tool installation).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `no_network` (function, line 18) `def no_network()`
+  - `TestRecipes` (class, line 25) `class TestRecipes`
+  - `TestElevation` (class, line 45) `class TestElevation`
+  - `TestInstallFlow` (class, line 62) `class TestInstallFlow`
+  - `TestPathTraversal` (class, line 108) `class TestPathTraversal`
+  - `recipe` (function, line 174) `def recipe(tmp_path, monkeypatch)`
+  - `TestRecipeHardening` (class, line 184) `class TestRecipeHardening`
+  - `TestOperatorRecipes` (class, line 239) `class TestOperatorRecipes`
+  - `test_recipe_available_for_known_tool` (method, line 26) `def test_recipe_available_for_known_tool(self)`
+  - `test_recipe_unavailable_for_unknown_tool` (method, line 29) `def test_recipe_unavailable_for_unknown_tool(self)`
+  - `test_load_apt_recipe` (method, line 32) `def test_load_apt_recipe(self)`
+  - `test_load_git_recipe` (method, line 36) `def test_load_git_recipe(self)`
+  - `test_list_recipes_is_nonempty` (method, line 40) `def test_list_recipes_is_nonempty(self)`
+  - `test_run0_preferred_over_sudo` (method, line 46) `def test_run0_preferred_over_sudo(self)`
+  - `test_sudo_fallback_when_no_run0` (method, line 51) `def test_sudo_fallback_when_no_run0(self)`
+  - `test_no_elevation_when_root` (method, line 56) `def test_no_elevation_when_root(self)`
+  - `test_already_installed_noop` (method, line 63) `def test_already_installed_noop(self, no_network)`
+  - `test_not_in_allowlist_rejected` (method, line 68) `def test_not_in_allowlist_rejected(self)`
+  - `test_no_recipe_rejected` (method, line 73) `def test_no_recipe_rejected(self)`
+  - `test_apt_install_success` (method, line 80) `def test_apt_install_success(self)`
+  - `test_verify_fails_after_install` (method, line 91) `def test_verify_fails_after_install(self, no_network)`
+  - `test_git_install_runs_clone` (method, line 97) `def test_git_install_runs_clone(self)`
+  - `test_unknown_valid_name_never_touches_filesystem` (method, line 114) `def test_unknown_valid_name_never_touches_filesystem(self)`
+  - `test_install_tool_unknown_recipe_without_fs_probe` (method, line 119) `def test_install_tool_unknown_recipe_without_fs_probe(self)`
+  - `test_load_recipe_rejects_traversal` (method, line 129) `def test_load_recipe_rejects_traversal(self, evil)`
+  - `test_recipe_path_rejects_traversal` (method, line 132) `def test_recipe_path_rejects_traversal(self)`
+  - `test_recipe_available_rejects_traversal` (method, line 136) `def test_recipe_available_rejects_traversal(self)`
+  - `test_git_clone_refuses_escape` (method, line 139) `def test_git_clone_refuses_escape(self)`
+  - `test_install_tool_rejects_bad_binary_without_path_probe` (method, line 151) `def test_install_tool_rejects_bad_binary_without_path_probe(self, evil)`
+  - `test_install_tool_allowlist_checked_before_shortcut` (method, line 161) `def test_install_tool_allowlist_checked_before_shortcut(self)`
+  - `test_tool_available_rejects_bad_name` (method, line 167) `def test_tool_available_rejects_bad_name(self)`
+  - `write` (function, line 177) `def write(body)`
+  - `test_g7_pipx_runs_as_operator` (method, line 185) `def test_g7_pipx_runs_as_operator(self)`
+  - `test_g7_pipx_failure_is_reported` (method, line 191) `def test_g7_pipx_failure_is_reported(self)`
+  - `test_g7_install_tool_uses_pipx` (method, line 196) `def test_g7_install_tool_uses_pipx(self)`
+  - `test_g8_g10_hostile_fields_reject_the_recipe` (method, line 214) `def test_g8_g10_hostile_fields_reject_the_recipe(self, recipe, body)`
+  - `test_plain_fields_load` (method, line 221) `def test_plain_fields_load(self, recipe, body)`
+  - `test_g9_pip_install_command_is_refused` (method, line 227) `def test_g9_pip_install_command_is_refused(self, command)`
+  - `test_g11_shipped_recipes_all_load_and_avoid_pip` (method, line 231) `def test_g11_shipped_recipes_all_load_and_avoid_pip(self)`
+  - `test_apt_and_pipx_work_git_does_not` (method, line 242) `def test_apt_and_pipx_work_git_does_not(self, tmp_path)`
+- Depends on: `estorides_core/tool_install.py`
+
+## tests/test_tool_runner.py
+- Doc: ATDD + BDD tests for estorides_core.tool_runner.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_only` (function, line 29) `def _only()`
+  - `TestHappyPathNmap` (class, line 34) `class TestHappyPathNmap`
+  - `TestInjectionBlocked` (class, line 43) `class TestInjectionBlocked`
+  - `TestTimeout` (class, line 95) `class TestTimeout`
+  - `TestToolNotFound` (class, line 110) `class TestToolNotFound`
+  - `TestToolNotAllowed` (class, line 129) `class TestToolNotAllowed`
+  - `TestNoArgs` (class, line 141) `class TestNoArgs`
+  - `TestTargetValidation` (class, line 153) `class TestTargetValidation`
+  - `TestNonZeroExit` (class, line 159) `class TestNonZeroExit`
+  - `TestOutputSha1` (class, line 168) `class TestOutputSha1`
+  - `TestConfidenceRange` (class, line 176) `class TestConfidenceRange`
+  - `TestOutputTruncation` (class, line 183) `class TestOutputTruncation`
+  - `TestErrorResultFields` (class, line 196) `class TestErrorResultFields`
+  - `_Script` (class, line 228) `class _Script`
+  - `script` (function, line 246) `def script(tmp_path, monkeypatch)`
+  - `_alive` (function, line 250) `def _alive(pid)`
+  - `_gone` (function, line 258) `def _gone(pid)`
+  - `TestProcessIsolation` (class, line 266) `class TestProcessIsolation`
+  - `TestAuditTrail` (class, line 455) `class TestAuditTrail`
+  - `TestRefusalMessages` (class, line 499) `class TestRefusalMessages`
+  - `TestGenericEntityScan` (class, line 519) `class TestGenericEntityScan`
+  - `test_run_tool_returns_result` (method, line 35) `def test_run_tool_returns_result(self)`
+  - `test_semicolon_in_arg_rejected` (method, line 44) `def test_semicolon_in_arg_rejected(self)`
+  - `test_pipe_in_arg_rejected` (method, line 54) `def test_pipe_in_arg_rejected(self)`
+  - `test_backtick_in_arg_rejected` (method, line 64) `def test_backtick_in_arg_rejected(self)`
+  - `test_dollar_paren_in_arg_rejected` (method, line 74) `def test_dollar_paren_in_arg_rejected(self)`
+  - `test_newline_in_arg_rejected` (method, line 84) `def test_newline_in_arg_rejected(self)`
+  - `test_tool_that_exceeds_timeout_returns_tool_timeout` (method, line 96) `def test_tool_that_exceeds_timeout_returns_tool_timeout(self)`
+  - `test_tool_not_on_filesystem_returns_error` (method, line 111) `def test_tool_not_on_filesystem_returns_error(self)`
+  - `test_disallowed_tool_rejected` (method, line 130) `def test_disallowed_tool_rejected(self)`
+  - `test_empty_args_returns_error` (method, line 142) `def test_empty_args_returns_error(self)`
+  - `test_control_char_rejected_by_validation` (method, line 154) `def test_control_char_rejected_by_validation(self)`
+  - `test_nmap_version_query_succeeds` (method, line 160) `def test_nmap_version_query_succeeds(self)`
+  - `test_sha1_is_valid_hex` (method, line 169) `def test_sha1_is_valid_hex(self)`
+  - `test_confidence_in_bounds` (method, line 177) `def test_confidence_in_bounds(self)`
+  - `test_truncated_flag_when_output_exceeds_limit` (method, line 184) `def test_truncated_flag_when_output_exceeds_limit(self)`
+  - `test_error_result_has_fields` (method, line 197) `def test_error_result_has_fields(self)`
+  - `test_injection_error_has_fields` (method, line 216) `def test_injection_error_has_fields(self)`
+  - `__init__` (method, line 231) `def __init__(self, tmp_path, monkeypatch)`
+  - `run` (method, line 235) `def run(self, body)`
+  - `test_s7_secrets_never_reach_the_tool` (method, line 267) `def test_s7_secrets_never_reach_the_tool(self, script, monkeypatch)`
+  - `test_s8_endless_writer_is_cut_at_the_cap` (method, line 277) `def test_s8_endless_writer_is_cut_at_the_cap(self, script)`
+  - `test_output_exactly_at_the_cap_is_not_truncated` (method, line 286) `def test_output_exactly_at_the_cap_is_not_truncated(self, script)`
+  - `test_s9_timeout_kills_children` (method, line 291) `def test_s9_timeout_kills_children(self, script, tmp_path)`
+  - `test_s9_normal_exit_leaves_no_child` (method, line 298) `def test_s9_normal_exit_leaves_no_child(self, script, tmp_path)`
+  - `test_setuid_tool_that_cannot_be_killed_is_not_an_error` (method, line 305) `def test_setuid_tool_that_cannot_be_killed_is_not_an_error(self, script, monkeypatch)`
+  - `test_s10_stdin_is_empty` (method, line 316) `def test_s10_stdin_is_empty(self, script)`
+  - `test_s11_noisy_stderr_does_not_kill_the_tool` (method, line 321) `def test_s11_noisy_stderr_does_not_kill_the_tool(self, script)`
+  - `test_failure_keeps_stdout_and_stderr` (method, line 328) `def test_failure_keeps_stdout_and_stderr(self, script)`
+  - `test_failure_without_stderr_shows_the_last_line` (method, line 339) `def test_failure_without_stderr_shows_the_last_line(self, script, command, message)`
+  - `test_undecodable_output_is_replaced` (method, line 345) `def test_undecodable_output_is_replaced(self, script)`
+  - `test_stderr_of_a_successful_tool_is_not_an_error` (method, line 350) `def test_stderr_of_a_successful_tool_is_not_an_error(self, script)`
+  - `test_audit_hash_and_entities_describe_stdout` (method, line 355) `def test_audit_hash_and_entities_describe_stdout(self, script)`
+  - `test_confidence_is_bounded` (method, line 365) `def test_confidence_is_bounded(self, script)`
+  - `test_cwd_is_honoured` (method, line 373) `def test_cwd_is_honoured(self, script, tmp_path)`
+  - `test_tool_that_closes_its_pipes_still_times_out` (method, line 378) `def test_tool_that_closes_its_pipes_still_times_out(self, script)`
+  - `test_silent_tool_times_out_on_time` (method, line 385) `def test_silent_tool_times_out_on_time(self, script)`
+  - `test_default_and_maximum_timeout` (method, line 390) `def test_default_and_maximum_timeout(self, script, monkeypatch)`
+  - `test_own_session` (method, line 409) `def test_own_session(self, script)`
+  - `test_a_daemon_it_leaves_behind_is_killed` (method, line 415) `def test_a_daemon_it_leaves_behind_is_killed(self, script)`
+  - `test_a_daemon_from_before_is_left_alone` (method, line 419) `def test_a_daemon_from_before_is_left_alone(self, script)`
+  - `test_stdin_of_the_host_is_never_shared` (method, line 428) `def test_stdin_of_the_host_is_never_shared(self, script)`
+  - `test_output_buffered_at_exit_is_not_lost` (method, line 444) `def test_output_buffered_at_exit_is_not_lost(self)`
+  - `test_each_outcome_is_logged` (method, line 458) `def test_each_outcome_is_logged(self, script, caplog)`
+  - `test_missing_and_unrunnable_binaries_are_logged` (method, line 484) `def test_missing_and_unrunnable_binaries_are_logged(self, script, caplog, monkeypatch)`
+  - `test_messages` (method, line 502) `def test_messages(self, monkeypatch)`
+  - `test_each_pattern` (method, line 527) `def test_each_pattern(self, text, expected)`
+  - `refuse` (function, line 308) `def refuse(_pgid, _sig)`
+  - `fake` (function, line 395) `def fake(_cmd)`
+  - `broken` (function, line 487) `def broken()`
+- Depends on: `estorides_core/__init__.py`, `estorides_core/tool_runner.py`, `estorides_core/validation.py`
+
+## tests/test_transforms.py
+- Doc: BDD tests for spec/transforms.md — Maltego-style pivoting.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_mock_resolver` (function, line 10) `def _mock_resolver(monkeypatch, nodes, links, root_id)`
+  - `test_s1_ip_to_bgp_happy` (function, line 20) `def test_s1_ip_to_bgp_happy(monkeypatch)`
+  - `test_s2_empty_osiris_no_raise` (function, line 35) `def test_s2_empty_osiris_no_raise(monkeypatch)`
+  - `test_s3_unknown_transform_id` (function, line 47) `def test_s3_unknown_transform_id()`
+  - `test_s4_runner_exception_fail_closed` (function, line 53) `def test_s4_runner_exception_fail_closed()`
+  - `test_s5_rich_metadata_sorted` (function, line 67) `def test_s5_rich_metadata_sorted()`
+  - `test_s6_input_limits_and_stream_shape` (function, line 80) `def test_s6_input_limits_and_stream_shape()`
+  - `test_s7_yaml_transform_no_code` (function, line 96) `def test_s7_yaml_transform_no_code(monkeypatch, tmp_path)`
+  - `_repo_transforms_dir` (function, line 130) `def _repo_transforms_dir()`
+  - `test_s8_yaml_catalog_complete_and_substituted` (function, line 135) `def test_s8_yaml_catalog_complete_and_substituted()`
+  - `Fake` (class, line 13) `class Fake`
+  - `resolve` (method, line 14) `def resolve(self, t, v)`
+- Depends on: `estorides_core/intel_resolver.py`, `estorides_core/transforms.py`
+
+## tests/test_ui_professional.py
+- Doc: BDD tests for the ui_professional module (spec/ui_professional.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_render_index` (function, line 26) `def _render_index()`
+  - `_simulate_tiered_data` (function, line 38) `def _simulate_tiered_data()`
+  - `TestS1LoadingAnimation` (class, line 63) `class TestS1LoadingAnimation`
+  - `TestS2CriticalExpanded` (class, line 92) `class TestS2CriticalExpanded`
+  - `TestS3NoiseCollapsed` (class, line 118) `class TestS3NoiseCollapsed`
+  - `TestS4ToggleExpandCollapse` (class, line 142) `class TestS4ToggleExpandCollapse`
+  - `TestS5FallbackFlatView` (class, line 156) `class TestS5FallbackFlatView`
+  - `TestS6LoadingTimeout` (class, line 174) `class TestS6LoadingTimeout`
+  - `TestS7HoverEffect` (class, line 183) `class TestS7HoverEffect`
+  - `TestS8FadeInTransition` (class, line 196) `class TestS8FadeInTransition`
+  - `TestS9SecurityCSP` (class, line 210) `class TestS9SecurityCSP`
+  - `TestS10XSSSafe` (class, line 243) `class TestS10XSSSafe`
+  - `TestIntegrationTierPipeline` (class, line 261) `class TestIntegrationTierPipeline`
+  - `test_loading_elements_exist` (method, line 66) `def test_loading_elements_exist(self)`
+  - `test_loading_css_defined` (method, line 73) `def test_loading_css_defined(self)`
+  - `test_js_show_working_indicator_exists` (method, line 82) `def test_js_show_working_indicator_exists(self)`
+  - `test_critical_tier_data` (method, line 95) `def test_critical_tier_data(self)`
+  - `test_critical_css_classes_exist` (method, line 104) `def test_critical_css_classes_exist(self)`
+  - `test_noise_tier_data` (method, line 119) `def test_noise_tier_data(self)`
+  - `test_noise_css_classes_exist` (method, line 126) `def test_noise_css_classes_exist(self)`
+  - `test_js_toggle_function_exists` (method, line 133) `def test_js_toggle_function_exists(self)`
+  - `test_aria_attributes_in_js` (method, line 143) `def test_aria_attributes_in_js(self)`
+  - `test_toggle_uses_role_button` (method, line 148) `def test_toggle_uses_role_button(self)`
+  - `test_js_fallback_logic` (method, line 157) `def test_js_fallback_logic(self)`
+  - `test_tiers_missing_returns_empty` (method, line 162) `def test_tiers_missing_returns_empty(self)`
+  - `test_show_toast_exists` (method, line 175) `def test_show_toast_exists(self)`
+  - `test_tier_group_hover_css` (method, line 184) `def test_tier_group_hover_css(self)`
+  - `test_transition_on_tier_group` (method, line 188) `def test_transition_on_tier_group(self)`
+  - `test_fade_in_css_exists` (method, line 197) `def test_fade_in_css_exists(self)`
+  - `test_results_use_fade_in` (method, line 202) `def test_results_use_fade_in(self)`
+  - `test_no_inline_style_in_tier_badge` (method, line 211) `def test_no_inline_style_in_tier_badge(self)`
+  - `test_no_inline_style_in_template` (method, line 221) `def test_no_inline_style_in_template(self)`
+  - `test_no_onclick_attributes` (method, line 232) `def test_no_onclick_attributes(self)`
+  - `test_escape_html_function_exists` (method, line 244) `def test_escape_html_function_exists(self)`
+  - `test_escape_html_properly_defined` (method, line 248) `def test_escape_html_properly_defined(self)`
+  - `test_tier_label_uses_text_content` (method, line 253) `def test_tier_label_uses_text_content(self)`
+  - `test_tier_summary_accuracy` (method, line 262) `def test_tier_summary_accuracy(self)`
+  - `test_every_group_has_required_fields` (method, line 267) `def test_every_group_has_required_fields(self)`
+  - `test_scores_are_normalised` (method, line 279) `def test_scores_are_normalised(self)`
+- Depends on: `estorides_core/recon_fusion.py`, `estorides_core/search_telemetry.py`
+
+## tests/test_ui_visibility.py
+- Doc: Regression tests for the `hidden` attribute contract and output escaping.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_js` (function, line 21) `def _js()`
+  - `TestHiddenContract` (class, line 25) `class TestHiddenContract`
+  - `TestOutputEscaping` (class, line 54) `class TestOutputEscaping`
+  - `test_css_enforces_hidden` (method, line 26) `def test_css_enforces_hidden(self)`
+  - `test_setvisible_clears_hidden_attribute` (method, line 29) `def test_setvisible_clears_hidden_attribute(self)`
+  - `test_no_inline_display_reveal_of_hidden_overlays` (method, line 34) `def test_no_inline_display_reveal_of_hidden_overlays(self)`
+  - `test_tooltip_and_menu_use_setvisible` (method, line 47) `def test_tooltip_and_menu_use_setvisible(self)`
+  - `test_entity_list_escapes_type_and_source` (method, line 55) `def test_entity_list_escapes_type_and_source(self)`
+  - `test_fusion_detail_escapes_intel_level_and_lists` (method, line 60) `def test_fusion_detail_escapes_intel_level_and_lists(self)`
+
+## tests/test_user_catalog.py
+- Doc: BDD tests for user_catalog, the registry layers and the web slice.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `src` (function, line 16) `def src(name)`
+  - `reg` (function, line 26) `def reg(tmp_path)`
+  - `user_files` (function, line 36) `def user_files(reg)`
+  - `TestLayers` (class, line 40) `class TestLayers`
+  - `TestRefusals` (class, line 87) `class TestRefusals`
+  - `TestS7Secrets` (class, line 121) `class TestS7Secrets`
+  - `words` (function, line 161) `def words(call)`
+  - `TestWords` (class, line 168) `class TestWords`
+  - `TestQueries` (class, line 199) `class TestQueries`
+  - `TestYamlFolder` (class, line 231) `class TestYamlFolder`
+  - `TestWeb` (class, line 293) `class TestWeb`
+  - `test_loading_creates_nothing` (method, line 41) `def test_loading_creates_nothing(self, reg)`
+  - `test_s1_edit_makes_a_user_copy` (method, line 44) `def test_s1_edit_makes_a_user_copy(self, reg)`
+  - `test_s2_remove_restores_the_shipped_one` (method, line 53) `def test_s2_remove_restores_the_shipped_one(self, reg)`
+  - `test_s3_disable_and_enable` (method, line 60) `def test_s3_disable_and_enable(self, reg)`
+  - `test_new_source_is_deleted_for_good` (method, line 67) `def test_new_source_is_deleted_for_good(self, reg)`
+  - `test_s5_rename` (method, line 73) `def test_s5_rename(self, reg)`
+  - `test_broken_copy_keeps_the_shipped_one` (method, line 78) `def test_broken_copy_keeps_the_shipped_one(self, reg)`
+  - `test_s6_nothing_is_written` (method, line 93) `def test_s6_nothing_is_written(self, reg, data, replaces)`
+  - `test_rename_onto_an_existing_name` (method, line 101) `def test_rename_onto_an_existing_name(self, reg)`
+  - `test_shipped_cannot_be_removed` (method, line 107) `def test_shipped_cannot_be_removed(self, reg)`
+  - `test_unknown_name` (method, line 116) `def test_unknown_name(self, reg, call)`
+  - `test_shipped_key_only_to_its_own_host` (method, line 129) `def test_shipped_key_only_to_its_own_host(self, reg, tool)`
+  - `test_same_host_is_fine` (method, line 134) `def test_same_host_is_fine(self, reg)`
+  - `test_own_key_goes_anywhere` (method, line 137) `def test_own_key_goes_anywhere(self, reg)`
+  - `test_template_variables_are_secrets_too` (method, line 140) `def test_template_variables_are_secrets_too(self, reg)`
+  - `test_file_placed_by_hand` (method, line 144) `def test_file_placed_by_hand(self, reg)`
+  - `test_a_secret_is_found_anywhere_in_the_request` (method, line 154) `def test_a_secret_is_found_anywhere_in_the_request(self, reg, part)`
+  - `test_registry` (method, line 171) `def test_registry(self, reg)`
+  - `test_files` (method, line 182) `def test_files(self, tmp_path)`
+  - `test_repeated_name` (method, line 190) `def test_repeated_name(self, reg)`
+  - `test_bad_entries_do_not_hide_the_next_ones` (method, line 200) `def test_bad_entries_do_not_hide_the_next_ones(self, reg)`
+  - `test_by_category_and_filter` (method, line 207) `def test_by_category_and_filter(self, reg)`
+  - `test_summary` (method, line 214) `def test_summary(self, reg)`
+  - `test_registry_is_usable_before_and_without_loading` (method, line 224) `def test_registry_is_usable_before_and_without_loading(self, tmp_path)`
+  - `test_the_search_goes_through_every_file` (method, line 232) `def test_the_search_goes_through_every_file(self, tmp_path)`
+  - `test_fields_keep_their_order_and_accents` (method, line 240) `def test_fields_keep_their_order_and_accents(self, tmp_path)`
+  - `test_failed_write_leaves_everything_as_it_was` (method, line 246) `def test_failed_write_leaves_everything_as_it_was(self, tmp_path)`
+  - `test_private_file_and_backup` (method, line 254) `def test_private_file_and_backup(self, tmp_path)`
+  - `test_s4_other_documents_survive` (method, line 263) `def test_s4_other_documents_survive(self, tmp_path)`
+  - `test_put_replaces_the_entry_wherever_it_is` (method, line 271) `def test_put_replaces_the_entry_wherever_it_is(self, tmp_path)`
+  - `test_file_named_like_another_entry_is_not_lost` (method, line 277) `def test_file_named_like_another_entry_is_not_lost(self, tmp_path)`
+  - `test_unreadable_neighbour_is_ignored` (method, line 283) `def test_unreadable_neighbour_is_ignored(self, tmp_path)`
+  - `test_unsafe_name` (method, line 288) `def test_unsafe_name(self, tmp_path, name)`
+  - `client` (method, line 295) `def client(self, reg, monkeypatch)`
+  - `test_s8_every_route_needs_the_token` (method, line 304) `def test_s8_every_route_needs_the_token(self, client)`
+  - `test_create_edit_rename_disable_restore` (method, line 314) `def test_create_edit_rename_disable_restore(self, client, reg)`
+  - `test_yaml_text_and_export` (method, line 326) `def test_yaml_text_and_export(self, client)`
+  - `test_errors_are_explained` (method, line 337) `def test_errors_are_explained(self, client, body)`
+  - `test_unknown_and_shipped` (method, line 342) `def test_unknown_and_shipped(self, client)`
+  - `test_validate_writes_nothing` (method, line 351) `def test_validate_writes_nothing(self, client, reg)`
+  - `test_schema_and_page` (method, line 358) `def test_schema_and_page(self, client)`
+- Depends on: `estorides_core/source_loader.py`, `estorides_core/source_schema.py`, `estorides_core/user_catalog.py`, `estorides_web.py`
+
+## tests/test_user_guide.py
+- Doc: What the guide, the skill and the README promise must be true.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `registry` (function, line 22) `def registry(tmp_path)`
+  - `test_five_examples_can_be_saved_from_the_page` (function, line 28) `def test_five_examples_can_be_saved_from_the_page(registry)`
+  - `test_the_profile_example_works_with_them` (function, line 34) `def test_the_profile_example_works_with_them(registry, tmp_path)`
+  - `test_skill_templates` (function, line 45) `def test_skill_templates(registry)`
+  - `test_readme_counts` (function, line 50) `def test_readme_counts(registry)`
+  - `test_no_one_is_told_to_trust_a_shell` (function, line 61) `def test_no_one_is_told_to_trust_a_shell(registry)`
+- Depends on: `estorides_core/config.py`, `estorides_core/profiles.py`, `estorides_core/source_loader.py`
+
+## tests/test_vuln_correlation.py
+- Doc: ATDD + BDD tests for estorides_core.vuln_correlation.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_make_tech` (function, line 16) `def _make_tech(name, version)`
+  - `TestNginxCveMatch` (class, line 21) `class TestNginxCveMatch`
+  - `TestMetasploitAvailable` (class, line 31) `class TestMetasploitAvailable`
+  - `TestUnknownTechnology` (class, line 41) `class TestUnknownTechnology`
+  - `TestDefaultCredentials` (class, line 50) `class TestDefaultCredentials`
+  - `TestCriticalPrioritised` (class, line 62) `class TestCriticalPrioritised`
+  - `TestNoVersionMatch` (class, line 71) `class TestNoVersionMatch`
+  - `TestAttackReadiness` (class, line 81) `class TestAttackReadiness`
+  - `TestLocalCveLookup` (class, line 94) `class TestLocalCveLookup`
+  - `test_returns_cves_for_nginx` (method, line 22) `def test_returns_cves_for_nginx(self)`
+  - `test_apache_struts_has_metasploit` (method, line 32) `def test_apache_struts_has_metasploit(self)`
+  - `test_unknown_tech_returns_empty` (method, line 42) `def test_unknown_tech_returns_empty(self)`
+  - `test_jenkins_has_default_admin` (method, line 51) `def test_jenkins_has_default_admin(self)`
+  - `test_most_critical_is_highest_cvss` (method, line 63) `def test_most_critical_is_highest_cvss(self)`
+  - `test_no_version_reduces_confidence` (method, line 72) `def test_no_version_reduces_confidence(self)`
+  - `test_exploit_available_increases_score` (method, line 82) `def test_exploit_available_increases_score(self)`
+  - `test_known_tech_in_local_table` (method, line 95) `def test_known_tech_in_local_table(self)`
+- Depends on: `estorides_core/vuln_correlation.py`
+
+## tests/test_web_helpers.py
+- Doc: BDD tests for the web-layer decorators/helpers extracted from `create_app`.  - WH1: `_provides`...
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_app` (function, line 17) `def _app()`
+  - `TestWH1Missing` (class, line 24) `class TestWH1Missing`
+  - `TestWH2Present` (class, line 39) `class TestWH2Present`
+  - `TestWH3Ordering` (class, line 54) `class TestWH3Ordering`
+  - `TestWH4Sse` (class, line 72) `class TestWH4Sse`
+  - `test_missing_service_edges_503` (method, line 25) `def test_missing_service_edges_503(self)`
+  - `test_present_service_passes` (method, line 40) `def test_present_service_passes(self)`
+  - `test_guard_runs_after_auth` (method, line 55) `def test_guard_runs_after_auth(self)`
+  - `test_sse_headers` (method, line 73) `def test_sse_headers(self)`
+  - `view` (function, line 31) `def view()`
+  - `view` (function, line 46) `def view()`
+  - `view` (function, line 63) `def view()`
+  - `stream` (function, line 77) `def stream()`
+- Depends on: `estorides_core/web_security.py`, `estorides_web.py`
+
+## tests/test_web_tools_blueprint.py
+- Doc: M5 RED tests: tools blueprint slice.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_tools_rules_present` (function, line 5) `def test_tools_rules_present()`
+  - `test_blueprint_registered` (function, line 16) `def test_blueprint_registered()`
+  - `test_unknown_tool_install_reaches_view` (function, line 23) `def test_unknown_tool_install_reaches_view()`
+  - `test_install_route_rejects_bad_binary` (function, line 34) `def test_install_route_rejects_bad_binary()`
+- Depends on: `estorides_web.py`
+

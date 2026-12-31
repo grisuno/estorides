@@ -1,5 +1,93 @@
-# Subsystem: tests (page 3 of 5)
+# Subsystem: tests (page 3 of 6)
 Previous: [KB_tests_p2.md](KB_tests_p2.md)
+
+## tests/test_lan_bundle.py
+- Doc: BDD tests for lan_bundle (spec/lan_bundle.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `_devs` (function, line 9) `def _devs()`
+  - `test_s1_bundle_graph_and_lazyown` (function, line 28) `def test_s1_bundle_graph_and_lazyown()`
+  - `test_s2_empty` (function, line 37) `def test_s2_empty()`
+  - `test_s3_stem_traversal_sanitized` (function, line 43) `def test_s3_stem_traversal_sanitized()`
+  - `test_s4_stix_shapes` (function, line 47) `def test_s4_stix_shapes()`
+  - `test_s5_write_atomic` (function, line 53) `def test_s5_write_atomic(tmp_path)`
+  - `test_s6_error_dir` (function, line 68) `def test_s6_error_dir(tmp_path)`
+  - `test_s7_scope_tagged` (function, line 75) `def test_s7_scope_tagged()`
+  - `test_s8_deterministic` (function, line 81) `def test_s8_deterministic()`
+- Depends on: `estorides_core/__init__.py`, `estorides_core/lan_inventory.py`
+
+## tests/test_lan_inventory.py
+- Doc: BDD tests for lan_inventory (spec/lan_inventory.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_s1_arp_parses` (function, line 6) `def test_s1_arp_parses()`
+  - `test_s2_dhcp_parses_hostname` (function, line 13) `def test_s2_dhcp_parses_hostname()`
+  - `test_s3_merge_same_mac` (function, line 19) `def test_s3_merge_same_mac()`
+  - `test_s4_merge_no_mac_by_ip` (function, line 33) `def test_s4_merge_no_mac_by_ip()`
+  - `test_s5_garbage_empty` (function, line 46) `def test_s5_garbage_empty()`
+  - `test_s6_public_dropped` (function, line 51) `def test_s6_public_dropped()`
+  - `test_s7_mac_formats_equal` (function, line 58) `def test_s7_mac_formats_equal()`
+  - `test_s9_dead_entries_dropped` (function, line 64) `def test_s9_dead_entries_dropped()`
+  - `test_s10_nmap_xml` (function, line 99) `def test_s10_nmap_xml()`
+  - `test_s11_nmap_grepable` (function, line 107) `def test_s11_nmap_grepable()`
+  - `test_s12_dispatch_tags_source` (function, line 114) `def test_s12_dispatch_tags_source()`
+  - `test_s13_hostile_xml_rejected` (function, line 125) `def test_s13_hostile_xml_rejected()`
+  - `test_s10_cross_source_fold` (function, line 130) `def test_s10_cross_source_fold()`
+  - `test_s8_contact_map` (function, line 144) `def test_s8_contact_map()`
+- Depends on: `estorides_core/__init__.py`
+
+## tests/test_lan_policy.py
+- Doc: BDD tests for lan_policy (spec/lan_policy.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_s1_passive_allowed_with_consent` (function, line 6) `def test_s1_passive_allowed_with_consent()`
+  - `test_s2_active_allowed_on_triple_gate` (function, line 16) `def test_s2_active_allowed_on_triple_gate(monkeypatch)`
+  - `test_s3_checkbox_without_env_ceiling_denies_active` (function, line 27) `def test_s3_checkbox_without_env_ceiling_denies_active(monkeypatch)`
+  - `test_s4_valid_private_scope_echoes` (function, line 37) `def test_s4_valid_private_scope_echoes()`
+  - `test_s5_no_consent_blocks_even_passive` (function, line 49) `def test_s5_no_consent_blocks_even_passive()`
+  - `test_s6_public_scope_blocked` (function, line 58) `def test_s6_public_scope_blocked()`
+  - `test_s7_truthy_string_consent_blocked` (function, line 70) `def test_s7_truthy_string_consent_blocked()`
+  - `test_s8_unknown_contact_denied_and_capped` (function, line 79) `def test_s8_unknown_contact_denied_and_capped()`
+- Depends on: `estorides_core/__init__.py`
+
+## tests/test_lan_runner.py
+- Doc: BDD tests for lan_runner (spec/lan_runner.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_s1_passive_injected` (function, line 10) `def test_s1_passive_injected(tmp_path)`
+  - `test_s2_no_consent_refused` (function, line 22) `def test_s2_no_consent_refused(tmp_path)`
+  - `test_s3_bad_scope_refused` (function, line 32) `def test_s3_bad_scope_refused(tmp_path)`
+  - `test_s4_degrade_active` (function, line 41) `def test_s4_degrade_active(tmp_path, monkeypatch)`
+  - `test_s5_active_injected` (function, line 53) `def test_s5_active_injected(tmp_path, monkeypatch)`
+  - `_FakeToolResult` (class, line 63) `class _FakeToolResult`
+  - `test_s9_tool_order` (function, line 69) `def test_s9_tool_order()`
+  - `test_s6_empty_readers` (function, line 102) `def test_s6_empty_readers(tmp_path)`
+  - `test_s7_scope_auto` (function, line 112) `def test_s7_scope_auto(tmp_path)`
+  - `test_s8_no_scope_found` (function, line 121) `def test_s8_no_scope_found(tmp_path)`
+  - `__init__` (method, line 64) `def __init__(self, exit_code, stdout)`
+  - `ok_nmap` (function, line 74) `def ok_nmap(tool, args)`
+  - `fail_then_arp` (function, line 81) `def fail_then_arp(tool, args)`
+  - `both_fail` (function, line 93) `def both_fail(tool, args)`
+- Depends on: `estorides_core/__init__.py`, `estorides_core/tool_runner.py`
+
+## tests/test_lan_scope.py
+- Doc: BDD tests for lan_scope (spec/lan_scope.md).
+- Layer: testing
+- Language: py
+- Symbols:
+  - `test_s1_v4_parses_to_network` (function, line 6) `def test_s1_v4_parses_to_network()`
+  - `test_s2_v6_ula_accepted` (function, line 13) `def test_s2_v6_ula_accepted()`
+  - `test_s3_mixed_keeps_private_only` (function, line 18) `def test_s3_mixed_keeps_private_only()`
+  - `test_s4_garbage_returns_none` (function, line 29) `def test_s4_garbage_returns_none()`
+  - `test_s5_public_returns_none` (function, line 33) `def test_s5_public_returns_none()`
+  - `test_s6_wide_scope_rejected` (function, line 37) `def test_s6_wide_scope_rejected()`
+  - `test_s7_empty_default_none` (function, line 41) `def test_s7_empty_default_none()`
+  - `test_s8_reader_fail_soft` (function, line 45) `def test_s8_reader_fail_soft(monkeypatch)`
+- Depends on: `estorides_core/__init__.py`
 
 ## tests/test_lan_web.py
 - Doc: BDD tests for lan_web (spec/lan_web.md).
@@ -18,6 +106,8 @@ Previous: [KB_tests_p2.md](KB_tests_p2.md)
   - `test_s10_scope_payload` (function, line 66) `def test_s10_scope_payload()`
   - `test_s11_active_intent_permitted` (function, line 74) `def test_s11_active_intent_permitted(monkeypatch)`
   - `test_s8_scope_echo_normalized` (function, line 84) `def test_s8_scope_echo_normalized()`
+  - `test_s12_public_host_is_not_lan` (function, line 92) `def test_s12_public_host_is_not_lan()`
+  - `test_s13_public_range_stays_gated` (function, line 97) `def test_s13_public_range_stays_gated()`
 - Depends on: `estorides_core/__init__.py`
 
 ## tests/test_map_basemap.py
@@ -138,7 +228,9 @@ Previous: [KB_tests_p2.md](KB_tests_p2.md)
   - `test_metrics_label_sanitised_no_newline` (function, line 44) `def test_metrics_label_sanitised_no_newline()`
   - `test_json_logs_opt_in_and_legacy` (function, line 61) `def test_json_logs_opt_in_and_legacy()`
   - `test_metrics_thread_safe` (function, line 74) `def test_metrics_thread_safe()`
-- Depends on: `estorides_core/ops_observability.py`
+  - `test_readyz_counts_the_loaded_sources` (function, line 93) `def test_readyz_counts_the_loaded_sources(monkeypatch)`
+  - `test_saved_graph_keeps_its_type` (function, line 101) `def test_saved_graph_keeps_its_type(tmp_path)`
+- Depends on: `estorides_core/knowledge_graph.py`, `estorides_core/ops_observability.py`, `estorides_web.py`
 
 ## tests/test_opsec_contact.py
 - Doc: BDD tests for operator-OPSEC contact classification + passive-only filter.
@@ -172,9 +264,11 @@ Previous: [KB_tests_p2.md](KB_tests_p2.md)
   - `test_exception_becomes_error_observation` (function, line 33) `def test_exception_becomes_error_observation()`
   - `test_bad_shape_becomes_error_observation` (function, line 41) `def test_bad_shape_becomes_error_observation()`
   - `test_mixed_http_and_system_app_keep_own_source` (function, line 47) `def test_mixed_http_and_system_app_keep_own_source()`
-  - `test_execute_source_forwards_on_done_to_system_app` (function, line 56) `def test_execute_source_forwards_on_done_to_system_app()`
-  - `test_system_app_failure_fires_on_done` (function, line 67) `def test_system_app_failure_fires_on_done()`
-  - `go` (function, line 68) `def go()`
+  - `test_system_app_failure_fires_on_done` (function, line 56) `def test_system_app_failure_fires_on_done()`
+  - `test_a_point_fills_lat_and_lon` (function, line 71) `def test_a_point_fills_lat_and_lon()`
+  - `go` (function, line 57) `def go()`
+  - `Client` (class, line 74) `class Client`
+  - `fetch` (method, line 75) `def fetch(self, method, url)`
 - Depends on: `estorides_core/__init__.py`
 
 ## tests/test_pagination.py
@@ -287,6 +381,43 @@ Previous: [KB_tests_p2.md](KB_tests_p2.md)
   - `test_passwords_not_in_serialised_output` (method, line 129) `def test_passwords_not_in_serialised_output(self)`
 - Depends on: `estorides_core/people_intel.py`
 
+## tests/test_plate_osint.py
+- Doc: BDD tests for spec/plate_osint.md — patentes, fuentes y loop autónomo.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `registry` (function, line 30) `def registry()`
+  - `_select` (function, line 36) `def _select(reg, query_type)`
+  - `TestPlateParsing` (class, line 42) `class TestPlateParsing`
+  - `TestPlateSources` (class, line 108) `class TestPlateSources`
+  - `_LoopRunner` (class, line 264) `class _LoopRunner`
+  - `TestAutonomousLoop` (class, line 284) `class TestAutonomousLoop`
+  - `test_s1_cl_explicit_and_normalised` (method, line 43) `def test_s1_cl_explicit_and_normalised(self)`
+  - `test_s1_country_formats` (method, line 60) `def test_s1_country_formats(self, text, country, normalized)`
+  - `test_s2_auto_detect_and_ambiguity` (method, line 65) `def test_s2_auto_detect_and_ambiguity(self)`
+  - `test_s3_invalid_inputs_are_none` (method, line 74) `def test_s3_invalid_inputs_are_none(self)`
+  - `test_s3_existing_types_do_not_regress` (method, line 83) `def test_s3_existing_types_do_not_regress(self)`
+  - `test_query_normalisation_to_plate_type` (method, line 95) `def test_query_normalisation_to_plate_type(self)`
+  - `test_selector_types_include_new_kinds` (method, line 104) `def test_selector_types_include_new_kinds(self)`
+  - `test_sources_load_and_are_passive` (method, line 109) `def test_sources_load_and_are_passive(self, registry)`
+  - `test_s4_plate_only_routes_to_plate_sources` (method, line 123) `def test_s4_plate_only_routes_to_plate_sources(self, registry)`
+  - `test_s7_key_env_enables_source_without_include_paid` (method, line 131) `def test_s7_key_env_enables_source_without_include_paid(self, registry, monkeypatch)`
+  - `test_s6_vehicle_payload_extracts_owner_contacts` (method, line 142) `def test_s6_vehicle_payload_extracts_owner_contacts(self)`
+  - `test_s6_patenteschile_flat_payload` (method, line 169) `def test_s6_patenteschile_flat_payload(self)`
+  - `test_consulta_envelope_parses_vehicle` (method, line 178) `def test_consulta_envelope_parses_vehicle(self)`
+  - `test_publication_filter_and_key` (method, line 194) `def test_publication_filter_and_key(self)`
+  - `test_publication_fetch_filters_only_requested_plate` (method, line 210) `def test_publication_fetch_filters_only_requested_plate(self)`
+  - `test_orchestrator_plate_publication_observation` (method, line 232) `def test_orchestrator_plate_publication_observation(self, monkeypatch)`
+  - `test_parser_vehicle_is_total` (method, line 258) `def test_parser_vehicle_is_total(self)`
+  - `__init__` (method, line 265) `def __init__(self)`
+  - `run` (method, line 268) `def run(self, query)`
+  - `test_s5_full_policy_pivots_plate_to_owner_to_contacts` (method, line 285) `def test_s5_full_policy_pivots_plate_to_owner_to_contacts(self)`
+  - `_Client` (class, line 211) `class _Client`
+  - `fake` (function, line 235) `def fake(_client, plate)`
+  - `__init__` (method, line 212) `def __init__(self)`
+  - `fetch` (method, line 215) `def fetch(self, method, url)`
+- Depends on: `estorides_core/config.py`, `estorides_core/entity_extraction.py`, `estorides_core/orchestrator.py`, `estorides_core/parsers.py`, `estorides_core/pivot_engine.py`, `estorides_core/plate.py`, `estorides_core/plate_web.py`, `estorides_core/source_loader.py`, `estorides_core/source_schema.py`, `estorides_core/validation.py`
+
 ## tests/test_probabilistic_fusion.py
 - Doc: BDD + property tests for probabilistic fusion.
 - Layer: testing
@@ -320,171 +451,6 @@ Previous: [KB_tests_p2.md](KB_tests_p2.md)
   - `test_get_entity_nonexistent` (method, line 333) `def test_get_entity_nonexistent(self)`
   - `test_open_store_closes_gracefully` (method, line 340) `def test_open_store_closes_gracefully(self)`
 - Depends on: `estorides_core/fusion_store.py`
-
-## tests/test_query_intent.py
-- Doc: M1 RED tests: query intent v2.
-- Layer: testing
-- Language: py
-- Symbols:
-  - `test_phone` (function, line 7) `def test_phone()`
-  - `test_mac` (function, line 12) `def test_mac()`
-  - `test_at_handle` (function, line 17) `def test_at_handle()`
-  - `test_url_normalises_to_host` (function, line 22) `def test_url_normalises_to_host()`
-  - `test_btc_uppercase_bech32` (function, line 27) `def test_btc_uppercase_bech32()`
-  - `test_backward_compat` (function, line 31) `def test_backward_compat()`
-- Depends on: `estorides_core/entity_extraction.py`
-
-## tests/test_recon_fusion.py
-- Doc: BDD tests for the recon_fusion module (Modulo 2g).
-- Layer: testing
-- Language: py
-- Symbols:
-  - `_observation` (function, line 14) `def _observation(source, category, parser, status, parsed)`
-  - `_entity` (function, line 31) `def _entity(etype, value, confidence, sources)`
-  - `TestS1CriticalCorroborated` (class, line 46) `class TestS1CriticalCorroborated`
-  - `TestS2TwoReliableSources` (class, line 65) `class TestS2TwoReliableSources`
-  - `TestS3SingleHighReliability` (class, line 82) `class TestS3SingleHighReliability`
-  - `TestS4SingleLowReliability` (class, line 102) `class TestS4SingleLowReliability`
-  - `TestS5EmptyInput` (class, line 117) `class TestS5EmptyInput`
-  - `TestS6DirectMatchBoost` (class, line 130) `class TestS6DirectMatchBoost`
-  - `TestS7EmptyQuery` (class, line 147) `class TestS7EmptyQuery`
-  - `TestS8BadConfig` (class, line 157) `class TestS8BadConfig`
-  - `TestS9NoneObservations` (class, line 173) `class TestS9NoneObservations`
-  - `TestS10EntityWithoutType` (class, line 183) `class TestS10EntityWithoutType`
-  - `TestS11Dedup` (class, line 195) `class TestS11Dedup`
-  - `TestS12Ordering` (class, line 212) `class TestS12Ordering`
-  - `TestIntegrationMultiEntity` (class, line 227) `class TestIntegrationMultiEntity`
-  - `TestFusionResultDataclass` (class, line 252) `class TestFusionResultDataclass`
-  - `TestRelevanceTierEnum` (class, line 267) `class TestRelevanceTierEnum`
-  - `test_critical_with_5_sources` (method, line 49) `def test_critical_with_5_sources(self)`
-  - `test_two_reliable_sources_critical` (method, line 68) `def test_two_reliable_sources_critical(self)`
-  - `test_single_a_source_is_medium` (method, line 85) `def test_single_a_source_is_medium(self)`
-  - `test_single_f_source_is_noise` (method, line 105) `def test_single_f_source_is_noise(self)`
-  - `test_empty_observations_and_entities` (method, line 120) `def test_empty_observations_and_entities(self)`
-  - `test_direct_match_boosts_score` (method, line 133) `def test_direct_match_boosts_score(self)`
-  - `test_empty_query_raises` (method, line 150) `def test_empty_query_raises(self)`
-  - `test_bad_thresholds_raise` (method, line 160) `def test_bad_thresholds_raise(self)`
-  - `test_none_observations_safe` (method, line 176) `def test_none_observations_safe(self)`
-  - `test_entity_without_type_ignored` (method, line 186) `def test_entity_without_type_ignored(self)`
-  - `test_identical_observations_deduped` (method, line 198) `def test_identical_observations_deduped(self)`
-  - `test_tier_ordered_by_score` (method, line 215) `def test_tier_ordered_by_score(self)`
-  - `test_mixed_entities_across_tiers` (method, line 230) `def test_mixed_entities_across_tiers(self)`
-  - `test_fusion_result_serialisable` (method, line 255) `def test_fusion_result_serialisable(self)`
-  - `test_enum_members` (method, line 270) `def test_enum_members(self)`
-  - `test_enum_order_list` (method, line 277) `def test_enum_order_list(self)`
-- Depends on: `estorides_core/config.py`, `estorides_core/recon_fusion.py`
-
-## tests/test_recon_report.py
-- Doc: ATDD + BDD tests for estorides_export.recon_report.
-- Layer: testing
-- Language: py
-- Symbols:
-  - `_make_meta` (function, line 18) `def _make_meta()`
-  - `TestFullReport` (class, line 28) `class TestFullReport`
-  - `TestExecutiveSummaryFindings` (class, line 42) `class TestExecutiveSummaryFindings`
-  - `TestMinimalReport` (class, line 57) `class TestMinimalReport`
-  - `TestTlpClassification` (class, line 72) `class TestTlpClassification`
-  - `TestRecommendationsOrdered` (class, line 98) `class TestRecommendationsOrdered`
-  - `TestCredentialsRedacted` (class, line 106) `class TestCredentialsRedacted`
-  - `TestSubdomainTree` (class, line 119) `class TestSubdomainTree`
-  - `TestSingleFindingReport` (class, line 133) `class TestSingleFindingReport`
-  - `test_contains_all_sections` (method, line 29) `def test_contains_all_sections(self)`
-  - `test_mentions_critical_findings` (method, line 43) `def test_mentions_critical_findings(self)`
-  - `test_minimal_report_with_no_findings` (method, line 58) `def test_minimal_report_with_no_findings(self)`
-  - `test_tlp_amber_in_header` (method, line 73) `def test_tlp_amber_in_header(self)`
-  - `test_classification_propagates_to_exec_summary` (method, line 81) `def test_classification_propagates_to_exec_summary(self)`
-  - `test_critical_first` (method, line 99) `def test_critical_first(self)`
-  - `test_aws_key_redacted` (method, line 107) `def test_aws_key_redacted(self)`
-  - `test_password_redacted` (method, line 112) `def test_password_redacted(self)`
-  - `test_ascii_tree_generated` (method, line 120) `def test_ascii_tree_generated(self)`
-  - `test_single_finding_prominent` (method, line 134) `def test_single_finding_prominent(self)`
-- Depends on: `estorides_export/recon_report.py`
-
-## tests/test_reliability_scoring.py
-- Doc: ATDD + BDD tests for estorides_core.reliability_scoring.
-- Layer: testing
-- Language: py
-- Symbols:
-  - `TestHappyPathHighReliabilityCorroboratedFresh` (class, line 47) `class TestHappyPathHighReliabilityCorroboratedFresh`
-  - `TestUnknownSourceFallsBackToDefault` (class, line 111) `class TestUnknownSourceFallsBackToDefault`
-  - `TestZeroCorroborationYieldsZeroScore` (class, line 171) `class TestZeroCorroborationYieldsZeroScore`
-  - `TestVeryOldObservationDecaysToZero` (class, line 190) `class TestVeryOldObservationDecaysToZero`
-  - `TestInvalidInputRaisesValueError` (class, line 227) `class TestInvalidInputRaisesValueError`
-  - `TestHostileSourceNameIsHandledSafely` (class, line 272) `class TestHostileSourceNameIsHandledSafely`
-  - `TestMergeReliableBeatsLessReliable` (class, line 301) `class TestMergeReliableBeatsLessReliable`
-  - `TestMergeUnreliableCannotRaise` (class, line 368) `class TestMergeUnreliableCannotRaise`
-  - `TestDeterminism` (class, line 414) `class TestDeterminism`
-  - `TestBoundedSmoke` (class, line 455) `class TestBoundedSmoke`
-  - `TestSourceHierarchyPrimaryBeatsSecondaryBeatsTertiary` (class, line 485) `class TestSourceHierarchyPrimaryBeatsSecondaryBeatsTertiary`
-  - `TestSourceHierarchyPrimaryCBeatsTertiaryA` (class, line 552) `class TestSourceHierarchyPrimaryCBeatsTertiaryA`
-  - `TestSourceTypeFromName` (class, line 596) `class TestSourceTypeFromName`
-  - `TestSourceHierarchyInMerge` (class, line 630) `class TestSourceHierarchyInMerge`
-  - `TestSourceTypeWeightsBounded` (class, line 664) `class TestSourceTypeWeightsBounded`
-  - `TestReliabilityWeightHelpers` (class, line 694) `class TestReliabilityWeightHelpers`
-  - `test_score_in_high_band` (method, line 50) `def test_score_in_high_band(self)`
-  - `test_reliability_weight_is_one` (method, line 69) `def test_reliability_weight_is_one(self)`
-  - `test_freshness_weight_is_one_when_age_zero` (method, line 78) `def test_freshness_weight_is_one_when_age_zero(self)`
-  - `test_corroboration_weight_matches_log10` (method, line 88) `def test_corroboration_weight_matches_log10(self)`
-  - `test_credibility_weight_for_probably_true` (method, line 97) `def test_credibility_weight_for_probably_true(self)`
-  - `test_unknown_source_returns_default` (method, line 122) `def test_unknown_source_returns_default(self, name)`
-  - `test_unknown_source_produces_weak_score_with_one_corroboration` (method, line 128) `def test_unknown_source_produces_weak_score_with_one_corroboration(self)`
-  - `test_unknown_source_with_many_corroborators_reaches_high_band` (method, line 148) `def test_unknown_source_with_many_corroborators_reaches_high_band(self)`
-  - `test_zero_corroboration_collapses_score` (method, line 174) `def test_zero_corroboration_collapses_score(self)`
-  - `test_one_year_old_with_low_corroboration_decays` (method, line 193) `def test_one_year_old_with_low_corroboration_decays(self)`
-  - `test_freshness_is_monotonically_decreasing` (method, line 206) `def test_freshness_is_monotonically_decreasing(self)`
-  - `test_negative_corroboration_count_raises` (method, line 230) `def test_negative_corroboration_count_raises(self)`
-  - `test_negative_observation_age_raises` (method, line 237) `def test_negative_observation_age_raises(self)`
-  - `test_base_confidence_out_of_range_raises` (method, line 245) `def test_base_confidence_out_of_range_raises(self, bad)`
-  - `test_half_life_zero_raises` (method, line 252) `def test_half_life_zero_raises(self)`
-  - `test_half_life_negative_raises` (method, line 260) `def test_half_life_negative_raises(self)`
-  - `test_hostile_name_does_not_raise` (method, line 290) `def test_hostile_name_does_not_raise(self, hostile)`
-  - `test_new_a_source_raises_score` (method, line 304) `def test_new_a_source_raises_score(self)`
-  - `test_merge_takes_max_of_existing_and_new` (method, line 321) `def test_merge_takes_max_of_existing_and_new(self)`
-  - `test_merge_keeps_existing_when_new_is_weaker` (method, line 337) `def test_merge_keeps_existing_when_new_is_weaker(self)`
-  - `test_merge_result_is_always_bounded` (method, line 352) `def test_merge_result_is_always_bounded(self)`
-  - `test_f_source_against_strong_existing_keeps_existing` (method, line 371) `def test_f_source_against_strong_existing_keeps_existing(self)`
-  - `test_merge_existing_out_of_range_raises` (method, line 386) `def test_merge_existing_out_of_range_raises(self)`
-  - `test_merge_new_observation_out_of_range_raises` (method, line 398) `def test_merge_new_observation_out_of_range_raises(self)`
-  - `test_compute_confidence_is_pure` (method, line 417) `def test_compute_confidence_is_pure(self)`
-  - `test_merge_confidence_is_pure` (method, line 430) `def test_merge_confidence_is_pure(self)`
-  - `test_reliability_weights_match_nato_admiralty` (method, line 458) `def test_reliability_weights_match_nato_admiralty(self)`
-  - `test_credibility_weights_match_nato_admiralty` (method, line 467) `def test_credibility_weights_match_nato_admiralty(self)`
-  - `test_default_half_life_is_thirty_days` (method, line 475) `def test_default_half_life_is_thirty_days(self)`
-  - `test_default_credibility_is_cannot_be_judged` (method, line 478) `def test_default_credibility_is_cannot_be_judged(self)`
-  - `test_primary_tertiary_score_order` (method, line 488) `def test_primary_tertiary_score_order(self)`
-  - `test_primary_weight_is_one` (method, line 521) `def test_primary_weight_is_one(self)`
-  - `test_secondary_weight_is_085` (method, line 530) `def test_secondary_weight_is_085(self)`
-  - `test_tertiary_weight_is_060` (method, line 539) `def test_tertiary_weight_is_060(self)`
-  - `test_primary_c_beats_tertiary_a` (method, line 555) `def test_primary_c_beats_tertiary_a(self)`
-  - `test_primary_c_weight` (method, line 582) `def test_primary_c_weight(self)`
-  - `test_rdap_is_primary` (method, line 599) `def test_rdap_is_primary(self)`
-  - `test_leakcheck_is_tertiary` (method, line 602) `def test_leakcheck_is_tertiary(self)`
-  - `test_wikidata_is_secondary` (method, line 605) `def test_wikidata_is_secondary(self)`
-  - `test_shodan_is_secondary` (method, line 608) `def test_shodan_is_secondary(self)`
-  - `test_unknown_falls_back_to_default` (method, line 611) `def test_unknown_falls_back_to_default(self)`
-  - `test_none_falls_back` (method, line 614) `def test_none_falls_back(self)`
-  - `test_empty_falls_back` (method, line 617) `def test_empty_falls_back(self)`
-  - `test_hostile_input_does_not_raise` (method, line 620) `def test_hostile_input_does_not_raise(self)`
-  - `test_new_primary_raises_score` (method, line 633) `def test_new_primary_raises_score(self)`
-  - `test_new_tertiary_does_not_raise_weak_existing` (method, line 646) `def test_new_tertiary_does_not_raise_weak_existing(self)`
-  - `test_source_type_weights_are_exact` (method, line 667) `def test_source_type_weights_are_exact(self)`
-  - `test_primary_always_gives_one` (method, line 672) `def test_primary_always_gives_one(self)`
-  - `test_tertiary_always_gives_060` (method, line 681) `def test_tertiary_always_gives_060(self)`
-  - `test_known_source_letter` (method, line 698) `def test_known_source_letter(self)`
-  - `test_unknown_source_falls_back_to_default` (method, line 703) `def test_unknown_source_falls_back_to_default(self)`
-  - `test_override_wins` (method, line 708) `def test_override_wins(self)`
-  - `test_invalid_override_falls_back` (method, line 711) `def test_invalid_override_falls_back(self)`
-  - `test_letter_helper` (method, line 716) `def test_letter_helper(self)`
-- Depends on: `estorides_core/reliability_scoring.py`
-
-## tests/test_retry_policy.py
-- Doc: Retry policy BDD.
-- Layer: testing
-- Language: py
-- Symbols:
-  - `test_delays_geometric_and_capped` (function, line 5) `def test_delays_geometric_and_capped()`
-  - `test_client_defaults_to_central_policy` (function, line 14) `def test_client_defaults_to_central_policy()`
-- Depends on: `estorides_core/__init__.py`, `estorides_core/config.py`
 
 
 Next: [KB_tests_p4.md](KB_tests_p4.md)

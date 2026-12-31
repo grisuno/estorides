@@ -920,6 +920,39 @@
                 </div>
             </div>
 
+            <!-- plate_osint -->
+            <div class="card mb-3 border-success">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span><code>plate_osint</code> &middot; patentes + loop autónomo
+                        <span class="badge badge-success ml-2">closed 2026-12-31</span>
+                    </span>
+                    <span>
+                        <span class="badge badge-spec">spec</span>
+                        <span class="badge badge-test">24 BDD</span>
+                        <span class="badge badge-property">2 properties &middot; 1000 ex.</span>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        Patente de Chile o de otro país (<code>CL:BBBB11</code>,
+                        <code>AR:AB123CD</code>, <code>ES:1234ABC</code>,
+                        <code>BR:ABC1D23</code>, ...) normalizada y enrutada a
+                        <code>sources/22_vehicle/</code>. Extrae propietario,
+                        teléfono, correo y web, y el pivote recursivo sigue
+                        <b>plate &rarr; person &rarr; phone/email/web</b>.
+                        <code>estorides pivot</code> corre el loop desde la CLI;
+                        LazyOwn lo alimenta al grafo y a
+                        <code>world_model.json</code> con <code>estorides_plate</code>.
+                    </p>
+                    <p>
+                        <a href="../spec/plate_osint.md">spec</a> &middot;
+                        <a href="../tests/test_plate_osint.py">tests</a> &middot;
+                        <a href="../tests/properties/test_plate_osint_properties.py">properties</a> &middot;
+                        <a href="../estorides_core/plate.py">source</a>
+                    </p>
+                </div>
+            </div>
+
         <!-- =========================================================== DOCTRINE -->
         <section id="doctrine" class="mb-5">
             <h2 class="mb-4">Doctrine (inviolable)</h2>

@@ -77,24 +77,24 @@ Previous: [KB_estorides_core.md](KB_estorides_core.md)
 - Layer: data_access
 - Language: py
 - Symbols:
-  - `entity_id` (function, line 177) `def entity_id(etype, value, normalized)`
-  - `FusionStore` (class, line 190) `class FusionStore(SqliteStore)`
-  - `open_store` (function, line 723) `def open_store(path)`
-  - `_ensure_entity_stub` (method, line 202) `def _ensure_entity_stub(conn, etype, value)`
-  - `register_sources` (method, line 222) `def register_sources(self, sources)`
-  - `add_observation` (method, line 259) `def add_observation(self, observation)`
-  - `fuse_entity` (method, line 300) `def fuse_entity(self, entity)`
-  - `fuse_entities` (method, line 403) `def fuse_entities(self, entities)`
-  - `fuse_properties` (method, line 416) `def fuse_properties(self, eid, parsed, source)`
-  - `fuse_relationship` (method, line 462) `def fuse_relationship(self, src_type, src_value, relation, dst_type, dst_value)`
-  - `fuse_graph` (method, line 532) `def fuse_graph(self, kg)`
-  - `get_entity` (method, line 568) `def get_entity(self, eid)`
-  - `search_entities` (method, line 614) `def search_entities(self, term, etype)`
-  - `corroborated_properties` (method, line 657) `def corroborated_properties(self, eid, min_sources)`
-  - `list_sources` (method, line 674) `def list_sources(self, limit)`
-  - `stats` (method, line 692) `def stats(self)`
-  - `normalize_value` (function, line 73) `def normalize_value(etype, value)`
-  - `_count` (function, line 695) `def _count(table)`
+  - `entity_id` (function, line 178) `def entity_id(etype, value, normalized)`
+  - `FusionStore` (class, line 191) `class FusionStore(SqliteStore)`
+  - `open_store` (function, line 724) `def open_store(path)`
+  - `_ensure_entity_stub` (method, line 203) `def _ensure_entity_stub(conn, etype, value)`
+  - `register_sources` (method, line 223) `def register_sources(self, sources)`
+  - `add_observation` (method, line 260) `def add_observation(self, observation)`
+  - `fuse_entity` (method, line 301) `def fuse_entity(self, entity)`
+  - `fuse_entities` (method, line 404) `def fuse_entities(self, entities)`
+  - `fuse_properties` (method, line 417) `def fuse_properties(self, eid, parsed, source)`
+  - `fuse_relationship` (method, line 463) `def fuse_relationship(self, src_type, src_value, relation, dst_type, dst_value)`
+  - `fuse_graph` (method, line 533) `def fuse_graph(self, kg)`
+  - `get_entity` (method, line 569) `def get_entity(self, eid)`
+  - `search_entities` (method, line 615) `def search_entities(self, term, etype)`
+  - `corroborated_properties` (method, line 658) `def corroborated_properties(self, eid, min_sources)`
+  - `list_sources` (method, line 675) `def list_sources(self, limit)`
+  - `stats` (method, line 693) `def stats(self)`
+  - `normalize_value` (function, line 74) `def normalize_value(etype, value)`
+  - `_count` (function, line 696) `def _count(table)`
 - Depends on: `estorides_core/config.py`, `estorides_core/entity_resolution.py`, `estorides_core/ids.py`, `estorides_core/reliability_scoring.py`, `estorides_core/sqlite_store.py`
 - Imported by: `estorides_cli.py`, `estorides_core/orchestrator.py`, `estorides_web.py`, `tests/test_fusion_analytics.py`, `tests/test_probabilistic_fusion.py`
 
@@ -257,13 +257,13 @@ Previous: [KB_estorides_core.md](KB_estorides_core.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_run_sparql` (function, line 90) `def _run_sparql(query)`
+  - `_run_sparql` (function, line 89) `def _run_sparql(query)`
   - `_val` (function, line 111) `def _val(row, key)`
   - `_TTLCache` (class, line 120) `class _TTLCache`
   - `EntityResolver` (class, line 156) `class EntityResolver`
-  - `_norm` (function, line 789) `def _norm(s)`
-  - `_is_valid_ipv4` (function, line 793) `def _is_valid_ipv4(s)`
-  - `_escape_sparql` (function, line 801) `def _escape_sparql(s)`
+  - `_norm` (function, line 790) `def _norm(s)`
+  - `_is_valid_ipv4` (function, line 794) `def _is_valid_ipv4(s)`
+  - `_escape_sparql` (function, line 802) `def _escape_sparql(s)`
   - `__init__` (method, line 121) `def __init__(self)`
   - `get` (method, line 127) `def get(self, kind, key)`
   - `put` (method, line 140) `def put(self, kind, key, value)`
@@ -271,19 +271,19 @@ Previous: [KB_estorides_core.md](KB_estorides_core.md)
   - `__init__` (method, line 165) `def __init__(self)`
   - `resolve` (method, line 174) `def resolve(self, ent_type, ent_id)`
   - `_vt_get` (method, line 214) `def _vt_get(self, path, limit)`
-  - `_vt_add_relationship` (method, line 245) `def _vt_add_relationship(self, path)`
-  - `_vt_flag_malicious` (method, line 290) `def _vt_flag_malicious(self, path, node, sources)`
-  - `_resolve_ip` (method, line 306) `def _resolve_ip(self, ip)`
-  - `_resolve_domain` (method, line 412) `def _resolve_domain(self, domain)`
-  - `_resolve_file` (method, line 473) `def _resolve_file(self, file_hash)`
-  - `_resolve_company` (method, line 510) `def _resolve_company(self, name)`
-  - `_resolve_person` (method, line 569) `def _resolve_person(self, name)`
-  - `_resolve_country` (method, line 638) `def _resolve_country(self, name)`
-  - `_resolve_cve` (method, line 678) `def _resolve_cve(self, cve_id)`
-  - `_resolve_btc` (method, line 750) `def _resolve_btc(self, addr)`
-  - `_resolve_eth` (method, line 753) `def _resolve_eth(self, addr)`
-  - `_resolve_crypto` (method, line 756) `def _resolve_crypto(self, addr, kind)`
-- Depends on: `estorides_core/config.py`, `estorides_core/ontology.py`, `estorides_core/ssrf_guard.py`
+  - `_vt_add_relationship` (method, line 246) `def _vt_add_relationship(self, path)`
+  - `_vt_flag_malicious` (method, line 291) `def _vt_flag_malicious(self, path, node, sources)`
+  - `_resolve_ip` (method, line 307) `def _resolve_ip(self, ip)`
+  - `_resolve_domain` (method, line 413) `def _resolve_domain(self, domain)`
+  - `_resolve_file` (method, line 474) `def _resolve_file(self, file_hash)`
+  - `_resolve_company` (method, line 511) `def _resolve_company(self, name)`
+  - `_resolve_person` (method, line 570) `def _resolve_person(self, name)`
+  - `_resolve_country` (method, line 639) `def _resolve_country(self, name)`
+  - `_resolve_cve` (method, line 679) `def _resolve_cve(self, cve_id)`
+  - `_resolve_btc` (method, line 751) `def _resolve_btc(self, addr)`
+  - `_resolve_eth` (method, line 754) `def _resolve_eth(self, addr)`
+  - `_resolve_crypto` (method, line 757) `def _resolve_crypto(self, addr, kind)`
+- Depends on: `estorides_core/ontology.py`, `estorides_core/ssrf_guard.py`
 - Imported by: `estorides_core/orchestrator.py`, `estorides_core/transforms.py`, `estorides_web.py`, `tests/test_transforms.py`
 
 ## estorides_core/job_registry.py
@@ -308,26 +308,27 @@ Previous: [KB_estorides_core.md](KB_estorides_core.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_node_sources` (function, line 73) `def _node_sources(node)`
-  - `KnowledgeGraph` (class, line 90) `class KnowledgeGraph`
-  - `__init__` (method, line 91) `def __init__(self, name)`
-  - `add_entity` (method, line 97) `def add_entity(self, entity)`
-  - `add_observation` (method, line 127) `def add_observation(self, source, entities)`
-  - `add_relationship` (method, line 142) `def add_relationship(self, src_type, src_value, rel, dst_type, dst_value)`
-  - `export_graphml` (method, line 164) `def export_graphml(self, path)`
-  - `export_json` (method, line 183) `def export_json(self)`
-  - `export_lazyown` (method, line 207) `def export_lazyown(self)`
-  - `summary` (method, line 243) `def summary(self)`
-  - `top_entities` (method, line 261) `def top_entities(self, n, by)`
-  - `communities` (method, line 281) `def communities(self, nodes)`
-  - `intel_level` (method, line 312) `def intel_level(self, node_id, bridge_nodes)`
-  - `ego_subgraph` (method, line 357) `def ego_subgraph(self, node_id, radius)`
-  - `neighbours` (method, line 368) `def neighbours(self, node_id, relation)`
-  - `_node_id` (method, line 384) `def _node_id(self, kind, value)`
-  - `_source_node` (method, line 387) `def _source_node(self, source)`
-  - `_node_color` (method, line 397) `def _node_color(self, ent_type)`
+  - `_node_sources` (function, line 75) `def _node_sources(node)`
+  - `KnowledgeGraph` (class, line 92) `class KnowledgeGraph`
+  - `__init__` (method, line 93) `def __init__(self, name)`
+  - `load` (method, line 99) `def load(cls, path)`
+  - `add_entity` (method, line 107) `def add_entity(self, entity)`
+  - `add_observation` (method, line 137) `def add_observation(self, source, entities)`
+  - `add_relationship` (method, line 152) `def add_relationship(self, src_type, src_value, rel, dst_type, dst_value)`
+  - `export_graphml` (method, line 174) `def export_graphml(self, path)`
+  - `export_json` (method, line 193) `def export_json(self)`
+  - `export_lazyown` (method, line 219) `def export_lazyown(self)`
+  - `summary` (method, line 255) `def summary(self)`
+  - `top_entities` (method, line 273) `def top_entities(self, n, by)`
+  - `communities` (method, line 293) `def communities(self, nodes)`
+  - `intel_level` (method, line 324) `def intel_level(self, node_id, bridge_nodes)`
+  - `ego_subgraph` (method, line 369) `def ego_subgraph(self, node_id, radius)`
+  - `neighbours` (method, line 380) `def neighbours(self, node_id, relation)`
+  - `_node_id` (method, line 396) `def _node_id(self, kind, value)`
+  - `_source_node` (method, line 399) `def _source_node(self, source)`
+  - `_node_color` (method, line 409) `def _node_color(self, ent_type)`
 - Depends on: `estorides_core/config.py`, `estorides_core/entity_extraction.py`
-- Imported by: `estorides_cli.py`, `estorides_core/orchestrator.py`, `estorides_export/encryption.py`, `estorides_export/misp.py`, `estorides_export/stix.py`, `estorides_web.py`, `tests/test_encrypted_export.py`
+- Imported by: `estorides_cli.py`, `estorides_core/orchestrator.py`, `estorides_export/encryption.py`, `estorides_export/misp.py`, `estorides_export/stix.py`, `estorides_web.py`, `tests/test_encrypted_export.py`, `tests/test_ops_observability.py`, `tests/test_relationship_inference.py`
 
 ## estorides_core/lan_bundle.py
 - Doc: estorides_core.lan_bundle
@@ -411,21 +412,21 @@ Previous: [KB_estorides_core.md](KB_estorides_core.md)
 - Symbols:
   - `LanWebVerdict` (class, line 18) `class LanWebVerdict`
   - `is_lan_request` (function, line 50) `def is_lan_request(body, query)`
-  - `scope_payload` (function, line 80) `def scope_payload(interfaces)`
-  - `guard` (function, line 92) `def guard(body)`
+  - `scope_payload` (function, line 81) `def scope_payload(interfaces)`
+  - `guard` (function, line 93) `def guard(body)`
   - `to_dict` (method, line 29) `def to_dict(self)`
   - `to_response` (method, line 32) `def to_response(self)`
-- Imported by: `estorides_web.py`
+- Imported by: `estorides_web.py`, `estorides_web_sources.py`
 
 ## estorides_core/mitre_attack.py
 - Doc: estorides_core.mitre_attack
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_scan_keywords` (function, line 156) `def _scan_keywords(text)`
-  - `map_observation` (function, line 170) `def map_observation(observation)`
-  - `map_observations` (function, line 213) `def map_observations(observations)`
-  - `all_techniques_for` (function, line 229) `def all_techniques_for(observations)`
+  - `_scan_keywords` (function, line 153) `def _scan_keywords(text)`
+  - `map_observation` (function, line 167) `def map_observation(observation)`
+  - `map_observations` (function, line 210) `def map_observations(observations)`
+  - `all_techniques_for` (function, line 226) `def all_techniques_for(observations)`
 - Imported by: `estorides_core/orchestrator.py`
 
 ## estorides_core/monitoring.py
@@ -433,32 +434,34 @@ Previous: [KB_estorides_core.md](KB_estorides_core.md)
 - Layer: utility
 - Language: py
 - Symbols:
-  - `WatchTarget` (class, line 91) `class WatchTarget`
-  - `WatchStore` (class, line 155) `class WatchStore(SqliteStore)`
-  - `WatchScheduler` (class, line 280) `class WatchScheduler`
-  - `__post_init__` (method, line 106) `def __post_init__(self)`
-  - `to_dict` (method, line 110) `def to_dict(self)`
-  - `from_dict` (method, line 126) `def from_dict(cls, d)`
-  - `from_row` (method, line 142) `def from_row(cls, row)`
-  - `create_watch` (method, line 162) `def create_watch(self, watch)`
-  - `get_watch` (method, line 177) `def get_watch(self, watch_id)`
-  - `update_watch` (method, line 186) `def update_watch(self, watch)`
-  - `delete_watch` (method, line 199) `def delete_watch(self, watch_id)`
-  - `list_watches` (method, line 203) `def list_watches(self, enabled_only)`
-  - `due_watches` (method, line 213) `def due_watches(self, now)`
-  - `record_run_start` (method, line 226) `def record_run_start(self, watch_id)`
-  - `record_run_complete` (method, line 236) `def record_run_complete(self, history_id, status, entity_count, obs_count, error, alert_sent)`
-  - `history` (method, line 249) `def history(self, watch_id, limit)`
-  - `stats` (method, line 266) `def stats(self)`
-  - `__init__` (method, line 287) `def __init__(self, store, runner, alerter)`
-  - `running` (method, line 300) `def running(self)`
-  - `has_runner` (method, line 304) `def has_runner(self)`
-  - `start` (method, line 308) `def start(self)`
-  - `stop` (method, line 319) `def stop(self)`
-  - `set_runner` (method, line 325) `def set_runner(self, runner)`
-  - `set_alerter` (method, line 329) `def set_alerter(self, alerter)`
-  - `_loop` (method, line 333) `def _loop(self)`
-  - `_execute_watch` (method, line 344) `def _execute_watch(self, watch)`
+  - `WatchTarget` (class, line 92) `class WatchTarget`
+  - `_finish` (function, line 159) `def _finish(answer)`
+  - `WatchStore` (class, line 175) `class WatchStore(SqliteStore)`
+  - `WatchScheduler` (class, line 299) `class WatchScheduler`
+  - `__post_init__` (method, line 107) `def __post_init__(self)`
+  - `to_dict` (method, line 111) `def to_dict(self)`
+  - `from_dict` (method, line 127) `def from_dict(cls, d)`
+  - `from_row` (method, line 143) `def from_row(cls, row)`
+  - `create_watch` (method, line 182) `def create_watch(self, watch)`
+  - `get_watch` (method, line 197) `def get_watch(self, watch_id)`
+  - `update_watch` (method, line 206) `def update_watch(self, watch)`
+  - `delete_watch` (method, line 219) `def delete_watch(self, watch_id)`
+  - `list_watches` (method, line 223) `def list_watches(self, enabled_only)`
+  - `due_watches` (method, line 233) `def due_watches(self, now)`
+  - `record_run_start` (method, line 246) `def record_run_start(self, watch_id)`
+  - `record_run_complete` (method, line 255) `def record_run_complete(self, history_id, status, entity_count, obs_count, error, alert_sent)`
+  - `history` (method, line 268) `def history(self, watch_id, limit)`
+  - `stats` (method, line 285) `def stats(self)`
+  - `__init__` (method, line 306) `def __init__(self, store, runner, alerter)`
+  - `running` (method, line 319) `def running(self)`
+  - `has_runner` (method, line 323) `def has_runner(self)`
+  - `start` (method, line 327) `def start(self)`
+  - `stop` (method, line 338) `def stop(self)`
+  - `set_runner` (method, line 344) `def set_runner(self, runner)`
+  - `set_alerter` (method, line 348) `def set_alerter(self, alerter)`
+  - `_loop` (method, line 352) `def _loop(self)`
+  - `_execute_watch` (method, line 363) `def _execute_watch(self, watch)`
+  - `wait` (function, line 164) `def wait()`
 - Depends on: `estorides_core/config.py`, `estorides_core/sqlite_store.py`
 - Imported by: `estorides_cli.py`, `estorides_web.py`, `tests/test_cli_watch.py`, `tests/test_monitoring.py`
 

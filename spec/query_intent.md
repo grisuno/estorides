@@ -12,11 +12,13 @@ leaked into username sources and vice versa.
 
 ## Outputs
 - `detect_query_type(query) -> str`, one of `ipv4|ipv6|url|email|
-  btc_address|eth_address|md5|sha1|sha256|cve|asn|phone|mac|
+  btc_address|eth_address|md5|sha1|sha256|cve|asn|phone|mac|plate|
   domain|username|keyword|empty|user_agent`.
 - `normalize_query(query) -> str`, routing form: trimmed; URLs reduced
   to `host[:port-stripped]` lowercased; `@handle` reduced to bare handle;
-  everything else trimmed verbatim.
+  a recognised plate (Chile or multi-country, see `spec/plate_osint.md`)
+  reduced to uppercase compact alphanumeric; everything else trimmed
+  verbatim.
 
 ## Error table
 | Condition | Behaviour |

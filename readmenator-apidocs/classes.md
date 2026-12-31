@@ -33,13 +33,13 @@ Project types nested under the project types they derive from. External bases ar
 - [`CodeFinding`](modules/estorides_core.code_exposure.py.md#codefinding) class in `estorides_core.code_exposure`
 - [`ConfidenceInput`](modules/estorides_core.reliability_scoring.py.md#confidenceinput) class in `estorides_core.reliability_scoring`
 - [`ConfidenceResult`](modules/estorides_core.reliability_scoring.py.md#confidenceresult) class in `estorides_core.reliability_scoring`
+- [`ContactGrant`](modules/estorides_core.contact_gate.py.md#contactgrant) class in `estorides_core.contact_gate`
 - [`Credibility`](modules/estorides_core.reliability_scoring.py.md#credibility) enum in `estorides_core.reliability_scoring`(int, Enum)
 - [`DashboardSummary`](modules/estorides_core.source_health_monitoring.py.md#dashboardsummary) class in `estorides_core.source_health_monitoring`
 - [`DefaultCred`](modules/estorides_core.vuln_correlation.py.md#defaultcred) class in `estorides_core.vuln_correlation`
 - [`DictMixin`](modules/estorides_core.sqlite_store.py.md#dictmixin) class in `estorides_core.sqlite_store`
 - [`Diff`](modules/estorides_core.change_detection.py.md#diff) class in `estorides_core.change_detection`
 - [`DiscoverJob`](modules/estorides_core.discoverer.py.md#discoverjob) class in `estorides_core.discoverer`
-- [`DnsreconResult`](modules/estorides_core.active_recon.py.md#dnsreconresult) class in `estorides_core.active_recon`
 - [`Edge`](modules/estorides_core.change_detection.py.md#edge) class in `estorides_core.change_detection`
 - [`Employee`](modules/estorides_core.people_intel.py.md#employee) class in `estorides_core.people_intel`
 - [`Entity`](modules/estorides_core.entity_extraction.py.md#entity) class in `estorides_core.entity_extraction`
@@ -47,6 +47,8 @@ Project types nested under the project types they derive from. External bases ar
 - [`EntityResolver`](modules/estorides_core.entity_resolution.py.md#entityresolver) class in `estorides_core.entity_resolution`
 - [`EntityResolver`](modules/estorides_core.intel_resolver.py.md#entityresolver) class in `estorides_core.intel_resolver`
 - [`EntityRunner`](modules/estorides_core.pivot_engine.py.md#entityrunner) protocol in `estorides_core.pivot_engine`(Protocol)
+- [`EntryModel`](modules/estorides_core.source_schema.py.md#entrymodel) class in `estorides_core.source_schema`(BaseModel)
+  - [`Profile`](modules/estorides_core.profiles.py.md#profile) class in `estorides_core.profiles`
 - [`EventBus`](modules/estorides_core.event_bus.py.md#eventbus) class in `estorides_core.event_bus`
 - [`EventSink`](modules/estorides_core.pivot_engine.py.md#eventsink) protocol in `estorides_core.pivot_engine`(Protocol)
 - [`Evidence`](modules/estorides_core.hypothesis_engine.py.md#evidence) class in `estorides_core.hypothesis_engine`
@@ -60,7 +62,6 @@ Project types nested under the project types they derive from. External bases ar
   - [`RocketLaunchesFeed`](modules/estorides_core.feeds.py.md#rocketlaunchesfeed) class in `estorides_core.feeds`
   - [`SatellitesFeed`](modules/estorides_core.feeds.py.md#satellitesfeed) class in `estorides_core.feeds`
 - [`FeedPoint`](modules/estorides_core.feeds.py.md#feedpoint) class in `estorides_core.feeds`
-- [`from`](modules/static.js.source_manager.js.md#from) class in `static/js/source_manager.js`
 - [`FusionAnalytics`](modules/estorides_core.fusion_analytics.py.md#fusionanalytics) class in `estorides_core.fusion_analytics`
 - [`FusionResult`](modules/estorides_core.recon_fusion.py.md#fusionresult) class in `estorides_core.recon_fusion`
 - [`GraphRagConfig`](modules/estorides_core.graph_rag_search.py.md#graphragconfig) class in `estorides_core.graph_rag_search`
@@ -71,6 +72,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`HealthDashboard`](modules/estorides_core.source_health_monitoring.py.md#healthdashboard) class in `estorides_core.source_health_monitoring`
 - [`HistoricalSubdomain`](modules/estorides_core.pdns_monitor.py.md#historicalsubdomain) class in `estorides_core.pdns_monitor`
 - [`Hypothesis`](modules/estorides_core.hypothesis_engine.py.md#hypothesis) class in `estorides_core.hypothesis_engine`
+- [`IdentityStore`](modules/estorides_core.entity_resolution.py.md#identitystore) protocol in `estorides_core.entity_resolution`(Protocol)
 - [`InstallRecipe`](modules/estorides_core.tool_install.py.md#installrecipe) class in `estorides_core.tool_install`
 - [`InstallResult`](modules/estorides_core.tool_install.py.md#installresult) class in `estorides_core.tool_install`
 - [`IPRecord`](modules/estorides_core.pdns_monitor.py.md#iprecord) class in `estorides_core.pdns_monitor`
@@ -88,8 +90,6 @@ Project types nested under the project types they derive from. External bases ar
 - [`LLMManager`](modules/estorides_llm.manager.py.md#llmmanager) class in `estorides_llm.manager`
 - [`MatchScore`](modules/estorides_core.entity_resolution.py.md#matchscore) class in `estorides_core.entity_resolution`
 - [`names`](modules/static.js.estorides.js.md#names) class in `static/js/estorides.js`
-- [`NiktoResult`](modules/estorides_core.active_recon.py.md#niktoresult) class in `estorides_core.active_recon`
-- [`NmapResult`](modules/estorides_core.active_recon.py.md#nmapresult) class in `estorides_core.active_recon`
 - [`Observation`](modules/estorides_core.observation_models.py.md#observation) class in `estorides_core.observation_models`(_StrictModel)
 - [`ObservationMeta`](modules/estorides_core.observation_models.py.md#observationmeta) class in `estorides_core.observation_models`(_StrictModel)
 - [`ObservedEntity`](modules/estorides_core.observation_models.py.md#observedentity) class in `estorides_core.observation_models`(_StrictModel)
@@ -99,8 +99,10 @@ Project types nested under the project types they derive from. External bases ar
 - [`OpenAIBackend`](modules/estorides_llm.manager.py.md#openaibackend) class in `estorides_llm.manager`(_OpenAICompatibleBackend)
 - [`OpenRouterBackend`](modules/estorides_llm.manager.py.md#openrouterbackend) class in `estorides_llm.manager`(_OpenAICompatibleBackend)
 - [`OpsConfig`](modules/estorides_core.ops_observability.py.md#opsconfig) class in `estorides_core.ops_observability`
+- [`OptionInjectionError`](modules/estorides_core.system_app_sources.py.md#optioninjectionerror) exception in `estorides_core.system_app_sources`(ValueError)
 - [`Orchestrator`](modules/estorides_core.orchestrator.py.md#orchestrator) class in `estorides_core.orchestrator`
 - [`PaginationConfig`](modules/estorides_core.pagination.py.md#paginationconfig) class in `estorides_core.pagination`
+- [`ParseSpec`](modules/estorides_core.declarative_parser.py.md#parsespec) class in `estorides_core.declarative_parser`(BaseModel)
 - [`PDNSResult`](modules/estorides_core.pdns_monitor.py.md#pdnsresult) class in `estorides_core.pdns_monitor`
 - [`PeopleIntelResult`](modules/estorides_core.people_intel.py.md#peopleintelresult) class in `estorides_core.people_intel`
 - [`PivotBudget`](modules/estorides_core.pivot_engine.py.md#pivotbudget) class in `estorides_core.pivot_engine`
@@ -110,8 +112,11 @@ Project types nested under the project types they derive from. External bases ar
 - [`PivotLead`](modules/estorides_core.pivot_engine.py.md#pivotlead) class in `estorides_core.pivot_engine`
 - [`PivotPolicyConfig`](modules/estorides_core.config.py.md#pivotpolicyconfig) class in `estorides_core.config`
 - [`PivotResult`](modules/estorides_core.pivot_engine.py.md#pivotresult) class in `estorides_core.pivot_engine`
+- [`PlateInfo`](modules/estorides_core.plate.py.md#plateinfo) class in `estorides_core.plate`
 - [`PlatformInfo`](modules/estorides_core.socmint.py.md#platforminfo) class in `estorides_core.socmint`
 - [`ProfileMatch`](modules/estorides_core.socmint.py.md#profilematch) class in `estorides_core.socmint`
+- [`ProfileSet`](modules/estorides_core.profiles.py.md#profileset) class in `estorides_core.profiles`(NamedTuple)
+- [`ProfileUnusable`](modules/estorides_core.profiles.py.md#profileunusable) exception in `estorides_core.profiles`(ValueError)
 - [`ProgressView`](modules/estorides_core.search_telemetry.py.md#progressview) class in `estorides_core.search_telemetry`
 - [`Query`](modules/estorides_core.validation.py.md#query) class in `estorides_core.validation`
 - [`QueryValidationError`](modules/estorides_core.validation.py.md#queryvalidationerror) exception in `estorides_core.validation`(ValueError)
@@ -155,11 +160,14 @@ Project types nested under the project types they derive from. External bases ar
 - [`SnapshotEntity`](modules/estorides_core.change_detection.py.md#snapshotentity) class in `estorides_core.change_detection`
 - [`SocialMediaInferer`](modules/estorides_core.socmint.py.md#socialmediainferer) class in `estorides_core.socmint`
 - [`SocialMediaProfile`](modules/estorides_core.socmint.py.md#socialmediaprofile) class in `estorides_core.socmint`
-- [`Source`](modules/estorides_core.source_loader.py.md#source) class in `estorides_core.source_loader`(dict)
+- [`Source`](modules/estorides_core.source_loader.py.md#source) class in `estorides_core.source_loader`(dict[str, Any])
+- [`SourceCheck`](modules/estorides_core.source_schema.py.md#sourcecheck) class in `estorides_core.source_schema`(NamedTuple)
 - [`SourceHealthConfig`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthconfig) class in `estorides_core.source_health_monitoring`
 - [`SourceHealthInput`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthinput) class in `estorides_core.source_health_monitoring`
 - [`SourceHealthResult`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthresult) class in `estorides_core.source_health_monitoring`
 - [`SourceHealthStatus`](modules/estorides_core.source_health_monitoring.py.md#sourcehealthstatus) enum in `estorides_core.source_health_monitoring`(str, Enum)
+- [`SourceInvalid`](modules/estorides_core.source_schema.py.md#sourceinvalid) exception in `estorides_core.source_schema`(ValueError)
+- [`SourceIssue`](modules/estorides_core.source_schema.py.md#sourceissue) class in `estorides_core.source_schema`
 - [`SourceRegistry`](modules/estorides_core.source_loader.py.md#sourceregistry) class in `estorides_core.source_loader`
 - [`SourceReliability`](modules/estorides_core.reliability_scoring.py.md#sourcereliability) enum in `estorides_core.reliability_scoring`(str, Enum)
 - [`SourceType`](modules/estorides_core.reliability_scoring.py.md#sourcetype) enum in `estorides_core.reliability_scoring`(str, Enum)
@@ -170,7 +178,6 @@ Project types nested under the project types they derive from. External bases ar
   - [`EntityStore`](modules/estorides_core.entity_store.py.md#entitystore) class in `estorides_core.entity_store`
   - [`FusionStore`](modules/estorides_core.fusion_store.py.md#fusionstore) class in `estorides_core.fusion_store`
   - [`WatchStore`](modules/estorides_core.monitoring.py.md#watchstore) class in `estorides_core.monitoring`
-- [`SqlmapResult`](modules/estorides_core.active_recon.py.md#sqlmapresult) class in `estorides_core.active_recon`
 - [`SSRFError`](modules/estorides_core.ssrf_guard.py.md#ssrferror) exception in `estorides_core.ssrf_guard`(ValueError)
 - [`StreamConfig`](modules/estorides_core.config.py.md#streamconfig) class in `estorides_core.config`
 - [`SupplyChainResult`](modules/estorides_core.supply_chain.py.md#supplychainresult) class in `estorides_core.supply_chain`
@@ -178,7 +185,6 @@ Project types nested under the project types they derive from. External bases ar
 - [`Tech`](modules/estorides_core.tech_fingerprint.py.md#tech) class in `estorides_core.tech_fingerprint`
 - [`TechFingerprintResult`](modules/estorides_core.tech_fingerprint.py.md#techfingerprintresult) class in `estorides_core.tech_fingerprint`
 - [`TelemetryConfig`](modules/estorides_core.search_telemetry.py.md#telemetryconfig) class in `estorides_core.search_telemetry`
-- [`TheHarvesterResult`](modules/estorides_core.active_recon.py.md#theharvesterresult) class in `estorides_core.active_recon`
 - [`ThirdParty`](modules/estorides_core.supply_chain.py.md#thirdparty) class in `estorides_core.supply_chain`
 - [`to`](modules/static.js.estorides.js.md#to) class in `static/js/estorides.js`
 - [`ToolError`](modules/estorides_core.tool_runner.py.md#toolerror) exception in `estorides_core.tool_runner`(Exception)
@@ -187,10 +193,15 @@ Project types nested under the project types they derive from. External bases ar
   - [`ToolNotFoundError`](modules/estorides_core.tool_runner.py.md#toolnotfounderror) exception in `estorides_core.tool_runner`
   - [`ToolTimeoutError`](modules/estorides_core.tool_runner.py.md#tooltimeouterror) exception in `estorides_core.tool_runner`
 - [`ToolErrorResult`](modules/estorides_core.tool_runner.py.md#toolerrorresult) class in `estorides_core.tool_runner`
+- [`ToolLimits`](modules/estorides_core.tool_runner.py.md#toollimits) class in `estorides_core.tool_runner`
 - [`ToolResult`](modules/estorides_core.tool_runner.py.md#toolresult) class in `estorides_core.tool_runner`
-- [`ToolStatus`](modules/estorides_core.tool_install.py.md#toolstatus) class in `estorides_core.tool_install`
+- [`ToolSpec`](modules/estorides_core.tool_catalog.py.md#toolspec) class in `estorides_core.tool_catalog`(BaseModel)
+- [`ToolStatus`](modules/estorides_core.tool_doctor.py.md#toolstatus) class in `estorides_core.tool_doctor`
+- [`ToolStopped`](modules/estorides_core.tool_runner.py.md#toolstopped) class in `estorides_core.tool_runner`(subprocess.TimeoutExpired)
 - [`Transform`](modules/estorides_core.transforms.py.md#transform) class in `estorides_core.transforms`
 - [`TransformRegistry`](modules/estorides_core.transforms.py.md#transformregistry) class in `estorides_core.transforms`
+- [`Trial`](modules/estorides_core.source_trial.py.md#trial) class in `estorides_core.source_trial`
+- [`TrustRefused`](modules/estorides_core.tool_trust.py.md#trustrefused) exception in `estorides_core.tool_trust`(ValueError)
 - [`VulnCorrelationResult`](modules/estorides_core.vuln_correlation.py.md#vulncorrelationresult) class in `estorides_core.vuln_correlation`
 - [`VulnEntry`](modules/estorides_core.vuln_correlation.py.md#vulnentry) class in `estorides_core.vuln_correlation`
 - [`WatchScheduler`](modules/estorides_core.monitoring.py.md#watchscheduler) class in `estorides_core.monitoring`
@@ -198,3 +209,4 @@ Project types nested under the project types they derive from. External bases ar
 - [`WebConfig`](modules/estorides_core.config.py.md#webconfig) class in `estorides_core.config`
 - [`WebSecurityConfig`](modules/estorides_core.web_security.py.md#websecurityconfig) class in `estorides_core.web_security`
 - [`WikidataCache`](modules/estorides_core.ontology.py.md#wikidatacache) class in `estorides_core.ontology`
+- [`YamlFolder`](modules/estorides_core.user_catalog.py.md#yamlfolder) class in `estorides_core.user_catalog`

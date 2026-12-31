@@ -1,8 +1,44 @@
-# Symbols (page 2 of 8)
+# Symbols (page 2 of 9)
 Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `upsert_relationship` | method | `estorides_core/graph_kuzu.py:295` | `def upsert_relationship(self, src_type, src_value, rel, dst_type, dst_value)` |
+| `Bm25Index` | class | `estorides_core/graph_rag_search.py:112` | `class Bm25Index` |
+| `GraphRagConfig` | class | `estorides_core/graph_rag_search.py:53` | `class GraphRagConfig` |
+| `GraphRagIndex` | class | `estorides_core/graph_rag_search.py:317` | `class GraphRagIndex` |
+| `GraphRagSearcher` | class | `estorides_core/graph_rag_search.py:593` | `class GraphRagSearcher` |
+| `RagCommunity` | class | `estorides_core/graph_rag_search.py:289` | `class RagCommunity` |
+| `RagContext` | class | `estorides_core/graph_rag_search.py:305` | `class RagContext` |
+| `RagEntity` | class | `estorides_core/graph_rag_search.py:260` | `class RagEntity` |
+| `RagRelation` | class | `estorides_core/graph_rag_search.py:271` | `class RagRelation` |
+| `RagTextUnit` | class | `estorides_core/graph_rag_search.py:281` | `class RagTextUnit` |
+| `__init__` | method | `estorides_core/graph_rag_search.py:115` | `def __init__(self, documents, k1, b)` |
+| `__init__` | method | `estorides_core/graph_rag_search.py:596` | `def __init__(self, config, index)` |
+| `_budget_chars` | method | `estorides_core/graph_rag_search.py:652` | `def _budget_chars(self, budget_tokens)` |
+| `_entity_doc` | method | `estorides_core/graph_rag_search.py:624` | `def _entity_doc(self, entity)` |
+| `_md_safe` | function | `estorides_core/graph_rag_search.py:250` | `def _md_safe(text, limit)` |
+| `_opt_int` | function | `estorides_core/graph_rag_search.py:368` | `def _opt_int(item, key, default)` |
+| `_opt_str` | function | `estorides_core/graph_rag_search.py:363` | `def _opt_str(item, key, default)` |
+| `_pack` | method | `estorides_core/graph_rag_search.py:804` | `def _pack(self, header, sections, budget_tokens, shares)` |
+| `_pack_with` | method | `estorides_core/graph_rag_search.py:823` | `def _pack_with(self, header, sections, shares, budget)` |
+| `_rel_weight` | function | `estorides_core/graph_rag_search.py:378` | `def _rel_weight(relation)` |
+| `_report_block` | method | `estorides_core/graph_rag_search.py:794` | `def _report_block(report)` |
+| `_reports` | function | `estorides_core/graph_rag_search.py:491` | `def _reports(nodes, degree, rank, top_mass, weighted, cluster_label, cfg)` |
+| `_req_str` | function | `estorides_core/graph_rag_search.py:354` | `def _req_str(item, key, default, what)` |
+| `_scalar_detail` | function | `estorides_core/graph_rag_search.py:872` | `def _scalar_detail(attrs)` |
+| `_stochastic` | function | `estorides_core/graph_rag_search.py:153` | `def _stochastic(ids, edges)` |
+| `_symmetric_edges` | method | `estorides_core/graph_rag_search.py:628` | `def _symmetric_edges(self)` |
+| `_tok` | method | `estorides_core/graph_rag_search.py:621` | `def _tok(self, text)` |
+| `_unit_block` | method | `estorides_core/graph_rag_search.py:801` | `def _unit_block(unit)` |
+| `ask_context` | function | `estorides_core/graph_rag_search.py:857` | `def ask_context(query, nodes, edges, clusters, budget_tokens, mode, config)` |
+| `build_index` | function | `estorides_core/graph_rag_search.py:382` | `def build_index(nodes, edges, clusters, config)` |
+| `choose_mode` | method | `estorides_core/graph_rag_search.py:635` | `def choose_mode(self, query)` |
+| `from_dict` | method | `estorides_core/graph_rag_search.py:334` | `def from_dict(cls, data)` |
+| `global_search` | method | `estorides_core/graph_rag_search.py:754` | `def global_search(self, query, budget_tokens)` |
+| `graph_context_block` | function | `estorides_core/graph_rag_search.py:886` | `def graph_context_block(query, nx_graph, cluster_of, budget_tokens, mode, config)` |
+| `graph_rag_config_from_env` | function | `estorides_core/graph_rag_search.py:75` | `def graph_rag_config_from_env()` |
+| `local_search` | method | `estorides_core/graph_rag_search.py:658` | `def local_search(self, query, budget_tokens)` |
 | `meta` | function | `estorides_core/graph_rag_search.py:341` | `def meta()` |
 | `pagerank` | function | `estorides_core/graph_rag_search.py:176` | `def pagerank(ids, edges, alpha, max_iter, tolerance)` |
 | `personalized_pagerank` | function | `estorides_core/graph_rag_search.py:207` | `def personalized_pagerank(ids, edges, seeds, alpha, max_iter, tolerance)` |
@@ -40,23 +76,23 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `_TTLCache` | class | `estorides_core/intel_resolver.py:120` | `class _TTLCache` |
 | `__init__` | method | `estorides_core/intel_resolver.py:121` | `def __init__(self)` |
 | `__init__` | method | `estorides_core/intel_resolver.py:165` | `def __init__(self)` |
-| `_escape_sparql` | function | `estorides_core/intel_resolver.py:801` | `def _escape_sparql(s)` |
-| `_is_valid_ipv4` | function | `estorides_core/intel_resolver.py:793` | `def _is_valid_ipv4(s)` |
-| `_norm` | function | `estorides_core/intel_resolver.py:789` | `def _norm(s)` |
-| `_resolve_btc` | method | `estorides_core/intel_resolver.py:750` | `def _resolve_btc(self, addr)` |
-| `_resolve_company` | method | `estorides_core/intel_resolver.py:510` | `def _resolve_company(self, name)` |
-| `_resolve_country` | method | `estorides_core/intel_resolver.py:638` | `def _resolve_country(self, name)` |
-| `_resolve_crypto` | method | `estorides_core/intel_resolver.py:756` | `def _resolve_crypto(self, addr, kind)` |
-| `_resolve_cve` | method | `estorides_core/intel_resolver.py:678` | `def _resolve_cve(self, cve_id)` |
-| `_resolve_domain` | method | `estorides_core/intel_resolver.py:412` | `def _resolve_domain(self, domain)` |
-| `_resolve_eth` | method | `estorides_core/intel_resolver.py:753` | `def _resolve_eth(self, addr)` |
-| `_resolve_file` | method | `estorides_core/intel_resolver.py:473` | `def _resolve_file(self, file_hash)` |
-| `_resolve_ip` | method | `estorides_core/intel_resolver.py:306` | `def _resolve_ip(self, ip)` |
-| `_resolve_person` | method | `estorides_core/intel_resolver.py:569` | `def _resolve_person(self, name)` |
-| `_run_sparql` | function | `estorides_core/intel_resolver.py:90` | `def _run_sparql(query)` |
+| `_escape_sparql` | function | `estorides_core/intel_resolver.py:802` | `def _escape_sparql(s)` |
+| `_is_valid_ipv4` | function | `estorides_core/intel_resolver.py:794` | `def _is_valid_ipv4(s)` |
+| `_norm` | function | `estorides_core/intel_resolver.py:790` | `def _norm(s)` |
+| `_resolve_btc` | method | `estorides_core/intel_resolver.py:751` | `def _resolve_btc(self, addr)` |
+| `_resolve_company` | method | `estorides_core/intel_resolver.py:511` | `def _resolve_company(self, name)` |
+| `_resolve_country` | method | `estorides_core/intel_resolver.py:639` | `def _resolve_country(self, name)` |
+| `_resolve_crypto` | method | `estorides_core/intel_resolver.py:757` | `def _resolve_crypto(self, addr, kind)` |
+| `_resolve_cve` | method | `estorides_core/intel_resolver.py:679` | `def _resolve_cve(self, cve_id)` |
+| `_resolve_domain` | method | `estorides_core/intel_resolver.py:413` | `def _resolve_domain(self, domain)` |
+| `_resolve_eth` | method | `estorides_core/intel_resolver.py:754` | `def _resolve_eth(self, addr)` |
+| `_resolve_file` | method | `estorides_core/intel_resolver.py:474` | `def _resolve_file(self, file_hash)` |
+| `_resolve_ip` | method | `estorides_core/intel_resolver.py:307` | `def _resolve_ip(self, ip)` |
+| `_resolve_person` | method | `estorides_core/intel_resolver.py:570` | `def _resolve_person(self, name)` |
+| `_run_sparql` | function | `estorides_core/intel_resolver.py:89` | `def _run_sparql(query)` |
 | `_val` | function | `estorides_core/intel_resolver.py:111` | `def _val(row, key)` |
-| `_vt_add_relationship` | method | `estorides_core/intel_resolver.py:245` | `def _vt_add_relationship(self, path)` |
-| `_vt_flag_malicious` | method | `estorides_core/intel_resolver.py:290` | `def _vt_flag_malicious(self, path, node, sources)` |
+| `_vt_add_relationship` | method | `estorides_core/intel_resolver.py:246` | `def _vt_add_relationship(self, path)` |
+| `_vt_flag_malicious` | method | `estorides_core/intel_resolver.py:291` | `def _vt_flag_malicious(self, path, node, sources)` |
 | `_vt_get` | method | `estorides_core/intel_resolver.py:214` | `def _vt_get(self, path, limit)` |
 | `get` | method | `estorides_core/intel_resolver.py:127` | `def get(self, kind, key)` |
 | `put` | method | `estorides_core/intel_resolver.py:140` | `def put(self, kind, key, value)` |
@@ -72,24 +108,25 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `pop` | method | `estorides_core/job_registry.py:95` | `def pop(self, key)` |
 | `register` | method | `estorides_core/job_registry.py:60` | `def register(self, key, value)` |
 | `values` | method | `estorides_core/job_registry.py:105` | `def values(self)` |
-| `KnowledgeGraph` | class | `estorides_core/knowledge_graph.py:90` | `class KnowledgeGraph` |
-| `__init__` | method | `estorides_core/knowledge_graph.py:91` | `def __init__(self, name)` |
-| `_node_color` | method | `estorides_core/knowledge_graph.py:397` | `def _node_color(self, ent_type)` |
-| `_node_id` | method | `estorides_core/knowledge_graph.py:384` | `def _node_id(self, kind, value)` |
-| `_node_sources` | function | `estorides_core/knowledge_graph.py:73` | `def _node_sources(node)` |
-| `_source_node` | method | `estorides_core/knowledge_graph.py:387` | `def _source_node(self, source)` |
-| `add_entity` | method | `estorides_core/knowledge_graph.py:97` | `def add_entity(self, entity)` |
-| `add_observation` | method | `estorides_core/knowledge_graph.py:127` | `def add_observation(self, source, entities)` |
-| `add_relationship` | method | `estorides_core/knowledge_graph.py:142` | `def add_relationship(self, src_type, src_value, rel, dst_type, dst_value)` |
-| `communities` | method | `estorides_core/knowledge_graph.py:281` | `def communities(self, nodes)` |
-| `ego_subgraph` | method | `estorides_core/knowledge_graph.py:357` | `def ego_subgraph(self, node_id, radius)` |
-| `export_graphml` | method | `estorides_core/knowledge_graph.py:164` | `def export_graphml(self, path)` |
-| `export_json` | method | `estorides_core/knowledge_graph.py:183` | `def export_json(self)` |
-| `export_lazyown` | method | `estorides_core/knowledge_graph.py:207` | `def export_lazyown(self)` |
-| `intel_level` | method | `estorides_core/knowledge_graph.py:312` | `def intel_level(self, node_id, bridge_nodes)` |
-| `neighbours` | method | `estorides_core/knowledge_graph.py:368` | `def neighbours(self, node_id, relation)` |
-| `summary` | method | `estorides_core/knowledge_graph.py:243` | `def summary(self)` |
-| `top_entities` | method | `estorides_core/knowledge_graph.py:261` | `def top_entities(self, n, by)` |
+| `KnowledgeGraph` | class | `estorides_core/knowledge_graph.py:92` | `class KnowledgeGraph` |
+| `__init__` | method | `estorides_core/knowledge_graph.py:93` | `def __init__(self, name)` |
+| `_node_color` | method | `estorides_core/knowledge_graph.py:409` | `def _node_color(self, ent_type)` |
+| `_node_id` | method | `estorides_core/knowledge_graph.py:396` | `def _node_id(self, kind, value)` |
+| `_node_sources` | function | `estorides_core/knowledge_graph.py:75` | `def _node_sources(node)` |
+| `_source_node` | method | `estorides_core/knowledge_graph.py:399` | `def _source_node(self, source)` |
+| `add_entity` | method | `estorides_core/knowledge_graph.py:107` | `def add_entity(self, entity)` |
+| `add_observation` | method | `estorides_core/knowledge_graph.py:137` | `def add_observation(self, source, entities)` |
+| `add_relationship` | method | `estorides_core/knowledge_graph.py:152` | `def add_relationship(self, src_type, src_value, rel, dst_type, dst_value)` |
+| `communities` | method | `estorides_core/knowledge_graph.py:293` | `def communities(self, nodes)` |
+| `ego_subgraph` | method | `estorides_core/knowledge_graph.py:369` | `def ego_subgraph(self, node_id, radius)` |
+| `export_graphml` | method | `estorides_core/knowledge_graph.py:174` | `def export_graphml(self, path)` |
+| `export_json` | method | `estorides_core/knowledge_graph.py:193` | `def export_json(self)` |
+| `export_lazyown` | method | `estorides_core/knowledge_graph.py:219` | `def export_lazyown(self)` |
+| `intel_level` | method | `estorides_core/knowledge_graph.py:324` | `def intel_level(self, node_id, bridge_nodes)` |
+| `load` | method | `estorides_core/knowledge_graph.py:99` | `def load(cls, path)` |
+| `neighbours` | method | `estorides_core/knowledge_graph.py:380` | `def neighbours(self, node_id, relation)` |
+| `summary` | method | `estorides_core/knowledge_graph.py:255` | `def summary(self)` |
+| `top_entities` | method | `estorides_core/knowledge_graph.py:273` | `def top_entities(self, n, by)` |
 | `LanBundleResult` | class | `estorides_core/lan_bundle.py:351` | `class LanBundleResult` |
 | `_fmt_ts` | function | `estorides_core/lan_bundle.py:331` | `def _fmt_ts(ts)` |
 | `_stix_ref` | function | `estorides_core/lan_bundle.py:341` | `def _stix_ref(node_id, id_map)` |
@@ -133,41 +170,43 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `read_local_interfaces` | function | `estorides_core/lan_scope.py:92` | `def read_local_interfaces()` |
 | `select_private_cidrs` | function | `estorides_core/lan_scope.py:63` | `def select_private_cidrs(interfaces)` |
 | `LanWebVerdict` | class | `estorides_core/lan_web.py:18` | `class LanWebVerdict` |
-| `guard` | function | `estorides_core/lan_web.py:92` | `def guard(body)` |
+| `guard` | function | `estorides_core/lan_web.py:93` | `def guard(body)` |
 | `is_lan_request` | function | `estorides_core/lan_web.py:50` | `def is_lan_request(body, query)` |
-| `scope_payload` | function | `estorides_core/lan_web.py:80` | `def scope_payload(interfaces)` |
+| `scope_payload` | function | `estorides_core/lan_web.py:81` | `def scope_payload(interfaces)` |
 | `to_dict` | method | `estorides_core/lan_web.py:29` | `def to_dict(self)` |
 | `to_response` | method | `estorides_core/lan_web.py:32` | `def to_response(self)` |
-| `_scan_keywords` | function | `estorides_core/mitre_attack.py:156` | `def _scan_keywords(text)` |
-| `all_techniques_for` | function | `estorides_core/mitre_attack.py:229` | `def all_techniques_for(observations)` |
-| `map_observation` | function | `estorides_core/mitre_attack.py:170` | `def map_observation(observation)` |
-| `map_observations` | function | `estorides_core/mitre_attack.py:213` | `def map_observations(observations)` |
-| `WatchScheduler` | class | `estorides_core/monitoring.py:280` | `class WatchScheduler` |
-| `WatchStore` | class | `estorides_core/monitoring.py:155` | `class WatchStore(SqliteStore)` |
-| `WatchTarget` | class | `estorides_core/monitoring.py:91` | `class WatchTarget` |
-| `__init__` | method | `estorides_core/monitoring.py:287` | `def __init__(self, store, runner, alerter)` |
-| `__post_init__` | method | `estorides_core/monitoring.py:106` | `def __post_init__(self)` |
-| `_execute_watch` | method | `estorides_core/monitoring.py:344` | `def _execute_watch(self, watch)` |
-| `_loop` | method | `estorides_core/monitoring.py:333` | `def _loop(self)` |
-| `create_watch` | method | `estorides_core/monitoring.py:162` | `def create_watch(self, watch)` |
-| `delete_watch` | method | `estorides_core/monitoring.py:199` | `def delete_watch(self, watch_id)` |
-| `due_watches` | method | `estorides_core/monitoring.py:213` | `def due_watches(self, now)` |
-| `from_dict` | method | `estorides_core/monitoring.py:126` | `def from_dict(cls, d)` |
-| `from_row` | method | `estorides_core/monitoring.py:142` | `def from_row(cls, row)` |
-| `get_watch` | method | `estorides_core/monitoring.py:177` | `def get_watch(self, watch_id)` |
-| `has_runner` | method | `estorides_core/monitoring.py:304` | `def has_runner(self)` |
-| `history` | method | `estorides_core/monitoring.py:249` | `def history(self, watch_id, limit)` |
-| `list_watches` | method | `estorides_core/monitoring.py:203` | `def list_watches(self, enabled_only)` |
-| `record_run_complete` | method | `estorides_core/monitoring.py:236` | `def record_run_complete(self, history_id, status, entity_count, obs_count, error, alert_sent)` |
-| `record_run_start` | method | `estorides_core/monitoring.py:226` | `def record_run_start(self, watch_id)` |
-| `running` | method | `estorides_core/monitoring.py:300` | `def running(self)` |
-| `set_alerter` | method | `estorides_core/monitoring.py:329` | `def set_alerter(self, alerter)` |
-| `set_runner` | method | `estorides_core/monitoring.py:325` | `def set_runner(self, runner)` |
-| `start` | method | `estorides_core/monitoring.py:308` | `def start(self)` |
-| `stats` | method | `estorides_core/monitoring.py:266` | `def stats(self)` |
-| `stop` | method | `estorides_core/monitoring.py:319` | `def stop(self)` |
-| `to_dict` | method | `estorides_core/monitoring.py:110` | `def to_dict(self)` |
-| `update_watch` | method | `estorides_core/monitoring.py:186` | `def update_watch(self, watch)` |
+| `_scan_keywords` | function | `estorides_core/mitre_attack.py:153` | `def _scan_keywords(text)` |
+| `all_techniques_for` | function | `estorides_core/mitre_attack.py:226` | `def all_techniques_for(observations)` |
+| `map_observation` | function | `estorides_core/mitre_attack.py:167` | `def map_observation(observation)` |
+| `map_observations` | function | `estorides_core/mitre_attack.py:210` | `def map_observations(observations)` |
+| `WatchScheduler` | class | `estorides_core/monitoring.py:299` | `class WatchScheduler` |
+| `WatchStore` | class | `estorides_core/monitoring.py:175` | `class WatchStore(SqliteStore)` |
+| `WatchTarget` | class | `estorides_core/monitoring.py:92` | `class WatchTarget` |
+| `__init__` | method | `estorides_core/monitoring.py:306` | `def __init__(self, store, runner, alerter)` |
+| `__post_init__` | method | `estorides_core/monitoring.py:107` | `def __post_init__(self)` |
+| `_execute_watch` | method | `estorides_core/monitoring.py:363` | `def _execute_watch(self, watch)` |
+| `_finish` | function | `estorides_core/monitoring.py:159` | `def _finish(answer)` |
+| `_loop` | method | `estorides_core/monitoring.py:352` | `def _loop(self)` |
+| `create_watch` | method | `estorides_core/monitoring.py:182` | `def create_watch(self, watch)` |
+| `delete_watch` | method | `estorides_core/monitoring.py:219` | `def delete_watch(self, watch_id)` |
+| `due_watches` | method | `estorides_core/monitoring.py:233` | `def due_watches(self, now)` |
+| `from_dict` | method | `estorides_core/monitoring.py:127` | `def from_dict(cls, d)` |
+| `from_row` | method | `estorides_core/monitoring.py:143` | `def from_row(cls, row)` |
+| `get_watch` | method | `estorides_core/monitoring.py:197` | `def get_watch(self, watch_id)` |
+| `has_runner` | method | `estorides_core/monitoring.py:323` | `def has_runner(self)` |
+| `history` | method | `estorides_core/monitoring.py:268` | `def history(self, watch_id, limit)` |
+| `list_watches` | method | `estorides_core/monitoring.py:223` | `def list_watches(self, enabled_only)` |
+| `record_run_complete` | method | `estorides_core/monitoring.py:255` | `def record_run_complete(self, history_id, status, entity_count, obs_count, error, alert_sent)` |
+| `record_run_start` | method | `estorides_core/monitoring.py:246` | `def record_run_start(self, watch_id)` |
+| `running` | method | `estorides_core/monitoring.py:319` | `def running(self)` |
+| `set_alerter` | method | `estorides_core/monitoring.py:348` | `def set_alerter(self, alerter)` |
+| `set_runner` | method | `estorides_core/monitoring.py:344` | `def set_runner(self, runner)` |
+| `start` | method | `estorides_core/monitoring.py:327` | `def start(self)` |
+| `stats` | method | `estorides_core/monitoring.py:285` | `def stats(self)` |
+| `stop` | method | `estorides_core/monitoring.py:338` | `def stop(self)` |
+| `to_dict` | method | `estorides_core/monitoring.py:111` | `def to_dict(self)` |
+| `update_watch` | method | `estorides_core/monitoring.py:206` | `def update_watch(self, watch)` |
+| `wait` | function | `estorides_core/monitoring.py:164` | `def wait()` |
 | `Observation` | class | `estorides_core/observation_models.py:109` | `class Observation(_StrictModel)` |
 | `ObservationMeta` | class | `estorides_core/observation_models.py:72` | `class ObservationMeta(_StrictModel)` |
 | `ObservedEntity` | class | `estorides_core/observation_models.py:147` | `class ObservedEntity(_StrictModel)` |
@@ -182,31 +221,31 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `to_legacy_dict` | method | `estorides_core/observation_models.py:128` | `def to_legacy_dict(self)` |
 | `to_legacy_dict` | method | `estorides_core/observation_models.py:163` | `def to_legacy_dict(self)` |
 | `to_legacy_dict` | method | `estorides_core/observation_models.py:183` | `def to_legacy_dict(self)` |
-| `OntologyEngine` | class | `estorides_core/ontology.py:314` | `class OntologyEngine` |
-| `SanctionEntry` | class | `estorides_core/ontology.py:70` | `class SanctionEntry` |
-| `SanctionsIndex` | class | `estorides_core/ontology.py:96` | `class SanctionsIndex` |
-| `WikidataCache` | class | `estorides_core/ontology.py:268` | `class WikidataCache` |
-| `__init__` | method | `estorides_core/ontology.py:115` | `def __init__(self)` |
-| `__init__` | method | `estorides_core/ontology.py:276` | `def __init__(self)` |
-| `__init__` | method | `estorides_core/ontology.py:317` | `def __init__(self)` |
-| `_candidate_fields` | method | `estorides_core/ontology.py:359` | `def _candidate_fields(source, parsed)` |
-| `_download` | method | `estorides_core/ontology.py:201` | `def _download(self)` |
-| `_index` | method | `estorides_core/ontology.py:255` | `def _index(self, entries)` |
-| `_normalise_name` | function | `estorides_core/ontology.py:84` | `def _normalise_name(s)` |
-| `_parse` | method | `estorides_core/ontology.py:226` | `def _parse(self, text)` |
-| `_persist` | method | `estorides_core/ontology.py:213` | `def _persist(self, text)` |
-| `_refresh` | method | `estorides_core/ontology.py:172` | `def _refresh(self)` |
-| `check_observation` | method | `estorides_core/ontology.py:321` | `def check_observation(self, observation)` |
-| `clear` | method | `estorides_core/ontology.py:308` | `def clear(self)` |
-| `entries` | method | `estorides_core/ontology.py:134` | `def entries(self)` |
-| `get` | method | `estorides_core/ontology.py:282` | `def get(self, kind, value)` |
-| `is_ready` | method | `estorides_core/ontology.py:131` | `def is_ready(self)` |
-| `lookup` | method | `estorides_core/ontology.py:141` | `def lookup(self, name)` |
-| `lookup_crypto` | method | `estorides_core/ontology.py:151` | `def lookup_crypto(self, address)` |
-| `put` | method | `estorides_core/ontology.py:296` | `def put(self, kind, value, payload)` |
-| `size` | method | `estorides_core/ontology.py:168` | `def size(self)` |
-| `stats` | method | `estorides_core/ontology.py:304` | `def stats(self)` |
-| `to_dict` | method | `estorides_core/ontology.py:79` | `def to_dict(self)` |
+| `OntologyEngine` | class | `estorides_core/ontology.py:309` | `class OntologyEngine` |
+| `SanctionEntry` | class | `estorides_core/ontology.py:68` | `class SanctionEntry` |
+| `SanctionsIndex` | class | `estorides_core/ontology.py:94` | `class SanctionsIndex` |
+| `WikidataCache` | class | `estorides_core/ontology.py:263` | `class WikidataCache` |
+| `__init__` | method | `estorides_core/ontology.py:113` | `def __init__(self)` |
+| `__init__` | method | `estorides_core/ontology.py:271` | `def __init__(self)` |
+| `__init__` | method | `estorides_core/ontology.py:312` | `def __init__(self)` |
+| `_candidate_fields` | method | `estorides_core/ontology.py:354` | `def _candidate_fields(source, parsed)` |
+| `_download` | method | `estorides_core/ontology.py:196` | `def _download(self)` |
+| `_index` | method | `estorides_core/ontology.py:250` | `def _index(self, entries)` |
+| `_normalise_name` | function | `estorides_core/ontology.py:82` | `def _normalise_name(s)` |
+| `_parse` | method | `estorides_core/ontology.py:221` | `def _parse(self, text)` |
+| `_persist` | method | `estorides_core/ontology.py:208` | `def _persist(self, text)` |
+| `_refresh` | method | `estorides_core/ontology.py:167` | `def _refresh(self)` |
+| `check_observation` | method | `estorides_core/ontology.py:316` | `def check_observation(self, observation)` |
+| `clear` | method | `estorides_core/ontology.py:303` | `def clear(self)` |
+| `entries` | method | `estorides_core/ontology.py:132` | `def entries(self)` |
+| `get` | method | `estorides_core/ontology.py:277` | `def get(self, kind, value)` |
+| `is_ready` | method | `estorides_core/ontology.py:129` | `def is_ready(self)` |
+| `lookup` | method | `estorides_core/ontology.py:138` | `def lookup(self, name)` |
+| `lookup_crypto` | method | `estorides_core/ontology.py:146` | `def lookup_crypto(self, address)` |
+| `put` | method | `estorides_core/ontology.py:291` | `def put(self, kind, value, payload)` |
+| `size` | method | `estorides_core/ontology.py:163` | `def size(self)` |
+| `stats` | method | `estorides_core/ontology.py:299` | `def stats(self)` |
+| `to_dict` | method | `estorides_core/ontology.py:77` | `def to_dict(self)` |
 | `build_openapi` | function | `estorides_core/openapi.py:14` | `def build_openapi(app)` |
 | `OpsConfig` | class | `estorides_core/ops_observability.py:28` | `class OpsConfig` |
 | `_clean_label` | function | `estorides_core/ops_observability.py:43` | `def _clean_label(value)` |
@@ -218,32 +257,38 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `record_source` | function | `estorides_core/ops_observability.py:72` | `def record_source(source, ok)` |
 | `render_metrics` | function | `estorides_core/ops_observability.py:90` | `def render_metrics()` |
 | `reset_metrics` | function | `estorides_core/ops_observability.py:83` | `def reset_metrics()` |
-| `Orchestrator` | class | `estorides_core/orchestrator.py:168` | `class Orchestrator` |
-| `__init__` | method | `estorides_core/orchestrator.py:169` | `def __init__(self, registry, llm, kg)` |
-| `_domain_from_query` | function | `estorides_core/orchestrator.py:158` | `def _domain_from_query(q)` |
-| `_execute_source` | method | `estorides_core/orchestrator.py:707` | `def _execute_source(self, client, source, query, on_done, on_result)` |
-| `_expand_query_type` | function | `estorides_core/orchestrator.py:152` | `def _expand_query_type(query_type)` |
-| `_extract_cursor` | method | `estorides_core/orchestrator.py:953` | `def _extract_cursor(data, cfg)` |
-| `_infer_relationships` | method | `estorides_core/orchestrator.py:958` | `def _infer_relationships(self, observations, query)` |
-| `_normalise_results` | method | `estorides_core/orchestrator.py:724` | `def _normalise_results(self, raw_results, targets)` |
-| `_resolve_auth` | function | `estorides_core/orchestrator.py:127` | `def _resolve_auth(source)` |
-| `_run_http_source` | method | `estorides_core/orchestrator.py:841` | `def _run_http_source(self, client, source, query, on_done, on_result)` |
-| `_run_system_app` | method | `estorides_core/orchestrator.py:774` | `def _run_system_app(self, source, query, on_done, on_result)` |
-| `_safe_format` | function | `estorides_core/orchestrator.py:115` | `def _safe_format(template)` |
-| `_select_sources` | method | `estorides_core/orchestrator.py:671` | `def _select_sources(self, names)` |
-| `_source_of` | method | `estorides_core/orchestrator.py:764` | `def _source_of(item, fallback, raw)` |
-| `_write_dataset` | method | `estorides_core/orchestrator.py:971` | `def _write_dataset(self, query, observations, entities, analysis)` |
-| `pending_system_app_tasks` | function | `estorides_core/orchestrator.py:56` | `def pending_system_app_tasks()` |
-| `repl` | function | `estorides_core/orchestrator.py:122` | `def repl(m)` |
-| `run` | method | `estorides_core/orchestrator.py:190` | `def run(self, query)` |
-| `_cached_get` | function | `estorides_core/osiris_sources.py:81` | `def _cached_get(url)` |
-| `fetch_bgp` | function | `estorides_core/osiris_sources.py:119` | `def fetch_bgp(query)` |
-| `fetch_cisa_kev` | function | `estorides_core/osiris_sources.py:400` | `def fetch_cisa_kev(limit, days)` |
-| `fetch_github_user` | function | `estorides_core/osiris_sources.py:302` | `def fetch_github_user(username)` |
-| `fetch_leaks` | function | `estorides_core/osiris_sources.py:356` | `def fetch_leaks(email)` |
-| `fetch_mac` | function | `estorides_core/osiris_sources.py:185` | `def fetch_mac(mac)` |
-| `fetch_malware_c2` | function | `estorides_core/osiris_sources.py:452` | `def fetch_malware_c2(limit)` |
-| `fetch_phone` | function | `estorides_core/osiris_sources.py:233` | `def fetch_phone(number)` |
+| `Orchestrator` | class | `estorides_core/orchestrator.py:249` | `class Orchestrator` |
+| `__init__` | method | `estorides_core/orchestrator.py:250` | `def __init__(self, registry, llm, kg)` |
+| `_domain_from_query` | function | `estorides_core/orchestrator.py:231` | `def _domain_from_query(q)` |
+| `_expand_query_type` | function | `estorides_core/orchestrator.py:217` | `def _expand_query_type(query_type)` |
+| `_extract_cursor` | method | `estorides_core/orchestrator.py:1076` | `def _extract_cursor(data, cfg)` |
+| `_has_key` | function | `estorides_core/orchestrator.py:241` | `def _has_key(source)` |
+| `_infer_relationships` | method | `estorides_core/orchestrator.py:1081` | `def _infer_relationships(self, observations, query)` |
+| `_normalise_results` | method | `estorides_core/orchestrator.py:837` | `def _normalise_results(self, raw_results, targets)` |
+| `_notify` | function | `estorides_core/orchestrator.py:144` | `def _notify(subscriber)` |
+| `_resolve_auth` | function | `estorides_core/orchestrator.py:178` | `def _resolve_auth(source)` |
+| `_result_event` | function | `estorides_core/orchestrator.py:154` | `def _result_event(source, parsed, meta)` |
+| `_run_http_source` | method | `estorides_core/orchestrator.py:979` | `def _run_http_source(self, client, source, query, on_done, on_result)` |
+| `_run_plate_publication` | method | `estorides_core/orchestrator.py:904` | `def _run_plate_publication(self, client, query, on_done, on_result)` |
+| `_run_system_app` | method | `estorides_core/orchestrator.py:927` | `def _run_system_app(self, source, query, on_done, on_result, end, should_stop)` |
+| `_safe_format` | function | `estorides_core/orchestrator.py:166` | `def _safe_format(template)` |
+| `_select_sources` | method | `estorides_core/orchestrator.py:805` | `def _select_sources(self, names)` |
+| `_source_of` | method | `estorides_core/orchestrator.py:877` | `def _source_of(item, fallback, raw)` |
+| `_write_dataset` | method | `estorides_core/orchestrator.py:1094` | `def _write_dataset(self, query, observations, entities, analysis)` |
+| `accepts` | function | `estorides_core/orchestrator.py:223` | `def accepts(source, query_type)` |
+| `fetch_one` | method | `estorides_core/orchestrator.py:887` | `def fetch_one(self, source, query, limits)` |
+| `pending_system_app_tasks` | function | `estorides_core/orchestrator.py:83` | `def pending_system_app_tasks()` |
+| `repl` | function | `estorides_core/orchestrator.py:173` | `def repl(m)` |
+| `run` | method | `estorides_core/orchestrator.py:271` | `def run(self, query)` |
+| `work` | function | `estorides_core/orchestrator.py:946` | `def work()` |
+| `_cached_get` | function | `estorides_core/osiris_sources.py:79` | `def _cached_get(url)` |
+| `fetch_bgp` | function | `estorides_core/osiris_sources.py:117` | `def fetch_bgp(query)` |
+| `fetch_cisa_kev` | function | `estorides_core/osiris_sources.py:398` | `def fetch_cisa_kev(limit, days)` |
+| `fetch_github_user` | function | `estorides_core/osiris_sources.py:300` | `def fetch_github_user(username)` |
+| `fetch_leaks` | function | `estorides_core/osiris_sources.py:354` | `def fetch_leaks(email)` |
+| `fetch_mac` | function | `estorides_core/osiris_sources.py:183` | `def fetch_mac(mac)` |
+| `fetch_malware_c2` | function | `estorides_core/osiris_sources.py:450` | `def fetch_malware_c2(limit)` |
+| `fetch_phone` | function | `estorides_core/osiris_sources.py:231` | `def fetch_phone(number)` |
 | `PaginationConfig` | class | `estorides_core/pagination.py:19` | `class PaginationConfig` |
 | `build_page_params` | function | `estorides_core/pagination.py:62` | `def build_page_params(cfg, page_num)` |
 | `count_results` | function | `estorides_core/pagination.py:99` | `def count_results(data, cfg)` |
@@ -257,17 +302,18 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `_normalise_discord_server` | function | `estorides_core/parsers.py:1152` | `def _normalise_discord_server(raw)` |
 | `_text` | function | `estorides_core/parsers.py:56` | `def _text(obj)` |
 | `_vt_stats` | function | `estorides_core/parsers.py:290` | `def _vt_stats(attrs)` |
-| `deco` | function | `estorides_core/parsers.py:1343` | `def deco(func)` |
-| `get_parser` | function | `estorides_core/parsers.py:1322` | `def get_parser(name)` |
-| `list_parsers` | function | `estorides_core/parsers.py:1351` | `def list_parsers()` |
+| `copy_scalars` | function | `estorides_core/parsers.py:1251` | `def copy_scalars(node)` |
+| `deco` | function | `estorides_core/parsers.py:1402` | `def deco(func)` |
+| `get_parser` | function | `estorides_core/parsers.py:1380` | `def get_parser(name)` |
+| `list_parsers` | function | `estorides_core/parsers.py:1410` | `def list_parsers()` |
 | `parse_abuseipdb` | function | `estorides_core/parsers.py:274` | `def parse_abuseipdb(payload)` |
-| `parse_adsbdb` | function | `estorides_core/parsers.py:1199` | `def parse_adsbdb(payload)` |
-| `parse_adsblol_aircraft` | function | `estorides_core/parsers.py:1184` | `def parse_adsblol_aircraft(payload)` |
+| `parse_adsbdb` | function | `estorides_core/parsers.py:1200` | `def parse_adsbdb(payload)` |
+| `parse_adsblol_aircraft` | function | `estorides_core/parsers.py:1185` | `def parse_adsblol_aircraft(payload)` |
 | `parse_arxiv` | function | `estorides_core/parsers.py:685` | `def parse_arxiv(payload)` |
 | `parse_bgpview` | function | `estorides_core/parsers.py:376` | `def parse_bgpview(payload)` |
 | `parse_blockchain_btc` | function | `estorides_core/parsers.py:752` | `def parse_blockchain_btc(payload)` |
 | `parse_blockstream` | function | `estorides_core/parsers.py:769` | `def parse_blockstream(payload)` |
-| `parse_celestrak_tle` | function | `estorides_core/parsers.py:1168` | `def parse_celestrak_tle(payload)` |
+| `parse_celestrak_tle` | function | `estorides_core/parsers.py:1169` | `def parse_celestrak_tle(payload)` |
 | `parse_cisa_kev` | function | `estorides_core/parsers.py:408` | `def parse_cisa_kev(payload)` |
 | `parse_crossref` | function | `estorides_core/parsers.py:665` | `def parse_crossref(payload)` |
 | `parse_crtsh_json` | function | `estorides_core/parsers.py:78` | `def parse_crtsh_json(payload)` |
@@ -280,8 +326,8 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `parse_github_user` | function | `estorides_core/parsers.py:822` | `def parse_github_user(payload)` |
 | `parse_greynoise` | function | `estorides_core/parsers.py:241` | `def parse_greynoise(payload)` |
 | `parse_hackernews` | function | `estorides_core/parsers.py:932` | `def parse_hackernews(payload)` |
-| `parse_hexdb_aircraft` | function | `estorides_core/parsers.py:1214` | `def parse_hexdb_aircraft(payload)` |
-| `parse_hexdb_route` | function | `estorides_core/parsers.py:1222` | `def parse_hexdb_route(payload)` |
+| `parse_hexdb_aircraft` | function | `estorides_core/parsers.py:1215` | `def parse_hexdb_aircraft(payload)` |
+| `parse_hexdb_route` | function | `estorides_core/parsers.py:1223` | `def parse_hexdb_route(payload)` |
 | `parse_hibp_breach` | function | `estorides_core/parsers.py:564` | `def parse_hibp_breach(payload)` |
 | `parse_hibp_paste` | function | `estorides_core/parsers.py:582` | `def parse_hibp_paste(payload)` |
 | `parse_http_headers` | function | `estorides_core/parsers.py:992` | `def parse_http_headers(payload)` |
@@ -290,15 +336,15 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `parse_ipinfo` | function | `estorides_core/parsers.py:202` | `def parse_ipinfo(payload)` |
 | `parse_ipwhois` | function | `estorides_core/parsers.py:256` | `def parse_ipwhois(payload)` |
 | `parse_keybase` | function | `estorides_core/parsers.py:903` | `def parse_keybase(payload)` |
-| `parse_launch_library` | function | `estorides_core/parsers.py:1206` | `def parse_launch_library(payload)` |
+| `parse_launch_library` | function | `estorides_core/parsers.py:1207` | `def parse_launch_library(payload)` |
 | `parse_malwarebazaar` | function | `estorides_core/parsers.py:530` | `def parse_malwarebazaar(payload)` |
 | `parse_mastodon` | function | `estorides_core/parsers.py:887` | `def parse_mastodon(payload)` |
 | `parse_microlink` | function | `estorides_core/parsers.py:802` | `def parse_microlink(payload)` |
 | `parse_nominatim` | function | `estorides_core/parsers.py:438` | `def parse_nominatim(payload)` |
 | `parse_nvd_cve` | function | `estorides_core/parsers.py:706` | `def parse_nvd_cve(payload)` |
 | `parse_openalex` | function | `estorides_core/parsers.py:640` | `def parse_openalex(payload)` |
-| `parse_opensky_states` | function | `estorides_core/parsers.py:1176` | `def parse_opensky_states(payload)` |
-| `parse_opensky_track` | function | `estorides_core/parsers.py:1192` | `def parse_opensky_track(payload)` |
+| `parse_opensky_states` | function | `estorides_core/parsers.py:1177` | `def parse_opensky_states(payload)` |
+| `parse_opensky_track` | function | `estorides_core/parsers.py:1193` | `def parse_opensky_track(payload)` |
 | `parse_otx` | function | `estorides_core/parsers.py:539` | `def parse_otx(payload)` |
 | `parse_phonebook` | function | `estorides_core/parsers.py:598` | `def parse_phonebook(payload)` |
 | `parse_raw_text` | function | `estorides_core/parsers.py:984` | `def parse_raw_text(payload)` |
@@ -314,6 +360,7 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `parse_urlhaus` | function | `estorides_core/parsers.py:512` | `def parse_urlhaus(payload)` |
 | `parse_urlhaus_payloads` | function | `estorides_core/parsers.py:521` | `def parse_urlhaus_payloads(payload)` |
 | `parse_urlscan` | function | `estorides_core/parsers.py:456` | `def parse_urlscan(payload)` |
+| `parse_vehicle` | function | `estorides_core/parsers.py:1230` | `def parse_vehicle(payload)` |
 | `parse_vt_domain` | function | `estorides_core/parsers.py:325` | `def parse_vt_domain(payload)` |
 | `parse_vt_file` | function | `estorides_core/parsers.py:352` | `def parse_vt_file(payload)` |
 | `parse_vt_ip` | function | `estorides_core/parsers.py:304` | `def parse_vt_ip(payload)` |
@@ -323,7 +370,7 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `parse_wikidata` | function | `estorides_core/parsers.py:628` | `def parse_wikidata(payload)` |
 | `parse_wikipedia` | function | `estorides_core/parsers.py:619` | `def parse_wikipedia(payload)` |
 | `parse_youtube_user` | function | `estorides_core/parsers.py:1062` | `def parse_youtube_user(payload)` |
-| `register_parser` | function | `estorides_core/parsers.py:1335` | `def register_parser(name, description)` |
+| `register_parser` | function | `estorides_core/parsers.py:1394` | `def register_parser(name, description)` |
 | `CertRecord` | class | `estorides_core/pdns_monitor.py:40` | `class CertRecord` |
 | `HistoricalSubdomain` | class | `estorides_core/pdns_monitor.py:13` | `class HistoricalSubdomain` |
 | `IPRecord` | class | `estorides_core/pdns_monitor.py:27` | `class IPRecord` |
@@ -348,31 +395,55 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `to_dict` | method | `estorides_core/people_intel.py:40` | `def to_dict(self)` |
 | `to_dict` | method | `estorides_core/people_intel.py:62` | `def to_dict(self)` |
 | `to_dict` | method | `estorides_core/people_intel.py:75` | `def to_dict(self)` |
-| `BufferedEventSink` | class | `estorides_core/pivot_engine.py:77` | `class BufferedEventSink` |
-| `EntityRunner` | class | `estorides_core/pivot_engine.py:113` | `class EntityRunner(Protocol)` |
-| `EventSink` | class | `estorides_core/pivot_engine.py:59` | `class EventSink(Protocol)` |
-| `ListEventSink` | class | `estorides_core/pivot_engine.py:67` | `class ListEventSink` |
-| `PivotBudget` | class | `estorides_core/pivot_engine.py:139` | `class PivotBudget` |
-| `PivotEngine` | class | `estorides_core/pivot_engine.py:195` | `class PivotEngine` |
-| `PivotEvent` | class | `estorides_core/pivot_engine.py:47` | `class PivotEvent` |
-| `PivotLead` | class | `estorides_core/pivot_engine.py:172` | `class PivotLead` |
-| `PivotResult` | class | `estorides_core/pivot_engine.py:184` | `class PivotResult` |
-| `__init__` | method | `estorides_core/pivot_engine.py:70` | `def __init__(self)` |
-| `__init__` | method | `estorides_core/pivot_engine.py:87` | `def __init__(self, capacity)` |
-| `__init__` | method | `estorides_core/pivot_engine.py:198` | `def __init__(self, runner, sink)` |
-| `_emit` | method | `estorides_core/pivot_engine.py:246` | `def _emit(self, event_type)` |
-| `_expand_lead` | method | `estorides_core/pivot_engine.py:341` | `def _expand_lead(self, lead, frontier, budget)` |
-| `_heap_push` | method | `estorides_core/pivot_engine.py:255` | `def _heap_push(heap, counter, lead)` |
-| `_ingest_children` | method | `estorides_core/pivot_engine.py:411` | `def _ingest_children(self, parent, result, frontier, budget)` |
-| `_on_source_done` | function | `estorides_core/pivot_engine.py:356` | `def _on_source_done(name, ok, status, elapsed_ms)` |
-| `_on_source_result` | function | `estorides_core/pivot_engine.py:366` | `def _on_source_result(observation)` |
-| `emit` | method | `estorides_core/pivot_engine.py:62` | `def emit(self, event)` |
-| `emit` | method | `estorides_core/pivot_engine.py:73` | `def emit(self, event)` |
-| `emit` | method | `estorides_core/pivot_engine.py:94` | `def emit(self, event)` |
-| `exhausted` | method | `estorides_core/pivot_engine.py:159` | `def exhausted(self)` |
-| `run` | method | `estorides_core/pivot_engine.py:120` | `def run(self, query)` |
-| `run` | method | `estorides_core/pivot_engine.py:264` | `def run(self, seed_type, seed_value)` |
-| `time_left` | method | `estorides_core/pivot_engine.py:155` | `def time_left(self)` |
+| `BufferedEventSink` | class | `estorides_core/pivot_engine.py:79` | `class BufferedEventSink` |
+| `EntityRunner` | class | `estorides_core/pivot_engine.py:115` | `class EntityRunner(Protocol)` |
+| `EventSink` | class | `estorides_core/pivot_engine.py:61` | `class EventSink(Protocol)` |
+| `ListEventSink` | class | `estorides_core/pivot_engine.py:69` | `class ListEventSink` |
+| `PivotBudget` | class | `estorides_core/pivot_engine.py:145` | `class PivotBudget` |
+| `PivotEngine` | class | `estorides_core/pivot_engine.py:201` | `class PivotEngine` |
+| `PivotEvent` | class | `estorides_core/pivot_engine.py:49` | `class PivotEvent` |
+| `PivotLead` | class | `estorides_core/pivot_engine.py:178` | `class PivotLead` |
+| `PivotResult` | class | `estorides_core/pivot_engine.py:190` | `class PivotResult` |
+| `__init__` | method | `estorides_core/pivot_engine.py:72` | `def __init__(self)` |
+| `__init__` | method | `estorides_core/pivot_engine.py:89` | `def __init__(self, capacity)` |
+| `__init__` | method | `estorides_core/pivot_engine.py:204` | `def __init__(self, runner, sink)` |
+| `_emit` | method | `estorides_core/pivot_engine.py:262` | `def _emit(self, event_type)` |
+| `_expand_lead` | method | `estorides_core/pivot_engine.py:357` | `def _expand_lead(self, lead, frontier, budget)` |
+| `_heap_push` | method | `estorides_core/pivot_engine.py:271` | `def _heap_push(heap, counter, lead)` |
+| `_ingest_children` | method | `estorides_core/pivot_engine.py:432` | `def _ingest_children(self, parent, result, frontier, budget)` |
+| `_on_source_done` | function | `estorides_core/pivot_engine.py:372` | `def _on_source_done(name, ok, status, elapsed_ms)` |
+| `_on_source_result` | function | `estorides_core/pivot_engine.py:382` | `def _on_source_result(observation)` |
+| `emit` | method | `estorides_core/pivot_engine.py:64` | `def emit(self, event)` |
+| `emit` | method | `estorides_core/pivot_engine.py:75` | `def emit(self, event)` |
+| `emit` | method | `estorides_core/pivot_engine.py:96` | `def emit(self, event)` |
+| `exhausted` | method | `estorides_core/pivot_engine.py:165` | `def exhausted(self)` |
+| `run` | method | `estorides_core/pivot_engine.py:122` | `def run(self, query)` |
+| `run` | method | `estorides_core/pivot_engine.py:280` | `def run(self, seed_type, seed_value)` |
+| `time_left` | method | `estorides_core/pivot_engine.py:161` | `def time_left(self)` |
+| `PlateInfo` | class | `estorides_core/plate.py:106` | `class PlateInfo` |
+| `_auto_match` | function | `estorides_core/plate.py:141` | `def _auto_match(cleaned)` |
+| `_clean` | function | `estorides_core/plate.py:115` | `def _clean(raw)` |
+| `_has_digit` | function | `estorides_core/plate.py:130` | `def _has_digit(value)` |
+| `_match_country` | function | `estorides_core/plate.py:134` | `def _match_country(country, cleaned)` |
+| `_rx` | function | `estorides_core/plate.py:20` | `def _rx(pattern)` |
+| `detect_plate` | function | `estorides_core/plate.py:197` | `def detect_plate(text)` |
+| `normalize_plate` | function | `estorides_core/plate.py:202` | `def normalize_plate(text)` |
+| `parse_plate` | function | `estorides_core/plate.py:156` | `def parse_plate(text)` |
+| `_at` | function | `estorides_core/plate_web.py:63` | `def _at(values, index)` |
+| `_clean` | function | `estorides_core/plate_web.py:34` | `def _clean(plate)` |
+| `fetch_publication` | function | `estorides_core/plate_web.py:94` | `def fetch_publication(client, plate)` |
+| `parse_publication` | function | `estorides_core/plate_web.py:72` | `def parse_publication(data, plate, key)` |
+| `publication_key` | function | `estorides_core/plate_web.py:41` | `def publication_key(plate)` |
+| `publication_url` | function | `estorides_core/plate_web.py:53` | `def publication_url(plate)` |
+| `Profile` | class | `estorides_core/profiles.py:42` | `class Profile(EntryModel)` |
+| `ProfileSet` | class | `estorides_core/profiles.py:62` | `class ProfileSet(NamedTuple)` |
+| `ProfileUnusable` | class | `estorides_core/profiles.py:69` | `class ProfileUnusable(ValueError)` |
+| `_doubts` | function | `estorides_core/profiles.py:82` | `def _doubts(profile, registry)` |
+| `_read` | function | `estorides_core/profiles.py:73` | `def _read(raw)` |
+| `accepts` | method | `estorides_core/profiles.py:58` | `def accepts(self, query_type)` |
+| `choose` | function | `estorides_core/profiles.py:123` | `def choose(name, query_type, registry)` |
+| `engine_options` | function | `estorides_core/profiles.py:135` | `def engine_options(profile)` |
+| `load_profiles` | function | `estorides_core/profiles.py:100` | `def load_profiles(registry, shipped, user)` |
 | `FusionResult` | class | `estorides_core/recon_fusion.py:84` | `class FusionResult` |
 | `GroupedEntity` | class | `estorides_core/recon_fusion.py:46` | `class GroupedEntity` |
 | `ReconFusionEngine` | class | `estorides_core/recon_fusion.py:160` | `class ReconFusionEngine` |
@@ -392,109 +463,38 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `ordered` | method | `estorides_core/recon_fusion.py:40` | `def ordered(cls)` |
 | `to_dict` | method | `estorides_core/recon_fusion.py:64` | `def to_dict(self)` |
 | `to_dict` | method | `estorides_core/recon_fusion.py:95` | `def to_dict(self)` |
-| `run_passive_recon` | function | `estorides_core/recon_pipeline.py:22` | `def run_passive_recon(query, headers, html, cookies, employees, code_findings, third_parties, pdns_subdomains...` |
-| `RelationshipInferer` | class | `estorides_core/relationship_inference.py:36` | `class RelationshipInferer(Protocol)` |
-| `__call__` | method | `estorides_core/relationship_inference.py:51` | `def __call__(self, observation, query, kg)` |
-| `_infer_abuseipdb` | function | `estorides_core/relationship_inference.py:143` | `def _infer_abuseipdb(observation, query, kg)` |
-| `_infer_crtsh` | function | `estorides_core/relationship_inference.py:114` | `def _infer_crtsh(observation, query, kg)` |
-| `_infer_dns` | function | `estorides_core/relationship_inference.py:105` | `def _infer_dns(observation, query, kg)` |
-| `_infer_greynoise` | function | `estorides_core/relationship_inference.py:134` | `def _infer_greynoise(observation, query, kg)` |
-| `_infer_ipapi` | function | `estorides_core/relationship_inference.py:186` | `def _infer_ipapi(observation, query, kg)` |
-| `_infer_nvd` | function | `estorides_core/relationship_inference.py:208` | `def _infer_nvd(observation, query, kg)` |
-| `_infer_otx` | function | `estorides_core/relationship_inference.py:195` | `def _infer_otx(observation, query, kg)` |
-| `_infer_phonebook` | function | `estorides_core/relationship_inference.py:175` | `def _infer_phonebook(observation, query, kg)` |
-| `_infer_shodan` | function | `estorides_core/relationship_inference.py:122` | `def _infer_shodan(observation, query, kg)` |
-| `_infer_urlscan` | function | `estorides_core/relationship_inference.py:163` | `def _infer_urlscan(observation, query, kg)` |
-| `_infer_whois` | function | `estorides_core/relationship_inference.py:152` | `def _infer_whois(observation, query, kg)` |
-| `deco` | function | `estorides_core/relationship_inference.py:70` | `def deco(func)` |
-| `infer_relationship` | function | `estorides_core/relationship_inference.py:78` | `def infer_relationship(observation, query, kg)` |
-| `register_inferer` | function | `estorides_core/relationship_inference.py:63` | `def register_inferer(source_name)` |
-| `ConfidenceInput` | class | `estorides_core/reliability_scoring.py:243` | `class ConfidenceInput` |
-| `ConfidenceResult` | class | `estorides_core/reliability_scoring.py:263` | `class ConfidenceResult` |
+| `run_passive_recon` | function | `estorides_core/recon_pipeline.py:21` | `def run_passive_recon(query, headers, html, cookies, employees, code_findings, third_parties, pdns_subdomains...` |
+| `RelationshipInferer` | class | `estorides_core/relationship_inference.py:41` | `class RelationshipInferer(Protocol)` |
+| `__call__` | method | `estorides_core/relationship_inference.py:56` | `def __call__(self, observation, query, kg)` |
+| `_infer_abuseipdb` | function | `estorides_core/relationship_inference.py:190` | `def _infer_abuseipdb(observation, query, kg)` |
+| `_infer_crtsh` | function | `estorides_core/relationship_inference.py:161` | `def _infer_crtsh(observation, query, kg)` |
+| `_infer_dns` | function | `estorides_core/relationship_inference.py:152` | `def _infer_dns(observation, query, kg)` |
+| `_infer_greynoise` | function | `estorides_core/relationship_inference.py:181` | `def _infer_greynoise(observation, query, kg)` |
+| `_infer_ipapi` | function | `estorides_core/relationship_inference.py:233` | `def _infer_ipapi(observation, query, kg)` |
+| `_infer_nvd` | function | `estorides_core/relationship_inference.py:255` | `def _infer_nvd(observation, query, kg)` |
+| `_infer_otx` | function | `estorides_core/relationship_inference.py:242` | `def _infer_otx(observation, query, kg)` |
+| `_infer_phonebook` | function | `estorides_core/relationship_inference.py:222` | `def _infer_phonebook(observation, query, kg)` |
+| `_infer_shodan` | function | `estorides_core/relationship_inference.py:169` | `def _infer_shodan(observation, query, kg)` |
+| `_infer_urlscan` | function | `estorides_core/relationship_inference.py:210` | `def _infer_urlscan(observation, query, kg)` |
+| `_infer_whois` | function | `estorides_core/relationship_inference.py:199` | `def _infer_whois(observation, query, kg)` |
+| `_values` | function | `estorides_core/relationship_inference.py:87` | `def _values(record)` |
+| `deco` | function | `estorides_core/relationship_inference.py:75` | `def deco(func)` |
+| `infer_relationship` | function | `estorides_core/relationship_inference.py:123` | `def infer_relationship(observation, query, kg)` |
+| `record_links` | function | `estorides_core/relationship_inference.py:97` | `def record_links(parsed)` |
+| `register_inferer` | function | `estorides_core/relationship_inference.py:68` | `def register_inferer(source_name)` |
+| `ConfidenceInput` | class | `estorides_core/reliability_scoring.py:213` | `class ConfidenceInput` |
+| `ConfidenceResult` | class | `estorides_core/reliability_scoring.py:233` | `class ConfidenceResult` |
 | `Credibility` | class | `estorides_core/reliability_scoring.py:48` | `class Credibility(int, Enum)` |
 | `SourceReliability` | class | `estorides_core/reliability_scoring.py:37` | `class SourceReliability(str, Enum)` |
 | `SourceType` | class | `estorides_core/reliability_scoring.py:59` | `class SourceType(str, Enum)` |
-| `__post_init__` | method | `estorides_core/reliability_scoring.py:253` | `def __post_init__(self)` |
-| `_clamp01` | function | `estorides_core/reliability_scoring.py:302` | `def _clamp01(value)` |
-| `_corroboration_weight` | function | `estorides_core/reliability_scoring.py:280` | `def _corroboration_weight(n)` |
-| `_freshness_weight` | function | `estorides_core/reliability_scoring.py:287` | `def _freshness_weight(age_seconds, half_life_days)` |
-| `_validate_score` | function | `estorides_core/reliability_scoring.py:297` | `def _validate_score(value, field_name)` |
-| `compute_confidence` | function | `estorides_core/reliability_scoring.py:312` | `def compute_confidence(inp)` |
-| `merge_confidence` | function | `estorides_core/reliability_scoring.py:350` | `def merge_confidence(existing, new_observation)` |
-| `reliability_from_name` | function | `estorides_core/reliability_scoring.py:400` | `def reliability_from_name(source_name)` |
-| `reliability_weight` | function | `estorides_core/reliability_scoring.py:430` | `def reliability_weight(source_name, overrides)` |
-| `reliability_weight_for_letter` | function | `estorides_core/reliability_scoring.py:452` | `def reliability_weight_for_letter(letter)` |
-| `source_type_from_name` | function | `estorides_core/reliability_scoring.py:415` | `def source_type_from_name(source_name)` |
-| `CidrRule` | class | `estorides_core/scope.py:130` | `class CidrRule(ScopeRule)` |
-| `ExactHostRule` | class | `estorides_core/scope.py:117` | `class ExactHostRule(ScopeRule)` |
-| `RegexRule` | class | `estorides_core/scope.py:148` | `class RegexRule(ScopeRule)` |
-| `ScopeMatcher` | class | `estorides_core/scope.py:234` | `class ScopeMatcher` |
-| `ScopeReport` | class | `estorides_core/scope.py:344` | `class ScopeReport` |
-| `ScopeRule` | class | `estorides_core/scope.py:89` | `class ScopeRule(ABC)` |
-| `WildcardRule` | class | `estorides_core/scope.py:102` | `class WildcardRule(ScopeRule)` |
-| `__init__` | method | `estorides_core/scope.py:242` | `def __init__(self, in_scope, out_of_scope)` |
-| `_assets_from_json` | function | `estorides_core/scope.py:322` | `def _assets_from_json(doc)` |
-| `_cidr_factory` | function | `estorides_core/scope.py:179` | `def _cidr_factory(text)` |
-| `_exact_host_factory` | function | `estorides_core/scope.py:195` | `def _exact_host_factory(text)` |
-| `_ip_factory` | function | `estorides_core/scope.py:188` | `def _ip_factory(text)` |
-| `_regex_factory` | function | `estorides_core/scope.py:168` | `def _regex_factory(text)` |
-| `_wildcard_factory` | function | `estorides_core/scope.py:161` | `def _wildcard_factory(text)` |
-| `build_report` | function | `estorides_core/scope.py:371` | `def build_report(matcher, assets)` |
-| `classify` | method | `estorides_core/scope.py:258` | `def classify(self, raw_asset)` |
-| `describe` | method | `estorides_core/scope.py:97` | `def describe(self)` |
-| `describe` | method | `estorides_core/scope.py:112` | `def describe(self)` |
-| `describe` | method | `estorides_core/scope.py:125` | `def describe(self)` |
-| `describe` | method | `estorides_core/scope.py:143` | `def describe(self)` |
-| `describe` | method | `estorides_core/scope.py:156` | `def describe(self)` |
-| `hosts` | method | `estorides_core/scope.py:352` | `def hosts(self)` |
-| `in_rules` | method | `estorides_core/scope.py:251` | `def in_rules(self)` |
-| `ips` | method | `estorides_core/scope.py:357` | `def ips(self)` |
-| `is_ip` | function | `estorides_core/scope.py:79` | `def is_ip(asset)` |
-| `load_assets` | function | `estorides_core/scope.py:303` | `def load_assets(path)` |
-| `load_rules_file` | function | `estorides_core/scope.py:285` | `def load_rules_file(path)` |
-| `matches` | method | `estorides_core/scope.py:93` | `def matches(self, asset)` |
-| `matches` | method | `estorides_core/scope.py:107` | `def matches(self, asset)` |
-| `matches` | method | `estorides_core/scope.py:122` | `def matches(self, asset)` |
-| `matches` | method | `estorides_core/scope.py:135` | `def matches(self, asset)` |
-| `matches` | method | `estorides_core/scope.py:153` | `def matches(self, asset)` |
-| `normalise_asset` | function | `estorides_core/scope.py:52` | `def normalise_asset(raw)` |
-| `out_rules` | method | `estorides_core/scope.py:255` | `def out_rules(self)` |
-| `parse_rule` | function | `estorides_core/scope.py:211` | `def parse_rule(line)` |
-| `parse_rules` | function | `estorides_core/scope.py:223` | `def parse_rules(lines)` |
-| `partition` | method | `estorides_core/scope.py:269` | `def partition(self, assets)` |
-| `to_dict` | method | `estorides_core/scope.py:361` | `def to_dict(self)` |
-| `write_flat_lists` | function | `estorides_core/scope.py:381` | `def write_flat_lists(report, out_dir)` |
-| `InvalidTelemetryConfigError` | class | `estorides_core/search_telemetry.py:45` | `class InvalidTelemetryConfigError(SearchTelemetryError, ValueError)` |
-| `KeyboardShortcut` | class | `estorides_core/search_telemetry.py:117` | `class KeyboardShortcut` |
-| `ProgressView` | class | `estorides_core/search_telemetry.py:146` | `class ProgressView` |
-| `SearchPhase` | class | `estorides_core/search_telemetry.py:133` | `class SearchPhase` |
-| `SearchTelemetry` | class | `estorides_core/search_telemetry.py:217` | `class SearchTelemetry` |
-| `SearchTelemetryError` | class | `estorides_core/search_telemetry.py:37` | `class SearchTelemetryError(Exception)` |
-| `SplashTip` | class | `estorides_core/search_telemetry.py:125` | `class SplashTip` |
-| `TelemetryConfig` | class | `estorides_core/search_telemetry.py:177` | `class TelemetryConfig` |
-| `UnknownPhaseError` | class | `estorides_core/search_telemetry.py:41` | `class UnknownPhaseError(SearchTelemetryError, KeyError)` |
-| `__init__` | method | `estorides_core/search_telemetry.py:223` | `def __init__(self, config)` |
-| `__post_init__` | method | `estorides_core/search_telemetry.py:191` | `def __post_init__(self)` |
-| `_assert_clean` | function | `estorides_core/search_telemetry.py:167` | `def _assert_clean(label)` |
-| `_default_config` | function | `estorides_core/search_telemetry.py:309` | `def _default_config()` |
-| `context` | method | `estorides_core/search_telemetry.py:288` | `def context(self)` |
-| `disallowed_brands_in` | function | `estorides_core/search_telemetry.py:75` | `def disallowed_brands_in(text)` |
-| `emoji_in` | function | `estorides_core/search_telemetry.py:89` | `def emoji_in(text)` |
-| `percent_encoded_emoji_in` | function | `estorides_core/search_telemetry.py:103` | `def percent_encoded_emoji_in(text)` |
-| `phase` | method | `estorides_core/search_telemetry.py:241` | `def phase(self, key)` |
-| `phases` | method | `estorides_core/search_telemetry.py:237` | `def phases(self)` |
-| `progress` | method | `estorides_core/search_telemetry.py:249` | `def progress(self, completed, total, phase_key)` |
-| `shortcuts` | method | `estorides_core/search_telemetry.py:229` | `def shortcuts(self)` |
-| `tips` | method | `estorides_core/search_telemetry.py:233` | `def tips(self)` |
-| `PlatformInfo` | class | `estorides_core/socmint.py:32` | `class PlatformInfo` |
-| `ProfileMatch` | class | `estorides_core/socmint.py:81` | `class ProfileMatch` |
-| `SocialMediaInferer` | class | `estorides_core/socmint.py:203` | `class SocialMediaInferer` |
-| `SocialMediaProfile` | class | `estorides_core/socmint.py:105` | `class SocialMediaProfile` |
-| `__init__` | method | `estorides_core/socmint.py:214` | `def __init__(self)` |
-| `_confidence_for_platform_matches` | function | `estorides_core/socmint.py:185` | `def _confidence_for_platform_matches(platform_count, has_verified, has_keybase)` |
-| `_extract_profile_urls` | function | `estorides_core/socmint.py:164` | `def _extract_profile_urls(text)` |
-| `discover_from_text` | method | `estorides_core/socmint.py:311` | `def discover_from_text(self, text)` |
-| `platform_list` | method | `estorides_core/socmint.py:344` | `def platform_list(self)` |
-| `resolve` | method | `estorides_core/socmint.py:218` | `def resolve(self, username, platforms)` |
+| `__post_init__` | method | `estorides_core/reliability_scoring.py:223` | `def __post_init__(self)` |
+| `_clamp01` | function | `estorides_core/reliability_scoring.py:272` | `def _clamp01(value)` |
+| `_corroboration_weight` | function | `estorides_core/reliability_scoring.py:250` | `def _corroboration_weight(n)` |
+| `_freshness_weight` | function | `estorides_core/reliability_scoring.py:257` | `def _freshness_weight(age_seconds, half_life_days)` |
+| `_validate_score` | function | `estorides_core/reliability_scoring.py:267` | `def _validate_score(value, field_name)` |
+| `compute_confidence` | function | `estorides_core/reliability_scoring.py:282` | `def compute_confidence(inp)` |
+| `declare_source` | function | `estorides_core/reliability_scoring.py:203` | `def declare_source(name, reliability, source_type)` |
+| `merge_confidence` | function | `estorides_core/reliability_scoring.py:320` | `def merge_confidence(existing, new_observation)` |
+| `reliability_from_name` | function | `estorides_core/reliability_scoring.py:370` | `def reliability_from_name(source_name)` |
 
 Next: [SYMBOLS_p3.md](SYMBOLS_p3.md)

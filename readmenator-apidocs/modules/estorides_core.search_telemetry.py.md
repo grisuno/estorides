@@ -251,7 +251,7 @@ Stateless and side-effect free; safe to instantiate or share per request.
 | [`shortcuts`](#searchtelemetry-shortcuts) | method | Return the keyboard-shortcut catalog. |
 | [`tips`](#searchtelemetry-tips) | method | Return the onboarding tips catalog. |
 | [`phases`](#searchtelemetry-phases) | method | Return the search-phase vocabulary. |
-| [`phase`](#searchtelemetry-phase) | method | Return the phase for `[`key`](#searchphase-key)` or raise [`UnknownPhaseError`](#unknownphaseerror). |
+| [`phase`](#searchtelemetry-phase) | method | Return the phase for `[`key`](static.js.source_manager.js.md#key)` or raise [`UnknownPhaseError`](#unknownphaseerror). |
 | [`progress`](#searchtelemetry-progress) | method | Compute a clamped, render-ready [`ProgressView`](#progressview). |
 | [`context`](#searchtelemetry-context) | method | Return the JSON-serialisable catalog for template/JS injection. |
 
@@ -325,7 +325,7 @@ Return the search-phase vocabulary.
 def phase(self, key: str) -> SearchPhase
 ```
 
-Return the phase for `[`key`](#searchphase-key)` or raise [`UnknownPhaseError`](#unknownphaseerror).
+Return the phase for `[`key`](static.js.source_manager.js.md#key)` or raise [`UnknownPhaseError`](#unknownphaseerror).
 
 **Parameters**
 

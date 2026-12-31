@@ -20,13 +20,14 @@ import logging
 import sys
 import time
 from collections.abc import Callable
+from dataclasses import asdict
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from estorides_cli_catalog import add_parsers as add_catalog_parsers
 from estorides_cli_catalog import run_profile
 from estorides_cli_sources import add_parsers as add_source_parsers
-from estorides_core.config import DATASET_PATH, FLASK_HOST, FLASK_PORT, GRAPH_PATH, REPORTS_DIR
+from estorides_core.config import DATASET_PATH, FLASK_HOST, FLASK_PORT, GRAPH_PATH, PIVOT, REPORTS_DIR
 from estorides_core.knowledge_graph import KnowledgeGraph
 from estorides_core.orchestrator import Orchestrator
 from estorides_core.tool_runner import ToolLimits
@@ -213,6 +214,95 @@ async def cmd_discover(args: argparse.Namespace) -> int:
     return 0 if job.status == "done" else 1
 
 
+class _PivotPrintSink:
+    """Collects PivotEvents for JSON output and streams a terse line each."""
+
+    def __init__(self) -> None:
+        self.events: list[dict[str, Any]] = []
+
+    def emit(self, event: Any) -> None:
+        self.events.append({"type": event.type, **event.data})
+        if event.type == "target_start":
+            target = (event.data or {}).get("target") or {}
+            print(f"  -> {target.get('type')}:{target.get('value')} (depth {event.data.get('depth')})",
+                  file=sys.stderr)
+        elif event.type == "entity" and event.data.get("pivoted"):
+            ent = event.data.get("entity") or {}
+            print(f"     + pivot {ent.get('type')}:{ent.get('value')}", file=sys.stderr)
+
+
+async def cmd_pivot(args: argparse.Namespace) -> int:
+    """Autonomous recursive OSINT loop (plate -> person -> phone/email/web)."""
+    from estorides_core.config import PIVOT_POLICY_FULL
+    from estorides_core.contact_gate import grant_for_seed
+    from estorides_core.pivot_engine import PivotEngine
+
+    try:
+        q = validate_query(args.query)
+    except QueryValidationError as exc:
+        print(f"error: invalid query ({exc.reason}): {exc}", file=sys.stderr)
+        return 2
+    seed_type = args.type if args.type and args.type != "auto" else q.type
+    orchestrator = Orchestrator()
+    sink = _PivotPrintSink()
+    case_id: str | None = None
+    case_store: Any = None
+    try:
+        from estorides_core.cases import store as _case_store
+
+        case_store = _case_store
+        if case_store is not None:
+            case_id = case_store.create_case(
+                query=q.normalised, query_type=seed_type,
+                notes=f"pivot seed={seed_type}:{q.normalised}",
+            )
+    except Exception:
+        case_store = None
+        case_id = None
+    engine = PivotEngine(
+        orchestrator, sink, config=PIVOT, policy=PIVOT_POLICY_FULL,
+        max_depth=args.max_depth, max_steps=args.max_steps,
+        max_entities=args.max_entities, deadline_seconds=args.deadline,
+        per_target_timeout=args.target_timeout, parallel=args.parallel,
+        case_id=case_id, persist=case_store is not None,
+        passive_only=args.passive_only,
+        proxy=_resolve_proxy(args), grant=grant_for_seed(q.normalised, True),
+        source_names=[s.strip() for s in args.only_sources.split(",") if s.strip()]
+        if args.only_sources else None,
+    )
+    result = await engine.run(seed_type, q.normalised)
+    entities = [ev["entity"] for ev in sink.events if ev["type"] == "entity"]
+    for ent in entities[:80]:
+        mark = "*" if ev_pivoted(sink.events, ent) else " "
+        print(f" {mark} {ent.get('type', ''):<14} {ent.get('value', '')}")
+    if len(entities) > 80:
+        print(f"   … and {len(entities) - 80} more")
+    print(
+        f"{len(entities)} entities from {result.steps_done} target(s)"
+        + (f"; stopped at {result.stop_reason}" if result.stop_reason else "")
+    )
+    if args.out_json:
+        payload = {
+            "query": q.normalised, "query_type": seed_type, "case_id": case_id,
+            "result": asdict(result), "events": sink.events,
+        }
+        Path(args.out_json).write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+        print(f"Full JSON: {args.out_json}")
+    return 0 if result.error is None else 1
+
+
+def ev_pivoted(events: list[dict[str, Any]], entity: dict[str, Any]) -> bool:
+    """True when `entity` was also expanded as a pivot lead."""
+    key = (entity.get("type"), str(entity.get("value", "")).lower())
+    return any(
+        (ev.get("entity") or {}).get("type") == key[0]
+        and str((ev.get("entity") or {}).get("value", "")).lower() == key[1]
+        and bool(ev.get("pivoted"))
+        for ev in events if ev.get("type") == "entity"
+    )
+
+
 async def cmd_run(args: argparse.Namespace) -> int:
     # Validate the query the same way the web layer does. A failure here
     # surfaces a clean error to the operator instead of a half-built run.
@@ -244,6 +334,7 @@ async def cmd_run(args: argparse.Namespace) -> int:
         print(f"  [opsec] egress via proxy: {proxy}", file=_sys.stderr)
     result = await orch.run(
         args.query,
+        query_type=q.type,
         source_names=sources,
         include_paid=args.include_paid,
         parallel=args.parallel,
@@ -758,6 +849,24 @@ def build_parser() -> argparse.ArgumentParser:
     disc.add_argument("--out-json", help="path to write the final surface JSON")
     _add_opsec_flags(disc)
     disc.set_defaults(func=lambda a: asyncio.run(cmd_discover(a)))
+
+    pv = sub.add_parser(
+        "pivot",
+        help="autonomous recursive OSINT loop (e.g. a vehicle plate -> owner -> phone/email/web)",
+    )
+    pv.add_argument("query", help="plate, person, phone, email, domain, username...")
+    pv.add_argument("--type", default="auto", help="force seed type (default auto-detect)")
+    pv.add_argument("--max-depth", type=int, default=PIVOT.max_depth, help="pivot hops (default 2)")
+    pv.add_argument("--max-steps", type=int, default=PIVOT.max_steps, help="max targets expanded (default 50)")
+    pv.add_argument("--max-entities", type=int, default=PIVOT.max_entities, help="max entities seen")
+    pv.add_argument("--deadline", type=float, default=PIVOT.deadline_seconds, help="global seconds")
+    pv.add_argument("--target-timeout", type=float, default=PIVOT.per_target_timeout_seconds,
+                    help="seconds per target")
+    pv.add_argument("--parallel", type=int, default=PIVOT.parallel, help="concurrent sources")
+    pv.add_argument("--only-sources", help="comma-separated source names")
+    pv.add_argument("--out-json", help="write query/result/events JSON")
+    _add_opsec_flags(pv)
+    pv.set_defaults(func=lambda a: asyncio.run(cmd_pivot(a)))
 
     sc = sub.add_parser(
         "scope",

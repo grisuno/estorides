@@ -138,6 +138,9 @@
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q)) return 'email';
     if (/^1[A-Za-z0-9]{25,34}$/.test(q)) return 'btc_address';
     if (/^0x[a-fA-F0-9]{40}$/.test(q)) return 'eth_address';
+    var plate = q.replace(/^(?:plate\s*[:=]\s*)/i, '').replace(/^[A-Za-z]{2}[:\-\s]+/, '');
+    if (/^(?:[A-Za-z]{4}\d{2}|[A-Za-z]{2}\d{4}|[A-Za-z]{3}\d[A-Za-z]\d{2}|\d{4}[A-Za-z]{3}|[A-Za-z]{2}\d{2}[A-Za-z]{3}|[A-Za-z]{2}\d{3}[A-Za-z]{2}|[A-Za-z]{2}\d{2}[A-Za-z]{2})$/.test(q)) return 'plate';
+    if (/^[A-Za-z]{2}[:\-\s]+[A-Za-z0-9.\- ]{4,12}$/.test(q)) return 'plate';
     if (/^[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?)*$/.test(q)) return 'domain';
     return 'unknown';
   }

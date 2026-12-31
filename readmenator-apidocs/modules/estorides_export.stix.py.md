@@ -33,7 +33,7 @@ flowchart LR
 `function` | [estorides_export/stix.py:55](../../estorides_export/stix.py#L55)
 
 ```python
-def bundle_from_graph(kg: KnowledgeGraph, *, name: str = 'Estorides Run') -> Dict[str, Any]
+def bundle_from_graph(kg: KnowledgeGraph, *, name: str = 'Estorides Run') -> dict[str, Any]
 ```
 
 **Parameters**
@@ -43,7 +43,7 @@ def bundle_from_graph(kg: KnowledgeGraph, *, name: str = 'Estorides Run') -> Dic
 | `kg` | `KnowledgeGraph` |  |  |
 | `name` | `str` | `'Estorides Run'` |  |
 
-**Returns:** `Dict[str, Any]`
+**Returns:** `dict[str, Any]`
 
 *Called by:* [`export`](#export)
 

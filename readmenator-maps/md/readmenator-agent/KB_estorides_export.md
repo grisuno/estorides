@@ -12,10 +12,10 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_have_age` (function, line 47) `def _have_age()`
-  - `encrypt_file` (function, line 51) `def encrypt_file(plaintext_path, recipient_pubkey)`
-  - `export_stix_encrypted` (function, line 100) `def export_stix_encrypted(kg, recipient_pubkey, path)`
-  - `export_misp_encrypted` (function, line 128) `def export_misp_encrypted(kg, recipient_pubkey, path)`
+  - `_have_age` (function, line 46) `def _have_age()`
+  - `encrypt_file` (function, line 50) `def encrypt_file(plaintext_path, recipient_pubkey)`
+  - `export_stix_encrypted` (function, line 99) `def export_stix_encrypted(kg, recipient_pubkey, path)`
+  - `export_misp_encrypted` (function, line 127) `def export_misp_encrypted(kg, recipient_pubkey, path)`
 - Depends on: `estorides_core/knowledge_graph.py`, `estorides_export/__init__.py`
 - Imported by: `estorides_export/__init__.py`, `estorides_web.py`, `tests/test_encrypted_export.py`
 
@@ -52,12 +52,12 @@
 - Layer: utility
 - Language: py
 - Symbols:
-  - `_tldr` (function, line 37) `def _tldr(case, entities, sources_queried, sources_succeeded, diff)`
-  - `_iocs` (function, line 77) `def _iocs(entities)`
-  - `_diff_section` (function, line 121) `def _diff_section(diff)`
-  - `_analysis` (function, line 158) `def _analysis(case)`
-  - `_meta_footer` (function, line 179) `def _meta_footer(case, sources_queried, sources_succeeded)`
-  - `render_markdown_report` (function, line 196) `def render_markdown_report(case, entities, sources_queried, sources_succeeded, diff)`
+  - `_tldr` (function, line 38) `def _tldr(case, entities, sources_queried, sources_succeeded, diff)`
+  - `_iocs` (function, line 78) `def _iocs(entities)`
+  - `_diff_section` (function, line 122) `def _diff_section(diff)`
+  - `_analysis` (function, line 159) `def _analysis(case)`
+  - `_meta_footer` (function, line 180) `def _meta_footer(case, sources_queried, sources_succeeded)`
+  - `render_markdown_report` (function, line 197) `def render_markdown_report(case, entities, sources_queried, sources_succeeded, diff)`
 - Imported by: `estorides_cli.py`, `estorides_export/__init__.py`, `static/js/estorides.js`, `tests/test_hardening.py`
 
 ## estorides_export/stix.py

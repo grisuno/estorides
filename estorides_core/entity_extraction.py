@@ -18,6 +18,7 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from .config import DOMAIN_BLACKLIST, ENTITY_MAX_PER_TYPE, ENTITY_MAX_SCAN_CHARS, ENTITY_REGEX
+from .plate import parse_plate
 
 
 @dataclass
@@ -79,6 +80,9 @@ def normalize_query(query: str) -> str:
             return host.lower().strip(".")
         except ValueError:
             return q
+    plate = parse_plate(q)
+    if plate is not None:
+        return plate.normalized
     return q
 
 
@@ -139,6 +143,8 @@ def detect_query_type(query: str) -> str:
         return "coordinates"
     if _looks_like_phone(q):
         return "phone"
+    if parse_plate(q) is not None:
+        return "plate"
     for type_name, pat in _QUERY_TYPE_PATTERNS:
         if pat.match(q):
             return type_name
@@ -280,7 +286,10 @@ def extract_from_json(
 # so an investigation has people to pivot on, not just infrastructure.
 # Keys are matched case-insensitively against the leaf key of each path.
 # ---------------------------------------------------------------------------
-_EMAIL_KEYS = frozenset({"email", "mail", "email_address", "e_mail", "contact_email", "emailaddress"})
+_EMAIL_KEYS = frozenset({
+    "email", "mail", "email_address", "e_mail", "contact_email", "emailaddress",
+    "correo", "correo_electronico", "correo_electrónico",
+})
 _USERNAME_KEYS = frozenset({
     "login", "username", "user_name", "screen_name", "handle", "nick", "nickname",
     "account", "slug", "user_login", "uid", "user_id",
@@ -288,14 +297,23 @@ _USERNAME_KEYS = frozenset({
 _PERSON_KEYS = frozenset({
     "full_name", "real_name", "display_name", "fullname", "displayname",
     "given_name", "family_name", "person", "contact_name",
+    "propietario", "titular", "nombre", "nombre_completo",
 })
 # Keys that may carry either a handle or a real name; disambiguated by shape
 # (a value with an internal space is treated as a person, else a username).
 _AMBIGUOUS_PERSON_KEYS = frozenset({"name", "author", "owner", "creator", "reporter", "maintainer"})
-_PHONE_KEYS = frozenset({"phone", "tel", "telephone", "mobile", "phone_number", "msisdn", "cell"})
+_PHONE_KEYS = frozenset({
+    "phone", "tel", "telephone", "mobile", "phone_number", "msisdn", "cell",
+    "telefono", "teléfono", "celular", "movil", "móvil", "fono", "whatsapp",
+})
 _ORG_KEYS = frozenset({
     "org", "organization", "organisation", "company", "employer", "org_name",
-    "affiliation", "company_name",
+    "affiliation", "company_name", "razon_social", "razón_social", "empresa",
+})
+_PLATE_KEYS = frozenset({
+    "plate", "patente", "ppu", "license_plate", "licence_plate",
+    "plate_number", "matricula", "matrícula", "placa", "numero_patente",
+    "número_patente",
 })
 
 _USERNAME_RE: re.Pattern[str] = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{1,38}$")
@@ -341,8 +359,10 @@ def _looks_like_username(value: str) -> bool:
 
 def _classify_keyed_value(key: str, value: str) -> str | None:
     """Map a (key, scalar value) pair to a human-selector entity type, or None."""
-    k = key.lower()
-    if k in _EMAIL_KEYS or (("email" in k or "mail" in k) and "@" in value):
+    k = key.strip().lower()
+    if k in _PLATE_KEYS:
+        return "plate" if parse_plate(value) is not None else None
+    if k in _EMAIL_KEYS or (("email" in k or "mail" in k or "correo" in k) and "@" in value):
         return "email" if _EMAIL_VALUE_RE.match(value) else None
     if k in _ORG_KEYS:
         return "org" if value.lower() not in _SELECTOR_STOPWORDS and len(value) >= 2 else None
@@ -395,6 +415,11 @@ def extract_structured(payload: Any, source: str) -> list[Entity]:
             ent_type = _classify_keyed_value(key, scalar)
             if ent_type is None:
                 return
+            if ent_type == "plate":
+                info = parse_plate(scalar)
+                if info is None:
+                    return
+                scalar = info.normalized
             dedup_key = (ent_type, scalar.lower())
             if dedup_key in seen:
                 return
